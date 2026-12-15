@@ -1,0 +1,1351 @@
+1	1	이상해씨	Bulbasaur	フシギダネ	bulbasaur	1		0	0	1	reference
+2	2	이상해풀	Ivysaur	フシギソウ	ivysaur	1	1	0	0	1	reference
+3	3	이상해꽃	Venusaur	フシギバナ	venusaur	1	2	0	0	1	champions-m-d-candidate
+4	4	파이리	Charmander	ヒトカゲ	charmander	1		0	0	1	reference
+5	5	리자드	Charmeleon	リザード	charmeleon	1	4	0	0	1	reference
+6	6	리자몽	Charizard	リザードン	charizard	1	5	0	0	1	champions-m-d-candidate
+7	7	꼬부기	Squirtle	ゼニガメ	squirtle	1		0	0	1	reference
+8	8	어니부기	Wartortle	カメール	wartortle	1	7	0	0	1	reference
+9	9	거북왕	Blastoise	カメックス	blastoise	1	8	0	0	1	champions-m-d-candidate
+10	10	캐터피	Caterpie	キャタピー	caterpie	1		0	0	1	reference
+11	11	단데기	Metapod	トランセル	metapod	1	10	0	0	1	reference
+12	12	버터플	Butterfree	バタフリー	butterfree	1	11	0	0	1	reference
+13	13	뿔충이	Weedle	ビードル	weedle	1		0	0	1	reference
+14	14	딱충이	Kakuna	コクーン	kakuna	1	13	0	0	1	reference
+15	15	독침붕	Beedrill	スピアー	beedrill	1	14	0	0	1	champions-m-d-candidate
+16	16	구구	Pidgey	ポッポ	pidgey	1		0	0	1	reference
+17	17	피죤	Pidgeotto	ピジョン	pidgeotto	1	16	0	0	1	reference
+18	18	피죤투	Pidgeot	ピジョット	pidgeot	1	17	0	0	1	champions-m-d-candidate
+19	19	꼬렛	Rattata	コラッタ	rattata	1		0	0	1	reference
+20	20	레트라	Raticate	ラッタ	raticate	1	19	0	0	1	reference
+21	21	깨비참	Spearow	オニスズメ	spearow	1		0	0	1	reference
+22	22	깨비드릴조	Fearow	オニドリル	fearow	1	21	0	0	1	reference
+23	23	아보	Ekans	アーボ	ekans	1		0	0	1	reference
+24	24	아보크	Arbok	アーボック	arbok	1	23	0	0	1	champions-m-d-candidate
+25	25	피카츄	Pikachu	ピカチュウ	pikachu	1	172	0	0	1	champions-m-d-candidate
+26	26	라이츄	Raichu	ライチュウ	raichu	1	25	0	0	1	champions-m-d-candidate
+27	27	모래두지	Sandshrew	サンド	sandshrew	1		0	0	1	reference
+28	28	고지	Sandslash	サンドパン	sandslash	1	27	0	0	1	reference
+29	29	니드런♀	Nidoran♀	ニドラン♀	nidoran-f	1		0	0	1	reference
+30	30	니드리나	Nidorina	ニドリーナ	nidorina	1	29	0	0	1	reference
+31	31	니드퀸	Nidoqueen	ニドクイン	nidoqueen	1	30	0	0	1	reference
+32	32	니드런♂	Nidoran♂	ニドラン♂	nidoran-m	1		0	0	1	reference
+33	33	니드리노	Nidorino	ニドリーノ	nidorino	1	32	0	0	1	reference
+34	34	니드킹	Nidoking	ニドキング	nidoking	1	33	0	0	1	reference
+35	35	삐삐	Clefairy	ピッピ	clefairy	1	173	0	0	1	reference
+36	36	픽시	Clefable	ピクシー	clefable	1	35	0	0	1	champions-m-d-candidate
+37	37	식스테일	Vulpix	ロコン	vulpix	1		0	0	1	reference
+38	38	나인테일	Ninetales	キュウコン	ninetales	1	37	0	0	1	champions-m-d-candidate
+39	39	푸린	Jigglypuff	プリン	jigglypuff	1	174	0	0	1	reference
+40	40	푸크린	Wigglytuff	プクリン	wigglytuff	1	39	0	0	1	champions-m-d-candidate
+41	41	주뱃	Zubat	ズバット	zubat	1		0	0	1	reference
+42	42	골뱃	Golbat	ゴルバット	golbat	1	41	0	0	1	reference
+43	43	뚜벅쵸	Oddish	ナゾノクサ	oddish	1		0	0	1	reference
+44	44	냄새꼬	Gloom	クサイハナ	gloom	1	43	0	0	1	reference
+45	45	라플레시아	Vileplume	ラフレシア	vileplume	1	44	0	0	1	champions-m-d-candidate
+46	46	파라스	Paras	パラス	paras	1		0	0	1	reference
+47	47	파라섹트	Parasect	パラセクト	parasect	1	46	0	0	1	reference
+48	48	콘팡	Venonat	コンパン	venonat	1		0	0	1	reference
+49	49	도나리	Venomoth	モルフォン	venomoth	1	48	0	0	1	reference
+50	50	디그다	Diglett	ディグダ	diglett	1		0	0	1	reference
+51	51	닥트리오	Dugtrio	ダグトリオ	dugtrio	1	50	0	0	1	reference
+52	52	나옹	Meowth	ニャース	meowth	1		0	0	1	reference
+53	53	페르시온	Persian	ペルシアン	persian	1	52	0	0	1	champions-m-d-candidate
+54	54	고라파덕	Psyduck	コダック	psyduck	1		0	0	1	reference
+55	55	골덕	Golduck	ゴルダック	golduck	1	54	0	0	1	reference
+56	56	망키	Mankey	マンキー	mankey	1		0	0	1	reference
+57	57	성원숭	Primeape	オコリザル	primeape	1	56	0	0	1	reference
+58	58	가디	Growlithe	ガーディ	growlithe	1		0	0	1	reference
+59	59	윈디	Arcanine	ウインディ	arcanine	1	58	0	0	1	champions-m-d-candidate
+60	60	발챙이	Poliwag	ニョロモ	poliwag	1		0	0	1	reference
+61	61	슈륙챙이	Poliwhirl	ニョロゾ	poliwhirl	1	60	0	0	1	reference
+62	62	강챙이	Poliwrath	ニョロボン	poliwrath	1	61	0	0	1	reference
+63	63	캐이시	Abra	ケーシィ	abra	1		0	0	1	reference
+64	64	윤겔라	Kadabra	ユンゲラー	kadabra	1	63	0	0	1	reference
+65	65	후딘	Alakazam	フーディン	alakazam	1	64	0	0	1	champions-m-d-candidate
+66	66	알통몬	Machop	ワンリキー	machop	1		0	0	1	reference
+67	67	근육몬	Machoke	ゴーリキー	machoke	1	66	0	0	1	reference
+68	68	괴력몬	Machamp	カイリキー	machamp	1	67	0	0	1	champions-m-d-candidate
+69	69	모다피	Bellsprout	マダツボミ	bellsprout	1		0	0	1	reference
+70	70	우츠동	Weepinbell	ウツドン	weepinbell	1	69	0	0	1	reference
+71	71	우츠보트	Victreebel	ウツボット	victreebel	1	70	0	0	1	champions-m-d-candidate
+72	72	왕눈해	Tentacool	メノクラゲ	tentacool	1		0	0	1	reference
+73	73	독파리	Tentacruel	ドククラゲ	tentacruel	1	72	0	0	1	reference
+74	74	꼬마돌	Geodude	イシツブテ	geodude	1		0	0	1	reference
+75	75	데구리	Graveler	ゴローン	graveler	1	74	0	0	1	reference
+76	76	딱구리	Golem	ゴローニャ	golem	1	75	0	0	1	reference
+77	77	포니타	Ponyta	ポニータ	ponyta	1		0	0	1	reference
+78	78	날쌩마	Rapidash	ギャロップ	rapidash	1	77	0	0	1	reference
+79	79	야돈	Slowpoke	ヤドン	slowpoke	1		0	0	1	reference
+80	80	야도란	Slowbro	ヤドラン	slowbro	1	79	0	0	1	champions-m-d-candidate
+81	81	코일	Magnemite	コイル	magnemite	1		0	0	1	reference
+82	82	레어코일	Magneton	レアコイル	magneton	1	81	0	0	1	reference
+83	83	파오리	Farfetch’d	カモネギ	farfetchd	1		0	0	1	champions-m-d-candidate
+84	84	두두	Doduo	ドードー	doduo	1		0	0	1	reference
+85	85	두트리오	Dodrio	ドードリオ	dodrio	1	84	0	0	1	reference
+86	86	쥬쥬	Seel	パウワウ	seel	1		0	0	1	reference
+87	87	쥬레곤	Dewgong	ジュゴン	dewgong	1	86	0	0	1	reference
+88	88	질퍽이	Grimer	ベトベター	grimer	1		0	0	1	reference
+89	89	질뻐기	Muk	ベトベトン	muk	1	88	0	0	1	reference
+90	90	셀러	Shellder	シェルダー	shellder	1		0	0	1	reference
+91	91	파르셀	Cloyster	パルシェン	cloyster	1	90	0	0	1	reference
+92	92	고오스	Gastly	ゴース	gastly	1		0	0	1	reference
+93	93	고우스트	Haunter	ゴースト	haunter	1	92	0	0	1	reference
+94	94	팬텀	Gengar	ゲンガー	gengar	1	93	0	0	1	champions-m-d-candidate
+95	95	롱스톤	Onix	イワーク	onix	1		0	0	1	reference
+96	96	슬리프	Drowzee	スリープ	drowzee	1		0	0	1	reference
+97	97	슬리퍼	Hypno	スリーパー	hypno	1	96	0	0	1	reference
+98	98	크랩	Krabby	クラブ	krabby	1		0	0	1	reference
+99	99	킹크랩	Kingler	キングラー	kingler	1	98	0	0	1	reference
+100	100	찌리리공	Voltorb	ビリリダマ	voltorb	1		0	0	1	reference
+101	101	붐볼	Electrode	マルマイン	electrode	1	100	0	0	1	reference
+102	102	아라리	Exeggcute	タマタマ	exeggcute	1		0	0	1	reference
+103	103	나시	Exeggutor	ナッシー	exeggutor	1	102	0	0	1	reference
+104	104	탕구리	Cubone	カラカラ	cubone	1		0	0	1	reference
+105	105	텅구리	Marowak	ガラガラ	marowak	1	104	0	0	1	reference
+106	106	시라소몬	Hitmonlee	サワムラー	hitmonlee	1	236	0	0	1	reference
+107	107	홍수몬	Hitmonchan	エビワラー	hitmonchan	1	236	0	0	1	reference
+108	108	내루미	Lickitung	ベロリンガ	lickitung	1		0	0	1	reference
+109	109	또가스	Koffing	ドガース	koffing	1		0	0	1	reference
+110	110	또도가스	Weezing	マタドガス	weezing	1	109	0	0	1	reference
+111	111	뿔카노	Rhyhorn	サイホーン	rhyhorn	1		0	0	1	reference
+112	112	코뿌리	Rhydon	サイドン	rhydon	1	111	0	0	1	reference
+113	113	럭키	Chansey	ラッキー	chansey	1	440	0	0	1	reference
+114	114	덩쿠리	Tangela	モンジャラ	tangela	1		0	0	1	reference
+115	115	캥카	Kangaskhan	ガルーラ	kangaskhan	1		0	0	1	champions-m-d-candidate
+116	116	쏘드라	Horsea	タッツー	horsea	1		0	0	1	reference
+117	117	시드라	Seadra	シードラ	seadra	1	116	0	0	1	reference
+118	118	콘치	Goldeen	トサキント	goldeen	1		0	0	1	reference
+119	119	왕콘치	Seaking	アズマオウ	seaking	1	118	0	0	1	reference
+120	120	별가사리	Staryu	ヒトデマン	staryu	1		0	0	1	reference
+121	121	아쿠스타	Starmie	スターミー	starmie	1	120	0	0	1	champions-m-d-candidate
+122	122	마임맨	Mr. Mime	バリヤード	mr-mime	1	439	0	0	1	champions-m-d-candidate
+123	123	스라크	Scyther	ストライク	scyther	1		0	0	1	reference
+124	124	루주라	Jynx	ルージュラ	jynx	1	238	0	0	1	reference
+125	125	에레브	Electabuzz	エレブー	electabuzz	1	239	0	0	1	reference
+126	126	마그마	Magmar	ブーバー	magmar	1	240	0	0	1	reference
+127	127	쁘사이저	Pinsir	カイロス	pinsir	1		0	0	1	champions-m-d-candidate
+128	128	켄타로스	Tauros	ケンタロス	tauros	1		0	0	1	champions-m-d-candidate
+129	129	잉어킹	Magikarp	コイキング	magikarp	1		0	0	1	reference
+130	130	갸라도스	Gyarados	ギャラドス	gyarados	1	129	0	0	1	champions-m-d-candidate
+131	131	라프라스	Lapras	ラプラス	lapras	1		0	0	1	reference
+132	132	메타몽	Ditto	メタモン	ditto	1		0	0	1	champions-m-d-candidate
+133	133	이브이	Eevee	イーブイ	eevee	1		0	0	1	reference
+134	134	샤미드	Vaporeon	シャワーズ	vaporeon	1	133	0	0	1	champions-m-d-candidate
+135	135	쥬피썬더	Jolteon	サンダース	jolteon	1	133	0	0	1	champions-m-d-candidate
+136	136	부스터	Flareon	ブースター	flareon	1	133	0	0	1	champions-m-d-candidate
+137	137	폴리곤	Porygon	ポリゴン	porygon	1		0	0	1	reference
+138	138	암나이트	Omanyte	オムナイト	omanyte	1		0	0	1	reference
+139	139	암스타	Omastar	オムスター	omastar	1	138	0	0	1	reference
+140	140	투구	Kabuto	カブト	kabuto	1		0	0	1	reference
+141	141	투구푸스	Kabutops	カブトプス	kabutops	1	140	0	0	1	reference
+142	142	프테라	Aerodactyl	プテラ	aerodactyl	1		0	0	1	champions-m-d-candidate
+143	143	잠만보	Snorlax	カビゴン	snorlax	1	446	0	0	1	champions-m-d-candidate
+144	144	프리져	Articuno	フリーザー	articuno	1		1	0	1	reference
+145	145	썬더	Zapdos	サンダー	zapdos	1		1	0	1	reference
+146	146	파이어	Moltres	ファイヤー	moltres	1		1	0	1	reference
+147	147	미뇽	Dratini	ミニリュウ	dratini	1		0	0	1	reference
+148	148	신뇽	Dragonair	ハクリュー	dragonair	1	147	0	0	1	reference
+149	149	망나뇽	Dragonite	カイリュー	dragonite	1	148	0	0	1	champions-m-d-candidate
+150	150	뮤츠	Mewtwo	ミュウツー	mewtwo	1		1	0	1	reference
+151	151	뮤	Mew	ミュウ	mew	1		0	1	1	reference
+152	152	치코리타	Chikorita	チコリータ	chikorita	2		0	0	1	reference
+153	153	베이리프	Bayleef	ベイリーフ	bayleef	2	152	0	0	1	reference
+154	154	메가니움	Meganium	メガニウム	meganium	2	153	0	0	1	champions-m-d-candidate
+155	155	브케인	Cyndaquil	ヒノアラシ	cyndaquil	2		0	0	1	reference
+156	156	마그케인	Quilava	マグマラシ	quilava	2	155	0	0	1	reference
+157	157	블레이범	Typhlosion	バクフーン	typhlosion	2	156	0	0	1	champions-m-d-candidate
+158	158	리아코	Totodile	ワニノコ	totodile	2		0	0	1	reference
+159	159	엘리게이	Croconaw	アリゲイツ	croconaw	2	158	0	0	1	reference
+160	160	장크로다일	Feraligatr	オーダイル	feraligatr	2	159	0	0	1	champions-m-d-candidate
+161	161	꼬리선	Sentret	オタチ	sentret	2		0	0	1	reference
+162	162	다꼬리	Furret	オオタチ	furret	2	161	0	0	1	reference
+163	163	부우부	Hoothoot	ホーホー	hoothoot	2		0	0	1	reference
+164	164	야부엉	Noctowl	ヨルノズク	noctowl	2	163	0	0	1	reference
+165	165	레디바	Ledyba	レディバ	ledyba	2		0	0	1	reference
+166	166	레디안	Ledian	レディアン	ledian	2	165	0	0	1	reference
+167	167	페이검	Spinarak	イトマル	spinarak	2		0	0	1	reference
+168	168	아리아도스	Ariados	アリアドス	ariados	2	167	0	0	1	champions-m-d-candidate
+169	169	크로뱃	Crobat	クロバット	crobat	2	42	0	0	1	reference
+170	170	초라기	Chinchou	チョンチー	chinchou	2		0	0	1	reference
+171	171	랜턴	Lanturn	ランターン	lanturn	2	170	0	0	1	reference
+172	172	피츄	Pichu	ピチュー	pichu	2		0	0	1	reference
+173	173	삐	Cleffa	ピィ	cleffa	2		0	0	1	reference
+174	174	푸푸린	Igglybuff	ププリン	igglybuff	2		0	0	1	reference
+175	175	토게피	Togepi	トゲピー	togepi	2		0	0	1	reference
+176	176	토게틱	Togetic	トゲチック	togetic	2	175	0	0	1	reference
+177	177	네이티	Natu	ネイティ	natu	2		0	0	1	reference
+178	178	네이티오	Xatu	ネイティオ	xatu	2	177	0	0	1	reference
+179	179	메리프	Mareep	メリープ	mareep	2		0	0	1	reference
+180	180	보송송	Flaaffy	モココ	flaaffy	2	179	0	0	1	reference
+181	181	전룡	Ampharos	デンリュウ	ampharos	2	180	0	0	1	champions-m-d-candidate
+182	182	아르코	Bellossom	キレイハナ	bellossom	2	44	0	0	1	reference
+183	183	마릴	Marill	マリル	marill	2	298	0	0	1	reference
+184	184	마릴리	Azumarill	マリルリ	azumarill	2	183	0	0	1	champions-m-d-candidate
+185	185	꼬지모	Sudowoodo	ウソッキー	sudowoodo	2	438	0	0	1	reference
+186	186	왕구리	Politoed	ニョロトノ	politoed	2	61	0	0	1	champions-m-d-candidate
+187	187	통통코	Hoppip	ハネッコ	hoppip	2		0	0	1	reference
+188	188	두코	Skiploom	ポポッコ	skiploom	2	187	0	0	1	reference
+189	189	솜솜코	Jumpluff	ワタッコ	jumpluff	2	188	0	0	1	reference
+190	190	에이팜	Aipom	エイパム	aipom	2		0	0	1	reference
+191	191	해너츠	Sunkern	ヒマナッツ	sunkern	2		0	0	1	reference
+192	192	해루미	Sunflora	キマワリ	sunflora	2	191	0	0	1	reference
+193	193	왕자리	Yanma	ヤンヤンマ	yanma	2		0	0	1	reference
+194	194	우파	Wooper	ウパー	wooper	2		0	0	1	reference
+195	195	누오	Quagsire	ヌオー	quagsire	2	194	0	0	1	reference
+196	196	에브이	Espeon	エーフィ	espeon	2	133	0	0	1	champions-m-d-candidate
+197	197	블래키	Umbreon	ブラッキー	umbreon	2	133	0	0	1	champions-m-d-candidate
+198	198	니로우	Murkrow	ヤミカラス	murkrow	2		0	0	1	reference
+199	199	야도킹	Slowking	ヤドキング	slowking	2	79	0	0	1	champions-m-d-candidate
+200	200	무우마	Misdreavus	ムウマ	misdreavus	2		0	0	1	reference
+201	201	안농	Unown	アンノーン	unown	2		0	0	1	reference
+202	202	마자용	Wobbuffet	ソーナンス	wobbuffet	2	360	0	0	1	reference
+203	203	키링키	Girafarig	キリンリキ	girafarig	2		0	0	1	reference
+204	204	피콘	Pineco	クヌギダマ	pineco	2		0	0	1	reference
+205	205	쏘콘	Forretress	フォレトス	forretress	2	204	0	0	1	champions-m-d-candidate
+206	206	노고치	Dunsparce	ノコッチ	dunsparce	2		0	0	1	reference
+207	207	글라이거	Gligar	グライガー	gligar	2		0	0	1	reference
+208	208	강철톤	Steelix	ハガネール	steelix	2	95	0	0	1	champions-m-d-candidate
+209	209	블루	Snubbull	ブルー	snubbull	2		0	0	1	reference
+210	210	그랑블루	Granbull	グランブル	granbull	2	209	0	0	1	reference
+211	211	침바루	Qwilfish	ハリーセン	qwilfish	2		0	0	1	champions-m-d-candidate
+212	212	핫삼	Scizor	ハッサム	scizor	2	123	0	0	1	champions-m-d-candidate
+213	213	단단지	Shuckle	ツボツボ	shuckle	2		0	0	1	reference
+214	214	헤라크로스	Heracross	ヘラクロス	heracross	2		0	0	1	champions-m-d-candidate
+215	215	포푸니	Sneasel	ニューラ	sneasel	2		0	0	1	reference
+216	216	깜지곰	Teddiursa	ヒメグマ	teddiursa	2		0	0	1	reference
+217	217	링곰	Ursaring	リングマ	ursaring	2	216	0	0	1	reference
+218	218	마그마그	Slugma	マグマッグ	slugma	2		0	0	1	reference
+219	219	마그카르고	Magcargo	マグカルゴ	magcargo	2	218	0	0	1	reference
+220	220	꾸꾸리	Swinub	ウリムー	swinub	2		0	0	1	reference
+221	221	메꾸리	Piloswine	イノムー	piloswine	2	220	0	0	1	reference
+222	222	코산호	Corsola	サニーゴ	corsola	2		0	0	1	reference
+223	223	총어	Remoraid	テッポウオ	remoraid	2		0	0	1	reference
+224	224	대포무노	Octillery	オクタン	octillery	2	223	0	0	1	reference
+225	225	딜리버드	Delibird	デリバード	delibird	2		0	0	1	reference
+226	226	만타인	Mantine	マンタイン	mantine	2	458	0	0	1	reference
+227	227	무장조	Skarmory	エアームド	skarmory	2		0	0	1	champions-m-d-candidate
+228	228	델빌	Houndour	デルビル	houndour	2		0	0	1	reference
+229	229	헬가	Houndoom	ヘルガー	houndoom	2	228	0	0	1	champions-m-d-candidate
+230	230	킹드라	Kingdra	キングドラ	kingdra	2	117	0	0	1	reference
+231	231	코코리	Phanpy	ゴマゾウ	phanpy	2		0	0	1	reference
+232	232	코리갑	Donphan	ドンファン	donphan	2	231	0	0	1	reference
+233	233	폴리곤2	Porygon2	ポリゴン２	porygon2	2	137	0	0	1	reference
+234	234	노라키	Stantler	オドシシ	stantler	2		0	0	1	reference
+235	235	루브도	Smeargle	ドーブル	smeargle	2		0	0	1	reference
+236	236	배루키	Tyrogue	バルキー	tyrogue	2		0	0	1	reference
+237	237	카포에라	Hitmontop	カポエラー	hitmontop	2	236	0	0	1	reference
+238	238	뽀뽀라	Smoochum	ムチュール	smoochum	2		0	0	1	reference
+239	239	에레키드	Elekid	エレキッド	elekid	2		0	0	1	reference
+240	240	마그비	Magby	ブビィ	magby	2		0	0	1	reference
+241	241	밀탱크	Miltank	ミルタンク	miltank	2		0	0	1	reference
+242	242	해피너스	Blissey	ハピナス	blissey	2	113	0	0	1	reference
+243	243	라이코	Raikou	ライコウ	raikou	2		1	0	1	reference
+244	244	앤테이	Entei	エンテイ	entei	2		1	0	1	reference
+245	245	스이쿤	Suicune	スイクン	suicune	2		1	0	1	reference
+246	246	애버라스	Larvitar	ヨーギラス	larvitar	2		0	0	1	reference
+247	247	데기라스	Pupitar	サナギラス	pupitar	2	246	0	0	1	reference
+248	248	마기라스	Tyranitar	バンギラス	tyranitar	2	247	0	0	1	champions-m-d-candidate
+249	249	루기아	Lugia	ルギア	lugia	2		1	0	1	reference
+250	250	칠색조	Ho-Oh	ホウオウ	ho-oh	2		1	0	1	reference
+251	251	세레비	Celebi	セレビィ	celebi	2		0	1	1	reference
+252	252	나무지기	Treecko	キモリ	treecko	3		0	0	1	reference
+253	253	나무돌이	Grovyle	ジュプトル	grovyle	3	252	0	0	1	reference
+254	254	나무킹	Sceptile	ジュカイン	sceptile	3	253	0	0	1	champions-m-d-candidate
+255	255	아차모	Torchic	アチャモ	torchic	3		0	0	1	reference
+256	256	영치코	Combusken	ワカシャモ	combusken	3	255	0	0	1	reference
+257	257	번치코	Blaziken	バシャーモ	blaziken	3	256	0	0	1	champions-m-d-candidate
+258	258	물짱이	Mudkip	ミズゴロウ	mudkip	3		0	0	1	reference
+259	259	늪짱이	Marshtomp	ヌマクロー	marshtomp	3	258	0	0	1	reference
+260	260	대짱이	Swampert	ラグラージ	swampert	3	259	0	0	1	champions-m-d-candidate
+261	261	포챠나	Poochyena	ポチエナ	poochyena	3		0	0	1	reference
+262	262	그라에나	Mightyena	グラエナ	mightyena	3	261	0	0	1	reference
+263	263	지그제구리	Zigzagoon	ジグザグマ	zigzagoon	3		0	0	1	reference
+264	264	직구리	Linoone	マッスグマ	linoone	3	263	0	0	1	reference
+265	265	개무소	Wurmple	ケムッソ	wurmple	3		0	0	1	reference
+266	266	실쿤	Silcoon	カラサリス	silcoon	3	265	0	0	1	reference
+267	267	뷰티플라이	Beautifly	アゲハント	beautifly	3	266	0	0	1	reference
+268	268	카스쿤	Cascoon	マユルド	cascoon	3	265	0	0	1	reference
+269	269	독케일	Dustox	ドクケイル	dustox	3	268	0	0	1	reference
+270	270	연꽃몬	Lotad	ハスボー	lotad	3		0	0	1	reference
+271	271	로토스	Lombre	ハスブレロ	lombre	3	270	0	0	1	reference
+272	272	로파파	Ludicolo	ルンパッパ	ludicolo	3	271	0	0	1	reference
+273	273	도토링	Seedot	タネボー	seedot	3		0	0	1	reference
+274	274	잎새코	Nuzleaf	コノハナ	nuzleaf	3	273	0	0	1	reference
+275	275	다탱구	Shiftry	ダーテング	shiftry	3	274	0	0	1	reference
+276	276	테일로	Taillow	スバメ	taillow	3		0	0	1	reference
+277	277	스왈로	Swellow	オオスバメ	swellow	3	276	0	0	1	reference
+278	278	갈모매	Wingull	キャモメ	wingull	3		0	0	1	reference
+279	279	패리퍼	Pelipper	ペリッパー	pelipper	3	278	0	0	1	champions-m-d-candidate
+280	280	랄토스	Ralts	ラルトス	ralts	3		0	0	1	reference
+281	281	킬리아	Kirlia	キルリア	kirlia	3	280	0	0	1	reference
+282	282	가디안	Gardevoir	サーナイト	gardevoir	3	281	0	0	1	champions-m-d-candidate
+283	283	비구술	Surskit	アメタマ	surskit	3		0	0	1	reference
+284	284	비나방	Masquerain	アメモース	masquerain	3	283	0	0	1	reference
+285	285	버섯꼬	Shroomish	キノココ	shroomish	3		0	0	1	reference
+286	286	버섯모	Breloom	キノガッサ	breloom	3	285	0	0	1	reference
+287	287	게을로	Slakoth	ナマケロ	slakoth	3		0	0	1	reference
+288	288	발바로	Vigoroth	ヤルキモノ	vigoroth	3	287	0	0	1	reference
+289	289	게을킹	Slaking	ケッキング	slaking	3	288	0	0	1	reference
+290	290	토중몬	Nincada	ツチニン	nincada	3		0	0	1	reference
+291	291	아이스크	Ninjask	テッカニン	ninjask	3	290	0	0	1	reference
+292	292	껍질몬	Shedinja	ヌケニン	shedinja	3	290	0	0	1	reference
+293	293	소곤룡	Whismur	ゴニョニョ	whismur	3		0	0	1	reference
+294	294	노공룡	Loudred	ドゴーム	loudred	3	293	0	0	1	reference
+295	295	폭음룡	Exploud	バクオング	exploud	3	294	0	0	1	reference
+296	296	마크탕	Makuhita	マクノシタ	makuhita	3		0	0	1	reference
+297	297	하리뭉	Hariyama	ハリテヤマ	hariyama	3	296	0	0	1	reference
+298	298	루리리	Azurill	ルリリ	azurill	3		0	0	1	reference
+299	299	코코파스	Nosepass	ノズパス	nosepass	3		0	0	1	reference
+300	300	에나비	Skitty	エネコ	skitty	3		0	0	1	reference
+301	301	델케티	Delcatty	エネコロロ	delcatty	3	300	0	0	1	reference
+302	302	깜까미	Sableye	ヤミラミ	sableye	3		0	0	1	champions-m-d-candidate
+303	303	입치트	Mawile	クチート	mawile	3		0	0	1	champions-m-d-candidate
+304	304	가보리	Aron	ココドラ	aron	3		0	0	1	reference
+305	305	갱도라	Lairon	コドラ	lairon	3	304	0	0	1	reference
+306	306	보스로라	Aggron	ボスゴドラ	aggron	3	305	0	0	1	champions-m-d-candidate
+307	307	요가랑	Meditite	アサナン	meditite	3		0	0	1	reference
+308	308	요가램	Medicham	チャーレム	medicham	3	307	0	0	1	champions-m-d-candidate
+309	309	썬더라이	Electrike	ラクライ	electrike	3		0	0	1	reference
+310	310	썬더볼트	Manectric	ライボルト	manectric	3	309	0	0	1	champions-m-d-candidate
+311	311	플러시	Plusle	プラスル	plusle	3		0	0	1	reference
+312	312	마이농	Minun	マイナン	minun	3		0	0	1	reference
+313	313	볼비트	Volbeat	バルビート	volbeat	3		0	0	1	reference
+314	314	네오비트	Illumise	イルミーゼ	illumise	3		0	0	1	reference
+315	315	로젤리아	Roselia	ロゼリア	roselia	3	406	0	0	1	reference
+316	316	꼴깍몬	Gulpin	ゴクリン	gulpin	3		0	0	1	reference
+317	317	꿀꺽몬	Swalot	マルノーム	swalot	3	316	0	0	1	champions-m-d-candidate
+318	318	샤프니아	Carvanha	キバニア	carvanha	3		0	0	1	reference
+319	319	샤크니아	Sharpedo	サメハダー	sharpedo	3	318	0	0	1	champions-m-d-candidate
+320	320	고래왕자	Wailmer	ホエルコ	wailmer	3		0	0	1	reference
+321	321	고래왕	Wailord	ホエルオー	wailord	3	320	0	0	1	reference
+322	322	둔타	Numel	ドンメル	numel	3		0	0	1	reference
+323	323	폭타	Camerupt	バクーダ	camerupt	3	322	0	0	1	champions-m-d-candidate
+324	324	코터스	Torkoal	コータス	torkoal	3		0	0	1	champions-m-d-candidate
+325	325	피그점프	Spoink	バネブー	spoink	3		0	0	1	reference
+326	326	피그킹	Grumpig	ブーピッグ	grumpig	3	325	0	0	1	champions-m-d-candidate
+327	327	얼루기	Spinda	パッチール	spinda	3		0	0	1	reference
+328	328	톱치	Trapinch	ナックラー	trapinch	3		0	0	1	reference
+329	329	비브라바	Vibrava	ビブラーバ	vibrava	3	328	0	0	1	reference
+330	330	플라이곤	Flygon	フライゴン	flygon	3	329	0	0	1	champions-m-d-candidate
+331	331	선인왕	Cacnea	サボネア	cacnea	3		0	0	1	reference
+332	332	밤선인	Cacturne	ノクタス	cacturne	3	331	0	0	1	reference
+333	333	파비코	Swablu	チルット	swablu	3		0	0	1	reference
+334	334	파비코리	Altaria	チルタリス	altaria	3	333	0	0	1	champions-m-d-candidate
+335	335	쟝고	Zangoose	ザングース	zangoose	3		0	0	1	champions-m-d-candidate
+336	336	세비퍼	Seviper	ハブネーク	seviper	3		0	0	1	champions-m-d-candidate
+337	337	루나톤	Lunatone	ルナトーン	lunatone	3		0	0	1	reference
+338	338	솔록	Solrock	ソルロック	solrock	3		0	0	1	reference
+339	339	미꾸리	Barboach	ドジョッチ	barboach	3		0	0	1	reference
+340	340	메깅	Whiscash	ナマズン	whiscash	3	339	0	0	1	reference
+341	341	가재군	Corphish	ヘイガニ	corphish	3		0	0	1	reference
+342	342	가재장군	Crawdaunt	シザリガー	crawdaunt	3	341	0	0	1	reference
+343	343	오뚝군	Baltoy	ヤジロン	baltoy	3		0	0	1	reference
+344	344	점토도리	Claydol	ネンドール	claydol	3	343	0	0	1	reference
+345	345	릴링	Lileep	リリーラ	lileep	3		0	0	1	reference
+346	346	릴리요	Cradily	ユレイドル	cradily	3	345	0	0	1	reference
+347	347	아노딥스	Anorith	アノプス	anorith	3		0	0	1	reference
+348	348	아말도	Armaldo	アーマルド	armaldo	3	347	0	0	1	reference
+349	349	빈티나	Feebas	ヒンバス	feebas	3		0	0	1	reference
+350	350	밀로틱	Milotic	ミロカロス	milotic	3	349	0	0	1	champions-m-d-candidate
+351	351	캐스퐁	Castform	ポワルン	castform	3		0	0	1	champions-m-d-candidate
+352	352	켈리몬	Kecleon	カクレオン	kecleon	3		0	0	1	champions-m-d-candidate
+353	353	어둠대신	Shuppet	カゲボウズ	shuppet	3		0	0	1	reference
+354	354	다크펫	Banette	ジュペッタ	banette	3	353	0	0	1	champions-m-d-candidate
+355	355	해골몽	Duskull	ヨマワル	duskull	3		0	0	1	reference
+356	356	미라몽	Dusclops	サマヨール	dusclops	3	355	0	0	1	reference
+357	357	트로피우스	Tropius	トロピウス	tropius	3		0	0	1	reference
+358	358	치렁	Chimecho	チリーン	chimecho	3	433	0	0	1	champions-m-d-candidate
+359	359	앱솔	Absol	アブソル	absol	3		0	0	1	champions-m-d-candidate
+360	360	마자	Wynaut	ソーナノ	wynaut	3		0	0	1	reference
+361	361	눈꼬마	Snorunt	ユキワラシ	snorunt	3		0	0	1	reference
+362	362	얼음귀신	Glalie	オニゴーリ	glalie	3	361	0	0	1	champions-m-d-candidate
+363	363	대굴레오	Spheal	タマザラシ	spheal	3		0	0	1	reference
+364	364	씨레오	Sealeo	トドグラー	sealeo	3	363	0	0	1	reference
+365	365	씨카이저	Walrein	トドゼルガ	walrein	3	364	0	0	1	reference
+366	366	진주몽	Clamperl	パールル	clamperl	3		0	0	1	reference
+367	367	헌테일	Huntail	ハンテール	huntail	3	366	0	0	1	reference
+368	368	분홍장이	Gorebyss	サクラビス	gorebyss	3	366	0	0	1	reference
+369	369	시라칸	Relicanth	ジーランス	relicanth	3		0	0	1	reference
+370	370	사랑동이	Luvdisc	ラブカス	luvdisc	3		0	0	1	reference
+371	371	아공이	Bagon	タツベイ	bagon	3		0	0	1	reference
+372	372	쉘곤	Shelgon	コモルー	shelgon	3	371	0	0	1	reference
+373	373	보만다	Salamence	ボーマンダ	salamence	3	372	0	0	1	champions-m-d-candidate
+374	374	메탕	Beldum	ダンバル	beldum	3		0	0	1	reference
+375	375	메탕구	Metang	メタング	metang	3	374	0	0	1	reference
+376	376	메타그로스	Metagross	メタグロス	metagross	3	375	0	0	1	champions-m-d-candidate
+377	377	레지락	Regirock	レジロック	regirock	3		1	0	1	champions-m-d-candidate
+378	378	레지아이스	Regice	レジアイス	regice	3		1	0	1	champions-m-d-candidate
+379	379	레지스틸	Registeel	レジスチル	registeel	3		1	0	1	champions-m-d-candidate
+380	380	라티아스	Latias	ラティアス	latias	3		1	0	1	champions-m-d-candidate
+381	381	라티오스	Latios	ラティオス	latios	3		1	0	1	champions-m-d-candidate
+382	382	가이오가	Kyogre	カイオーガ	kyogre	3		1	0	1	reference
+383	383	그란돈	Groudon	グラードン	groudon	3		1	0	1	reference
+384	384	레쿠쟈	Rayquaza	レックウザ	rayquaza	3		1	0	1	reference
+385	385	지라치	Jirachi	ジラーチ	jirachi	3		0	1	1	reference
+386	386	테오키스	Deoxys	デオキシス	deoxys-normal	3		0	1	1	reference
+387	387	모부기	Turtwig	ナエトル	turtwig	4		0	0	1	reference
+388	388	수풀부기	Grotle	ハヤシガメ	grotle	4	387	0	0	1	reference
+389	389	토대부기	Torterra	ドダイトス	torterra	4	388	0	0	1	champions-m-d-candidate
+390	390	불꽃숭이	Chimchar	ヒコザル	chimchar	4		0	0	1	reference
+391	391	파이숭이	Monferno	モウカザル	monferno	4	390	0	0	1	reference
+392	392	초염몽	Infernape	ゴウカザル	infernape	4	391	0	0	1	champions-m-d-candidate
+393	393	팽도리	Piplup	ポッチャマ	piplup	4		0	0	1	reference
+394	394	팽태자	Prinplup	ポッタイシ	prinplup	4	393	0	0	1	reference
+395	395	엠페르트	Empoleon	エンペルト	empoleon	4	394	0	0	1	champions-m-d-candidate
+396	396	찌르꼬	Starly	ムックル	starly	4		0	0	1	reference
+397	397	찌르버드	Staravia	ムクバード	staravia	4	396	0	0	1	reference
+398	398	찌르호크	Staraptor	ムクホーク	staraptor	4	397	0	0	1	champions-m-d-candidate
+399	399	비버니	Bidoof	ビッパ	bidoof	4		0	0	1	reference
+400	400	비버통	Bibarel	ビーダル	bibarel	4	399	0	0	1	reference
+401	401	귀뚤뚜기	Kricketot	コロボーシ	kricketot	4		0	0	1	reference
+402	402	귀뚤톡크	Kricketune	コロトック	kricketune	4	401	0	0	1	reference
+403	403	꼬링크	Shinx	コリンク	shinx	4		0	0	1	reference
+404	404	럭시오	Luxio	ルクシオ	luxio	4	403	0	0	1	reference
+405	405	렌트라	Luxray	レントラー	luxray	4	404	0	0	1	champions-m-d-candidate
+406	406	꼬몽울	Budew	スボミー	budew	4		0	0	1	reference
+407	407	로즈레이드	Roserade	ロズレイド	roserade	4	315	0	0	1	champions-m-d-candidate
+408	408	두개도스	Cranidos	ズガイドス	cranidos	4		0	0	1	reference
+409	409	램펄드	Rampardos	ラムパルド	rampardos	4	408	0	0	1	champions-m-d-candidate
+410	410	방패톱스	Shieldon	タテトプス	shieldon	4		0	0	1	reference
+411	411	바리톱스	Bastiodon	トリデプス	bastiodon	4	410	0	0	1	champions-m-d-candidate
+412	412	도롱충이	Burmy	ミノムッチ	burmy	4		0	0	1	reference
+413	413	도롱마담	Wormadam	ミノマダム	wormadam-plant	4	412	0	0	1	reference
+414	414	나메일	Mothim	ガーメイル	mothim	4	412	0	0	1	reference
+415	415	세꿀버리	Combee	ミツハニー	combee	4		0	0	1	reference
+416	416	비퀸	Vespiquen	ビークイン	vespiquen	4	415	0	0	1	reference
+417	417	파치리스	Pachirisu	パチリス	pachirisu	4		0	0	1	reference
+418	418	브이젤	Buizel	ブイゼル	buizel	4		0	0	1	reference
+419	419	플로젤	Floatzel	フローゼル	floatzel	4	418	0	0	1	reference
+420	420	체리버	Cherubi	チェリンボ	cherubi	4		0	0	1	reference
+421	421	체리꼬	Cherrim	チェリム	cherrim	4	420	0	0	1	reference
+422	422	깝질무	Shellos	カラナクシ	shellos	4		0	0	1	reference
+423	423	트리토돈	Gastrodon	トリトドン	gastrodon	4	422	0	0	1	reference
+424	424	겟핸보숭	Ambipom	エテボース	ambipom	4	190	0	0	1	reference
+425	425	흔들풍손	Drifloon	フワンテ	drifloon	4		0	0	1	reference
+426	426	둥실라이드	Drifblim	フワライド	drifblim	4	425	0	0	1	reference
+427	427	이어롤	Buneary	ミミロル	buneary	4		0	0	1	reference
+428	428	이어롭	Lopunny	ミミロップ	lopunny	4	427	0	0	1	champions-m-d-candidate
+429	429	무우마직	Mismagius	ムウマージ	mismagius	4	200	0	0	1	reference
+430	430	돈크로우	Honchkrow	ドンカラス	honchkrow	4	198	0	0	1	reference
+431	431	나옹마	Glameow	ニャルマー	glameow	4		0	0	1	reference
+432	432	몬냥이	Purugly	ブニャット	purugly	4	431	0	0	1	reference
+433	433	랑딸랑	Chingling	リーシャン	chingling	4		0	0	1	reference
+434	434	스컹뿡	Stunky	スカンプー	stunky	4		0	0	1	reference
+435	435	스컹탱크	Skuntank	スカタンク	skuntank	4	434	0	0	1	reference
+436	436	동미러	Bronzor	ドーミラー	bronzor	4		0	0	1	reference
+437	437	동탁군	Bronzong	ドータクン	bronzong	4	436	0	0	1	reference
+438	438	꼬지지	Bonsly	ウソハチ	bonsly	4		0	0	1	reference
+439	439	흉내내	Mime Jr.	マネネ	mime-jr	4		0	0	1	reference
+440	440	핑복	Happiny	ピンプク	happiny	4		0	0	1	reference
+441	441	페라페	Chatot	ペラップ	chatot	4		0	0	1	reference
+442	442	화강돌	Spiritomb	ミカルゲ	spiritomb	4		0	0	1	champions-m-d-candidate
+443	443	딥상어동	Gible	フカマル	gible	4		0	0	1	reference
+444	444	한바이트	Gabite	ガバイト	gabite	4	443	0	0	1	reference
+445	445	한카리아스	Garchomp	ガブリアス	garchomp	4	444	0	0	1	champions-m-d-candidate
+446	446	먹고자	Munchlax	ゴンベ	munchlax	4		0	0	1	reference
+447	447	리오르	Riolu	リオル	riolu	4		0	0	1	reference
+448	448	루카리오	Lucario	ルカリオ	lucario	4	447	0	0	1	champions-m-d-candidate
+449	449	히포포타스	Hippopotas	ヒポポタス	hippopotas	4		0	0	1	reference
+450	450	하마돈	Hippowdon	カバルドン	hippowdon	4	449	0	0	1	champions-m-d-candidate
+451	451	스콜피	Skorupi	スコルピ	skorupi	4		0	0	1	reference
+452	452	드래피온	Drapion	ドラピオン	drapion	4	451	0	0	1	reference
+453	453	삐딱구리	Croagunk	グレッグル	croagunk	4		0	0	1	reference
+454	454	독개굴	Toxicroak	ドクロッグ	toxicroak	4	453	0	0	1	champions-m-d-candidate
+455	455	무스틈니	Carnivine	マスキッパ	carnivine	4		0	0	1	reference
+456	456	형광어	Finneon	ケイコウオ	finneon	4		0	0	1	reference
+457	457	네오라이트	Lumineon	ネオラント	lumineon	4	456	0	0	1	reference
+458	458	타만타	Mantyke	タマンタ	mantyke	4		0	0	1	reference
+459	459	눈쓰개	Snover	ユキカブリ	snover	4		0	0	1	reference
+460	460	눈설왕	Abomasnow	ユキノオー	abomasnow	4	459	0	0	1	champions-m-d-candidate
+461	461	포푸니라	Weavile	マニューラ	weavile	4	215	0	0	1	champions-m-d-candidate
+462	462	자포코일	Magnezone	ジバコイル	magnezone	4	82	0	0	1	reference
+463	463	내룸벨트	Lickilicky	ベロベルト	lickilicky	4	108	0	0	1	reference
+464	464	거대코뿌리	Rhyperior	ドサイドン	rhyperior	4	112	0	0	1	champions-m-d-candidate
+465	465	덩쿠림보	Tangrowth	モジャンボ	tangrowth	4	114	0	0	1	reference
+466	466	에레키블	Electivire	エレキブル	electivire	4	125	0	0	1	reference
+467	467	마그마번	Magmortar	ブーバーン	magmortar	4	126	0	0	1	reference
+468	468	토게키스	Togekiss	トゲキッス	togekiss	4	176	0	0	1	reference
+469	469	메가자리	Yanmega	メガヤンマ	yanmega	4	193	0	0	1	reference
+470	470	리피아	Leafeon	リーフィア	leafeon	4	133	0	0	1	champions-m-d-candidate
+471	471	글레이시아	Glaceon	グレイシア	glaceon	4	133	0	0	1	champions-m-d-candidate
+472	472	글라이온	Gliscor	グライオン	gliscor	4	207	0	0	1	champions-m-d-candidate
+473	473	맘모꾸리	Mamoswine	マンムー	mamoswine	4	221	0	0	1	champions-m-d-candidate
+474	474	폴리곤Z	Porygon-Z	ポリゴンＺ	porygon-z	4	233	0	0	1	champions-m-d-candidate
+475	475	엘레이드	Gallade	エルレイド	gallade	4	281	0	0	1	champions-m-d-candidate
+476	476	대코파스	Probopass	ダイノーズ	probopass	4	299	0	0	1	reference
+477	477	야느와르몽	Dusknoir	ヨノワール	dusknoir	4	356	0	0	1	reference
+478	478	눈여아	Froslass	ユキメノコ	froslass	4	361	0	0	1	champions-m-d-candidate
+479	479	로토무	Rotom	ロトム	rotom	4		0	0	1	champions-m-d-candidate
+480	480	유크시	Uxie	ユクシー	uxie	4		1	0	1	reference
+481	481	엠라이트	Mesprit	エムリット	mesprit	4		1	0	1	reference
+482	482	아그놈	Azelf	アグノム	azelf	4		1	0	1	reference
+483	483	디아루가	Dialga	ディアルガ	dialga	4		1	0	1	reference
+484	484	펄기아	Palkia	パルキア	palkia	4		1	0	1	reference
+485	485	히드런	Heatran	ヒードラン	heatran	4		1	0	1	champions-m-d-candidate
+486	486	레지기가스	Regigigas	レジギガス	regigigas	4		1	0	1	champions-m-d-candidate
+487	487	기라티나	Giratina	ギラティナ	giratina-altered	4		1	0	1	reference
+488	488	크레세리아	Cresselia	クレセリア	cresselia	4		1	0	1	reference
+489	489	피오네	Phione	フィオネ	phione	4		0	1	1	reference
+490	490	마나피	Manaphy	マナフィ	manaphy	4		0	1	1	reference
+491	491	다크라이	Darkrai	ダークライ	darkrai	4		0	1	1	reference
+492	492	쉐이미	Shaymin	シェイミ	shaymin-land	4		0	1	1	reference
+493	493	아르세우스	Arceus	アルセウス	arceus	4		0	1	1	reference
+494	494	비크티니	Victini	ビクティニ	victini	5		0	1	1	reference
+495	495	주리비얀	Snivy	ツタージャ	snivy	5		0	0	1	reference
+496	496	샤비	Servine	ジャノビー	servine	5	495	0	0	1	reference
+497	497	샤로다	Serperior	ジャローダ	serperior	5	496	0	0	1	champions-m-d-candidate
+498	498	뚜꾸리	Tepig	ポカブ	tepig	5		0	0	1	reference
+499	499	차오꿀	Pignite	チャオブー	pignite	5	498	0	0	1	reference
+500	500	염무왕	Emboar	エンブオー	emboar	5	499	0	0	1	champions-m-d-candidate
+501	501	수댕이	Oshawott	ミジュマル	oshawott	5		0	0	1	reference
+502	502	쌍검자비	Dewott	フタチマル	dewott	5	501	0	0	1	reference
+503	503	대검귀	Samurott	ダイケンキ	samurott	5	502	0	0	1	champions-m-d-candidate
+504	504	보르쥐	Patrat	ミネズミ	patrat	5		0	0	1	reference
+505	505	보르그	Watchog	ミルホッグ	watchog	5	504	0	0	1	champions-m-d-candidate
+506	506	요테리	Lillipup	ヨーテリー	lillipup	5		0	0	1	reference
+507	507	하데리어	Herdier	ハーデリア	herdier	5	506	0	0	1	reference
+508	508	바랜드	Stoutland	ムーランド	stoutland	5	507	0	0	1	reference
+509	509	쌔비냥	Purrloin	チョロネコ	purrloin	5		0	0	1	reference
+510	510	레파르다스	Liepard	レパルダス	liepard	5	509	0	0	1	champions-m-d-candidate
+511	511	야나프	Pansage	ヤナップ	pansage	5		0	0	1	reference
+512	512	야나키	Simisage	ヤナッキー	simisage	5	511	0	0	1	champions-m-d-candidate
+513	513	바오프	Pansear	バオップ	pansear	5		0	0	1	reference
+514	514	바오키	Simisear	バオッキー	simisear	5	513	0	0	1	champions-m-d-candidate
+515	515	앗차프	Panpour	ヒヤップ	panpour	5		0	0	1	reference
+516	516	앗차키	Simipour	ヒヤッキー	simipour	5	515	0	0	1	champions-m-d-candidate
+517	517	몽나	Munna	ムンナ	munna	5		0	0	1	reference
+518	518	몽얌나	Musharna	ムシャーナ	musharna	5	517	0	0	1	champions-m-d-candidate
+519	519	콩둘기	Pidove	マメパト	pidove	5		0	0	1	reference
+520	520	유토브	Tranquill	ハトーボー	tranquill	5	519	0	0	1	reference
+521	521	켄호로우	Unfezant	ケンホロウ	unfezant	5	520	0	0	1	reference
+522	522	줄뮤마	Blitzle	シママ	blitzle	5		0	0	1	reference
+523	523	제브라이카	Zebstrika	ゼブライカ	zebstrika	5	522	0	0	1	reference
+524	524	단굴	Roggenrola	ダンゴロ	roggenrola	5		0	0	1	reference
+525	525	암트르	Boldore	ガントル	boldore	5	524	0	0	1	reference
+526	526	기가이어스	Gigalith	ギガイアス	gigalith	5	525	0	0	1	reference
+527	527	또르박쥐	Woobat	コロモリ	woobat	5		0	0	1	reference
+528	528	맘박쥐	Swoobat	ココロモリ	swoobat	5	527	0	0	1	reference
+529	529	두더류	Drilbur	モグリュー	drilbur	5		0	0	1	reference
+530	530	몰드류	Excadrill	ドリュウズ	excadrill	5	529	0	0	1	champions-m-d-candidate
+531	531	다부니	Audino	タブンネ	audino	5		0	0	1	champions-m-d-candidate
+532	532	으랏차	Timburr	ドッコラー	timburr	5		0	0	1	reference
+533	533	토쇠골	Gurdurr	ドテッコツ	gurdurr	5	532	0	0	1	reference
+534	534	노보청	Conkeldurr	ローブシン	conkeldurr	5	533	0	0	1	champions-m-d-candidate
+535	535	동챙이	Tympole	オタマロ	tympole	5		0	0	1	reference
+536	536	두까비	Palpitoad	ガマガル	palpitoad	5	535	0	0	1	reference
+537	537	두빅굴	Seismitoad	ガマゲロゲ	seismitoad	5	536	0	0	1	reference
+538	538	던지미	Throh	ナゲキ	throh	5		0	0	1	reference
+539	539	타격귀	Sawk	ダゲキ	sawk	5		0	0	1	reference
+540	540	두르보	Sewaddle	クルミル	sewaddle	5		0	0	1	reference
+541	541	두르쿤	Swadloon	クルマユ	swadloon	5	540	0	0	1	reference
+542	542	모아머	Leavanny	ハハコモリ	leavanny	5	541	0	0	1	reference
+543	543	마디네	Venipede	フシデ	venipede	5		0	0	1	reference
+544	544	휠구	Whirlipede	ホイーガ	whirlipede	5	543	0	0	1	reference
+545	545	펜드라	Scolipede	ペンドラー	scolipede	5	544	0	0	1	champions-m-d-candidate
+546	546	소미안	Cottonee	モンメン	cottonee	5		0	0	1	reference
+547	547	엘풍	Whimsicott	エルフーン	whimsicott	5	546	0	0	1	champions-m-d-candidate
+548	548	치릴리	Petilil	チュリネ	petilil	5		0	0	1	reference
+549	549	드레디어	Lilligant	ドレディア	lilligant	5	548	0	0	1	reference
+550	550	배쓰나이	Basculin	バスラオ	basculin-red-striped	5		0	0	1	reference
+551	551	깜눈크	Sandile	メグロコ	sandile	5		0	0	1	reference
+552	552	악비르	Krokorok	ワルビル	krokorok	5	551	0	0	1	reference
+553	553	악비아르	Krookodile	ワルビアル	krookodile	5	552	0	0	1	champions-m-d-candidate
+554	554	달막화	Darumaka	ダルマッカ	darumaka	5		0	0	1	reference
+555	555	불비달마	Darmanitan	ヒヒダルマ	darmanitan-standard	5	554	0	0	1	reference
+556	556	마라카치	Maractus	マラカッチ	maractus	5		0	0	1	reference
+557	557	돌살이	Dwebble	イシズマイ	dwebble	5		0	0	1	reference
+558	558	암팰리스	Crustle	イワパレス	crustle	5	557	0	0	1	reference
+559	559	곤율랭	Scraggy	ズルッグ	scraggy	5		0	0	1	reference
+560	560	곤율거니	Scrafty	ズルズキン	scrafty	5	559	0	0	1	champions-m-d-candidate
+561	561	심보러	Sigilyph	シンボラー	sigilyph	5		0	0	1	reference
+562	562	데스마스	Yamask	デスマス	yamask	5		0	0	1	reference
+563	563	데스니칸	Cofagrigus	デスカーン	cofagrigus	5	562	0	0	1	champions-m-d-candidate
+564	564	프로토가	Tirtouga	プロトーガ	tirtouga	5		0	0	1	reference
+565	565	늑골라	Carracosta	アバゴーラ	carracosta	5	564	0	0	1	reference
+566	566	아켄	Archen	アーケン	archen	5		0	0	1	reference
+567	567	아케오스	Archeops	アーケオス	archeops	5	566	0	0	1	reference
+568	568	깨봉이	Trubbish	ヤブクロン	trubbish	5		0	0	1	reference
+569	569	더스트나	Garbodor	ダストダス	garbodor	5	568	0	0	1	champions-m-d-candidate
+570	570	조로아	Zorua	ゾロア	zorua	5		0	0	1	reference
+571	571	조로아크	Zoroark	ゾロアーク	zoroark	5	570	0	0	1	champions-m-d-candidate
+572	572	치라미	Minccino	チラーミィ	minccino	5		0	0	1	reference
+573	573	치라치노	Cinccino	チラチーノ	cinccino	5	572	0	0	1	reference
+574	574	고디탱	Gothita	ゴチム	gothita	5		0	0	1	reference
+575	575	고디보미	Gothorita	ゴチミル	gothorita	5	574	0	0	1	reference
+576	576	고디모아젤	Gothitelle	ゴチルゼル	gothitelle	5	575	0	0	1	reference
+577	577	유니란	Solosis	ユニラン	solosis	5		0	0	1	reference
+578	578	듀란	Duosion	ダブラン	duosion	5	577	0	0	1	reference
+579	579	란쿨루스	Reuniclus	ランクルス	reuniclus	5	578	0	0	1	champions-m-d-candidate
+580	580	꼬지보리	Ducklett	コアルヒー	ducklett	5		0	0	1	reference
+581	581	스완나	Swanna	スワンナ	swanna	5	580	0	0	1	reference
+582	582	바닐프티	Vanillite	バニプッチ	vanillite	5		0	0	1	reference
+583	583	바닐리치	Vanillish	バニリッチ	vanillish	5	582	0	0	1	reference
+584	584	배바닐라	Vanilluxe	バイバニラ	vanilluxe	5	583	0	0	1	champions-m-d-candidate
+585	585	사철록	Deerling	シキジカ	deerling	5		0	0	1	reference
+586	586	바라철록	Sawsbuck	メブキジカ	sawsbuck	5	585	0	0	1	reference
+587	587	에몽가	Emolga	エモンガ	emolga	5		0	0	1	champions-m-d-candidate
+588	588	딱정곤	Karrablast	カブルモ	karrablast	5		0	0	1	reference
+589	589	슈바르고	Escavalier	シュバルゴ	escavalier	5	588	0	0	1	reference
+590	590	깜놀버슬	Foongus	タマゲタケ	foongus	5		0	0	1	reference
+591	591	뽀록나	Amoonguss	モロバレル	amoonguss	5	590	0	0	1	reference
+592	592	탱그릴	Frillish	プルリル	frillish-male	5		0	0	1	reference
+593	593	탱탱겔	Jellicent	ブルンゲル	jellicent-male	5	592	0	0	1	reference
+594	594	맘복치	Alomomola	ママンボウ	alomomola	5		0	0	1	reference
+595	595	파쪼옥	Joltik	バチュル	joltik	5		0	0	1	reference
+596	596	전툴라	Galvantula	デンチュラ	galvantula	5	595	0	0	1	reference
+597	597	철시드	Ferroseed	テッシード	ferroseed	5		0	0	1	reference
+598	598	너트령	Ferrothorn	ナットレイ	ferrothorn	5	597	0	0	1	reference
+599	599	기어르	Klink	ギアル	klink	5		0	0	1	reference
+600	600	기기어르	Klang	ギギアル	klang	5	599	0	0	1	reference
+601	601	기기기어르	Klinklang	ギギギアル	klinklang	5	600	0	0	1	reference
+602	602	저리어	Tynamo	シビシラス	tynamo	5		0	0	1	reference
+603	603	저리릴	Eelektrik	シビビール	eelektrik	5	602	0	0	1	reference
+604	604	저리더프	Eelektross	シビルドン	eelektross	5	603	0	0	1	champions-m-d-candidate
+605	605	리그레	Elgyem	リグレー	elgyem	5		0	0	1	reference
+606	606	벰크	Beheeyem	オーベム	beheeyem	5	605	0	0	1	reference
+607	607	불켜미	Litwick	ヒトモシ	litwick	5		0	0	1	reference
+608	608	램프라	Lampent	ランプラー	lampent	5	607	0	0	1	reference
+609	609	샹델라	Chandelure	シャンデラ	chandelure	5	608	0	0	1	champions-m-d-candidate
+610	610	터검니	Axew	キバゴ	axew	5		0	0	1	reference
+611	611	액슨도	Fraxure	オノンド	fraxure	5	610	0	0	1	reference
+612	612	액스라이즈	Haxorus	オノノクス	haxorus	5	611	0	0	1	reference
+613	613	코고미	Cubchoo	クマシュン	cubchoo	5		0	0	1	reference
+614	614	툰베어	Beartic	ツンベアー	beartic	5	613	0	0	1	champions-m-d-candidate
+615	615	프리지오	Cryogonal	フリージオ	cryogonal	5		0	0	1	champions-m-d-candidate
+616	616	쪼마리	Shelmet	チョボマキ	shelmet	5		0	0	1	reference
+617	617	어지리더	Accelgor	アギルダー	accelgor	5	616	0	0	1	reference
+618	618	메더	Stunfisk	マッギョ	stunfisk	5		0	0	1	champions-m-d-candidate
+619	619	비조푸	Mienfoo	コジョフー	mienfoo	5		0	0	1	reference
+620	620	비조도	Mienshao	コジョンド	mienshao	5	619	0	0	1	reference
+621	621	크리만	Druddigon	クリムガン	druddigon	5		0	0	1	reference
+622	622	골비람	Golett	ゴビット	golett	5		0	0	1	reference
+623	623	골루그	Golurk	ゴルーグ	golurk	5	622	0	0	1	champions-m-d-candidate
+624	624	자망칼	Pawniard	コマタナ	pawniard	5		0	0	1	reference
+625	625	절각참	Bisharp	キリキザン	bisharp	5	624	0	0	1	reference
+626	626	버프론	Bouffalant	バッフロン	bouffalant	5		0	0	1	reference
+627	627	수리둥보	Rufflet	ワシボン	rufflet	5		0	0	1	reference
+628	628	워글	Braviary	ウォーグル	braviary	5	627	0	0	1	reference
+629	629	벌차이	Vullaby	バルチャイ	vullaby	5		0	0	1	reference
+630	630	버랜지나	Mandibuzz	バルジーナ	mandibuzz	5	629	0	0	1	reference
+631	631	앤티골	Heatmor	クイタラン	heatmor	5		0	0	1	reference
+632	632	아이앤트	Durant	アイアント	durant	5		0	0	1	reference
+633	633	모노두	Deino	モノズ	deino	5		0	0	1	reference
+634	634	디헤드	Zweilous	ジヘッド	zweilous	5	633	0	0	1	reference
+635	635	삼삼드래	Hydreigon	サザンドラ	hydreigon	5	634	0	0	1	champions-m-d-candidate
+636	636	활화르바	Larvesta	メラルバ	larvesta	5		0	0	1	reference
+637	637	불카모스	Volcarona	ウルガモス	volcarona	5	636	0	0	1	champions-m-d-candidate
+638	638	코바르온	Cobalion	コバルオン	cobalion	5		1	0	1	champions-m-d-candidate
+639	639	테라키온	Terrakion	テラキオン	terrakion	5		1	0	1	champions-m-d-candidate
+640	640	비리디온	Virizion	ビリジオン	virizion	5		1	0	1	champions-m-d-candidate
+641	641	토네로스	Tornadus	トルネロス	tornadus-incarnate	5		1	0	1	reference
+642	642	볼트로스	Thundurus	ボルトロス	thundurus-incarnate	5		1	0	1	reference
+643	643	레시라무	Reshiram	レシラム	reshiram	5		1	0	1	reference
+644	644	제크로무	Zekrom	ゼクロム	zekrom	5		1	0	1	reference
+645	645	랜드로스	Landorus	ランドロス	landorus-incarnate	5		1	0	1	reference
+646	646	큐레무	Kyurem	キュレム	kyurem	5		1	0	1	reference
+647	647	케르디오	Keldeo	ケルディオ	keldeo-ordinary	5		0	1	1	reference
+648	648	메로엣타	Meloetta	メロエッタ	meloetta-aria	5		0	1	1	reference
+649	649	게노세크트	Genesect	ゲノセクト	genesect	5		0	1	1	reference
+650	650	도치마론	Chespin	ハリマロン	chespin	6		0	0	1	reference
+651	651	도치보구	Quilladin	ハリボーグ	quilladin	6	650	0	0	1	reference
+652	652	브리가론	Chesnaught	ブリガロン	chesnaught	6	651	0	0	1	champions-m-d-candidate
+653	653	푸호꼬	Fennekin	フォッコ	fennekin	6		0	0	1	reference
+654	654	테르나	Braixen	テールナー	braixen	6	653	0	0	1	reference
+655	655	마폭시	Delphox	マフォクシー	delphox	6	654	0	0	1	champions-m-d-candidate
+656	656	개구마르	Froakie	ケロマツ	froakie	6		0	0	1	reference
+657	657	개굴반장	Frogadier	ゲコガシラ	frogadier	6	656	0	0	1	reference
+658	658	개굴닌자	Greninja	ゲッコウガ	greninja	6	657	0	0	1	champions-m-d-candidate
+659	659	파르빗	Bunnelby	ホルビー	bunnelby	6		0	0	1	reference
+660	660	파르토	Diggersby	ホルード	diggersby	6	659	0	0	1	champions-m-d-candidate
+661	661	화살꼬빈	Fletchling	ヤヤコマ	fletchling	6		0	0	1	reference
+662	662	불화살빈	Fletchinder	ヒノヤコマ	fletchinder	6	661	0	0	1	reference
+663	663	파이어로	Talonflame	ファイアロー	talonflame	6	662	0	0	1	champions-m-d-candidate
+664	664	분이벌레	Scatterbug	コフキムシ	scatterbug	6		0	0	1	reference
+665	665	분떠도리	Spewpa	コフーライ	spewpa	6	664	0	0	1	reference
+666	666	비비용	Vivillon	ビビヨン	vivillon	6	665	0	0	1	champions-m-d-candidate
+667	667	레오꼬	Litleo	シシコ	litleo	6		0	0	1	reference
+668	668	화염레오	Pyroar	カエンジシ	pyroar-male	6	667	0	0	1	champions-m-d-candidate
+669	669	플라베베	Flabébé	フラベベ	flabebe	6		0	0	1	reference
+670	670	플라엣테	Floette	フラエッテ	floette	6	669	0	0	1	reference
+671	671	플라제스	Florges	フラージェス	florges	6	670	0	0	1	champions-m-d-candidate
+672	672	메이클	Skiddo	メェークル	skiddo	6		0	0	1	reference
+673	673	고고트	Gogoat	ゴーゴート	gogoat	6	672	0	0	1	champions-m-d-candidate
+674	674	판짱	Pancham	ヤンチャム	pancham	6		0	0	1	reference
+675	675	부란다	Pangoro	ゴロンダ	pangoro	6	674	0	0	1	champions-m-d-candidate
+676	676	트리미앙	Furfrou	トリミアン	furfrou	6		0	0	1	champions-m-d-candidate
+677	677	냐스퍼	Espurr	ニャスパー	espurr	6		0	0	1	reference
+678	678	냐오닉스	Meowstic	ニャオニクス	meowstic-male	6	677	0	0	1	champions-m-d-candidate
+679	679	단칼빙	Honedge	ヒトツキ	honedge	6		0	0	1	reference
+680	680	쌍검킬	Doublade	ニダンギル	doublade	6	679	0	0	1	reference
+681	681	킬가르도	Aegislash	ギルガルド	aegislash-shield	6	680	0	0	1	champions-m-d-candidate
+682	682	슈쁘	Spritzee	シュシュプ	spritzee	6		0	0	1	reference
+683	683	프레프티르	Aromatisse	フレフワン	aromatisse	6	682	0	0	1	champions-m-d-candidate
+684	684	나룸퍼프	Swirlix	ペロッパフ	swirlix	6		0	0	1	reference
+685	685	나루림	Slurpuff	ペロリーム	slurpuff	6	684	0	0	1	champions-m-d-candidate
+686	686	오케이징	Inkay	マーイーカ	inkay	6		0	0	1	reference
+687	687	칼라마네로	Malamar	カラマネロ	malamar	6	686	0	0	1	champions-m-d-candidate
+688	688	거북손손	Binacle	カメテテ	binacle	6		0	0	1	reference
+689	689	거북손데스	Barbaracle	ガメノデス	barbaracle	6	688	0	0	1	champions-m-d-candidate
+690	690	수레기	Skrelp	クズモー	skrelp	6		0	0	1	reference
+691	691	드래캄	Dragalge	ドラミドロ	dragalge	6	690	0	0	1	champions-m-d-candidate
+692	692	완철포	Clauncher	ウデッポウ	clauncher	6		0	0	1	reference
+693	693	블로스터	Clawitzer	ブロスター	clawitzer	6	692	0	0	1	champions-m-d-candidate
+694	694	목도리키텔	Helioptile	エリキテル	helioptile	6		0	0	1	reference
+695	695	일레도리자드	Heliolisk	エレザード	heliolisk	6	694	0	0	1	champions-m-d-candidate
+696	696	티고라스	Tyrunt	チゴラス	tyrunt	6		0	0	1	reference
+697	697	견고라스	Tyrantrum	ガチゴラス	tyrantrum	6	696	0	0	1	champions-m-d-candidate
+698	698	아마루스	Amaura	アマルス	amaura	6		0	0	1	reference
+699	699	아마루르가	Aurorus	アマルルガ	aurorus	6	698	0	0	1	champions-m-d-candidate
+700	700	님피아	Sylveon	ニンフィア	sylveon	6	133	0	0	1	champions-m-d-candidate
+701	701	루차불	Hawlucha	ルチャブル	hawlucha	6		0	0	1	champions-m-d-candidate
+702	702	데덴네	Dedenne	デデンネ	dedenne	6		0	0	1	champions-m-d-candidate
+703	703	멜리시	Carbink	メレシー	carbink	6		0	0	1	reference
+704	704	미끄메라	Goomy	ヌメラ	goomy	6		0	0	1	reference
+705	705	미끄네일	Sliggoo	ヌメイル	sliggoo	6	704	0	0	1	reference
+706	706	미끄래곤	Goodra	ヌメルゴン	goodra	6	705	0	0	1	champions-m-d-candidate
+707	707	클레피	Klefki	クレッフィ	klefki	6		0	0	1	champions-m-d-candidate
+708	708	나목령	Phantump	ボクレー	phantump	6		0	0	1	reference
+709	709	대로트	Trevenant	オーロット	trevenant	6	708	0	0	1	champions-m-d-candidate
+710	710	호바귀	Pumpkaboo	バケッチャ	pumpkaboo-average	6		0	0	1	reference
+711	711	펌킨인	Gourgeist	パンプジン	gourgeist-average	6	710	0	0	1	champions-m-d-candidate
+712	712	꽁어름	Bergmite	カチコール	bergmite	6		0	0	1	reference
+713	713	크레베이스	Avalugg	クレベース	avalugg	6	712	0	0	1	champions-m-d-candidate
+714	714	음뱃	Noibat	オンバット	noibat	6		0	0	1	reference
+715	715	음번	Noivern	オンバーン	noivern	6	714	0	0	1	champions-m-d-candidate
+716	716	제르네아스	Xerneas	ゼルネアス	xerneas	6		1	0	1	reference
+717	717	이벨타르	Yveltal	イベルタル	yveltal	6		1	0	1	reference
+718	718	지가르데	Zygarde	ジガルデ	zygarde-50	6		1	0	1	reference
+719	719	디안시	Diancie	ディアンシー	diancie	6		0	1	1	reference
+720	720	후파	Hoopa	フーパ	hoopa	6		0	1	1	reference
+721	721	볼케니온	Volcanion	ボルケニオン	volcanion	6		0	1	1	reference
+722	722	나몰빼미	Rowlet	モクロー	rowlet	7		0	0	1	reference
+723	723	빼미스로우	Dartrix	フクスロー	dartrix	7	722	0	0	1	reference
+724	724	모크나이퍼	Decidueye	ジュナイパー	decidueye	7	723	0	0	1	champions-m-d-candidate
+725	725	냐오불	Litten	ニャビー	litten	7		0	0	1	reference
+726	726	냐오히트	Torracat	ニャヒート	torracat	7	725	0	0	1	reference
+727	727	어흥염	Incineroar	ガオガエン	incineroar	7	726	0	0	1	champions-m-d-candidate
+728	728	누리공	Popplio	アシマリ	popplio	7		0	0	1	reference
+729	729	키요공	Brionne	オシャマリ	brionne	7	728	0	0	1	reference
+730	730	누리레느	Primarina	アシレーヌ	primarina	7	729	0	0	1	champions-m-d-candidate
+731	731	콕코구리	Pikipek	ツツケラ	pikipek	7		0	0	1	reference
+732	732	크라파	Trumbeak	ケララッパ	trumbeak	7	731	0	0	1	reference
+733	733	왕큰부리	Toucannon	ドデカバシ	toucannon	7	732	0	0	1	champions-m-d-candidate
+734	734	영구스	Yungoos	ヤングース	yungoos	7		0	0	1	reference
+735	735	형사구스	Gumshoos	デカグース	gumshoos	7	734	0	0	1	reference
+736	736	턱지충이	Grubbin	アゴジムシ	grubbin	7		0	0	1	reference
+737	737	전지충이	Charjabug	デンヂムシ	charjabug	7	736	0	0	1	reference
+738	738	투구뿌논	Vikavolt	クワガノン	vikavolt	7	737	0	0	1	reference
+739	739	오기지게	Crabrawler	マケンカニ	crabrawler	7		0	0	1	reference
+740	740	모단단게	Crabominable	ケケンカニ	crabominable	7	739	0	0	1	champions-m-d-candidate
+741	741	춤추새	Oricorio	オドリドリ	oricorio-baile	7		0	0	1	reference
+742	742	에블리	Cutiefly	アブリー	cutiefly	7		0	0	1	reference
+743	743	에리본	Ribombee	アブリボン	ribombee	7	742	0	0	1	reference
+744	744	암멍이	Rockruff	イワンコ	rockruff	7		0	0	1	reference
+745	745	루가루암	Lycanroc	ルガルガン	lycanroc-midday	7	744	0	0	1	champions-m-d-candidate
+746	746	약어리	Wishiwashi	ヨワシ	wishiwashi-solo	7		0	0	1	reference
+747	747	시마사리	Mareanie	ヒドイデ	mareanie	7		0	0	1	reference
+748	748	더시마사리	Toxapex	ドヒドイデ	toxapex	7	747	0	0	1	champions-m-d-candidate
+749	749	머드나기	Mudbray	ドロバンコ	mudbray	7		0	0	1	reference
+750	750	만마드	Mudsdale	バンバドロ	mudsdale	7	749	0	0	1	champions-m-d-candidate
+751	751	물거미	Dewpider	シズクモ	dewpider	7		0	0	1	reference
+752	752	깨비물거미	Araquanid	オニシズクモ	araquanid	7	751	0	0	1	champions-m-d-candidate
+753	753	짜랑랑	Fomantis	カリキリ	fomantis	7		0	0	1	reference
+754	754	라란티스	Lurantis	ラランテス	lurantis	7	753	0	0	1	reference
+755	755	자마슈	Morelull	ネマシュ	morelull	7		0	0	1	reference
+756	756	마셰이드	Shiinotic	マシェード	shiinotic	7	755	0	0	1	reference
+757	757	야도뇽	Salandit	ヤトウモリ	salandit	7		0	0	1	reference
+758	758	염뉴트	Salazzle	エンニュート	salazzle	7	757	0	0	1	champions-m-d-candidate
+759	759	포곰곰	Stufful	ヌイコグマ	stufful	7		0	0	1	reference
+760	760	이븐곰	Bewear	キテルグマ	bewear	7	759	0	0	1	reference
+761	761	달콤아	Bounsweet	アマカジ	bounsweet	7		0	0	1	reference
+762	762	달무리나	Steenee	アママイコ	steenee	7	761	0	0	1	reference
+763	763	달코퀸	Tsareena	アマージョ	tsareena	7	762	0	0	1	champions-m-d-candidate
+764	764	큐아링	Comfey	キュワワー	comfey	7		0	0	1	reference
+765	765	하랑우탄	Oranguru	ヤレユータン	oranguru	7		0	0	1	champions-m-d-candidate
+766	766	내던숭이	Passimian	ナゲツケサル	passimian	7		0	0	1	champions-m-d-candidate
+767	767	꼬시레	Wimpod	コソクムシ	wimpod	7		0	0	1	reference
+768	768	갑주무사	Golisopod	グソクムシャ	golisopod	7	767	0	0	1	champions-m-d-candidate
+769	769	모래꿍	Sandygast	スナバァ	sandygast	7		0	0	1	reference
+770	770	모래성이당	Palossand	シロデスナ	palossand	7	769	0	0	1	reference
+771	771	해무기	Pyukumuku	ナマコブシ	pyukumuku	7		0	0	1	reference
+772	772	타입:널	Type: Null	タイプ：ヌル	type-null	7		1	0	1	reference
+773	773	실버디	Silvally	シルヴァディ	silvally	7	772	1	0	1	reference
+774	774	메테노	Minior	メテノ	minior-red-meteor	7		0	0	1	reference
+775	775	자말라	Komala	ネッコアラ	komala	7		0	0	1	reference
+776	776	폭거북스	Turtonator	バクガメス	turtonator	7		0	0	1	reference
+777	777	토게데마루	Togedemaru	トゲデマル	togedemaru	7		0	0	1	reference
+778	778	따라큐	Mimikyu	ミミッキュ	mimikyu-disguised	7		0	0	1	champions-m-d-candidate
+779	779	치갈기	Bruxish	ハギギシリ	bruxish	7		0	0	1	reference
+780	780	할비롱	Drampa	ジジーロン	drampa	7		0	0	1	champions-m-d-candidate
+781	781	타타륜	Dhelmise	ダダリン	dhelmise	7		0	0	1	reference
+782	782	짜랑꼬	Jangmo-o	ジャラコ	jangmo-o	7		0	0	1	reference
+783	783	짜랑고우	Hakamo-o	ジャランゴ	hakamo-o	7	782	0	0	1	reference
+784	784	짜랑고우거	Kommo-o	ジャラランガ	kommo-o	7	783	0	0	1	champions-m-d-candidate
+785	785	카푸꼬꼬꼭	Tapu Koko	カプ・コケコ	tapu-koko	7		1	0	1	reference
+786	786	카푸나비나	Tapu Lele	カプ・テテフ	tapu-lele	7		1	0	1	reference
+787	787	카푸브루루	Tapu Bulu	カプ・ブルル	tapu-bulu	7		1	0	1	reference
+788	788	카푸느지느	Tapu Fini	カプ・レヒレ	tapu-fini	7		1	0	1	reference
+789	789	코스모그	Cosmog	コスモッグ	cosmog	7		1	0	1	reference
+790	790	코스모움	Cosmoem	コスモウム	cosmoem	7	789	1	0	1	reference
+791	791	솔가레오	Solgaleo	ソルガレオ	solgaleo	7	790	1	0	1	reference
+792	792	루나아라	Lunala	ルナアーラ	lunala	7	790	1	0	1	reference
+793	793	텅비드	Nihilego	ウツロイド	nihilego	7		0	0	1	reference
+794	794	매시붕	Buzzwole	マッシブーン	buzzwole	7		0	0	1	reference
+795	795	페로코체	Pheromosa	フェローチェ	pheromosa	7		0	0	1	reference
+796	796	전수목	Xurkitree	デンジュモク	xurkitree	7		0	0	1	reference
+797	797	철화구야	Celesteela	テッカグヤ	celesteela	7		0	0	1	reference
+798	798	종이신도	Kartana	カミツルギ	kartana	7		0	0	1	reference
+799	799	악식킹	Guzzlord	アクジキング	guzzlord	7		0	0	1	reference
+800	800	네크로즈마	Necrozma	ネクロズマ	necrozma	7		1	0	1	reference
+801	801	마기아나	Magearna	マギアナ	magearna	7		0	1	1	reference
+802	802	마샤도	Marshadow	マーシャドー	marshadow	7		0	1	1	reference
+803	803	베베놈	Poipole	ベベノム	poipole	7		0	0	1	reference
+804	804	아고용	Naganadel	アーゴヨン	naganadel	7	803	0	0	1	reference
+805	805	차곡차곡	Stakataka	ツンデツンデ	stakataka	7		0	0	1	reference
+806	806	두파팡	Blacephalon	ズガドーン	blacephalon	7		0	0	1	reference
+807	807	제라오라	Zeraora	ゼラオラ	zeraora	7		0	1	1	reference
+808	808	멜탄	Meltan	メルタン	meltan	7		0	1	1	reference
+809	809	멜메탈	Melmetal	メルメタル	melmetal	7	808	0	1	1	reference
+810	810	흥나숭	Grookey	サルノリ	grookey	8		0	0	1	reference
+811	811	채키몽	Thwackey	バチンキー	thwackey	8	810	0	0	1	reference
+812	812	고릴타	Rillaboom	ゴリランダー	rillaboom	8	811	0	0	1	champions-m-d-candidate
+813	813	염버니	Scorbunny	ヒバニー	scorbunny	8		0	0	1	reference
+814	814	래비풋	Raboot	ラビフット	raboot	8	813	0	0	1	reference
+815	815	에이스번	Cinderace	エースバーン	cinderace	8	814	0	0	1	champions-m-d-candidate
+816	816	울머기	Sobble	メッソン	sobble	8		0	0	1	reference
+817	817	누겔레온	Drizzile	ジメレオン	drizzile	8	816	0	0	1	reference
+818	818	인텔리레온	Inteleon	インテレオン	inteleon	8	817	0	0	1	champions-m-d-candidate
+819	819	탐리스	Skwovet	ホシガリス	skwovet	8		0	0	1	reference
+820	820	요씽리스	Greedent	ヨクバリス	greedent	8	819	0	0	1	reference
+821	821	파라꼬	Rookidee	ココガラ	rookidee	8		0	0	1	reference
+822	822	파크로우	Corvisquire	アオガラス	corvisquire	8	821	0	0	1	reference
+823	823	아머까오	Corviknight	アーマーガア	corviknight	8	822	0	0	1	champions-m-d-candidate
+824	824	두루지벌레	Blipbug	サッチムシ	blipbug	8		0	0	1	reference
+825	825	레돔벌레	Dottler	レドームシ	dottler	8	824	0	0	1	reference
+826	826	이올브	Orbeetle	イオルブ	orbeetle	8	825	0	0	1	reference
+827	827	훔처우	Nickit	クスネ	nickit	8		0	0	1	reference
+828	828	폭슬라이	Thievul	フォクスライ	thievul	8	827	0	0	1	champions-m-d-candidate
+829	829	꼬모카	Gossifleur	ヒメンカ	gossifleur	8		0	0	1	reference
+830	830	백솜모카	Eldegoss	ワタシラガ	eldegoss	8	829	0	0	1	reference
+831	831	우르	Wooloo	ウールー	wooloo	8		0	0	1	reference
+832	832	배우르	Dubwool	バイウールー	dubwool	8	831	0	0	1	reference
+833	833	깨물부기	Chewtle	カムカメ	chewtle	8		0	0	1	reference
+834	834	갈가부기	Drednaw	カジリガメ	drednaw	8	833	0	0	1	reference
+835	835	멍파치	Yamper	ワンパチ	yamper	8		0	0	1	reference
+836	836	펄스멍	Boltund	パルスワン	boltund	8	835	0	0	1	reference
+837	837	탄동	Rolycoly	タンドン	rolycoly	8		0	0	1	reference
+838	838	탄차곤	Carkol	トロッゴン	carkol	8	837	0	0	1	reference
+839	839	석탄산	Coalossal	セキタンザン	coalossal	8	838	0	0	1	reference
+840	840	과사삭벌레	Applin	カジッチュ	applin	8		0	0	1	reference
+841	841	애프룡	Flapple	アップリュー	flapple	8	840	0	0	1	champions-m-d-candidate
+842	842	단지래플	Appletun	タルップル	appletun	8	840	0	0	1	champions-m-d-candidate
+843	843	모래뱀	Silicobra	スナヘビ	silicobra	8		0	0	1	reference
+844	844	사다이사	Sandaconda	サダイジャ	sandaconda	8	843	0	0	1	champions-m-d-candidate
+845	845	윽우지	Cramorant	ウッウ	cramorant	8		0	0	1	reference
+846	846	찌로꼬치	Arrokuda	サシカマス	arrokuda	8		0	0	1	reference
+847	847	꼬치조	Barraskewda	カマスジョー	barraskewda	8	846	0	0	1	reference
+848	848	일레즌	Toxel	エレズン	toxel	8		0	0	1	reference
+849	849	스트린더	Toxtricity	ストリンダー	toxtricity-amped	8	848	0	0	1	champions-m-d-candidate
+850	850	태우지네	Sizzlipede	ヤクデ	sizzlipede	8		0	0	1	reference
+851	851	다태우지네	Centiskorch	マルヤクデ	centiskorch	8	850	0	0	1	reference
+852	852	때때무노	Clobbopus	タタッコ	clobbopus	8		0	0	1	reference
+853	853	케오퍼스	Grapploct	オトスパス	grapploct	8	852	0	0	1	champions-m-d-candidate
+854	854	데인차	Sinistea	ヤバチャ	sinistea	8		0	0	1	reference
+855	855	포트데스	Polteageist	ポットデス	polteageist	8	854	0	0	1	champions-m-d-candidate
+856	856	몸지브림	Hatenna	ミブリム	hatenna	8		0	0	1	reference
+857	857	손지브림	Hattrem	テブリム	hattrem	8	856	0	0	1	reference
+858	858	브리무음	Hatterene	ブリムオン	hatterene	8	857	0	0	1	champions-m-d-candidate
+859	859	메롱꿍	Impidimp	ベロバー	impidimp	8		0	0	1	reference
+860	860	쏘겨모	Morgrem	ギモー	morgrem	8	859	0	0	1	reference
+861	861	오롱털	Grimmsnarl	オーロンゲ	grimmsnarl	8	860	0	0	1	champions-m-d-candidate
+862	862	가로막구리	Obstagoon	タチフサグマ	obstagoon	8	264	0	0	1	reference
+863	863	나이킹	Perrserker	ニャイキング	perrserker	8	52	0	0	1	champions-m-d-candidate
+864	864	산호르곤	Cursola	サニゴーン	cursola	8	222	0	0	1	reference
+865	865	창파나이트	Sirfetch’d	ネギガナイト	sirfetchd	8	83	0	0	1	champions-m-d-candidate
+866	866	마임꽁꽁	Mr. Rime	バリコオル	mr-rime	8	122	0	0	1	champions-m-d-candidate
+867	867	데스판	Runerigus	デスバーン	runerigus	8	562	0	0	1	champions-m-d-candidate
+868	868	마빌크	Milcery	マホミル	milcery	8		0	0	1	reference
+869	869	마휘핑	Alcremie	マホイップ	alcremie	8	868	0	0	1	champions-m-d-candidate
+870	870	대여르	Falinks	タイレーツ	falinks	8		0	0	1	champions-m-d-candidate
+871	871	찌르성게	Pincurchin	バチンウニ	pincurchin	8		0	0	1	champions-m-d-candidate
+872	872	누니머기	Snom	ユキハミ	snom	8		0	0	1	reference
+873	873	모스노우	Frosmoth	モスノウ	frosmoth	8	872	0	0	1	reference
+874	874	돌헨진	Stonjourner	イシヘンジン	stonjourner	8		0	0	1	reference
+875	875	빙큐보	Eiscue	コオリッポ	eiscue-ice	8		0	0	1	reference
+876	876	에써르	Indeedee	イエッサン	indeedee-male	8		0	0	1	champions-m-d-candidate
+877	877	모르페코	Morpeko	モルペコ	morpeko-full-belly	8		0	0	1	champions-m-d-candidate
+878	878	끼리동	Cufant	ゾウドウ	cufant	8		0	0	1	reference
+879	879	대왕끼리동	Copperajah	ダイオウドウ	copperajah	8	878	0	0	1	reference
+880	880	파치래곤	Dracozolt	パッチラゴン	dracozolt	8		0	0	1	reference
+881	881	파치르돈	Arctozolt	パッチルドン	arctozolt	8		0	0	1	reference
+882	882	어래곤	Dracovish	ウオノラゴン	dracovish	8		0	0	1	reference
+883	883	어치르돈	Arctovish	ウオチルドン	arctovish	8		0	0	1	reference
+884	884	두랄루돈	Duraludon	ジュラルドン	duraludon	8		0	0	1	reference
+885	885	드라꼰	Dreepy	ドラメシヤ	dreepy	8		0	0	1	reference
+886	886	드래런치	Drakloak	ドロンチ	drakloak	8	885	0	0	1	reference
+887	887	드래펄트	Dragapult	ドラパルト	dragapult	8	886	0	0	1	champions-m-d-candidate
+888	888	자시안	Zacian	ザシアン	zacian	8		1	0	1	reference
+889	889	자마젠타	Zamazenta	ザマゼンタ	zamazenta	8		1	0	1	reference
+890	890	무한다이노	Eternatus	ムゲンダイナ	eternatus	8		1	0	1	reference
+891	891	치고마	Kubfu	ダクマ	kubfu	8		1	0	1	reference
+892	892	우라오스	Urshifu	ウーラオス	urshifu-single-strike	8	891	1	0	1	reference
+893	893	자루도	Zarude	ザルード	zarude	8		0	1	1	reference
+894	894	레지에레키	Regieleki	レジエレキ	regieleki	8		1	0	1	champions-m-d-candidate
+895	895	레지드래고	Regidrago	レジドラゴ	regidrago	8		1	0	1	champions-m-d-candidate
+896	896	블리자포스	Glastrier	ブリザポス	glastrier	8		1	0	1	reference
+897	897	레이스포스	Spectrier	レイスポス	spectrier	8		1	0	1	reference
+898	898	버드렉스	Calyrex	バドレックス	calyrex	8		1	0	1	reference
+899	899	신비록	Wyrdeer	アヤシシ	wyrdeer	8	234	0	0	1	champions-m-d-candidate
+900	900	사마자르	Kleavor	バサギリ	kleavor	8	123	0	0	1	champions-m-d-candidate
+901	901	다투곰	Ursaluna	ガチグマ	ursaluna	8	217	0	0	1	reference
+902	902	대쓰여너	Basculegion	イダイトウ	basculegion-male	8	550	0	0	1	champions-m-d-candidate
+903	903	포푸니크	Sneasler	オオニューラ	sneasler	8	215	0	0	1	champions-m-d-candidate
+904	904	장침바루	Overqwil	ハリーマン	overqwil	8	211	0	0	1	champions-m-d-candidate
+905	905	러브로스	Enamorus	ラブトロス	enamorus-incarnate	8		1	0	1	reference
+906	906	나오하	Sprigatito	ニャオハ	sprigatito	9		0	0	1	reference
+907	907	나로테	Floragato	ニャローテ	floragato	9	906	0	0	1	reference
+908	908	마스카나	Meowscarada	マスカーニャ	meowscarada	9	907	0	0	1	champions-m-d-candidate
+909	909	뜨아거	Fuecoco	ホゲータ	fuecoco	9		0	0	1	reference
+910	910	악뜨거	Crocalor	アチゲータ	crocalor	9	909	0	0	1	reference
+911	911	라우드본	Skeledirge	ラウドボーン	skeledirge	9	910	0	0	1	champions-m-d-candidate
+912	912	꾸왁스	Quaxly	クワッス	quaxly	9		0	0	1	reference
+913	913	아꾸왁	Quaxwell	ウェルカモ	quaxwell	9	912	0	0	1	reference
+914	914	웨이니발	Quaquaval	ウェーニバル	quaquaval	9	913	0	0	1	champions-m-d-candidate
+915	915	맛보돈	Lechonk	グルトン	lechonk	9		0	0	1	reference
+916	916	퍼퓨돈	Oinkologne	パフュートン	oinkologne-male	9	915	0	0	1	reference
+917	917	타랜툴라	Tarountula	タマンチュラ	tarountula	9		0	0	1	reference
+918	918	트래피더	Spidops	ワナイダー	spidops	9	917	0	0	1	reference
+919	919	콩알뚜기	Nymble	マメバッタ	nymble	9		0	0	1	reference
+920	920	엑스레그	Lokix	エクスレッグ	lokix	9	919	0	0	1	reference
+921	921	빠모	Pawmi	パモ	pawmi	9		0	0	1	reference
+922	922	빠모트	Pawmo	パモット	pawmo	9	921	0	0	1	reference
+923	923	빠르모트	Pawmot	パーモット	pawmot	9	922	0	0	1	champions-m-d-candidate
+924	924	두리쥐	Tandemaus	ワッカネズミ	tandemaus	9		0	0	1	reference
+925	925	파밀리쥐	Maushold	イッカネズミ	maushold-family-of-four	9	924	0	0	1	champions-m-d-candidate
+926	926	쫀도기	Fidough	パピモッチ	fidough	9		0	0	1	reference
+927	927	바우첼	Dachsbun	バウッツェル	dachsbun	9	926	0	0	1	reference
+928	928	미니브	Smoliv	ミニーブ	smoliv	9		0	0	1	reference
+929	929	올리뇨	Dolliv	オリーニョ	dolliv	9	928	0	0	1	reference
+930	930	올리르바	Arboliva	オリーヴァ	arboliva	9	929	0	0	1	champions-m-d-candidate
+931	931	시비꼬	Squawkabilly	イキリンコ	squawkabilly-green-plumage	9		0	0	1	champions-m-d-candidate
+932	932	베베솔트	Nacli	コジオ	nacli	9		0	0	1	reference
+933	933	스태솔트	Naclstack	ジオヅム	naclstack	9	932	0	0	1	reference
+934	934	콜로솔트	Garganacl	キョジオーン	garganacl	9	933	0	0	1	champions-m-d-candidate
+935	935	카르본	Charcadet	カルボウ	charcadet	9		0	0	1	reference
+936	936	카디나르마	Armarouge	グレンアルマ	armarouge	9	935	0	0	1	champions-m-d-candidate
+937	937	파라블레이즈	Ceruledge	ソウブレイズ	ceruledge	9	935	0	0	1	champions-m-d-candidate
+938	938	빈나두	Tadbulb	ズピカ	tadbulb	9		0	0	1	reference
+939	939	찌리배리	Bellibolt	ハラバリー	bellibolt	9	938	0	0	1	champions-m-d-candidate
+940	940	찌리비	Wattrel	カイデン	wattrel	9		0	0	1	reference
+941	941	찌리비크	Kilowattrel	タイカイデン	kilowattrel	9	940	0	0	1	reference
+942	942	오라티프	Maschiff	オラチフ	maschiff	9		0	0	1	reference
+943	943	마피티프	Mabosstiff	マフィティフ	mabosstiff	9	942	0	0	1	champions-m-d-candidate
+944	944	땃쭈르	Shroodle	シルシュルー	shroodle	9		0	0	1	reference
+945	945	태깅구르	Grafaiai	タギングル	grafaiai	9	944	0	0	1	champions-m-d-candidate
+946	946	그푸리	Bramblin	アノクサ	bramblin	9		0	0	1	reference
+947	947	공푸리	Brambleghast	アノホラグサ	brambleghast	9	946	0	0	1	reference
+948	948	들눈해	Toedscool	ノノクラゲ	toedscool	9		0	0	1	reference
+949	949	육파리	Toedscruel	リククラゲ	toedscruel	9	948	0	0	1	reference
+950	950	절벼게	Klawf	ガケガニ	klawf	9		0	0	1	reference
+951	951	캡싸이	Capsakid	カプサイジ	capsakid	9		0	0	1	reference
+952	952	스코빌런	Scovillain	スコヴィラン	scovillain	9	951	0	0	1	champions-m-d-candidate
+953	953	구르데	Rellor	シガロコ	rellor	9		0	0	1	reference
+954	954	베라카스	Rabsca	ベラカス	rabsca	9	953	0	0	1	reference
+955	955	하느라기	Flittle	ヒラヒナ	flittle	9		0	0	1	reference
+956	956	클레스퍼트라	Espathra	クエスパトラ	espathra	9	955	0	0	1	champions-m-d-candidate
+957	957	어리짱	Tinkatink	カヌチャン	tinkatink	9		0	0	1	reference
+958	958	벼리짱	Tinkatuff	ナカヌチャン	tinkatuff	9	957	0	0	1	reference
+959	959	두드리짱	Tinkaton	デカヌチャン	tinkaton	9	958	0	0	1	champions-m-d-candidate
+960	960	바다그다	Wiglett	ウミディグダ	wiglett	9		0	0	1	reference
+961	961	바닥트리오	Wugtrio	ウミトリオ	wugtrio	9	960	0	0	1	reference
+962	962	떨구새	Bombirdier	オトシドリ	bombirdier	9		0	0	1	reference
+963	963	맨돌핀	Finizen	ナミイルカ	finizen	9		0	0	1	reference
+964	964	돌핀맨	Palafin	イルカマン	palafin-zero	9	963	0	0	1	champions-m-d-candidate
+965	965	부르롱	Varoom	ブロロン	varoom	9		0	0	1	reference
+966	966	부르르룸	Revavroom	ブロロローム	revavroom	9	965	0	0	1	reference
+967	967	모토마	Cyclizar	モトトカゲ	cyclizar	9		0	0	1	reference
+968	968	꿈트렁	Orthworm	ミミズズ	orthworm	9		0	0	1	champions-m-d-candidate
+969	969	초롱순	Glimmet	キラーメ	glimmet	9		0	0	1	reference
+970	970	킬라플로르	Glimmora	キラフロル	glimmora	9	969	0	0	1	champions-m-d-candidate
+971	971	망망이	Greavard	ボチ	greavard	9		0	0	1	reference
+972	972	묘두기	Houndstone	ハカドッグ	houndstone	9	971	0	0	1	champions-m-d-candidate
+973	973	꼬이밍고	Flamigo	カラミンゴ	flamigo	9		0	0	1	champions-m-d-candidate
+974	974	터벅고래	Cetoddle	アルクジラ	cetoddle	9		0	0	1	reference
+975	975	우락고래	Cetitan	ハルクジラ	cetitan	9	974	0	0	1	reference
+976	976	가비루사	Veluza	ミガルーサ	veluza	9		0	0	1	reference
+977	977	어써러셔	Dondozo	ヘイラッシャ	dondozo	9		0	0	1	champions-m-d-candidate
+978	978	싸리용	Tatsugiri	シャリタツ	tatsugiri-curly	9		0	0	1	champions-m-d-candidate
+979	979	저승갓숭	Annihilape	コノヨザル	annihilape	9	57	0	0	1	champions-m-d-candidate
+980	980	토오	Clodsire	ドオー	clodsire	9	194	0	0	1	reference
+981	981	키키링	Farigiraf	リキキリン	farigiraf	9	203	0	0	1	champions-m-d-candidate
+982	982	노고고치	Dudunsparce	ノココッチ	dudunsparce-two-segment	9	206	0	0	1	reference
+983	983	대도각참	Kingambit	ドドゲザン	kingambit	9	625	0	0	1	champions-m-d-candidate
+984	984	위대한엄니	Great Tusk	イダイナキバ	great-tusk	9		0	0	1	reference
+985	985	우렁찬꼬리	Scream Tail	サケブシッポ	scream-tail	9		0	0	1	reference
+986	986	사나운버섯	Brute Bonnet	アラブルタケ	brute-bonnet	9		0	0	1	reference
+987	987	날개치는머리	Flutter Mane	ハバタクカミ	flutter-mane	9		0	0	1	reference
+988	988	땅을기는날개	Slither Wing	チヲハウハネ	slither-wing	9		0	0	1	reference
+989	989	모래털가죽	Sandy Shocks	スナノケガワ	sandy-shocks	9		0	0	1	reference
+990	990	무쇠바퀴	Iron Treads	テツノワダチ	iron-treads	9		0	0	1	reference
+991	991	무쇠보따리	Iron Bundle	テツノツツミ	iron-bundle	9		0	0	1	reference
+992	992	무쇠손	Iron Hands	テツノカイナ	iron-hands	9		0	0	1	reference
+993	993	무쇠머리	Iron Jugulis	テツノコウベ	iron-jugulis	9		0	0	1	reference
+994	994	무쇠독나방	Iron Moth	テツノドクガ	iron-moth	9		0	0	1	reference
+995	995	무쇠가시	Iron Thorns	テツノイバラ	iron-thorns	9		0	0	1	reference
+996	996	드니차	Frigibax	セビエ	frigibax	9		0	0	1	reference
+997	997	드니꽁	Arctibax	セゴール	arctibax	9	996	0	0	1	reference
+998	998	드닐레이브	Baxcalibur	セグレイブ	baxcalibur	9	997	0	0	1	champions-m-d-candidate
+999	999	모으령	Gimmighoul	コレクレー	gimmighoul	9		0	0	1	reference
+1000	1000	타부자고	Gholdengo	サーフゴー	gholdengo	9	999	0	0	1	champions-m-d-candidate
+1001	1001	총지엔	Wo-Chien	チオンジェン	wo-chien	9		1	0	1	reference
+1002	1002	파오젠	Chien-Pao	パオジアン	chien-pao	9		1	0	1	reference
+1003	1003	딩루	Ting-Lu	ディンルー	ting-lu	9		1	0	1	reference
+1004	1004	위유이	Chi-Yu	イーユイ	chi-yu	9		1	0	1	reference
+1005	1005	고동치는달	Roaring Moon	トドロクツキ	roaring-moon	9		0	0	1	reference
+1006	1006	무쇠무인	Iron Valiant	テツノブジン	iron-valiant	9		0	0	1	reference
+1007	1007	코라이돈	Koraidon	コライドン	koraidon	9		1	0	1	reference
+1008	1008	미라이돈	Miraidon	ミライドン	miraidon	9		1	0	1	reference
+1009	1009	굽이치는물결	Walking Wake	ウネルミナモ	walking-wake	9		0	0	1	reference
+1010	1010	무쇠잎새	Iron Leaves	テツノイサハ	iron-leaves	9		0	0	1	reference
+1011	1011	과미르	Dipplin	カミッチュ	dipplin	9	840	0	0	1	reference
+1012	1012	차데스	Poltchageist	チャデス	poltchageist	9		0	0	1	reference
+1013	1013	그우린차	Sinistcha	ヤバソチャ	sinistcha	9	1012	0	0	1	champions-m-d-candidate
+1014	1014	조타구	Okidogi	イイネイヌ	okidogi	9		1	0	1	reference
+1015	1015	이야후	Munkidori	マシマシラ	munkidori	9		1	0	1	reference
+1016	1016	기로치	Fezandipiti	キチキギス	fezandipiti	9		1	0	1	reference
+1017	1017	오거폰	Ogerpon	オーガポン	ogerpon	9		1	0	1	reference
+1018	1018	브리두라스	Archaludon	ブリジュラス	archaludon	9	884	0	0	1	champions-m-d-candidate
+1019	1019	과미드라	Hydrapple	カミツオロチ	hydrapple	9	1011	0	0	1	champions-m-d-candidate
+1020	1020	꿰뚫는화염	Gouging Fire	ウガツホムラ	gouging-fire	9		0	0	1	reference
+1021	1021	날뛰는우레	Raging Bolt	タケルライコ	raging-bolt	9		0	0	1	reference
+1022	1022	무쇠암석	Iron Boulder	テツノイワオ	iron-boulder	9		0	0	1	reference
+1023	1023	무쇠감투	Iron Crown	テツノカシラ	iron-crown	9		0	0	1	reference
+1024	1024	테라파고스	Terapagos	テラパゴス	terapagos	9		1	0	1	reference
+1025	1025	복숭악동	Pecharunt	モモワロウ	pecharunt	9		0	1	1	reference
+10001	386	테오키스 (deoxys-attack)	Deoxys	デオキシス	deoxys-attack	3		0	1	0	reference
+10002	386	테오키스 (deoxys-defense)	Deoxys	デオキシス	deoxys-defense	3		0	1	0	reference
+10003	386	테오키스 (deoxys-speed)	Deoxys	デオキシス	deoxys-speed	3		0	1	0	reference
+10004	413	도롱마담 (wormadam-sandy)	Wormadam	ミノマダム	wormadam-sandy	4	412	0	0	0	reference
+10005	413	도롱마담 (wormadam-trash)	Wormadam	ミノマダム	wormadam-trash	4	412	0	0	0	reference
+10006	492	쉐이미 (shaymin-sky)	Shaymin	シェイミ	shaymin-sky	4		0	1	0	reference
+10007	487	기라티나 (giratina-origin)	Giratina	ギラティナ	giratina-origin	4		1	0	0	reference
+10008	479	로토무 (rotom-heat)	Rotom	ロトム	rotom-heat	4		0	0	0	champions-m-d-candidate
+10009	479	로토무 (rotom-wash)	Rotom	ロトム	rotom-wash	4		0	0	0	champions-m-d-candidate
+10010	479	로토무 (rotom-frost)	Rotom	ロトム	rotom-frost	4		0	0	0	champions-m-d-candidate
+10011	479	로토무 (rotom-fan)	Rotom	ロトム	rotom-fan	4		0	0	0	champions-m-d-candidate
+10012	479	로토무 (rotom-mow)	Rotom	ロトム	rotom-mow	4		0	0	0	champions-m-d-candidate
+10013	351	캐스퐁 (castform-sunny)	Castform	ポワルン	castform-sunny	3		0	0	0	champions-battle-form
+10014	351	캐스퐁 (castform-rainy)	Castform	ポワルン	castform-rainy	3		0	0	0	champions-battle-form
+10015	351	캐스퐁 (castform-snowy)	Castform	ポワルン	castform-snowy	3		0	0	0	champions-battle-form
+10016	550	배쓰나이 (basculin-blue-striped)	Basculin	バスラオ	basculin-blue-striped	5		0	0	0	reference
+10017	555	불비달마 (darmanitan-zen)	Darmanitan	ヒヒダルマ	darmanitan-zen	5	554	0	0	0	reference
+10018	648	메로엣타 (meloetta-pirouette)	Meloetta	メロエッタ	meloetta-pirouette	5		0	1	0	reference
+10019	641	토네로스 (tornadus-therian)	Tornadus	トルネロス	tornadus-therian	5		1	0	0	reference
+10020	642	볼트로스 (thundurus-therian)	Thundurus	ボルトロス	thundurus-therian	5		1	0	0	reference
+10021	645	랜드로스 (landorus-therian)	Landorus	ランドロス	landorus-therian	5		1	0	0	reference
+10022	646	큐레무 (kyurem-black)	Kyurem	キュレム	kyurem-black	5		1	0	0	reference
+10023	646	큐레무 (kyurem-white)	Kyurem	キュレム	kyurem-white	5		1	0	0	reference
+10024	647	케르디오 (keldeo-resolute)	Keldeo	ケルディオ	keldeo-resolute	5		0	1	0	reference
+10025	678	냐오닉스 (meowstic-female)	Meowstic	ニャオニクス	meowstic-female	6	677	0	0	0	champions-m-d-candidate
+10026	681	킬가르도 (aegislash-blade)	Aegislash	ギルガルド	aegislash-blade	6	680	0	0	0	champions-battle-form
+10027	710	호바귀 (pumpkaboo-small)	Pumpkaboo	バケッチャ	pumpkaboo-small	6		0	0	0	reference
+10028	710	호바귀 (pumpkaboo-large)	Pumpkaboo	バケッチャ	pumpkaboo-large	6		0	0	0	reference
+10029	710	호바귀 (pumpkaboo-super)	Pumpkaboo	バケッチャ	pumpkaboo-super	6		0	0	0	reference
+10030	711	펌킨인 (gourgeist-small)	Gourgeist	パンプジン	gourgeist-small	6	710	0	0	0	champions-m-d-candidate
+10031	711	펌킨인 (gourgeist-large)	Gourgeist	パンプジン	gourgeist-large	6	710	0	0	0	champions-m-d-candidate
+10032	711	펌킨인 (gourgeist-super)	Gourgeist	パンプジン	gourgeist-super	6	710	0	0	0	champions-m-d-candidate
+10033	3	이상해꽃 (venusaur-mega)	Venusaur	フシギバナ	venusaur-mega	1	2	0	0	0	champions-mega-candidate
+10034	6	리자몽 (charizard-mega-x)	Charizard	リザードン	charizard-mega-x	1	5	0	0	0	champions-mega-candidate
+10035	6	리자몽 (charizard-mega-y)	Charizard	リザードン	charizard-mega-y	1	5	0	0	0	champions-mega-candidate
+10036	9	거북왕 (blastoise-mega)	Blastoise	カメックス	blastoise-mega	1	8	0	0	0	champions-mega-candidate
+10037	65	후딘 (alakazam-mega)	Alakazam	フーディン	alakazam-mega	1	64	0	0	0	champions-mega-candidate
+10038	94	팬텀 (gengar-mega)	Gengar	ゲンガー	gengar-mega	1	93	0	0	0	champions-mega-candidate
+10039	115	캥카 (kangaskhan-mega)	Kangaskhan	ガルーラ	kangaskhan-mega	1		0	0	0	champions-mega-candidate
+10040	127	쁘사이저 (pinsir-mega)	Pinsir	カイロス	pinsir-mega	1		0	0	0	champions-mega-candidate
+10041	130	갸라도스 (gyarados-mega)	Gyarados	ギャラドス	gyarados-mega	1	129	0	0	0	champions-mega-candidate
+10042	142	프테라 (aerodactyl-mega)	Aerodactyl	プテラ	aerodactyl-mega	1		0	0	0	champions-mega-candidate
+10043	150	뮤츠 (mewtwo-mega-x)	Mewtwo	ミュウツー	mewtwo-mega-x	1		1	0	0	reference
+10044	150	뮤츠 (mewtwo-mega-y)	Mewtwo	ミュウツー	mewtwo-mega-y	1		1	0	0	reference
+10045	181	전룡 (ampharos-mega)	Ampharos	デンリュウ	ampharos-mega	2	180	0	0	0	champions-mega-candidate
+10046	212	핫삼 (scizor-mega)	Scizor	ハッサム	scizor-mega	2	123	0	0	0	champions-mega-candidate
+10047	214	헤라크로스 (heracross-mega)	Heracross	ヘラクロス	heracross-mega	2		0	0	0	champions-mega-candidate
+10048	229	헬가 (houndoom-mega)	Houndoom	ヘルガー	houndoom-mega	2	228	0	0	0	champions-mega-candidate
+10049	248	마기라스 (tyranitar-mega)	Tyranitar	バンギラス	tyranitar-mega	2	247	0	0	0	champions-mega-candidate
+10050	257	번치코 (blaziken-mega)	Blaziken	バシャーモ	blaziken-mega	3	256	0	0	0	champions-mega-candidate
+10051	282	가디안 (gardevoir-mega)	Gardevoir	サーナイト	gardevoir-mega	3	281	0	0	0	champions-mega-candidate
+10052	303	입치트 (mawile-mega)	Mawile	クチート	mawile-mega	3		0	0	0	champions-mega-candidate
+10053	306	보스로라 (aggron-mega)	Aggron	ボスゴドラ	aggron-mega	3	305	0	0	0	champions-mega-candidate
+10054	308	요가램 (medicham-mega)	Medicham	チャーレム	medicham-mega	3	307	0	0	0	champions-mega-candidate
+10055	310	썬더볼트 (manectric-mega)	Manectric	ライボルト	manectric-mega	3	309	0	0	0	champions-mega-candidate
+10056	354	다크펫 (banette-mega)	Banette	ジュペッタ	banette-mega	3	353	0	0	0	champions-mega-candidate
+10057	359	앱솔 (absol-mega)	Absol	アブソル	absol-mega	3		0	0	0	champions-mega-candidate
+10058	445	한카리아스 (garchomp-mega)	Garchomp	ガブリアス	garchomp-mega	4	444	0	0	0	champions-mega-candidate
+10059	448	루카리오 (lucario-mega)	Lucario	ルカリオ	lucario-mega	4	447	0	0	0	champions-mega-candidate
+10060	460	눈설왕 (abomasnow-mega)	Abomasnow	ユキノオー	abomasnow-mega	4	459	0	0	0	champions-mega-candidate
+10061	670	플라엣테 (floette-eternal)	Floette	フラエッテ	floette-eternal	6	669	0	0	0	champions-m-d-candidate
+10062	380	라티아스 (latias-mega)	Latias	ラティアス	latias-mega	3		1	0	0	champions-mega-candidate
+10063	381	라티오스 (latios-mega)	Latios	ラティオス	latios-mega	3		1	0	0	champions-mega-candidate
+10064	260	대짱이 (swampert-mega)	Swampert	ラグラージ	swampert-mega	3	259	0	0	0	champions-mega-candidate
+10065	254	나무킹 (sceptile-mega)	Sceptile	ジュカイン	sceptile-mega	3	253	0	0	0	champions-mega-candidate
+10066	302	깜까미 (sableye-mega)	Sableye	ヤミラミ	sableye-mega	3		0	0	0	champions-mega-candidate
+10067	334	파비코리 (altaria-mega)	Altaria	チルタリス	altaria-mega	3	333	0	0	0	champions-mega-candidate
+10068	475	엘레이드 (gallade-mega)	Gallade	エルレイド	gallade-mega	4	281	0	0	0	champions-mega-candidate
+10069	531	다부니 (audino-mega)	Audino	タブンネ	audino-mega	5		0	0	0	champions-mega-candidate
+10070	319	샤크니아 (sharpedo-mega)	Sharpedo	サメハダー	sharpedo-mega	3	318	0	0	0	champions-mega-candidate
+10071	80	야도란 (slowbro-mega)	Slowbro	ヤドラン	slowbro-mega	1	79	0	0	0	champions-mega-candidate
+10072	208	강철톤 (steelix-mega)	Steelix	ハガネール	steelix-mega	2	95	0	0	0	champions-mega-candidate
+10073	18	피죤투 (pidgeot-mega)	Pidgeot	ピジョット	pidgeot-mega	1	17	0	0	0	champions-mega-candidate
+10074	362	얼음귀신 (glalie-mega)	Glalie	オニゴーリ	glalie-mega	3	361	0	0	0	champions-mega-candidate
+10075	719	디안시 (diancie-mega)	Diancie	ディアンシー	diancie-mega	6		0	1	0	reference
+10076	376	메타그로스 (metagross-mega)	Metagross	メタグロス	metagross-mega	3	375	0	0	0	champions-mega-candidate
+10077	382	가이오가 (kyogre-primal)	Kyogre	カイオーガ	kyogre-primal	3		1	0	0	reference
+10078	383	그란돈 (groudon-primal)	Groudon	グラードン	groudon-primal	3		1	0	0	reference
+10079	384	레쿠쟈 (rayquaza-mega)	Rayquaza	レックウザ	rayquaza-mega	3		1	0	0	reference
+10080	25	피카츄 (pikachu-rock-star)	Pikachu	ピカチュウ	pikachu-rock-star	1	172	0	0	0	reference
+10081	25	피카츄 (pikachu-belle)	Pikachu	ピカチュウ	pikachu-belle	1	172	0	0	0	reference
+10082	25	피카츄 (pikachu-pop-star)	Pikachu	ピカチュウ	pikachu-pop-star	1	172	0	0	0	reference
+10083	25	피카츄 (pikachu-phd)	Pikachu	ピカチュウ	pikachu-phd	1	172	0	0	0	reference
+10084	25	피카츄 (pikachu-libre)	Pikachu	ピカチュウ	pikachu-libre	1	172	0	0	0	reference
+10085	25	피카츄 (pikachu-cosplay)	Pikachu	ピカチュウ	pikachu-cosplay	1	172	0	0	0	reference
+10086	720	후파 (hoopa-unbound)	Hoopa	フーパ	hoopa-unbound	6		0	1	0	reference
+10087	323	폭타 (camerupt-mega)	Camerupt	バクーダ	camerupt-mega	3	322	0	0	0	champions-mega-candidate
+10088	428	이어롭 (lopunny-mega)	Lopunny	ミミロップ	lopunny-mega	4	427	0	0	0	champions-mega-candidate
+10089	373	보만다 (salamence-mega)	Salamence	ボーマンダ	salamence-mega	3	372	0	0	0	champions-mega-candidate
+10090	15	독침붕 (beedrill-mega)	Beedrill	スピアー	beedrill-mega	1	14	0	0	0	champions-mega-candidate
+10091	19	꼬렛 (rattata-alola)	Rattata	コラッタ	rattata-alola	1		0	0	0	reference
+10092	20	레트라 (raticate-alola)	Raticate	ラッタ	raticate-alola	1	19	0	0	0	reference
+10093	20	레트라 (raticate-totem-alola)	Raticate	ラッタ	raticate-totem-alola	1	19	0	0	0	reference
+10094	25	피카츄 (pikachu-original-cap)	Pikachu	ピカチュウ	pikachu-original-cap	1	172	0	0	0	reference
+10095	25	피카츄 (pikachu-hoenn-cap)	Pikachu	ピカチュウ	pikachu-hoenn-cap	1	172	0	0	0	reference
+10096	25	피카츄 (pikachu-sinnoh-cap)	Pikachu	ピカチュウ	pikachu-sinnoh-cap	1	172	0	0	0	reference
+10097	25	피카츄 (pikachu-unova-cap)	Pikachu	ピカチュウ	pikachu-unova-cap	1	172	0	0	0	reference
+10098	25	피카츄 (pikachu-kalos-cap)	Pikachu	ピカチュウ	pikachu-kalos-cap	1	172	0	0	0	reference
+10099	25	피카츄 (pikachu-alola-cap)	Pikachu	ピカチュウ	pikachu-alola-cap	1	172	0	0	0	reference
+10100	26	라이츄 (raichu-alola)	Raichu	ライチュウ	raichu-alola	1	25	0	0	0	champions-m-d-candidate
+10101	27	모래두지 (sandshrew-alola)	Sandshrew	サンド	sandshrew-alola	1		0	0	0	reference
+10102	28	고지 (sandslash-alola)	Sandslash	サンドパン	sandslash-alola	1	27	0	0	0	reference
+10103	37	식스테일 (vulpix-alola)	Vulpix	ロコン	vulpix-alola	1		0	0	0	reference
+10104	38	나인테일 (ninetales-alola)	Ninetales	キュウコン	ninetales-alola	1	37	0	0	0	champions-m-d-candidate
+10105	50	디그다 (diglett-alola)	Diglett	ディグダ	diglett-alola	1		0	0	0	reference
+10106	51	닥트리오 (dugtrio-alola)	Dugtrio	ダグトリオ	dugtrio-alola	1	50	0	0	0	reference
+10107	52	나옹 (meowth-alola)	Meowth	ニャース	meowth-alola	1		0	0	0	reference
+10108	53	페르시온 (persian-alola)	Persian	ペルシアン	persian-alola	1	52	0	0	0	champions-m-d-candidate
+10109	74	꼬마돌 (geodude-alola)	Geodude	イシツブテ	geodude-alola	1		0	0	0	reference
+10110	75	데구리 (graveler-alola)	Graveler	ゴローン	graveler-alola	1	74	0	0	0	reference
+10111	76	딱구리 (golem-alola)	Golem	ゴローニャ	golem-alola	1	75	0	0	0	reference
+10112	88	질퍽이 (grimer-alola)	Grimer	ベトベター	grimer-alola	1		0	0	0	reference
+10113	89	질뻐기 (muk-alola)	Muk	ベトベトン	muk-alola	1	88	0	0	0	reference
+10114	103	나시 (exeggutor-alola)	Exeggutor	ナッシー	exeggutor-alola	1	102	0	0	0	reference
+10115	105	텅구리 (marowak-alola)	Marowak	ガラガラ	marowak-alola	1	104	0	0	0	reference
+10116	658	개굴닌자 (greninja-battle-bond)	Greninja	ゲッコウガ	greninja-battle-bond	6	657	0	0	0	champions-m-d-candidate
+10117	658	개굴닌자 (greninja-ash)	Greninja	ゲッコウガ	greninja-ash	6	657	0	0	0	reference
+10118	718	지가르데 (zygarde-10-power-construct)	Zygarde	ジガルデ	zygarde-10-power-construct	6		1	0	0	reference
+10119	718	지가르데 (zygarde-50-power-construct)	Zygarde	ジガルデ	zygarde-50-power-construct	6		1	0	0	reference
+10120	718	지가르데 (zygarde-complete)	Zygarde	ジガルデ	zygarde-complete	6		1	0	0	reference
+10121	735	형사구스 (gumshoos-totem)	Gumshoos	デカグース	gumshoos-totem	7	734	0	0	0	reference
+10122	738	투구뿌논 (vikavolt-totem)	Vikavolt	クワガノン	vikavolt-totem	7	737	0	0	0	reference
+10123	741	춤추새 (oricorio-pom-pom)	Oricorio	オドリドリ	oricorio-pom-pom	7		0	0	0	reference
+10124	741	춤추새 (oricorio-pau)	Oricorio	オドリドリ	oricorio-pau	7		0	0	0	reference
+10125	741	춤추새 (oricorio-sensu)	Oricorio	オドリドリ	oricorio-sensu	7		0	0	0	reference
+10126	745	루가루암 (lycanroc-midnight)	Lycanroc	ルガルガン	lycanroc-midnight	7	744	0	0	0	champions-m-d-candidate
+10127	746	약어리 (wishiwashi-school)	Wishiwashi	ヨワシ	wishiwashi-school	7		0	0	0	reference
+10128	754	라란티스 (lurantis-totem)	Lurantis	ラランテス	lurantis-totem	7	753	0	0	0	reference
+10129	758	염뉴트 (salazzle-totem)	Salazzle	エンニュート	salazzle-totem	7	757	0	0	0	reference
+10130	774	메테노 (minior-orange-meteor)	Minior	メテノ	minior-orange-meteor	7		0	0	0	reference
+10131	774	메테노 (minior-yellow-meteor)	Minior	メテノ	minior-yellow-meteor	7		0	0	0	reference
+10132	774	메테노 (minior-green-meteor)	Minior	メテノ	minior-green-meteor	7		0	0	0	reference
+10133	774	메테노 (minior-blue-meteor)	Minior	メテノ	minior-blue-meteor	7		0	0	0	reference
+10134	774	메테노 (minior-indigo-meteor)	Minior	メテノ	minior-indigo-meteor	7		0	0	0	reference
+10135	774	메테노 (minior-violet-meteor)	Minior	メテノ	minior-violet-meteor	7		0	0	0	reference
+10136	774	메테노 (minior-red)	Minior	メテノ	minior-red	7		0	0	0	reference
+10137	774	메테노 (minior-orange)	Minior	メテノ	minior-orange	7		0	0	0	reference
+10138	774	메테노 (minior-yellow)	Minior	メテノ	minior-yellow	7		0	0	0	reference
+10139	774	메테노 (minior-green)	Minior	メテノ	minior-green	7		0	0	0	reference
+10140	774	메테노 (minior-blue)	Minior	メテノ	minior-blue	7		0	0	0	reference
+10141	774	메테노 (minior-indigo)	Minior	メテノ	minior-indigo	7		0	0	0	reference
+10142	774	메테노 (minior-violet)	Minior	メテノ	minior-violet	7		0	0	0	reference
+10143	778	따라큐 (mimikyu-busted)	Mimikyu	ミミッキュ	mimikyu-busted	7		0	0	0	champions-battle-form
+10144	778	따라큐 (mimikyu-totem-disguised)	Mimikyu	ミミッキュ	mimikyu-totem-disguised	7		0	0	0	reference
+10145	778	따라큐 (mimikyu-totem-busted)	Mimikyu	ミミッキュ	mimikyu-totem-busted	7		0	0	0	reference
+10146	784	짜랑고우거 (kommo-o-totem)	Kommo-o	ジャラランガ	kommo-o-totem	7	783	0	0	0	reference
+10147	801	마기아나 (magearna-original)	Magearna	マギアナ	magearna-original	7		0	1	0	reference
+10148	25	피카츄 (pikachu-partner-cap)	Pikachu	ピカチュウ	pikachu-partner-cap	1	172	0	0	0	reference
+10149	105	텅구리 (marowak-totem)	Marowak	ガラガラ	marowak-totem	1	104	0	0	0	reference
+10150	743	에리본 (ribombee-totem)	Ribombee	アブリボン	ribombee-totem	7	742	0	0	0	reference
+10151	744	암멍이 (rockruff-own-tempo)	Rockruff	イワンコ	rockruff-own-tempo	7		0	0	0	reference
+10152	745	루가루암 (lycanroc-dusk)	Lycanroc	ルガルガン	lycanroc-dusk	7	744	0	0	0	champions-m-d-candidate
+10153	752	깨비물거미 (araquanid-totem)	Araquanid	オニシズクモ	araquanid-totem	7	751	0	0	0	reference
+10154	777	토게데마루 (togedemaru-totem)	Togedemaru	トゲデマル	togedemaru-totem	7		0	0	0	reference
+10155	800	네크로즈마 (necrozma-dusk)	Necrozma	ネクロズマ	necrozma-dusk	7		1	0	0	reference
+10156	800	네크로즈마 (necrozma-dawn)	Necrozma	ネクロズマ	necrozma-dawn	7		1	0	0	reference
+10157	800	네크로즈마 (necrozma-ultra)	Necrozma	ネクロズマ	necrozma-ultra	7		1	0	0	reference
+10158	25	피카츄 (pikachu-starter)	Pikachu	ピカチュウ	pikachu-starter	1	172	0	0	0	reference
+10159	133	이브이 (eevee-starter)	Eevee	イーブイ	eevee-starter	1		0	0	0	reference
+10160	25	피카츄 (pikachu-world-cap)	Pikachu	ピカチュウ	pikachu-world-cap	1	172	0	0	0	reference
+10161	52	나옹 (meowth-galar)	Meowth	ニャース	meowth-galar	1		0	0	0	reference
+10162	77	포니타 (ponyta-galar)	Ponyta	ポニータ	ponyta-galar	1		0	0	0	reference
+10163	78	날쌩마 (rapidash-galar)	Rapidash	ギャロップ	rapidash-galar	1	77	0	0	0	reference
+10164	79	야돈 (slowpoke-galar)	Slowpoke	ヤドン	slowpoke-galar	1		0	0	0	reference
+10165	80	야도란 (slowbro-galar)	Slowbro	ヤドラン	slowbro-galar	1	79	0	0	0	champions-m-d-candidate
+10166	83	파오리 (farfetchd-galar)	Farfetch’d	カモネギ	farfetchd-galar	1		0	0	0	reference
+10167	110	또도가스 (weezing-galar)	Weezing	マタドガス	weezing-galar	1	109	0	0	0	reference
+10168	122	마임맨 (mr-mime-galar)	Mr. Mime	バリヤード	mr-mime-galar	1	439	0	0	0	reference
+10169	144	프리져 (articuno-galar)	Articuno	フリーザー	articuno-galar	1		1	0	0	reference
+10170	145	썬더 (zapdos-galar)	Zapdos	サンダー	zapdos-galar	1		1	0	0	reference
+10171	146	파이어 (moltres-galar)	Moltres	ファイヤー	moltres-galar	1		1	0	0	reference
+10172	199	야도킹 (slowking-galar)	Slowking	ヤドキング	slowking-galar	2	79	0	0	0	champions-m-d-candidate
+10173	222	코산호 (corsola-galar)	Corsola	サニーゴ	corsola-galar	2		0	0	0	reference
+10174	263	지그제구리 (zigzagoon-galar)	Zigzagoon	ジグザグマ	zigzagoon-galar	3		0	0	0	reference
+10175	264	직구리 (linoone-galar)	Linoone	マッスグマ	linoone-galar	3	263	0	0	0	reference
+10176	554	달막화 (darumaka-galar)	Darumaka	ダルマッカ	darumaka-galar	5		0	0	0	reference
+10177	555	불비달마 (darmanitan-galar-standard)	Darmanitan	ヒヒダルマ	darmanitan-galar-standard	5	554	0	0	0	reference
+10178	555	불비달마 (darmanitan-galar-zen)	Darmanitan	ヒヒダルマ	darmanitan-galar-zen	5	554	0	0	0	reference
+10179	562	데스마스 (yamask-galar)	Yamask	デスマス	yamask-galar	5		0	0	0	reference
+10180	618	메더 (stunfisk-galar)	Stunfisk	マッギョ	stunfisk-galar	5		0	0	0	champions-m-d-candidate
+10181	718	지가르데 (zygarde-10)	Zygarde	ジガルデ	zygarde-10	6		1	0	0	reference
+10182	845	윽우지 (cramorant-gulping)	Cramorant	ウッウ	cramorant-gulping	8		0	0	0	reference
+10183	845	윽우지 (cramorant-gorging)	Cramorant	ウッウ	cramorant-gorging	8		0	0	0	reference
+10184	849	스트린더 (toxtricity-low-key)	Toxtricity	ストリンダー	toxtricity-low-key	8	848	0	0	0	champions-m-d-candidate
+10185	875	빙큐보 (eiscue-noice)	Eiscue	コオリッポ	eiscue-noice	8		0	0	0	reference
+10186	876	에써르 (indeedee-female)	Indeedee	イエッサン	indeedee-female	8		0	0	0	champions-m-d-candidate
+10187	877	모르페코 (morpeko-hangry)	Morpeko	モルペコ	morpeko-hangry	8		0	0	0	champions-battle-form
+10188	888	자시안 (zacian-crowned)	Zacian	ザシアン	zacian-crowned	8		1	0	0	reference
+10189	889	자마젠타 (zamazenta-crowned)	Zamazenta	ザマゼンタ	zamazenta-crowned	8		1	0	0	reference
+10190	890	무한다이노 (eternatus-eternamax)	Eternatus	ムゲンダイナ	eternatus-eternamax	8		1	0	0	reference
+10191	892	우라오스 (urshifu-rapid-strike)	Urshifu	ウーラオス	urshifu-rapid-strike	8	891	1	0	0	reference
+10192	893	자루도 (zarude-dada)	Zarude	ザルード	zarude-dada	8		0	1	0	reference
+10193	898	버드렉스 (calyrex-ice)	Calyrex	バドレックス	calyrex-ice	8		1	0	0	reference
+10194	898	버드렉스 (calyrex-shadow)	Calyrex	バドレックス	calyrex-shadow	8		1	0	0	reference
+10195	3	이상해꽃 (venusaur-gmax)	Venusaur	フシギバナ	venusaur-gmax	1	2	0	0	0	reference
+10196	6	리자몽 (charizard-gmax)	Charizard	リザードン	charizard-gmax	1	5	0	0	0	reference
+10197	9	거북왕 (blastoise-gmax)	Blastoise	カメックス	blastoise-gmax	1	8	0	0	0	reference
+10198	12	버터플 (butterfree-gmax)	Butterfree	バタフリー	butterfree-gmax	1	11	0	0	0	reference
+10199	25	피카츄 (pikachu-gmax)	Pikachu	ピカチュウ	pikachu-gmax	1	172	0	0	0	reference
+10200	52	나옹 (meowth-gmax)	Meowth	ニャース	meowth-gmax	1		0	0	0	reference
+10201	68	괴력몬 (machamp-gmax)	Machamp	カイリキー	machamp-gmax	1	67	0	0	0	reference
+10202	94	팬텀 (gengar-gmax)	Gengar	ゲンガー	gengar-gmax	1	93	0	0	0	reference
+10203	99	킹크랩 (kingler-gmax)	Kingler	キングラー	kingler-gmax	1	98	0	0	0	reference
+10204	131	라프라스 (lapras-gmax)	Lapras	ラプラス	lapras-gmax	1		0	0	0	reference
+10205	133	이브이 (eevee-gmax)	Eevee	イーブイ	eevee-gmax	1		0	0	0	reference
+10206	143	잠만보 (snorlax-gmax)	Snorlax	カビゴン	snorlax-gmax	1	446	0	0	0	reference
+10207	569	더스트나 (garbodor-gmax)	Garbodor	ダストダス	garbodor-gmax	5	568	0	0	0	reference
+10208	809	멜메탈 (melmetal-gmax)	Melmetal	メルメタル	melmetal-gmax	7	808	0	1	0	reference
+10209	812	고릴타 (rillaboom-gmax)	Rillaboom	ゴリランダー	rillaboom-gmax	8	811	0	0	0	reference
+10210	815	에이스번 (cinderace-gmax)	Cinderace	エースバーン	cinderace-gmax	8	814	0	0	0	reference
+10211	818	인텔리레온 (inteleon-gmax)	Inteleon	インテレオン	inteleon-gmax	8	817	0	0	0	reference
+10212	823	아머까오 (corviknight-gmax)	Corviknight	アーマーガア	corviknight-gmax	8	822	0	0	0	reference
+10213	826	이올브 (orbeetle-gmax)	Orbeetle	イオルブ	orbeetle-gmax	8	825	0	0	0	reference
+10214	834	갈가부기 (drednaw-gmax)	Drednaw	カジリガメ	drednaw-gmax	8	833	0	0	0	reference
+10215	839	석탄산 (coalossal-gmax)	Coalossal	セキタンザン	coalossal-gmax	8	838	0	0	0	reference
+10216	841	애프룡 (flapple-gmax)	Flapple	アップリュー	flapple-gmax	8	840	0	0	0	reference
+10217	842	단지래플 (appletun-gmax)	Appletun	タルップル	appletun-gmax	8	840	0	0	0	reference
+10218	844	사다이사 (sandaconda-gmax)	Sandaconda	サダイジャ	sandaconda-gmax	8	843	0	0	0	reference
+10219	849	스트린더 (toxtricity-amped-gmax)	Toxtricity	ストリンダー	toxtricity-amped-gmax	8	848	0	0	0	reference
+10220	851	다태우지네 (centiskorch-gmax)	Centiskorch	マルヤクデ	centiskorch-gmax	8	850	0	0	0	reference
+10221	858	브리무음 (hatterene-gmax)	Hatterene	ブリムオン	hatterene-gmax	8	857	0	0	0	reference
+10222	861	오롱털 (grimmsnarl-gmax)	Grimmsnarl	オーロンゲ	grimmsnarl-gmax	8	860	0	0	0	reference
+10223	869	마휘핑 (alcremie-gmax)	Alcremie	マホイップ	alcremie-gmax	8	868	0	0	0	reference
+10224	879	대왕끼리동 (copperajah-gmax)	Copperajah	ダイオウドウ	copperajah-gmax	8	878	0	0	0	reference
+10225	884	두랄루돈 (duraludon-gmax)	Duraludon	ジュラルドン	duraludon-gmax	8		0	0	0	reference
+10226	892	우라오스 (urshifu-single-strike-gmax)	Urshifu	ウーラオス	urshifu-single-strike-gmax	8	891	1	0	0	reference
+10227	892	우라오스 (urshifu-rapid-strike-gmax)	Urshifu	ウーラオス	urshifu-rapid-strike-gmax	8	891	1	0	0	reference
+10228	849	스트린더 (toxtricity-low-key-gmax)	Toxtricity	ストリンダー	toxtricity-low-key-gmax	8	848	0	0	0	reference
+10229	58	가디 (growlithe-hisui)	Growlithe	ガーディ	growlithe-hisui	1		0	0	0	reference
+10230	59	윈디 (arcanine-hisui)	Arcanine	ウインディ	arcanine-hisui	1	58	0	0	0	champions-m-d-candidate
+10231	100	찌리리공 (voltorb-hisui)	Voltorb	ビリリダマ	voltorb-hisui	1		0	0	0	reference
+10232	101	붐볼 (electrode-hisui)	Electrode	マルマイン	electrode-hisui	1	100	0	0	0	reference
+10233	157	블레이범 (typhlosion-hisui)	Typhlosion	バクフーン	typhlosion-hisui	2	156	0	0	0	champions-m-d-candidate
+10234	211	침바루 (qwilfish-hisui)	Qwilfish	ハリーセン	qwilfish-hisui	2		0	0	0	reference
+10235	215	포푸니 (sneasel-hisui)	Sneasel	ニューラ	sneasel-hisui	2		0	0	0	reference
+10236	503	대검귀 (samurott-hisui)	Samurott	ダイケンキ	samurott-hisui	5	502	0	0	0	champions-m-d-candidate
+10237	549	드레디어 (lilligant-hisui)	Lilligant	ドレディア	lilligant-hisui	5	548	0	0	0	reference
+10238	570	조로아 (zorua-hisui)	Zorua	ゾロア	zorua-hisui	5		0	0	0	reference
+10239	571	조로아크 (zoroark-hisui)	Zoroark	ゾロアーク	zoroark-hisui	5	570	0	0	0	champions-m-d-candidate
+10240	628	워글 (braviary-hisui)	Braviary	ウォーグル	braviary-hisui	5	627	0	0	0	reference
+10241	705	미끄네일 (sliggoo-hisui)	Sliggoo	ヌメイル	sliggoo-hisui	6	704	0	0	0	reference
+10242	706	미끄래곤 (goodra-hisui)	Goodra	ヌメルゴン	goodra-hisui	6	705	0	0	0	champions-m-d-candidate
+10243	713	크레베이스 (avalugg-hisui)	Avalugg	クレベース	avalugg-hisui	6	712	0	0	0	champions-m-d-candidate
+10244	724	모크나이퍼 (decidueye-hisui)	Decidueye	ジュナイパー	decidueye-hisui	7	723	0	0	0	champions-m-d-candidate
+10245	483	디아루가 (dialga-origin)	Dialga	ディアルガ	dialga-origin	4		1	0	0	reference
+10246	484	펄기아 (palkia-origin)	Palkia	パルキア	palkia-origin	4		1	0	0	reference
+10247	550	배쓰나이 (basculin-white-striped)	Basculin	バスラオ	basculin-white-striped	5		0	0	0	reference
+10248	902	대쓰여너 (basculegion-female)	Basculegion	イダイトウ	basculegion-female	8	550	0	0	0	champions-m-d-candidate
+10249	905	러브로스 (enamorus-therian)	Enamorus	ラブトロス	enamorus-therian	8		1	0	0	reference
+10250	128	켄타로스 (tauros-paldea-combat-breed)	Tauros	ケンタロス	tauros-paldea-combat-breed	1		0	0	0	champions-m-d-candidate
+10251	128	켄타로스 (tauros-paldea-blaze-breed)	Tauros	ケンタロス	tauros-paldea-blaze-breed	1		0	0	0	champions-m-d-candidate
+10252	128	켄타로스 (tauros-paldea-aqua-breed)	Tauros	ケンタロス	tauros-paldea-aqua-breed	1		0	0	0	champions-m-d-candidate
+10253	194	우파 (wooper-paldea)	Wooper	ウパー	wooper-paldea	2		0	0	0	reference
+10254	916	퍼퓨돈 (oinkologne-female)	Oinkologne	パフュートン	oinkologne-female	9	915	0	0	0	reference
+10255	982	노고고치 (dudunsparce-three-segment)	Dudunsparce	ノココッチ	dudunsparce-three-segment	9	206	0	0	0	reference
+10256	964	돌핀맨 (palafin-hero)	Palafin	イルカマン	palafin-hero	9	963	0	0	0	champions-battle-form
+10257	925	파밀리쥐 (maushold-family-of-three)	Maushold	イッカネズミ	maushold-family-of-three	9	924	0	0	0	champions-m-d-candidate
+10258	978	싸리용 (tatsugiri-droopy)	Tatsugiri	シャリタツ	tatsugiri-droopy	9		0	0	0	champions-m-d-candidate
+10259	978	싸리용 (tatsugiri-stretchy)	Tatsugiri	シャリタツ	tatsugiri-stretchy	9		0	0	0	champions-m-d-candidate
+10260	931	시비꼬 (squawkabilly-blue-plumage)	Squawkabilly	イキリンコ	squawkabilly-blue-plumage	9		0	0	0	champions-m-d-candidate
+10261	931	시비꼬 (squawkabilly-yellow-plumage)	Squawkabilly	イキリンコ	squawkabilly-yellow-plumage	9		0	0	0	champions-m-d-candidate
+10262	931	시비꼬 (squawkabilly-white-plumage)	Squawkabilly	イキリンコ	squawkabilly-white-plumage	9		0	0	0	champions-m-d-candidate
+10263	999	모으령 (gimmighoul-roaming)	Gimmighoul	コレクレー	gimmighoul-roaming	9		0	0	0	reference
+10264	1007	코라이돈 (koraidon-limited-build)	Koraidon	コライドン	koraidon-limited-build	9		1	0	0	reference
+10265	1007	코라이돈 (koraidon-sprinting-build)	Koraidon	コライドン	koraidon-sprinting-build	9		1	0	0	reference
+10266	1007	코라이돈 (koraidon-swimming-build)	Koraidon	コライドン	koraidon-swimming-build	9		1	0	0	reference
+10267	1007	코라이돈 (koraidon-gliding-build)	Koraidon	コライドン	koraidon-gliding-build	9		1	0	0	reference
+10268	1008	미라이돈 (miraidon-low-power-mode)	Miraidon	ミライドン	miraidon-low-power-mode	9		1	0	0	reference
+10269	1008	미라이돈 (miraidon-drive-mode)	Miraidon	ミライドン	miraidon-drive-mode	9		1	0	0	reference
+10270	1008	미라이돈 (miraidon-aquatic-mode)	Miraidon	ミライドン	miraidon-aquatic-mode	9		1	0	0	reference
+10271	1008	미라이돈 (miraidon-glide-mode)	Miraidon	ミライドン	miraidon-glide-mode	9		1	0	0	reference
+10272	901	다투곰 (ursaluna-bloodmoon)	Ursaluna	ガチグマ	ursaluna-bloodmoon	8	217	0	0	0	reference
+10273	1017	오거폰 (ogerpon-wellspring-mask)	Ogerpon	オーガポン	ogerpon-wellspring-mask	9		1	0	0	reference
+10274	1017	오거폰 (ogerpon-hearthflame-mask)	Ogerpon	オーガポン	ogerpon-hearthflame-mask	9		1	0	0	reference
+10275	1017	오거폰 (ogerpon-cornerstone-mask)	Ogerpon	オーガポン	ogerpon-cornerstone-mask	9		1	0	0	reference
+10276	1024	테라파고스 (terapagos-terastal)	Terapagos	テラパゴス	terapagos-terastal	9		1	0	0	reference
+10277	1024	테라파고스 (terapagos-stellar)	Terapagos	テラパゴス	terapagos-stellar	9		1	0	0	reference
+10278	36	픽시 (clefable-mega)	Clefable	ピクシー	clefable-mega	1	35	0	0	0	champions-mega-candidate
+10279	71	우츠보트 (victreebel-mega)	Victreebel	ウツボット	victreebel-mega	1	70	0	0	0	champions-mega-candidate
+10280	121	아쿠스타 (starmie-mega)	Starmie	スターミー	starmie-mega	1	120	0	0	0	champions-mega-candidate
+10281	149	망나뇽 (dragonite-mega)	Dragonite	カイリュー	dragonite-mega	1	148	0	0	0	champions-mega-candidate
+10282	154	메가니움 (meganium-mega)	Meganium	メガニウム	meganium-mega	2	153	0	0	0	champions-mega-candidate
+10283	160	장크로다일 (feraligatr-mega)	Feraligatr	オーダイル	feraligatr-mega	2	159	0	0	0	champions-mega-candidate
+10284	227	무장조 (skarmory-mega)	Skarmory	エアームド	skarmory-mega	2		0	0	0	champions-mega-candidate
+10285	478	눈여아 (froslass-mega)	Froslass	ユキメノコ	froslass-mega	4	361	0	0	0	champions-mega-candidate
+10286	500	염무왕 (emboar-mega)	Emboar	エンブオー	emboar-mega	5	499	0	0	0	champions-mega-candidate
+10287	530	몰드류 (excadrill-mega)	Excadrill	ドリュウズ	excadrill-mega	5	529	0	0	0	champions-mega-candidate
+10288	545	펜드라 (scolipede-mega)	Scolipede	ペンドラー	scolipede-mega	5	544	0	0	0	champions-mega-candidate
+10289	560	곤율거니 (scrafty-mega)	Scrafty	ズルズキン	scrafty-mega	5	559	0	0	0	champions-mega-candidate
+10290	604	저리더프 (eelektross-mega)	Eelektross	シビルドン	eelektross-mega	5	603	0	0	0	champions-mega-candidate
+10291	609	샹델라 (chandelure-mega)	Chandelure	シャンデラ	chandelure-mega	5	608	0	0	0	champions-mega-candidate
+10292	652	브리가론 (chesnaught-mega)	Chesnaught	ブリガロン	chesnaught-mega	6	651	0	0	0	champions-mega-candidate
+10293	655	마폭시 (delphox-mega)	Delphox	マフォクシー	delphox-mega	6	654	0	0	0	champions-mega-candidate
+10294	658	개굴닌자 (greninja-mega)	Greninja	ゲッコウガ	greninja-mega	6	657	0	0	0	champions-mega-candidate
+10295	668	화염레오 (pyroar-mega)	Pyroar	カエンジシ	pyroar-mega	6	667	0	0	0	champions-mega-candidate
+10296	670	플라엣테 (floette-mega)	Floette	フラエッテ	floette-mega	6	669	0	0	0	champions-mega-candidate
+10297	687	칼라마네로 (malamar-mega)	Malamar	カラマネロ	malamar-mega	6	686	0	0	0	champions-mega-candidate
+10298	689	거북손데스 (barbaracle-mega)	Barbaracle	ガメノデス	barbaracle-mega	6	688	0	0	0	champions-mega-candidate
+10299	691	드래캄 (dragalge-mega)	Dragalge	ドラミドロ	dragalge-mega	6	690	0	0	0	champions-mega-candidate
+10300	701	루차불 (hawlucha-mega)	Hawlucha	ルチャブル	hawlucha-mega	6		0	0	0	champions-mega-candidate
+10301	718	지가르데 (zygarde-mega)	Zygarde	ジガルデ	zygarde-mega	6		1	0	0	reference
+10302	780	할비롱 (drampa-mega)	Drampa	ジジーロン	drampa-mega	7		0	0	0	champions-mega-candidate
+10303	870	대여르 (falinks-mega)	Falinks	タイレーツ	falinks-mega	8		0	0	0	champions-mega-candidate
+10304	26	라이츄 (raichu-mega-x)	Raichu	ライチュウ	raichu-mega-x	1	25	0	0	0	champions-mega-candidate
+10305	26	라이츄 (raichu-mega-y)	Raichu	ライチュウ	raichu-mega-y	1	25	0	0	0	champions-mega-candidate
+10306	358	치렁 (chimecho-mega)	Chimecho	チリーン	chimecho-mega	3	433	0	0	0	champions-mega-candidate
+10307	359	앱솔 (absol-mega-z)	Absol	アブソル	absol-mega-z	3		0	0	0	champions-mega-candidate
+10308	398	찌르호크 (staraptor-mega)	Staraptor	ムクホーク	staraptor-mega	4	397	0	0	0	champions-mega-candidate
+10309	445	한카리아스 (garchomp-mega-z)	Garchomp	ガブリアス	garchomp-mega-z	4	444	0	0	0	champions-mega-candidate
+10310	448	루카리오 (lucario-mega-z)	Lucario	ルカリオ	lucario-mega-z	4	447	0	0	0	champions-mega-candidate
+10311	485	히드런 (heatran-mega)	Heatran	ヒードラン	heatran-mega	4		1	0	0	champions-mega-candidate
+10312	491	다크라이 (darkrai-mega)	Darkrai	ダークライ	darkrai-mega	4		0	1	0	reference
+10313	623	골루그 (golurk-mega)	Golurk	ゴルーグ	golurk-mega	5	622	0	0	0	champions-mega-candidate
+10314	678	냐오닉스 (meowstic-male-mega)	Meowstic	ニャオニクス	meowstic-male-mega	6	677	0	0	0	champions-mega-candidate
+10315	740	모단단게 (crabominable-mega)	Crabominable	ケケンカニ	crabominable-mega	7	739	0	0	0	champions-mega-candidate
+10316	768	갑주무사 (golisopod-mega)	Golisopod	グソクムシャ	golisopod-mega	7	767	0	0	0	champions-mega-candidate
+10317	801	마기아나 (magearna-mega)	Magearna	マギアナ	magearna-mega	7		0	1	0	reference
+10318	801	마기아나 (magearna-original-mega)	Magearna	マギアナ	magearna-original-mega	7		0	1	0	reference
+10319	807	제라오라 (zeraora-mega)	Zeraora	ゼラオラ	zeraora-mega	7		0	1	0	reference
+10320	952	스코빌런 (scovillain-mega)	Scovillain	スコヴィラン	scovillain-mega	9	951	0	0	0	champions-mega-candidate
+10321	970	킬라플로르 (glimmora-mega)	Glimmora	キラフロル	glimmora-mega	9	969	0	0	0	champions-mega-candidate
+10322	978	싸리용 (tatsugiri-curly-mega)	Tatsugiri	シャリタツ	tatsugiri-curly-mega	9		0	0	0	champions-mega-candidate
+10323	978	싸리용 (tatsugiri-droopy-mega)	Tatsugiri	シャリタツ	tatsugiri-droopy-mega	9		0	0	0	champions-mega-candidate
+10324	978	싸리용 (tatsugiri-stretchy-mega)	Tatsugiri	シャリタツ	tatsugiri-stretchy-mega	9		0	0	0	champions-mega-candidate
+10325	998	드닐레이브 (baxcalibur-mega)	Baxcalibur	セグレイブ	baxcalibur-mega	9	997	0	0	0	champions-mega-candidate
+10326	678	냐오닉스 (meowstic-female-mega)	Meowstic	ニャオニクス	meowstic-female-mega	6	677	0	0	0	champions-mega-candidate

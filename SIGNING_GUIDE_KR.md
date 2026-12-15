@@ -1,11 +1,10 @@
-# 업데이트용 APK 서명
-앱 ID는 항상 com.rankone.mobile입니다. 같은 APK 해시가 아니라 같은 전용 서명 인증서와 증가하는 versionCode를 유지해야 기존 앱 위에 설치됩니다.
+# 안전한 업데이트용 APK 서명 (공개 저장소 사용)
+앱 ID는 항상 com.rankone.mobile. 업데이트는 APK 해시가 아니라 동일한 서명 인증서와 증가하는 versionCode를 요구합니다.
 
-1. 정상적인 RC 스모크 빌드를 우선 완료합니다. RANK_ONE_RC_SMOKE_ONLY.apk는 일회성 디버그 키로 서명되므로 향후 고정 서명으로 업데이트하려는 폰에 설치하지 않는 것을 권장합니다.
-2. 저장소 Settings → Secrets and variables → Actions에서 RANKONE_KEY_PASSWORD라는 저장소 secret을 등록합니다. 최소 20자의 무작위 비밀값을 사용하고 본인이 안전하게 백업합니다. 비밀값을 채팅, README, 일반 커밋에 올리지 않습니다.
-3. Actions → Signed update APK (stable key) → Run workflow에서 처음 한 번 실행합니다.
-4. CI는 비밀값으로 보호된 PKCS12 전용 키를 생성하고, PBKDF2+AES-256으로 추가 암호화한 파일만 비공개 저장소 signing 폴더에 저장합니다. 복호화된 키는 작업 임시 경로에서만 사용됩니다. 이후에는 같은 암호화 키를 복원해 서명합니다.
-5. 서명된 아티팩트에 apksigner 인증서 해시가 포함됩니다. 다음 버전은 인증서 해시가 동일해야 하고 versionCode가 증가해야 합니다.
-6. 암호화된 키 파일과 비밀값을 둘 다 유지/백업합니다. 비밀값을 임의로 바꾸면 기존 키를 복호화할 수 없습니다. 키와 비밀값을 잃으면 별도 업데이트 키로는 기존 설치를 갱신할 수 없습니다.
-
-이 방식은 네트워크에 게시된 앱을 자동 업데이트하는 기능이 아니라, 다운로드한 후속 APK로 데이터를 보존하며 덮어쓰는 업데이트 설치 지원입니다. 키 생성 및 실제 업데이트 동작은 첫 signed workflow 및 폰 설치 테스트 후 검증됩니다.
+- 공개 저장소의 소스에는 어떤 서명용 비밀값/키 파일도 커밋하지 않습니다.
+- 최초 1회 사용자의 PC에서 SIGNING_SETUP.ps1로 전용 PKCS12 키를 생성하고 안전한 곳에 백업합니다. 기존 키가 있는 경우 덮어쓰지 않습니다.
+- 저장소 Settings → Secrets and variables → Actions에서 암호화된 PKCS12 Base64를 RANKONE_KEYSTORE_B64, 암호를 RANKONE_KEY_PASSWORD로 등록합니다. 비밀값은 채팅/소스/이슈에 기록하지 않습니다.
+- Actions → Signed update APK (stable key) → Run workflow를 실행합니다. 작업 임시 경로에서 키를 복원하고 완료 후 삭제합니다.
+- apksigner가 출력하는 서명 인증서 지문을 다음 버전과 비교합니다. versionCode는 10000 + 해당 워크플로우 실행 번호로 증가합니다. 앱 ID는 유지합니다.
+- 최초 업데이트용 설치부터 서명된 PROJECT_RANK_ONE_UPDATE_RC.apk를 선택합니다. 디버그 RANK_ONE_RC_SMOKE_ONLY.apk는 개발 검사에만 사용하며 release 키와 호환되지 않습니다.
+- 이는 업데이트 APK로 기존 데이터를 보존하며 덮어쓰기 위한 체계입니다. 자동 다운로드/설치 서비스는 아직 없습니다.

@@ -1,0 +1,1351 @@
+1	이상해씨	bulbasaur	풀,독	45,49,49,65,65,45	심록,엽록소		reference
+2	이상해풀	ivysaur	풀,독	60,62,63,80,80,60	심록,엽록소		reference
+3	이상해꽃	venusaur	풀,독	80,82,83,100,100,80	심록,엽록소	energy-ball,sludge-bomb,earthquake,poison-jab	champions-m-d-candidate
+4	파이리	charmander	불꽃	39,52,43,60,50,65	맹화,선파워		reference
+5	리자드	charmeleon	불꽃	58,64,58,80,65,80	맹화,선파워		reference
+6	리자몽	charizard	불꽃,비행	78,84,78,109,85,100	맹화,선파워	flamethrower,air-slash,dragon-claw,fire-blast	champions-m-d-candidate
+7	꼬부기	squirtle	물	44,48,65,50,64,43	급류,젖은접시		reference
+8	어니부기	wartortle	물	59,63,80,65,80,58	급류,젖은접시		reference
+9	거북왕	blastoise	물	79,83,100,85,105,78	급류,젖은접시	surf,ice-beam,hydro-pump,flash-cannon	champions-m-d-candidate
+10	캐터피	caterpie	벌레	45,30,35,20,20,45	인분,도주		reference
+11	단데기	metapod	벌레	50,20,55,25,25,30	탈피		reference
+12	버터플	butterfree	벌레,비행	60,45,50,90,80,70	복안,색안경		reference
+13	뿔충이	weedle	벌레,독	40,35,30,20,20,50	인분,도주		reference
+14	딱충이	kakuna	벌레,독	45,25,50,25,25,35	탈피		reference
+15	독침붕	beedrill	벌레,독	65,90,40,45,80,75	벌레의알림,스나이퍼	sludge-bomb,poison-jab	champions-m-d-candidate
+16	구구	pidgey	노말,비행	40,45,40,35,35,56	날카로운눈,갈지자걸음,부풀린가슴		reference
+17	피죤	pidgeotto	노말,비행	63,60,55,50,50,71	날카로운눈,갈지자걸음,부풀린가슴		reference
+18	피죤투	pidgeot	노말,비행	83,80,75,70,70,101	날카로운눈,갈지자걸음,부풀린가슴	hurricane,air-slash	champions-m-d-candidate
+19	꼬렛	rattata	노말	30,56,35,25,35,72	도주,근성,의욕		reference
+20	레트라	raticate	노말	55,81,60,50,70,97	도주,근성,의욕		reference
+21	깨비참	spearow	노말,비행	40,60,30,31,31,70	날카로운눈,스나이퍼		reference
+22	깨비드릴조	fearow	노말,비행	65,90,65,61,61,100	날카로운눈,스나이퍼		reference
+23	아보	ekans	독	35,60,44,40,54,55	위협,탈피,긴장감		reference
+24	아보크	arbok	독	60,95,69,65,79,80	위협,탈피,긴장감	sludge-bomb,poison-jab,earthquake,crunch	champions-m-d-candidate
+25	피카츄	pikachu	전기	35,55,40,50,50,90	정전기,피뢰침	thunderbolt,thunder,thunder-wave,play-rough	champions-m-d-candidate
+26	라이츄	raichu	전기	60,90,55,90,80,110	정전기,피뢰침	thunder,thunderbolt,thunder-wave,play-rough	champions-m-d-candidate
+27	모래두지	sandshrew	땅	50,75,85,20,30,40	모래숨기,모래헤치기		reference
+28	고지	sandslash	땅	75,100,110,45,55,65	모래숨기,모래헤치기		reference
+29	니드런♀	nidoran-f	독	55,47,52,40,40,41	독가시,투쟁심,의욕		reference
+30	니드리나	nidorina	독	70,62,67,55,55,56	독가시,투쟁심,의욕		reference
+31	니드퀸	nidoqueen	독,땅	90,92,87,75,85,76	독가시,투쟁심,우격다짐		reference
+32	니드런♂	nidoran-m	독	46,57,40,40,40,50	독가시,투쟁심,의욕		reference
+33	니드리노	nidorino	독	61,72,57,55,55,65	독가시,투쟁심,의욕		reference
+34	니드킹	nidoking	독,땅	81,102,77,85,75,85	독가시,투쟁심,우격다짐		reference
+35	삐삐	clefairy	페어리	70,45,48,60,65,35	헤롱헤롱바디,매직가드,프렌드가드		reference
+36	픽시	clefable	페어리	95,70,73,95,90,60	헤롱헤롱바디,매직가드,천진	moonblast,play-rough,fire-blast,thunder	champions-m-d-candidate
+37	식스테일	vulpix	불꽃	38,41,40,50,65,65	타오르는불꽃,가뭄		reference
+38	나인테일	ninetales	불꽃	73,76,75,81,100,100	타오르는불꽃,가뭄	fire-blast,flamethrower,will-o-wisp,energy-ball	champions-m-d-candidate
+39	푸린	jigglypuff	노말,페어리	115,45,20,45,25,20	헤롱헤롱바디,승기,프렌드가드		reference
+40	푸크린	wigglytuff	노말,페어리	140,70,45,85,50,45	헤롱헤롱바디,승기,통찰	moonblast,play-rough,fire-blast,thunder	champions-m-d-candidate
+41	주뱃	zubat	독,비행	40,45,35,30,40,55	정신력,틈새포착		reference
+42	골뱃	golbat	독,비행	75,80,70,65,75,90	정신력,틈새포착		reference
+43	뚜벅쵸	oddish	풀,독	45,50,55,75,65,30	엽록소,도주		reference
+44	냄새꼬	gloom	풀,독	60,65,70,85,75,40	엽록소,악취		reference
+45	라플레시아	vileplume	풀,독	75,80,85,110,90,50	엽록소,포자	energy-ball,sludge-bomb,moonblast	champions-m-d-candidate
+46	파라스	paras	벌레,풀	35,70,55,45,55,25	포자,건조피부,습기		reference
+47	파라섹트	parasect	벌레,풀	60,95,80,60,80,30	포자,건조피부,습기		reference
+48	콘팡	venonat	벌레,독	60,55,50,40,55,45	복안,색안경,도주		reference
+49	도나리	venomoth	벌레,독	70,65,60,90,75,90	인분,색안경,미라클스킨		reference
+50	디그다	diglett	땅	10,55,25,35,45,95	모래숨기,개미지옥,모래의힘		reference
+51	닥트리오	dugtrio	땅	35,100,50,50,70,120	모래숨기,개미지옥,모래의힘		reference
+52	나옹	meowth	노말	40,45,35,40,40,90	픽업,테크니션,긴장감		reference
+53	페르시온	persian	노말	65,70,60,65,65,115	유연,테크니션,긴장감	thunder,play-rough,thunderbolt,dark-pulse	champions-m-d-candidate
+54	고라파덕	psyduck	물	50,52,48,65,50,55	습기,날씨부정,쓱쓱		reference
+55	골덕	golduck	물	80,82,78,95,80,85	습기,날씨부정,쓱쓱		reference
+56	망키	mankey	격투	40,80,35,35,45,70	의기양양,분노의경혈,오기		reference
+57	성원숭	primeape	격투	65,105,60,60,70,95	의기양양,분노의경혈,오기		reference
+58	가디	growlithe	불꽃	55,70,45,70,50,60	위협,타오르는불꽃,정의의마음		reference
+59	윈디	arcanine	불꽃	90,110,80,100,80,95	위협,타오르는불꽃,정의의마음	fire-blast,flamethrower,fire-fang,will-o-wisp	champions-m-d-candidate
+60	발챙이	poliwag	물	40,50,40,40,40,90	저수,습기,쓱쓱		reference
+61	슈륙챙이	poliwhirl	물	65,65,65,50,50,90	저수,습기,쓱쓱		reference
+62	강챙이	poliwrath	물,격투	90,95,95,70,90,70	저수,습기,쓱쓱		reference
+63	캐이시	abra	에스퍼	25,20,15,105,55,90	싱크로,정신력,매직가드		reference
+64	윤겔라	kadabra	에스퍼	40,35,30,120,70,105	싱크로,정신력,매직가드		reference
+65	후딘	alakazam	에스퍼	55,50,45,135,95,120	싱크로,정신력,매직가드	psychic,energy-ball,shadow-ball,thunder-wave	champions-m-d-candidate
+66	알통몬	machop	격투	70,80,50,35,35,35	근성,노가드,불굴의마음		reference
+67	근육몬	machoke	격투	80,100,70,50,60,45	근성,노가드,불굴의마음		reference
+68	괴력몬	machamp	격투	90,130,80,65,85,55	근성,노가드,불굴의마음	close-combat,fire-blast,earthquake,stone-edge	champions-m-d-candidate
+69	모다피	bellsprout	풀,독	50,75,35,70,30,40	엽록소,먹보		reference
+70	우츠동	weepinbell	풀,독	65,90,50,85,45,55	엽록소,먹보		reference
+71	우츠보트	victreebel	풀,독	80,105,65,100,70,70	엽록소,먹보	energy-ball,sludge-bomb,poison-jab,sucker-punch	champions-m-d-candidate
+72	왕눈해	tentacool	물,독	40,40,35,50,100,70	클리어바디,해감액,젖은접시		reference
+73	독파리	tentacruel	물,독	80,70,65,80,120,100	클리어바디,해감액,젖은접시		reference
+74	꼬마돌	geodude	바위,땅	40,80,100,30,30,20	돌머리,옹골참,모래숨기		reference
+75	데구리	graveler	바위,땅	55,95,115,45,45,35	돌머리,옹골참,모래숨기		reference
+76	딱구리	golem	바위,땅	80,120,130,55,65,45	돌머리,옹골참,모래숨기		reference
+77	포니타	ponyta	불꽃	50,85,55,65,65,90	도주,타오르는불꽃,불꽃몸		reference
+78	날쌩마	rapidash	불꽃	65,100,70,80,80,105	도주,타오르는불꽃,불꽃몸		reference
+79	야돈	slowpoke	물,에스퍼	90,65,65,40,40,15	둔감,마이페이스,재생력		reference
+80	야도란	slowbro	물,에스퍼	95,75,110,100,80,30	둔감,마이페이스,재생력	hydro-pump,psychic,surf,liquidation	champions-m-d-candidate
+81	코일	magnemite	전기,강철	25,35,70,95,55,45	자력,옹골참,애널라이즈		reference
+82	레어코일	magneton	전기,강철	50,60,95,120,70,70	자력,옹골참,애널라이즈		reference
+83	파오리	farfetchd	노말,비행	52,90,55,58,62,60	날카로운눈,정신력,오기	air-slash,close-combat,poison-jab	champions-m-d-candidate
+84	두두	doduo	노말,비행	35,85,45,35,35,75	도주,일찍기상,갈지자걸음		reference
+85	두트리오	dodrio	노말,비행	60,110,70,60,60,110	도주,일찍기상,갈지자걸음		reference
+86	쥬쥬	seel	물	65,45,55,45,70,45	두꺼운지방,촉촉바디,아이스바디		reference
+87	쥬레곤	dewgong	물,얼음	90,70,80,70,95,70	두꺼운지방,촉촉바디,아이스바디		reference
+88	질퍽이	grimer	독	80,80,50,40,50,25	악취,점착,독수		reference
+89	질뻐기	muk	독	105,105,75,65,100,50	악취,점착,독수		reference
+90	셀러	shellder	물	30,65,100,45,25,40	조가비갑옷,스킬링크,방진		reference
+91	파르셀	cloyster	물,얼음	50,95,180,85,45,70	조가비갑옷,스킬링크,방진		reference
+92	고오스	gastly	고스트,독	30,35,30,100,35,80	부유		reference
+93	고우스트	haunter	고스트,독	45,50,45,115,55,95	부유		reference
+94	팬텀	gengar	고스트,독	60,65,60,130,75,110	저주받은바디	shadow-ball,sludge-bomb,thunderbolt,psychic	champions-m-d-candidate
+95	롱스톤	onix	바위,땅	35,45,160,30,45,70	돌머리,옹골참,깨어진갑옷		reference
+96	슬리프	drowzee	에스퍼	60,48,45,43,90,42	불면,예지몽,정신력		reference
+97	슬리퍼	hypno	에스퍼	85,73,70,73,115,67	불면,예지몽,정신력		reference
+98	크랩	krabby	물	30,105,90,25,25,50	괴력집게,조가비갑옷,우격다짐		reference
+99	킹크랩	kingler	물	55,130,115,50,50,75	괴력집게,조가비갑옷,우격다짐		reference
+100	찌리리공	voltorb	전기	40,30,50,55,55,100	방음,정전기,유폭		reference
+101	붐볼	electrode	전기	60,50,70,80,80,150	방음,정전기,유폭		reference
+102	아라리	exeggcute	풀,에스퍼	60,40,80,60,45,40	엽록소,수확		reference
+103	나시	exeggutor	풀,에스퍼	95,95,85,125,75,55	엽록소,수확		reference
+104	탕구리	cubone	땅	50,50,95,40,50,35	돌머리,피뢰침,전투무장		reference
+105	텅구리	marowak	땅	60,80,110,50,80,45	돌머리,피뢰침,전투무장		reference
+106	시라소몬	hitmonlee	격투	50,120,53,35,110,87	유연,이판사판,곡예		reference
+107	홍수몬	hitmonchan	격투	50,105,79,35,110,76	날카로운눈,철주먹,정신력		reference
+108	내루미	lickitung	노말	90,55,75,60,75,30	마이페이스,둔감,날씨부정		reference
+109	또가스	koffing	독	40,65,95,60,45,35	부유,화학변화가스,악취		reference
+110	또도가스	weezing	독	65,90,120,85,70,60	부유,화학변화가스,악취		reference
+111	뿔카노	rhyhorn	땅,바위	80,85,95,30,30,25	피뢰침,돌머리,이판사판		reference
+112	코뿌리	rhydon	땅,바위	105,130,120,45,45,40	피뢰침,돌머리,이판사판		reference
+113	럭키	chansey	노말	250,5,5,35,105,50	자연회복,하늘의은총,치유의마음		reference
+114	덩쿠리	tangela	풀	65,55,115,100,40,60	엽록소,리프가드,재생력		reference
+115	캥카	kangaskhan	노말	105,95,80,40,80,90	일찍기상,배짱,정신력	fire-blast,hydro-pump,thunder,earthquake	champions-m-d-candidate
+116	쏘드라	horsea	물	30,40,70,70,25,60	쓱쓱,스나이퍼,습기		reference
+117	시드라	seadra	물	55,65,95,95,45,85	독가시,스나이퍼,습기		reference
+118	콘치	goldeen	물	45,67,60,35,50,63	쓱쓱,수의베일,피뢰침		reference
+119	왕콘치	seaking	물	80,92,65,65,80,68	쓱쓱,수의베일,피뢰침		reference
+120	별가사리	staryu	물	30,45,55,70,55,85	발광,자연회복,애널라이즈		reference
+121	아쿠스타	starmie	물,에스퍼	60,75,85,100,85,115	발광,자연회복,애널라이즈	hydro-pump,psychic,surf,liquidation	champions-m-d-candidate
+122	마임맨	mr-mime	에스퍼,페어리	40,45,65,100,120,90	방음,필터,테크니션	psychic,thunder,energy-ball,thunderbolt	champions-m-d-candidate
+123	스라크	scyther	벌레,비행	70,110,80,55,80,105	벌레의알림,테크니션,불굴의마음		reference
+124	루주라	jynx	얼음,에스퍼	65,50,35,115,95,95	둔감,예지몽,건조피부		reference
+125	에레브	electabuzz	전기	65,83,57,95,85,105	정전기,의기양양		reference
+126	마그마	magmar	불꽃	65,95,57,100,85,93	불꽃몸,의기양양		reference
+127	쁘사이저	pinsir	벌레	65,125,100,55,70,85	괴력집게,틀깨기,자기과신	close-combat,earthquake,stone-edge	champions-m-d-candidate
+128	켄타로스	tauros	노말	75,100,95,40,70,110	위협,분노의경혈,우격다짐	close-combat,fire-blast,thunder,earthquake	champions-m-d-candidate
+129	잉어킹	magikarp	물	20,10,55,15,20,80	쓱쓱,주눅		reference
+130	갸라도스	gyarados	물,비행	95,125,79,60,100,81	위협,자기과신	waterfall,crunch,earthquake,hurricane	champions-m-d-candidate
+131	라프라스	lapras	물,얼음	130,85,80,85,95,60	저수,조가비갑옷,촉촉바디		reference
+132	메타몽	ditto	노말	48,48,48,48,48,48	유연,괴짜		champions-m-d-candidate
+133	이브이	eevee	노말	55,55,50,45,65,55	도주,적응력,위험예지		reference
+134	샤미드	vaporeon	물	130,65,60,110,95,65	저수,촉촉바디	hydro-pump,surf,liquidation,waterfall	champions-m-d-candidate
+135	쥬피썬더	jolteon	전기	65,65,60,110,95,130	축전,속보	thunder,thunderbolt,thunder-wave,play-rough	champions-m-d-candidate
+136	부스터	flareon	불꽃	65,130,60,95,110,65	타오르는불꽃,근성	fire-blast,flamethrower,fire-fang,will-o-wisp	champions-m-d-candidate
+137	폴리곤	porygon	노말	65,60,70,85,75,40	트레이스,다운로드,애널라이즈		reference
+138	암나이트	omanyte	바위,물	35,40,100,90,55,35	쓱쓱,조가비갑옷,깨어진갑옷		reference
+139	암스타	omastar	바위,물	70,60,125,115,70,55	쓱쓱,조가비갑옷,깨어진갑옷		reference
+140	투구	kabuto	바위,물	30,80,90,55,45,55	쓱쓱,전투무장,깨어진갑옷		reference
+141	투구푸스	kabutops	바위,물	60,115,105,65,70,80	쓱쓱,전투무장,깨어진갑옷		reference
+142	프테라	aerodactyl	바위,비행	80,105,65,60,75,130	돌머리,프레셔,긴장감	hurricane,stone-edge,fire-blast,earthquake	champions-m-d-candidate
+143	잠만보	snorlax	노말	160,110,65,65,110,30	면역,두꺼운지방,먹보	fire-blast,hydro-pump,thunder,earthquake	champions-m-d-candidate
+144	프리져	articuno	얼음,비행	90,85,100,95,125,85	프레셔,눈숨기		reference
+145	썬더	zapdos	전기,비행	90,90,85,125,90,100	프레셔,정전기		reference
+146	파이어	moltres	불꽃,비행	90,100,90,125,85,90	프레셔,불꽃몸		reference
+147	미뇽	dratini	드래곤	41,64,45,50,50,50	탈피,이상한비늘		reference
+148	신뇽	dragonair	드래곤	61,84,65,70,70,70	탈피,이상한비늘		reference
+149	망나뇽	dragonite	드래곤,비행	91,134,95,100,100,80	정신력,멀티스케일	dragon-claw,earthquake,extreme-speed,draco-meteor	champions-m-d-candidate
+150	뮤츠	mewtwo	에스퍼	106,110,90,154,90,130	프레셔,긴장감		reference
+151	뮤	mew	에스퍼	100,100,100,100,100,100	싱크로		reference
+152	치코리타	chikorita	풀	45,49,65,49,65,45	심록,리프가드		reference
+153	베이리프	bayleef	풀	60,62,80,63,80,60	심록,리프가드		reference
+154	메가니움	meganium	풀	80,82,100,83,100,80	심록,리프가드	energy-ball,earthquake	champions-m-d-candidate
+155	브케인	cyndaquil	불꽃	39,52,43,60,50,65	맹화,타오르는불꽃		reference
+156	마그케인	quilava	불꽃	58,64,58,80,65,80	맹화,타오르는불꽃		reference
+157	블레이범	typhlosion	불꽃	78,84,78,109,85,100	맹화,타오르는불꽃	fire-blast,flamethrower,fire-fang,will-o-wisp	champions-m-d-candidate
+158	리아코	totodile	물	50,65,64,44,48,43	급류,우격다짐		reference
+159	엘리게이	croconaw	물	65,80,80,59,63,58	급류,우격다짐		reference
+160	장크로다일	feraligatr	물	85,105,100,79,83,78	급류,우격다짐	hydro-pump,surf,liquidation,waterfall	champions-m-d-candidate
+161	꼬리선	sentret	노말	35,46,34,35,45,20	도주,날카로운눈,통찰		reference
+162	다꼬리	furret	노말	85,76,64,45,55,90	도주,날카로운눈,통찰		reference
+163	부우부	hoothoot	노말,비행	60,30,30,36,56,50	불면,날카로운눈,색안경		reference
+164	야부엉	noctowl	노말,비행	100,50,50,86,96,70	불면,날카로운눈,색안경		reference
+165	레디바	ledyba	벌레,비행	40,20,30,40,80,55	벌레의알림,일찍기상,주눅		reference
+166	레디안	ledian	벌레,비행	55,35,50,55,110,85	벌레의알림,일찍기상,철주먹		reference
+167	페이검	spinarak	벌레,독	40,60,40,40,40,30	벌레의알림,불면,스나이퍼		reference
+168	아리아도스	ariados	벌레,독	70,90,70,60,70,40	벌레의알림,불면,스나이퍼	sludge-bomb,poison-jab,psychic,sucker-punch	champions-m-d-candidate
+169	크로뱃	crobat	독,비행	85,90,80,70,80,130	정신력,틈새포착		reference
+170	초라기	chinchou	물,전기	75,38,38,56,56,67	축전,발광,저수		reference
+171	랜턴	lanturn	물,전기	125,58,58,76,76,67	축전,발광,저수		reference
+172	피츄	pichu	전기	20,40,15,35,35,60	정전기,피뢰침		reference
+173	삐	cleffa	페어리	50,25,28,45,55,15	헤롱헤롱바디,매직가드,프렌드가드		reference
+174	푸푸린	igglybuff	노말,페어리	90,30,15,40,20,15	헤롱헤롱바디,승기,프렌드가드		reference
+175	토게피	togepi	페어리	35,20,65,40,65,20	의욕,하늘의은총,대운		reference
+176	토게틱	togetic	페어리,비행	55,40,85,80,105,40	의욕,하늘의은총,대운		reference
+177	네이티	natu	에스퍼,비행	40,50,45,70,45,70	싱크로,일찍기상,매직미러		reference
+178	네이티오	xatu	에스퍼,비행	65,75,70,95,70,95	싱크로,일찍기상,매직미러		reference
+179	메리프	mareep	전기	55,40,40,65,45,35	정전기,플러스		reference
+180	보송송	flaaffy	전기	70,55,55,80,60,45	정전기,플러스		reference
+181	전룡	ampharos	전기	90,75,85,115,90,55	정전기,플러스	thunder,thunderbolt,thunder-wave	champions-m-d-candidate
+182	아르코	bellossom	풀	75,80,95,90,100,50	엽록소,치유의마음		reference
+183	마릴	marill	물,페어리	70,20,50,20,50,40	두꺼운지방,천하장사,초식		reference
+184	마릴리	azumarill	물,페어리	100,50,80,60,80,50	두꺼운지방,천하장사,초식	play-rough,liquidation,aqua-jet,ice-beam	champions-m-d-candidate
+185	꼬지모	sudowoodo	바위	70,100,115,30,65,30	옹골참,돌머리,주눅		reference
+186	왕구리	politoed	물	90,75,75,90,100,70	저수,습기,잔비	hydro-pump,surf,liquidation,waterfall	champions-m-d-candidate
+187	통통코	hoppip	풀,비행	35,35,40,35,55,50	엽록소,리프가드,틈새포착		reference
+188	두코	skiploom	풀,비행	55,45,50,45,65,80	엽록소,리프가드,틈새포착		reference
+189	솜솜코	jumpluff	풀,비행	75,55,70,55,95,110	엽록소,리프가드,틈새포착		reference
+190	에이팜	aipom	노말	55,70,55,40,55,85	도주,픽업,스킬링크		reference
+191	해너츠	sunkern	풀	30,30,30,30,30,30	엽록소,선파워,일찍기상		reference
+192	해루미	sunflora	풀	75,75,55,105,85,30	엽록소,선파워,일찍기상		reference
+193	왕자리	yanma	벌레,비행	65,65,45,75,45,95	가속,복안,통찰		reference
+194	우파	wooper	물,땅	55,45,45,25,25,15	습기,저수,천진		reference
+195	누오	quagsire	물,땅	95,85,85,65,65,35	습기,저수,천진		reference
+196	에브이	espeon	에스퍼	65,65,60,130,95,110	싱크로,매직미러	psychic,play-rough,shadow-ball,thunder-wave	champions-m-d-candidate
+197	블래키	umbreon	악	95,65,110,60,130,65	싱크로,정신력	crunch,dark-pulse,play-rough,psychic	champions-m-d-candidate
+198	니로우	murkrow	악,비행	60,85,42,85,42,91	불면,대운,짓궂은마음		reference
+199	야도킹	slowking	물,에스퍼	95,75,80,100,110,30	둔감,마이페이스,재생력	hydro-pump,psychic,surf,liquidation	champions-m-d-candidate
+200	무우마	misdreavus	고스트	60,60,60,85,85,85	부유		reference
+201	안농	unown	에스퍼	48,72,48,72,48,48	부유		reference
+202	마자용	wobbuffet	에스퍼	190,33,58,33,58,33	그림자밟기,텔레파시		reference
+203	키링키	girafarig	노말,에스퍼	70,80,65,90,65,85	정신력,일찍기상,초식		reference
+204	피콘	pineco	벌레	50,65,90,35,35,15	옹골참,방진		reference
+205	쏘콘	forretress	벌레,강철	75,90,140,60,60,40	옹골참,방진	flash-cannon,iron-head,earthquake,stone-edge	champions-m-d-candidate
+206	노고치	dunsparce	노말	100,70,70,65,65,45	하늘의은총,도주,주눅		reference
+207	글라이거	gligar	땅,비행	65,75,105,35,65,85	괴력집게,모래숨기,면역		reference
+208	강철톤	steelix	강철,땅	75,85,200,55,65,30	돌머리,옹골참,우격다짐	earthquake,flash-cannon,iron-head,stone-edge	champions-m-d-candidate
+209	블루	snubbull	페어리	60,80,50,40,40,30	위협,도주,주눅		reference
+210	그랑블루	granbull	페어리	90,120,75,60,60,45	위협,속보,주눅		reference
+211	침바루	qwilfish	물,독	65,95,85,55,55,85	독가시,쓱쓱,위협	hydro-pump,sludge-bomb,surf,liquidation	champions-m-d-candidate
+212	핫삼	scizor	벌레,강철	70,130,100,55,80,65	벌레의알림,테크니션,라이트메탈	flash-cannon,iron-head,bullet-punch,close-combat	champions-m-d-candidate
+213	단단지	shuckle	벌레,바위	20,10,230,10,230,5	옹골참,먹보,심술꾸러기		reference
+214	헤라크로스	heracross	벌레,격투	80,125,75,40,95,85	벌레의알림,근성,자기과신	close-combat,earthquake,stone-edge	champions-m-d-candidate
+215	포푸니	sneasel	악,얼음	55,95,55,35,75,115	정신력,날카로운눈,나쁜손버릇		reference
+216	깜지곰	teddiursa	노말	60,80,50,50,50,40	픽업,속보,꿀모으기		reference
+217	링곰	ursaring	노말	90,130,75,75,75,55	근성,속보,긴장감		reference
+218	마그마그	slugma	불꽃	40,40,40,70,40,20	마그마의무장,불꽃몸,깨어진갑옷		reference
+219	마그카르고	magcargo	불꽃,바위	60,50,120,90,80,30	마그마의무장,불꽃몸,깨어진갑옷		reference
+220	꾸꾸리	swinub	얼음,땅	50,50,40,30,30,50	둔감,눈숨기,두꺼운지방		reference
+221	메꾸리	piloswine	얼음,땅	100,100,80,60,60,50	둔감,눈숨기,두꺼운지방		reference
+222	코산호	corsola	물,바위	65,55,95,65,95,35	의욕,자연회복,재생력		reference
+223	총어	remoraid	물	35,65,35,65,35,65	의욕,스나이퍼,변덕쟁이		reference
+224	대포무노	octillery	물	75,105,75,105,75,45	흡반,스나이퍼,변덕쟁이		reference
+225	딜리버드	delibird	얼음,비행	45,55,45,65,45,75	의기양양,의욕,불면		reference
+226	만타인	mantine	물,비행	85,40,70,80,140,70	쓱쓱,저수,수의베일		reference
+227	무장조	skarmory	강철,비행	65,80,140,40,70,70	날카로운눈,옹골참,깨어진갑옷	hurricane,flash-cannon,iron-head,air-slash	champions-m-d-candidate
+228	델빌	houndour	악,불꽃	45,60,30,80,50,65	일찍기상,타오르는불꽃,긴장감		reference
+229	헬가	houndoom	악,불꽃	75,90,50,110,80,95	일찍기상,타오르는불꽃,긴장감	fire-blast,flamethrower,crunch,dark-pulse	champions-m-d-candidate
+230	킹드라	kingdra	물,드래곤	75,95,95,95,95,85	쓱쓱,스나이퍼,습기		reference
+231	코코리	phanpy	땅	90,60,60,40,40,40	픽업,모래숨기		reference
+232	코리갑	donphan	땅	90,120,120,60,60,50	옹골참,모래숨기		reference
+233	폴리곤2	porygon2	노말	85,80,90,105,95,60	트레이스,다운로드,애널라이즈		reference
+234	노라키	stantler	노말	73,95,62,85,65,85	위협,통찰,초식		reference
+235	루브도	smeargle	노말	55,20,35,20,45,75	마이페이스,테크니션,변덕쟁이		reference
+236	배루키	tyrogue	격투	35,35,35,35,35,35	근성,불굴의마음,의기양양		reference
+237	카포에라	hitmontop	격투	50,95,95,35,110,70	위협,테크니션,불굴의마음		reference
+238	뽀뽀라	smoochum	얼음,에스퍼	45,30,15,85,65,65	둔감,예지몽,촉촉바디		reference
+239	에레키드	elekid	전기	45,63,37,65,55,95	정전기,의기양양		reference
+240	마그비	magby	불꽃	45,75,37,70,55,83	불꽃몸,의기양양		reference
+241	밀탱크	miltank	노말	95,80,105,40,70,100	두꺼운지방,배짱,초식		reference
+242	해피너스	blissey	노말	255,10,10,75,135,55	자연회복,하늘의은총,치유의마음		reference
+243	라이코	raikou	전기	90,85,75,115,100,115	프레셔,정신력		reference
+244	앤테이	entei	불꽃	115,115,85,90,75,100	프레셔,정신력		reference
+245	스이쿤	suicune	물	100,75,115,90,115,85	프레셔,정신력		reference
+246	애버라스	larvitar	바위,땅	50,64,50,45,50,41	근성,모래숨기		reference
+247	데기라스	pupitar	바위,땅	70,84,70,65,70,51	탈피		reference
+248	마기라스	tyranitar	바위,악	100,134,110,95,100,61	모래날림,긴장감	stone-edge,crunch,dark-pulse,fire-blast	champions-m-d-candidate
+249	루기아	lugia	에스퍼,비행	106,90,130,90,154,110	프레셔,멀티스케일		reference
+250	칠색조	ho-oh	불꽃,비행	106,130,90,110,154,90	프레셔,재생력		reference
+251	세레비	celebi	에스퍼,풀	100,100,100,100,100,100	자연회복		reference
+252	나무지기	treecko	풀	40,45,35,65,55,70	심록,곡예		reference
+253	나무돌이	grovyle	풀	50,65,45,85,65,95	심록,곡예		reference
+254	나무킹	sceptile	풀	70,85,65,105,85,120	심록,곡예	energy-ball,earthquake,crunch,dragon-claw	champions-m-d-candidate
+255	아차모	torchic	불꽃	45,60,40,70,50,45	맹화,가속		reference
+256	영치코	combusken	불꽃,격투	60,85,60,85,60,55	맹화,가속		reference
+257	번치코	blaziken	불꽃,격투	80,120,70,110,70,80	맹화,가속	close-combat,fire-blast,flamethrower,will-o-wisp	champions-m-d-candidate
+258	물짱이	mudkip	물	50,70,50,50,50,40	급류,습기		reference
+259	늪짱이	marshtomp	물,땅	70,85,70,60,70,50	급류,습기		reference
+260	대짱이	swampert	물,땅	100,110,90,85,90,60	급류,습기	hydro-pump,earthquake,surf,liquidation	champions-m-d-candidate
+261	포챠나	poochyena	악	35,55,35,30,30,35	도주,속보,주눅		reference
+262	그라에나	mightyena	악	70,90,70,60,60,70	위협,속보,자기과신		reference
+263	지그제구리	zigzagoon	노말	38,30,41,30,41,60	픽업,먹보,속보		reference
+264	직구리	linoone	노말	78,70,61,50,61,100	픽업,먹보,속보		reference
+265	개무소	wurmple	벌레	45,45,35,20,30,20	인분,도주		reference
+266	실쿤	silcoon	벌레	50,35,55,25,25,15	탈피		reference
+267	뷰티플라이	beautifly	벌레,비행	60,70,50,100,50,65	벌레의알림,투쟁심		reference
+268	카스쿤	cascoon	벌레	50,35,55,25,25,15	탈피		reference
+269	독케일	dustox	벌레,독	60,50,70,50,90,65	인분,복안		reference
+270	연꽃몬	lotad	물,풀	40,30,30,40,50,30	쓱쓱,젖은접시,마이페이스		reference
+271	로토스	lombre	물,풀	60,50,50,60,70,50	쓱쓱,젖은접시,마이페이스		reference
+272	로파파	ludicolo	물,풀	80,70,70,90,100,70	쓱쓱,젖은접시,마이페이스		reference
+273	도토링	seedot	풀	40,40,50,30,30,30	엽록소,일찍기상,나쁜손버릇		reference
+274	잎새코	nuzleaf	풀,악	70,70,40,60,40,60	엽록소,일찍기상,나쁜손버릇		reference
+275	다탱구	shiftry	풀,악	90,100,60,90,60,80	엽록소,바람타기,나쁜손버릇		reference
+276	테일로	taillow	노말,비행	40,55,30,30,30,85	근성,배짱		reference
+277	스왈로	swellow	노말,비행	60,85,60,75,50,125	근성,배짱		reference
+278	갈모매	wingull	물,비행	40,30,30,55,30,85	날카로운눈,촉촉바디,젖은접시		reference
+279	패리퍼	pelipper	물,비행	60,50,100,95,70,65	날카로운눈,잔비,젖은접시	hurricane,hydro-pump,surf,liquidation	champions-m-d-candidate
+280	랄토스	ralts	에스퍼,페어리	28,25,25,45,35,40	싱크로,트레이스,텔레파시		reference
+281	킬리아	kirlia	에스퍼,페어리	38,35,35,65,55,50	싱크로,트레이스,텔레파시		reference
+282	가디안	gardevoir	에스퍼,페어리	68,65,65,125,115,80	싱크로,트레이스,텔레파시	moonblast,psychic,energy-ball,thunderbolt	champions-m-d-candidate
+283	비구술	surskit	벌레,물	40,30,32,50,52,65	쓱쓱,젖은접시		reference
+284	비나방	masquerain	벌레,비행	70,60,62,100,82,80	위협,긴장감		reference
+285	버섯꼬	shroomish	풀	60,40,60,40,60,35	포자,포이즌힐,속보		reference
+286	버섯모	breloom	풀,격투	60,130,80,60,60,70	포자,포이즌힐,테크니션		reference
+287	게을로	slakoth	노말	60,60,60,35,35,30	게으름		reference
+288	발바로	vigoroth	노말	80,80,80,55,55,90	의기양양		reference
+289	게을킹	slaking	노말	150,160,100,95,65,100	게으름		reference
+290	토중몬	nincada	벌레,땅	31,45,90,30,30,40	복안,도주		reference
+291	아이스크	ninjask	벌레,비행	61,90,45,50,50,160	가속,틈새포착		reference
+292	껍질몬	shedinja	벌레,고스트	1,90,45,30,30,40	불가사의부적		reference
+293	소곤룡	whismur	노말	64,51,23,51,23,28	방음,주눅		reference
+294	노공룡	loudred	노말	84,71,43,71,43,48	방음,배짱		reference
+295	폭음룡	exploud	노말	104,91,63,91,73,68	방음,배짱		reference
+296	마크탕	makuhita	격투	72,60,30,20,30,25	두꺼운지방,근성,우격다짐		reference
+297	하리뭉	hariyama	격투	144,120,60,40,60,50	두꺼운지방,근성,우격다짐		reference
+298	루리리	azurill	노말,페어리	50,20,40,20,40,20	두꺼운지방,천하장사,초식		reference
+299	코코파스	nosepass	바위	30,45,135,45,90,30	옹골참,자력,모래의힘		reference
+300	에나비	skitty	노말	50,45,45,35,35,50	헤롱헤롱바디,노말스킨,미라클스킨		reference
+301	델케티	delcatty	노말	70,65,65,55,55,90	헤롱헤롱바디,노말스킨,미라클스킨		reference
+302	깜까미	sableye	악,고스트	50,75,75,65,65,50	날카로운눈,시간벌기,짓궂은마음	dark-pulse,shadow-ball,sucker-punch,shadow-sneak	champions-m-d-candidate
+303	입치트	mawile	강철,페어리	50,85,85,55,55,50	괴력집게,위협,우격다짐	play-rough,flash-cannon,iron-head,fire-blast	champions-m-d-candidate
+304	가보리	aron	강철,바위	50,70,100,40,40,30	옹골참,돌머리,헤비메탈		reference
+305	갱도라	lairon	강철,바위	60,90,140,50,50,40	옹골참,돌머리,헤비메탈		reference
+306	보스로라	aggron	강철,바위	70,110,180,60,60,50	옹골참,돌머리,헤비메탈	stone-edge,flash-cannon,iron-head,fire-blast	champions-m-d-candidate
+307	요가랑	meditite	격투,에스퍼	30,40,55,40,55,60	순수한힘,텔레파시		reference
+308	요가램	medicham	격투,에스퍼	60,60,75,60,75,80	순수한힘,텔레파시	close-combat,psychic,energy-ball,poison-jab	champions-m-d-candidate
+309	썬더라이	electrike	전기	40,45,40,65,40,65	정전기,피뢰침,마이너스		reference
+310	썬더볼트	manectric	전기	70,75,60,105,60,105	정전기,피뢰침,마이너스	thunder,thunderbolt,thunder-wave,flamethrower	champions-m-d-candidate
+311	플러시	plusle	전기	60,50,40,85,75,95	플러스,피뢰침		reference
+312	마이농	minun	전기	60,40,50,75,85,95	마이너스,축전		reference
+313	볼비트	volbeat	벌레	65,73,75,47,85,85	발광,벌레의알림,짓궂은마음		reference
+314	네오비트	illumise	벌레	65,47,75,73,85,85	둔감,색안경,짓궂은마음		reference
+315	로젤리아	roselia	풀,독	50,60,45,100,80,65	자연회복,독가시,리프가드		reference
+316	꼴깍몬	gulpin	독	70,43,53,43,53,40	해감액,점착,먹보		reference
+317	꿀꺽몬	swalot	독	100,73,83,73,83,55	해감액,점착,먹보	sludge-bomb,poison-jab,earthquake,ice-beam	champions-m-d-candidate
+318	샤프니아	carvanha	물,악	45,90,20,65,20,65	까칠한피부,가속		reference
+319	샤크니아	sharpedo	물,악	70,120,40,95,40,95	까칠한피부,가속	hydro-pump,surf,liquidation,crunch	champions-m-d-candidate
+320	고래왕자	wailmer	물	130,70,35,70,35,60	수의베일,둔감,프레셔		reference
+321	고래왕	wailord	물	170,90,45,90,45,60	수의베일,둔감,프레셔		reference
+322	둔타	numel	불꽃,땅	60,60,40,65,45,35	둔감,단순,마이페이스		reference
+323	폭타	camerupt	불꽃,땅	70,100,70,105,75,40	마그마의무장,하드록,분노의경혈	fire-blast,earthquake,flamethrower,will-o-wisp	champions-m-d-candidate
+324	코터스	torkoal	불꽃	70,85,140,85,70,20	하얀연기,가뭄,조가비갑옷	fire-blast,flamethrower,will-o-wisp,earthquake	champions-m-d-candidate
+325	피그점프	spoink	에스퍼	60,25,35,70,80,60	두꺼운지방,마이페이스,먹보		reference
+326	피그킹	grumpig	에스퍼	80,45,65,90,110,80	두꺼운지방,마이페이스,먹보	psychic,energy-ball,flash-cannon,shadow-ball	champions-m-d-candidate
+327	얼루기	spinda	노말	60,60,60,60,60,60	마이페이스,갈지자걸음,심술꾸러기		reference
+328	톱치	trapinch	땅	45,100,45,45,45,10	괴력집게,개미지옥,우격다짐		reference
+329	비브라바	vibrava	땅,드래곤	50,70,50,50,50,70	부유		reference
+330	플라이곤	flygon	땅,드래곤	80,100,80,80,80,100	부유	draco-meteor,earthquake,dragon-claw,fire-blast	champions-m-d-candidate
+331	선인왕	cacnea	풀	50,85,40,85,40,35	모래숨기,저수		reference
+332	밤선인	cacturne	풀,악	70,115,60,115,60,55	모래숨기,저수		reference
+333	파비코	swablu	노말,비행	45,40,60,40,75,50	자연회복,날씨부정		reference
+334	파비코리	altaria	드래곤,비행	75,70,90,70,105,80	자연회복,날씨부정	draco-meteor,hurricane,dragon-claw,fire-blast	champions-m-d-candidate
+335	쟝고	zangoose	노말	73,115,60,60,60,90	면역,독폭주	close-combat,fire-blast,thunder,flamethrower	champions-m-d-candidate
+336	세비퍼	seviper	독	73,100,60,100,60,65	탈피,틈새포착	sludge-bomb,poison-jab,earthquake,flamethrower	champions-m-d-candidate
+337	루나톤	lunatone	바위,에스퍼	90,55,65,95,85,70	부유		reference
+338	솔록	solrock	바위,에스퍼	90,95,85,55,65,70	부유		reference
+339	미꾸리	barboach	물,땅	50,48,43,46,41,60	둔감,위험예지,촉촉바디		reference
+340	메깅	whiscash	물,땅	110,78,73,76,71,60	둔감,위험예지,촉촉바디		reference
+341	가재군	corphish	물	43,80,65,50,35,35	괴력집게,조가비갑옷,적응력		reference
+342	가재장군	crawdaunt	물,악	63,120,85,90,55,55	괴력집게,조가비갑옷,적응력		reference
+343	오뚝군	baltoy	땅,에스퍼	40,40,55,40,70,55	부유		reference
+344	점토도리	claydol	땅,에스퍼	60,70,105,70,120,75	부유		reference
+345	릴링	lileep	바위,풀	66,41,77,61,87,23	흡반,마중물		reference
+346	릴리요	cradily	바위,풀	86,81,97,81,107,43	흡반,마중물		reference
+347	아노딥스	anorith	바위,벌레	45,95,50,40,50,75	전투무장,쓱쓱		reference
+348	아말도	armaldo	바위,벌레	75,125,100,70,80,45	전투무장,쓱쓱		reference
+349	빈티나	feebas	물	20,15,20,10,55,80	쓱쓱,둔감,적응력		reference
+350	밀로틱	milotic	물	95,60,79,100,125,81	이상한비늘,승기,헤롱헤롱바디	hydro-pump,surf,waterfall,ice-beam	champions-m-d-candidate
+351	캐스퐁	castform	노말	70,70,70,70,70,70	기분파	fire-blast,hurricane,hydro-pump,thunder	champions-m-d-candidate
+352	켈리몬	kecleon	노말	60,90,70,60,120,40	변색,변환자재	fire-blast,thunder,flamethrower,ice-beam	champions-m-d-candidate
+353	어둠대신	shuppet	고스트	44,75,35,63,33,45	불면,통찰,저주받은바디		reference
+354	다크펫	banette	고스트	64,115,65,83,63,65	불면,통찰,저주받은바디	shadow-ball,shadow-sneak,thunder,psychic	champions-m-d-candidate
+355	해골몽	duskull	고스트	20,40,90,30,90,25	부유,통찰		reference
+356	미라몽	dusclops	고스트	40,70,130,60,130,25	프레셔,통찰		reference
+357	트로피우스	tropius	풀,비행	99,68,83,72,87,51	엽록소,선파워,수확		reference
+358	치렁	chimecho	에스퍼	75,50,80,95,90,65	부유	psychic,energy-ball,flash-cannon,shadow-ball	champions-m-d-candidate
+359	앱솔	absol	악	65,130,60,75,60,75	프레셔,대운,정의의마음	dark-pulse,sucker-punch,close-combat,fire-blast	champions-m-d-candidate
+360	마자	wynaut	에스퍼	95,23,48,23,48,23	그림자밟기,텔레파시		reference
+361	눈꼬마	snorunt	얼음	50,50,50,50,50,50	정신력,아이스바디,변덕쟁이		reference
+362	얼음귀신	glalie	얼음	80,80,80,80,80,80	정신력,아이스바디,변덕쟁이	ice-beam,earthquake,crunch,dark-pulse	champions-m-d-candidate
+363	대굴레오	spheal	얼음,물	70,40,50,55,50,25	두꺼운지방,아이스바디,둔감		reference
+364	씨레오	sealeo	얼음,물	90,60,70,75,70,45	두꺼운지방,아이스바디,둔감		reference
+365	씨카이저	walrein	얼음,물	110,80,90,95,90,65	두꺼운지방,아이스바디,둔감		reference
+366	진주몽	clamperl	물	35,64,85,74,55,32	조가비갑옷,주눅		reference
+367	헌테일	huntail	물	55,104,105,94,75,52	쓱쓱,수의베일		reference
+368	분홍장이	gorebyss	물	55,84,105,114,75,52	쓱쓱,촉촉바디		reference
+369	시라칸	relicanth	물,바위	100,90,130,45,65,55	쓱쓱,돌머리,옹골참		reference
+370	사랑동이	luvdisc	물	43,30,55,40,65,97	쓱쓱,촉촉바디		reference
+371	아공이	bagon	드래곤	45,75,60,40,30,50	돌머리,우격다짐		reference
+372	쉘곤	shelgon	드래곤	65,95,100,60,50,50	돌머리,방진		reference
+373	보만다	salamence	드래곤,비행	95,135,80,110,80,100	위협,자기과신	dragon-claw,earthquake,flamethrower,draco-meteor	champions-m-d-candidate
+374	메탕	beldum	강철,에스퍼	40,55,80,35,60,30	클리어바디,라이트메탈		reference
+375	메탕구	metang	강철,에스퍼	60,75,100,55,80,50	클리어바디,라이트메탈		reference
+376	메타그로스	metagross	강철,에스퍼	80,135,130,95,90,70	클리어바디,라이트메탈	psychic,flash-cannon,iron-head,bullet-punch	champions-m-d-candidate
+377	레지락	regirock	바위	80,100,200,50,100,50	클리어바디,옹골참	stone-edge,thunder,earthquake,thunderbolt	champions-m-d-candidate
+378	레지아이스	regice	얼음	80,50,100,100,200,50	클리어바디,아이스바디	ice-beam,thunder,earthquake,thunderbolt	champions-m-d-candidate
+379	레지스틸	registeel	강철	80,75,150,75,150,50	클리어바디,라이트메탈	flash-cannon,iron-head,thunder,earthquake	champions-m-d-candidate
+380	라티아스	latias	드래곤,에스퍼	80,80,90,110,130,110	부유	draco-meteor,psychic,dragon-claw,thunder	champions-m-d-candidate
+381	라티오스	latios	드래곤,에스퍼	80,90,80,130,110,110	부유	draco-meteor,psychic,dragon-claw,thunder	champions-m-d-candidate
+382	가이오가	kyogre	물	100,100,90,150,140,90	잔비		reference
+383	그란돈	groudon	땅	100,150,140,100,90,90	가뭄		reference
+384	레쿠쟈	rayquaza	드래곤,비행	105,150,90,150,90,95	에어록		reference
+385	지라치	jirachi	강철,에스퍼	100,100,100,100,100,100	하늘의은총		reference
+386	테오키스	deoxys-normal	에스퍼	50,150,50,150,50,150	프레셔		reference
+387	모부기	turtwig	풀	55,68,64,45,55,31	심록,조가비갑옷		reference
+388	수풀부기	grotle	풀	75,89,85,55,65,36	심록,조가비갑옷		reference
+389	토대부기	torterra	풀,땅	95,109,105,75,85,56	심록,조가비갑옷	earthquake,energy-ball,stone-edge,crunch	champions-m-d-candidate
+390	불꽃숭이	chimchar	불꽃	44,58,44,58,44,61	맹화,철주먹		reference
+391	파이숭이	monferno	불꽃,격투	64,78,52,78,52,81	맹화,철주먹		reference
+392	초염몽	infernape	불꽃,격투	76,104,71,104,71,108	맹화,철주먹	close-combat,fire-blast,flamethrower,will-o-wisp	champions-m-d-candidate
+393	팽도리	piplup	물	53,51,53,61,56,40	급류,승기		reference
+394	팽태자	prinplup	물	64,66,68,81,76,50	급류,승기		reference
+395	엠페르트	empoleon	물,강철	84,86,88,111,101,60	급류,승기	hydro-pump,surf,liquidation,flash-cannon	champions-m-d-candidate
+396	찌르꼬	starly	노말,비행	40,55,30,30,30,60	날카로운눈,이판사판		reference
+397	찌르버드	staravia	노말,비행	55,75,50,40,40,80	위협,이판사판		reference
+398	찌르호크	staraptor	노말,비행	85,120,70,50,60,100	위협,이판사판	hurricane,air-slash,close-combat	champions-m-d-candidate
+399	비버니	bidoof	노말	59,45,40,35,40,31	단순,천진,변덕쟁이		reference
+400	비버통	bibarel	노말,물	79,85,60,55,60,71	단순,천진,변덕쟁이		reference
+401	귀뚤뚜기	kricketot	벌레	37,25,41,25,41,25	탈피,도주		reference
+402	귀뚤톡크	kricketune	벌레	77,85,51,55,51,65	벌레의알림,테크니션		reference
+403	꼬링크	shinx	전기	45,65,34,40,34,45	투쟁심,위협,근성		reference
+404	럭시오	luxio	전기	60,85,49,60,49,60	투쟁심,위협,근성		reference
+405	렌트라	luxray	전기	80,120,79,95,79,70	투쟁심,위협,근성	thunder,thunderbolt,thunder-wave,play-rough	champions-m-d-candidate
+406	꼬몽울	budew	풀,독	40,30,35,50,70,55	자연회복,독가시,리프가드		reference
+407	로즈레이드	roserade	풀,독	60,70,65,125,105,90	자연회복,독가시,테크니션	energy-ball,sludge-bomb,poison-jab,shadow-ball	champions-m-d-candidate
+408	두개도스	cranidos	바위	67,125,40,30,30,58	틀깨기,우격다짐		reference
+409	램펄드	rampardos	바위	97,165,60,65,50,58	틀깨기,우격다짐	stone-edge,fire-blast,thunder,earthquake	champions-m-d-candidate
+410	방패톱스	shieldon	바위,강철	30,42,118,42,88,30	옹골참,방음		reference
+411	바리톱스	bastiodon	바위,강철	60,52,168,47,138,30	옹골참,방음	stone-edge,flash-cannon,iron-head,fire-blast	champions-m-d-candidate
+412	도롱충이	burmy	벌레	40,29,45,29,45,36	탈피,방진		reference
+413	도롱마담	wormadam-plant	벌레,풀	60,59,85,79,105,36	위험예지,방진		reference
+414	나메일	mothim	벌레,비행	70,94,50,94,50,66	벌레의알림,색안경		reference
+415	세꿀버리	combee	벌레,비행	30,30,42,30,42,70	꿀모으기,의욕		reference
+416	비퀸	vespiquen	벌레,비행	70,80,102,80,102,40	프레셔,긴장감		reference
+417	파치리스	pachirisu	전기	60,45,70,45,90,95	도주,픽업,축전		reference
+418	브이젤	buizel	물	55,65,35,60,30,85	쓱쓱,수의베일		reference
+419	플로젤	floatzel	물	85,105,55,85,50,115	쓱쓱,수의베일		reference
+420	체리버	cherubi	풀	45,35,45,62,53,35	엽록소		reference
+421	체리꼬	cherrim	풀	70,60,70,87,78,85	플라워기프트		reference
+422	깝질무	shellos	물	76,48,48,57,62,34	점착,마중물,모래의힘		reference
+423	트리토돈	gastrodon	물,땅	111,83,68,92,82,39	점착,마중물,모래의힘		reference
+424	겟핸보숭	ambipom	노말	75,100,66,60,66,115	테크니션,픽업,스킬링크		reference
+425	흔들풍손	drifloon	고스트,비행	90,50,34,60,44,70	유폭,곡예,열폭주		reference
+426	둥실라이드	drifblim	고스트,비행	150,80,44,90,54,80	유폭,곡예,열폭주		reference
+427	이어롤	buneary	노말	55,66,44,44,56,85	도주,서투름,유연		reference
+428	이어롭	lopunny	노말	65,76,84,54,96,105	헤롱헤롱바디,서투름,유연	close-combat,thunder,ice-beam,play-rough	champions-m-d-candidate
+429	무우마직	mismagius	고스트	60,60,60,105,105,105	부유		reference
+430	돈크로우	honchkrow	악,비행	100,125,52,105,52,71	불면,대운,자기과신		reference
+431	나옹마	glameow	노말	49,55,42,42,37,85	유연,마이페이스,날카로운눈		reference
+432	몬냥이	purugly	노말	71,82,64,64,59,112	두꺼운지방,마이페이스,오기		reference
+433	랑딸랑	chingling	에스퍼	45,30,50,65,50,45	부유		reference
+434	스컹뿡	stunky	독,악	63,63,47,41,41,74	악취,유폭,날카로운눈		reference
+435	스컹탱크	skuntank	독,악	103,93,67,71,61,84	악취,유폭,날카로운눈		reference
+436	동미러	bronzor	강철,에스퍼	57,24,86,24,86,23	부유,내열,헤비메탈		reference
+437	동탁군	bronzong	강철,에스퍼	67,89,116,79,116,33	부유,내열,헤비메탈		reference
+438	꼬지지	bonsly	바위	50,80,95,10,45,10	옹골참,돌머리,주눅		reference
+439	흉내내	mime-jr	에스퍼,페어리	20,25,45,70,90,60	방음,필터,테크니션		reference
+440	핑복	happiny	노말	100,5,5,15,65,30	자연회복,하늘의은총,프렌드가드		reference
+441	페라페	chatot	노말,비행	76,65,45,92,42,91	날카로운눈,갈지자걸음,부풀린가슴		reference
+442	화강돌	spiritomb	고스트,악	50,92,108,92,108,35	프레셔,틈새포착	dark-pulse,shadow-ball,sucker-punch,shadow-sneak	champions-m-d-candidate
+443	딥상어동	gible	드래곤,땅	58,70,45,40,45,42	모래숨기,까칠한피부		reference
+444	한바이트	gabite	드래곤,땅	68,90,65,50,55,82	모래숨기,까칠한피부		reference
+445	한카리아스	garchomp	드래곤,땅	108,130,95,80,85,102	모래숨기,까칠한피부	earthquake,dragon-claw,stone-edge,draco-meteor	champions-m-d-candidate
+446	먹고자	munchlax	노말	135,85,40,40,85,5	픽업,두꺼운지방,먹보		reference
+447	리오르	riolu	격투	40,70,40,35,40,60	불굴의마음,정신력,짓궂은마음		reference
+448	루카리오	lucario	격투,강철	70,110,70,115,70,90	불굴의마음,정신력,정의의마음	close-combat,flash-cannon,extreme-speed,bullet-punch	champions-m-d-candidate
+449	히포포타스	hippopotas	땅	68,72,78,38,42,32	모래날림,모래의힘		reference
+450	하마돈	hippowdon	땅	108,112,118,68,72,47	모래날림,모래의힘	earthquake,stone-edge,crunch,iron-head	champions-m-d-candidate
+451	스콜피	skorupi	독,벌레	40,50,90,30,55,65	전투무장,스나이퍼,날카로운눈		reference
+452	드래피온	drapion	독,악	70,90,110,60,75,95	전투무장,스나이퍼,날카로운눈		reference
+453	삐딱구리	croagunk	독,격투	48,61,40,61,40,50	위험예지,건조피부,독수		reference
+454	독개굴	toxicroak	독,격투	83,106,65,86,65,85	위험예지,건조피부,독수	close-combat,sludge-bomb,poison-jab,earthquake	champions-m-d-candidate
+455	무스틈니	carnivine	풀	74,100,72,90,72,46	부유		reference
+456	형광어	finneon	물	49,49,56,49,61,66	쓱쓱,마중물,수의베일		reference
+457	네오라이트	lumineon	물	69,69,76,69,86,91	쓱쓱,마중물,수의베일		reference
+458	타만타	mantyke	물,비행	45,20,50,60,120,50	쓱쓱,저수,수의베일		reference
+459	눈쓰개	snover	풀,얼음	60,62,50,62,60,40	눈퍼뜨리기,방음		reference
+460	눈설왕	abomasnow	풀,얼음	90,92,75,92,85,60	눈퍼뜨리기,방음	energy-ball,ice-beam,earthquake,shadow-ball	champions-m-d-candidate
+461	포푸니라	weavile	악,얼음	70,120,65,45,85,125	프레셔,나쁜손버릇	ice-beam,dark-pulse,surf,poison-jab	champions-m-d-candidate
+462	자포코일	magnezone	전기,강철	70,70,115,130,90,60	자력,옹골참,애널라이즈		reference
+463	내룸벨트	lickilicky	노말	110,85,95,80,95,50	마이페이스,둔감,날씨부정		reference
+464	거대코뿌리	rhyperior	땅,바위	115,140,130,55,55,40	피뢰침,하드록,이판사판	earthquake,stone-edge,fire-blast,hydro-pump	champions-m-d-candidate
+465	덩쿠림보	tangrowth	풀	100,100,125,110,50,50	엽록소,리프가드,재생력		reference
+466	에레키블	electivire	전기	75,123,67,95,85,95	전기엔진,의기양양		reference
+467	마그마번	magmortar	불꽃	75,95,67,125,95,83	불꽃몸,의기양양		reference
+468	토게키스	togekiss	페어리,비행	85,50,95,120,115,80	의욕,하늘의은총,대운		reference
+469	메가자리	yanmega	벌레,비행	86,76,86,116,56,95	가속,색안경,통찰		reference
+470	리피아	leafeon	풀	65,110,130,60,65,95	리프가드,엽록소	energy-ball,play-rough,shadow-ball	champions-m-d-candidate
+471	글레이시아	glaceon	얼음	65,60,110,130,95,65	눈숨기,아이스바디	ice-beam,play-rough,shadow-ball	champions-m-d-candidate
+472	글라이온	gliscor	땅,비행	75,95,125,45,75,95	괴력집게,모래숨기,포이즌힐	earthquake,stone-edge,sludge-bomb,crunch	champions-m-d-candidate
+473	맘모꾸리	mamoswine	얼음,땅	110,130,80,70,60,80	둔감,눈숨기,두꺼운지방	earthquake,ice-beam,stone-edge,iron-head	champions-m-d-candidate
+474	폴리곤Z	porygon-z	노말	85,80,70,135,75,90	적응력,다운로드,애널라이즈	thunder,ice-beam,psychic,thunderbolt	champions-m-d-candidate
+475	엘레이드	gallade	에스퍼,격투	68,125,65,65,115,80	불굴의마음,예리함,정의의마음	close-combat,psychic,earthquake,stone-edge	champions-m-d-candidate
+476	대코파스	probopass	바위,강철	60,55,145,75,150,40	옹골참,자력,모래의힘		reference
+477	야느와르몽	dusknoir	고스트	45,100,135,65,135,45	프레셔,통찰		reference
+478	눈여아	froslass	얼음,고스트	70,80,70,80,70,110	눈숨기,저주받은바디	ice-beam,shadow-ball,thunder,psychic	champions-m-d-candidate
+479	로토무	rotom	전기,고스트	50,50,77,95,77,91	부유	thunderbolt,shadow-ball,will-o-wisp,thunder-wave	champions-m-d-candidate
+480	유크시	uxie	에스퍼	75,75,130,75,130,95	부유		reference
+481	엠라이트	mesprit	에스퍼	80,105,105,105,105,80	부유		reference
+482	아그놈	azelf	에스퍼	75,125,70,125,70,115	부유		reference
+483	디아루가	dialga	강철,드래곤	100,120,120,150,100,90	프레셔,텔레파시		reference
+484	펄기아	palkia	물,드래곤	90,120,100,150,120,100	프레셔,텔레파시		reference
+485	히드런	heatran	불꽃,강철	91,90,106,130,106,77	타오르는불꽃,불꽃몸	fire-blast,flamethrower,flash-cannon,iron-head	champions-m-d-candidate
+486	레지기가스	regigigas	노말	110,160,110,80,110,100	슬로스타트	thunder,earthquake,stone-edge,thunderbolt	champions-m-d-candidate
+487	기라티나	giratina-altered	고스트,드래곤	150,100,120,100,120,90	프레셔,텔레파시		reference
+488	크레세리아	cresselia	에스퍼	120,70,110,75,120,85	부유		reference
+489	피오네	phione	물	80,80,80,80,80,80	촉촉바디		reference
+490	마나피	manaphy	물	100,100,100,100,100,100	촉촉바디		reference
+491	다크라이	darkrai	악	70,90,90,135,90,125	나이트메어		reference
+492	쉐이미	shaymin-land	풀	100,100,100,100,100,100	자연회복		reference
+493	아르세우스	arceus	노말	120,120,120,120,120,120	멀티타입		reference
+494	비크티니	victini	에스퍼,불꽃	100,100,100,100,100,100	승리의별		reference
+495	주리비얀	snivy	풀	45,45,55,45,55,63	심록,심술꾸러기		reference
+496	샤비	servine	풀	60,60,75,60,75,83	심록,심술꾸러기		reference
+497	샤로다	serperior	풀	75,75,95,75,95,113	심록,심술꾸러기	energy-ball	champions-m-d-candidate
+498	뚜꾸리	tepig	불꽃	65,63,45,45,45,45	맹화,두꺼운지방		reference
+499	차오꿀	pignite	불꽃,격투	90,93,55,70,55,55	맹화,두꺼운지방		reference
+500	염무왕	emboar	불꽃,격투	110,123,65,100,65,65	맹화,이판사판	close-combat,fire-blast,flamethrower,will-o-wisp	champions-m-d-candidate
+501	수댕이	oshawott	물	55,55,45,63,45,45	급류,조가비갑옷		reference
+502	쌍검자비	dewott	물	75,75,60,83,60,60	급류,조가비갑옷		reference
+503	대검귀	samurott	물	95,100,85,108,70,70	급류,조가비갑옷	hydro-pump,surf,liquidation,waterfall	champions-m-d-candidate
+504	보르쥐	patrat	노말	45,55,39,35,39,42	도주,날카로운눈,애널라이즈		reference
+505	보르그	watchog	노말	60,85,69,60,69,77	발광,날카로운눈,애널라이즈	thunder,flamethrower,thunderbolt,crunch	champions-m-d-candidate
+506	요테리	lillipup	노말	45,60,45,25,45,55	의기양양,픽업,도주		reference
+507	하데리어	herdier	노말	65,80,65,35,65,60	위협,모래헤치기,배짱		reference
+508	바랜드	stoutland	노말	85,110,90,45,90,80	위협,모래헤치기,배짱		reference
+509	쌔비냥	purrloin	악	41,50,37,50,37,66	유연,곡예,짓궂은마음		reference
+510	레파르다스	liepard	악	64,88,50,88,50,106	유연,곡예,짓궂은마음	crunch,dark-pulse,sucker-punch,play-rough	champions-m-d-candidate
+511	야나프	pansage	풀	50,53,48,53,48,64	먹보,심록		reference
+512	야나키	simisage	풀	75,98,63,98,63,101	먹보,심록	energy-ball,crunch	champions-m-d-candidate
+513	바오프	pansear	불꽃	50,53,48,53,48,64	먹보,맹화		reference
+514	바오키	simisear	불꽃	75,98,63,98,63,101	먹보,맹화	fire-blast,flamethrower,will-o-wisp,crunch	champions-m-d-candidate
+515	앗차프	panpour	물	50,53,48,53,48,64	먹보,급류		reference
+516	앗차키	simipour	물	75,98,63,98,63,101	먹보,급류	hydro-pump,surf,liquidation,waterfall	champions-m-d-candidate
+517	몽나	munna	에스퍼	76,25,45,67,55,24	예지몽,싱크로,텔레파시		reference
+518	몽얌나	musharna	에스퍼	116,55,85,107,95,29	예지몽,싱크로,텔레파시	psychic,moonblast,energy-ball,shadow-ball	champions-m-d-candidate
+519	콩둘기	pidove	노말,비행	50,55,50,36,30,43	부풀린가슴,대운,투쟁심		reference
+520	유토브	tranquill	노말,비행	62,77,62,50,42,65	부풀린가슴,대운,투쟁심		reference
+521	켄호로우	unfezant	노말,비행	80,115,80,65,55,93	부풀린가슴,대운,투쟁심		reference
+522	줄뮤마	blitzle	전기	45,60,32,50,32,76	피뢰침,전기엔진,초식		reference
+523	제브라이카	zebstrika	전기	75,100,63,80,63,116	피뢰침,전기엔진,초식		reference
+524	단굴	roggenrola	바위	55,75,85,25,25,15	옹골참,깨어진갑옷,모래의힘		reference
+525	암트르	boldore	바위	70,105,105,50,40,20	옹골참,깨어진갑옷,모래의힘		reference
+526	기가이어스	gigalith	바위	85,135,130,60,80,25	옹골참,모래날림,모래의힘		reference
+527	또르박쥐	woobat	에스퍼,비행	65,45,43,55,43,72	천진,서투름,단순		reference
+528	맘박쥐	swoobat	에스퍼,비행	67,57,55,77,55,114	천진,서투름,단순		reference
+529	두더류	drilbur	땅	60,85,40,30,45,68	모래헤치기,모래의힘,틀깨기		reference
+530	몰드류	excadrill	땅,강철	110,135,60,50,65,88	모래헤치기,모래의힘,틀깨기	earthquake,iron-head,sludge-bomb,poison-jab	champions-m-d-candidate
+531	다부니	audino	노말	103,60,86,60,86,50	치유의마음,재생력,서투름	fire-blast,thunder,flamethrower,ice-beam	champions-m-d-candidate
+532	으랏차	timburr	격투	75,80,55,25,35,35	근성,우격다짐,철주먹		reference
+533	토쇠골	gurdurr	격투	85,105,85,40,50,40	근성,우격다짐,철주먹		reference
+534	노보청	conkeldurr	격투	105,140,95,55,65,45	근성,우격다짐,철주먹	close-combat,earthquake,stone-edge,poison-jab	champions-m-d-candidate
+535	동챙이	tympole	물	50,50,40,50,40,64	쓱쓱,촉촉바디,저수		reference
+536	두까비	palpitoad	물,땅	75,65,55,65,55,69	쓱쓱,촉촉바디,저수		reference
+537	두빅굴	seismitoad	물,땅	105,95,75,85,75,74	쓱쓱,독수,저수		reference
+538	던지미	throh	격투	120,100,85,30,85,45	근성,정신력,틀깨기		reference
+539	타격귀	sawk	격투	75,125,75,30,75,85	옹골참,정신력,틀깨기		reference
+540	두르보	sewaddle	벌레,풀	45,53,70,40,60,42	벌레의알림,엽록소,방진		reference
+541	두르쿤	swadloon	벌레,풀	55,63,90,50,80,42	리프가드,엽록소,방진		reference
+542	모아머	leavanny	벌레,풀	75,103,80,70,80,92	벌레의알림,엽록소,방진		reference
+543	마디네	venipede	벌레,독	30,45,59,30,39,57	독가시,벌레의알림,가속		reference
+544	휠구	whirlipede	벌레,독	40,55,99,40,79,47	독가시,벌레의알림,가속		reference
+545	펜드라	scolipede	벌레,독	60,100,89,55,69,112	독가시,벌레의알림,가속	sludge-bomb,poison-jab,earthquake	champions-m-d-candidate
+546	소미안	cottonee	풀,페어리	40,27,60,37,50,66	짓궂은마음,틈새포착,엽록소		reference
+547	엘풍	whimsicott	풀,페어리	60,67,85,77,75,116	짓궂은마음,틈새포착,엽록소	moonblast,energy-ball,play-rough,hurricane	champions-m-d-candidate
+548	치릴리	petilil	풀	45,35,50,70,50,30	엽록소,마이페이스,리프가드		reference
+549	드레디어	lilligant	풀	70,60,75,110,75,90	엽록소,마이페이스,리프가드		reference
+550	배쓰나이	basculin-red-striped	물	70,92,65,80,55,98	이판사판,적응력,틀깨기		reference
+551	깜눈크	sandile	땅,악	50,72,35,35,35,65	위협,자기과신,분노의경혈		reference
+552	악비르	krokorok	땅,악	60,82,45,45,45,74	위협,자기과신,분노의경혈		reference
+553	악비아르	krookodile	땅,악	95,117,80,65,70,92	위협,자기과신,분노의경혈	earthquake,crunch,dark-pulse,close-combat	champions-m-d-candidate
+554	달막화	darumaka	불꽃	70,90,45,15,45,50	의욕,정신력		reference
+555	불비달마	darmanitan-standard	불꽃	105,140,55,30,55,95	우격다짐,달마모드		reference
+556	마라카치	maractus	풀	75,86,67,106,67,60	저수,엽록소,마중물		reference
+557	돌살이	dwebble	벌레,바위	50,65,85,35,35,55	옹골참,조가비갑옷,깨어진갑옷		reference
+558	암팰리스	crustle	벌레,바위	70,105,125,65,75,45	옹골참,조가비갑옷,깨어진갑옷		reference
+559	곤율랭	scraggy	악,격투	50,75,70,35,70,48	탈피,자기과신,위협		reference
+560	곤율거니	scrafty	악,격투	65,90,115,45,115,58	탈피,자기과신,위협	close-combat,crunch,dark-pulse,stone-edge	champions-m-d-candidate
+561	심보러	sigilyph	에스퍼,비행	72,58,80,103,80,97	미라클스킨,매직가드,색안경		reference
+562	데스마스	yamask	고스트	38,30,85,55,65,30	미라		reference
+563	데스니칸	cofagrigus	고스트	58,50,145,95,105,30	미라	shadow-ball,energy-ball,psychic,dark-pulse	champions-m-d-candidate
+564	프로토가	tirtouga	물,바위	54,78,103,53,45,22	하드록,옹골참,쓱쓱		reference
+565	늑골라	carracosta	물,바위	74,108,133,83,65,32	하드록,옹골참,쓱쓱		reference
+566	아켄	archen	바위,비행	55,112,45,74,45,70	무기력		reference
+567	아케오스	archeops	바위,비행	75,140,65,112,65,110	무기력		reference
+568	깨봉이	trubbish	독	50,50,62,40,62,65	악취,점착,유폭		reference
+569	더스트나	garbodor	독	80,95,82,60,82,75	악취,깨어진갑옷,유폭	sludge-bomb,poison-jab,psychic,thunderbolt	champions-m-d-candidate
+570	조로아	zorua	악	40,65,40,80,40,65	일루전		reference
+571	조로아크	zoroark	악	60,105,60,120,60,105	일루전	crunch,dark-pulse,sucker-punch,flamethrower	champions-m-d-candidate
+572	치라미	minccino	노말	55,50,40,40,40,75	헤롱헤롱바디,테크니션,스킬링크		reference
+573	치라치노	cinccino	노말	75,95,60,65,60,115	헤롱헤롱바디,테크니션,스킬링크		reference
+574	고디탱	gothita	에스퍼	45,30,50,55,65,45	통찰,승기,그림자밟기		reference
+575	고디보미	gothorita	에스퍼	60,45,70,75,85,55	통찰,승기,그림자밟기		reference
+576	고디모아젤	gothitelle	에스퍼	70,55,95,95,110,65	통찰,승기,그림자밟기		reference
+577	유니란	solosis	에스퍼	45,30,40,105,50,20	방진,매직가드,재생력		reference
+578	듀란	duosion	에스퍼	65,40,50,125,60,30	방진,매직가드,재생력		reference
+579	란쿨루스	reuniclus	에스퍼	110,65,75,125,85,30	방진,매직가드,재생력	psychic,thunder,energy-ball,flash-cannon	champions-m-d-candidate
+580	꼬지보리	ducklett	물,비행	62,44,50,44,50,55	날카로운눈,부풀린가슴,촉촉바디		reference
+581	스완나	swanna	물,비행	75,87,63,87,63,98	날카로운눈,부풀린가슴,촉촉바디		reference
+582	바닐프티	vanillite	얼음	36,50,50,65,60,44	아이스바디,눈숨기,깨어진갑옷		reference
+583	바닐리치	vanillish	얼음	51,65,65,80,75,59	아이스바디,눈숨기,깨어진갑옷		reference
+584	배바닐라	vanilluxe	얼음	71,95,85,110,95,79	아이스바디,눈퍼뜨리기,깨어진갑옷	ice-beam,flash-cannon	champions-m-d-candidate
+585	사철록	deerling	노말,풀	60,60,50,40,50,75	엽록소,초식,하늘의은총		reference
+586	바라철록	sawsbuck	노말,풀	80,100,70,60,70,95	엽록소,초식,하늘의은총		reference
+587	에몽가	emolga	전기,비행	55,75,60,75,60,103	정전기,전기엔진	thunder,thunderbolt,air-slash,thunder-wave	champions-m-d-candidate
+588	딱정곤	karrablast	벌레	50,75,45,40,45,60	벌레의알림,탈피,노가드		reference
+589	슈바르고	escavalier	벌레,강철	70,135,105,60,105,20	벌레의알림,조가비갑옷,방진		reference
+590	깜놀버슬	foongus	풀,독	69,55,45,55,55,15	포자,재생력		reference
+591	뽀록나	amoonguss	풀,독	114,85,70,85,80,30	포자,재생력		reference
+592	탱그릴	frillish-male	물,고스트	55,40,50,65,85,40	저수,저주받은바디,습기		reference
+593	탱탱겔	jellicent-male	물,고스트	100,60,70,85,105,60	저수,저주받은바디,습기		reference
+594	맘복치	alomomola	물	165,75,80,40,45,65	치유의마음,촉촉바디,재생력		reference
+595	파쪼옥	joltik	벌레,전기	50,47,50,57,50,65	복안,긴장감,벌레의알림		reference
+596	전툴라	galvantula	벌레,전기	70,77,60,97,60,108	복안,긴장감,벌레의알림		reference
+597	철시드	ferroseed	풀,강철	44,50,91,24,86,10	철가시		reference
+598	너트령	ferrothorn	풀,강철	74,94,131,54,116,20	철가시,위험예지		reference
+599	기어르	klink	강철	40,55,70,45,60,30	플러스,마이너스,클리어바디		reference
+600	기기어르	klang	강철	60,80,95,70,85,50	플러스,마이너스,클리어바디		reference
+601	기기기어르	klinklang	강철	60,100,115,70,85,90	플러스,마이너스,클리어바디		reference
+602	저리어	tynamo	전기	35,55,40,45,40,60	부유		reference
+603	저리릴	eelektrik	전기	65,85,70,75,70,40	부유		reference
+604	저리더프	eelektross	전기	85,115,80,105,80,50	부유	thunder,thunderbolt,thunder-wave,close-combat	champions-m-d-candidate
+605	리그레	elgyem	에스퍼	55,55,55,85,55,30	텔레파시,싱크로,애널라이즈		reference
+606	벰크	beheeyem	에스퍼	75,75,75,125,95,40	텔레파시,싱크로,애널라이즈		reference
+607	불켜미	litwick	고스트,불꽃	50,30,55,65,55,20	타오르는불꽃,불꽃몸,틈새포착		reference
+608	램프라	lampent	고스트,불꽃	60,40,60,95,60,55	타오르는불꽃,불꽃몸,틈새포착		reference
+609	샹델라	chandelure	고스트,불꽃	60,55,90,145,90,80	타오르는불꽃,불꽃몸,틈새포착	fire-blast,flamethrower,shadow-ball,will-o-wisp	champions-m-d-candidate
+610	터검니	axew	드래곤	46,87,60,30,40,57	투쟁심,틀깨기,긴장감		reference
+611	액슨도	fraxure	드래곤	66,117,70,40,50,67	투쟁심,틀깨기,긴장감		reference
+612	액스라이즈	haxorus	드래곤	76,147,90,60,70,97	투쟁심,틀깨기,긴장감		reference
+613	코고미	cubchoo	얼음	55,70,40,60,40,40	눈숨기,눈치우기,주눅		reference
+614	툰베어	beartic	얼음	95,130,80,70,80,50	눈숨기,눈치우기,쓱쓱	ice-beam,close-combat,earthquake,stone-edge	champions-m-d-candidate
+615	프리지오	cryogonal	얼음	80,50,50,95,135,105	부유	ice-beam,flash-cannon,poison-jab	champions-m-d-candidate
+616	쪼마리	shelmet	벌레	50,40,85,40,65,25	촉촉바디,조가비갑옷,방진		reference
+617	어지리더	accelgor	벌레	80,70,40,100,60,145	촉촉바디,점착,곡예		reference
+618	메더	stunfisk	땅,전기	109,66,84,81,99,32	정전기,유연,모래숨기	thunder,earthquake,thunderbolt,thunder-wave	champions-m-d-candidate
+619	비조푸	mienfoo	격투	45,85,50,55,50,65	정신력,재생력,이판사판		reference
+620	비조도	mienshao	격투	65,125,60,95,60,105	정신력,재생력,이판사판		reference
+621	크리만	druddigon	드래곤	77,120,90,60,90,48	까칠한피부,우격다짐,틀깨기		reference
+622	골비람	golett	땅,고스트	59,74,50,35,50,35	철주먹,서투름,노가드		reference
+623	골루그	golurk	땅,고스트	89,124,80,55,80,55	철주먹,서투름,노가드	earthquake,shadow-ball,close-combat,stone-edge	champions-m-d-candidate
+624	자망칼	pawniard	악,강철	45,85,70,40,40,60	오기,정신력,프레셔		reference
+625	절각참	bisharp	악,강철	65,125,100,60,70,70	오기,정신력,프레셔		reference
+626	버프론	bouffalant	노말	95,110,95,40,95,55	이판사판,초식,방음		reference
+627	수리둥보	rufflet	노말,비행	70,83,50,37,50,60	날카로운눈,우격다짐,의욕		reference
+628	워글	braviary	노말,비행	100,123,75,57,75,80	날카로운눈,우격다짐,오기		reference
+629	벌차이	vullaby	악,비행	70,55,75,45,65,60	부풀린가슴,방진,깨어진갑옷		reference
+630	버랜지나	mandibuzz	악,비행	110,65,105,55,95,80	부풀린가슴,방진,깨어진갑옷		reference
+631	앤티골	heatmor	불꽃	85,97,66,105,66,65	먹보,타오르는불꽃,하얀연기		reference
+632	아이앤트	durant	벌레,강철	58,109,112,48,48,109	벌레의알림,의욕,게으름		reference
+633	모노두	deino	악,드래곤	52,65,50,45,50,38	의욕		reference
+634	디헤드	zweilous	악,드래곤	72,85,70,65,70,58	의욕		reference
+635	삼삼드래	hydreigon	악,드래곤	92,105,90,125,90,98	부유	dark-pulse,draco-meteor,flamethrower,flash-cannon	champions-m-d-candidate
+636	활화르바	larvesta	벌레,불꽃	55,85,55,50,55,60	불꽃몸,벌레의알림		reference
+637	불카모스	volcarona	벌레,불꽃	85,60,65,135,105,100	불꽃몸,벌레의알림	fire-blast,flamethrower,will-o-wisp,hurricane	champions-m-d-candidate
+638	코바르온	cobalion	강철,격투	91,90,129,90,72,108	정의의마음	close-combat,flash-cannon,iron-head,stone-edge	champions-m-d-candidate
+639	테라키온	terrakion	바위,격투	91,129,90,72,90,108	정의의마음	close-combat,stone-edge,earthquake,iron-head	champions-m-d-candidate
+640	비리디온	virizion	풀,격투	91,90,72,90,129,108	정의의마음	close-combat,energy-ball,stone-edge,air-slash	champions-m-d-candidate
+641	토네로스	tornadus-incarnate	비행	79,115,70,125,80,111	짓궂은마음,오기		reference
+642	볼트로스	thundurus-incarnate	전기,비행	79,115,70,125,80,111	짓궂은마음,오기		reference
+643	레시라무	reshiram	드래곤,불꽃	100,120,100,150,120,90	터보블레이즈		reference
+644	제크로무	zekrom	드래곤,전기	100,150,120,120,100,90	테라볼티지		reference
+645	랜드로스	landorus-incarnate	땅,비행	89,125,90,115,80,101	모래의힘,우격다짐		reference
+646	큐레무	kyurem	드래곤,얼음	125,130,90,130,90,95	프레셔		reference
+647	케르디오	keldeo-ordinary	물,격투	91,72,90,129,90,108	정의의마음		reference
+648	메로엣타	meloetta-aria	노말,에스퍼	100,77,77,128,128,90	하늘의은총		reference
+649	게노세크트	genesect	벌레,강철	71,120,95,120,95,99	다운로드		reference
+650	도치마론	chespin	풀	56,61,65,48,45,38	심록,방탄		reference
+651	도치보구	quilladin	풀	61,78,95,56,58,57	심록,방탄		reference
+652	브리가론	chesnaught	풀,격투	88,107,122,74,75,64	심록,방탄	close-combat,energy-ball,earthquake,stone-edge	champions-m-d-candidate
+653	푸호꼬	fennekin	불꽃	40,45,40,62,60,60	맹화,매지션		reference
+654	테르나	braixen	불꽃	59,59,58,90,70,73	맹화,매지션		reference
+655	마폭시	delphox	불꽃,에스퍼	75,69,72,114,100,104	맹화,매지션	fire-blast,flamethrower,psychic,will-o-wisp	champions-m-d-candidate
+656	개구마르	froakie	물	41,56,40,62,44,71	급류,변환자재		reference
+657	개굴반장	frogadier	물	54,63,52,83,56,97	급류,변환자재		reference
+658	개굴닌자	greninja	물,악	72,95,67,103,71,122	급류,변환자재	surf,dark-pulse,ice-beam,hydro-pump	champions-m-d-candidate
+659	파르빗	bunnelby	노말	38,36,38,32,36,57	픽업,볼주머니,천하장사		reference
+660	파르토	diggersby	노말,땅	85,56,77,50,77,78	픽업,볼주머니,천하장사	earthquake,stone-edge,sludge-bomb,surf	champions-m-d-candidate
+661	화살꼬빈	fletchling	노말,비행	45,50,43,40,38,62	부풀린가슴,질풍날개		reference
+662	불화살빈	fletchinder	불꽃,비행	62,73,55,56,52,84	불꽃몸,질풍날개		reference
+663	파이어로	talonflame	불꽃,비행	78,81,71,74,69,126	불꽃몸,질풍날개	fire-blast,hurricane,flamethrower,air-slash	champions-m-d-candidate
+664	분이벌레	scatterbug	벌레	38,35,40,27,25,35	인분,복안,프렌드가드		reference
+665	분떠도리	spewpa	벌레	45,22,60,27,30,29	탈피,프렌드가드		reference
+666	비비용	vivillon	벌레,비행	80,52,50,90,50,89	인분,복안,프렌드가드	hurricane,air-slash,energy-ball,psychic	champions-m-d-candidate
+667	레오꼬	litleo	불꽃,노말	62,50,58,73,54,72	투쟁심,긴장감,자기과신		reference
+668	화염레오	pyroar-male	불꽃,노말	86,68,72,109,66,106	투쟁심,긴장감,자기과신	fire-blast,flamethrower,fire-fang,will-o-wisp	champions-m-d-candidate
+669	플라베베	flabebe	페어리	44,38,39,61,79,42	플라워베일,공생		reference
+670	플라엣테	floette	페어리	54,45,47,75,98,52	플라워베일,공생		reference
+671	플라제스	florges	페어리	78,65,68,112,154,75	플라워베일,공생	moonblast,energy-ball,psychic	champions-m-d-candidate
+672	메이클	skiddo	풀	66,65,48,62,57,52	초식,풀모피		reference
+673	고고트	gogoat	풀	123,100,62,97,81,68	초식,풀모피	energy-ball,earthquake,play-rough,surf	champions-m-d-candidate
+674	판짱	pancham	격투	67,82,62,46,48,43	철주먹,틀깨기,배짱		reference
+675	부란다	pangoro	격투,악	95,124,78,69,71,58	철주먹,틀깨기,배짱	close-combat,crunch,dark-pulse,earthquake	champions-m-d-candidate
+676	트리미앙	furfrou	노말	75,80,60,65,90,102	퍼코트	surf,crunch,dark-pulse,sucker-punch	champions-m-d-candidate
+677	냐스퍼	espurr	에스퍼	62,48,54,63,60,68	날카로운눈,틈새포착,마이페이스		reference
+678	냐오닉스	meowstic-male	에스퍼	74,48,76,83,81,104	날카로운눈,틈새포착,짓궂은마음	psychic,energy-ball,play-rough,thunderbolt	champions-m-d-candidate
+679	단칼빙	honedge	강철,고스트	45,80,100,35,37,28	노가드		reference
+680	쌍검킬	doublade	강철,고스트	59,110,150,45,49,35	노가드		reference
+681	킬가르도	aegislash-shield	강철,고스트	60,50,140,50,140,60	배틀스위치	flash-cannon,iron-head,shadow-ball,shadow-sneak	champions-m-d-candidate
+682	슈쁘	spritzee	페어리	78,52,60,63,65,23	치유의마음,아로마베일		reference
+683	프레프티르	aromatisse	페어리	101,72,72,99,89,29	치유의마음,아로마베일	moonblast,thunder,energy-ball,psychic	champions-m-d-candidate
+684	나룸퍼프	swirlix	페어리	62,48,66,59,57,49	스위트베일,곡예		reference
+685	나루림	slurpuff	페어리	82,80,86,85,75,72	스위트베일,곡예	play-rough,thunder,energy-ball,flamethrower	champions-m-d-candidate
+686	오케이징	inkay	악,에스퍼	53,54,53,37,46,45	심술꾸러기,흡반,틈새포착		reference
+687	칼라마네로	malamar	악,에스퍼	86,92,88,68,75,73	심술꾸러기,흡반,틈새포착	psychic,dark-pulse,flamethrower,thunderbolt	champions-m-d-candidate
+688	거북손손	binacle	바위,물	42,52,67,39,56,50	단단한발톱,스나이퍼,나쁜손버릇		reference
+689	거북손데스	barbaracle	바위,물	72,105,115,54,86,68	단단한발톱,스나이퍼,나쁜손버릇	stone-edge,surf,liquidation,waterfall	champions-m-d-candidate
+690	수레기	skrelp	독,물	50,60,60,60,60,30	독가시,독수,적응력		reference
+691	드래캄	dragalge	독,드래곤	65,75,90,97,123,44	독가시,독수,적응력	draco-meteor,sludge-bomb,poison-jab,hydro-pump	champions-m-d-candidate
+692	완철포	clauncher	물	50,53,62,58,63,44	메가런처		reference
+693	블로스터	clawitzer	물	71,73,88,120,89,59	메가런처	hydro-pump,surf,liquidation,waterfall	champions-m-d-candidate
+694	목도리키텔	helioptile	전기,노말	44,38,33,61,43,70	건조피부,모래숨기,선파워		reference
+695	일레도리자드	heliolisk	전기,노말	62,55,52,109,94,109	건조피부,모래숨기,선파워	thunder,thunderbolt,thunder-wave,surf	champions-m-d-candidate
+696	티고라스	tyrunt	바위,드래곤	58,89,77,45,45,48	옹골찬턱,옹골참		reference
+697	견고라스	tyrantrum	바위,드래곤	82,121,119,69,59,71	옹골찬턱,돌머리	draco-meteor,stone-edge,dragon-claw,close-combat	champions-m-d-candidate
+698	아마루스	amaura	바위,얼음	77,59,50,67,63,46	프리즈스킨,눈퍼뜨리기		reference
+699	아마루르가	aurorus	바위,얼음	123,77,72,99,92,58	프리즈스킨,눈퍼뜨리기	stone-edge,ice-beam,thunder,earthquake	champions-m-d-candidate
+700	님피아	sylveon	페어리	95,65,65,110,130,60	헤롱헤롱바디,페어리스킨	moonblast,play-rough,psychic,shadow-ball	champions-m-d-candidate
+701	루차불	hawlucha	격투,비행	78,92,75,74,63,118	유연,곡예,틀깨기	close-combat,air-slash,stone-edge,iron-head	champions-m-d-candidate
+702	데덴네	dedenne	전기,페어리	67,58,57,81,67,101	볼주머니,픽업,플러스	thunder,play-rough,thunderbolt,thunder-wave	champions-m-d-candidate
+703	멜리시	carbink	바위,페어리	50,50,150,50,150,50	클리어바디,옹골참		reference
+704	미끄메라	goomy	드래곤	45,50,35,55,75,40	초식,촉촉바디,미끈미끈		reference
+705	미끄네일	sliggoo	드래곤	68,75,53,83,113,60	초식,촉촉바디,미끈미끈		reference
+706	미끄래곤	goodra	드래곤	90,100,70,110,150,80	초식,촉촉바디,미끈미끈	draco-meteor,dragon-claw,fire-blast,hydro-pump	champions-m-d-candidate
+707	클레피	klefki	강철,페어리	57,80,91,80,87,75	짓궂은마음,매지션	play-rough,flash-cannon,psychic,thunder-wave	champions-m-d-candidate
+708	나목령	phantump	고스트,풀	43,70,48,50,60,38	자연회복,통찰,수확		reference
+709	대로트	trevenant	고스트,풀	85,110,76,65,82,56	자연회복,통찰,수확	energy-ball,shadow-ball,earthquake,psychic	champions-m-d-candidate
+710	호바귀	pumpkaboo-average	고스트,풀	49,66,70,44,55,51	픽업,통찰,불면		reference
+711	펌킨인	gourgeist-average	고스트,풀	65,90,122,58,75,84	픽업,통찰,불면	energy-ball,shadow-ball,shadow-sneak,fire-blast	champions-m-d-candidate
+712	꽁어름	bergmite	얼음	55,69,85,32,35,28	마이페이스,아이스바디,옹골참		reference
+713	크레베이스	avalugg	얼음	95,117,184,44,46,28	마이페이스,아이스바디,옹골참	ice-beam,hydro-pump,earthquake,stone-edge	champions-m-d-candidate
+714	음뱃	noibat	비행,드래곤	40,30,35,45,40,55	통찰,틈새포착,텔레파시		reference
+715	음번	noivern	비행,드래곤	85,70,80,97,80,123	통찰,틈새포착,텔레파시	draco-meteor,hurricane,dragon-claw,air-slash	champions-m-d-candidate
+716	제르네아스	xerneas	페어리	126,131,95,131,98,99	페어리오라		reference
+717	이벨타르	yveltal	악,비행	126,131,95,131,98,99	다크오라		reference
+718	지가르데	zygarde-50	드래곤,땅	108,100,121,81,95,95	오라브레이크		reference
+719	디안시	diancie	바위,페어리	50,100,150,100,150,50	클리어바디		reference
+720	후파	hoopa	에스퍼,고스트	80,110,60,150,130,70	매지션		reference
+721	볼케니온	volcanion	불꽃,물	80,110,120,130,90,70	저수		reference
+722	나몰빼미	rowlet	풀,비행	68,55,55,50,50,42	심록,원격		reference
+723	빼미스로우	dartrix	풀,비행	78,75,75,70,70,52	심록,원격		reference
+724	모크나이퍼	decidueye	풀,고스트	78,107,75,100,100,70	심록,원격	energy-ball,shadow-ball,shadow-sneak,hurricane	champions-m-d-candidate
+725	냐오불	litten	불꽃	45,65,40,60,40,70	맹화,위협		reference
+726	냐오히트	torracat	불꽃	65,85,50,80,50,90	맹화,위협		reference
+727	어흥염	incineroar	불꽃,악	95,115,90,80,90,60	맹화,위협	fire-blast,flamethrower,crunch,dark-pulse	champions-m-d-candidate
+728	누리공	popplio	물	50,54,54,66,56,40	급류,촉촉보이스		reference
+729	키요공	brionne	물	60,69,69,91,81,50	급류,촉촉보이스		reference
+730	누리레느	primarina	물,페어리	80,74,74,126,116,60	급류,촉촉보이스	moonblast,sparkling-aria,ice-beam,energy-ball	champions-m-d-candidate
+731	콕코구리	pikipek	노말,비행	35,75,30,30,30,65	날카로운눈,스킬링크,픽업		reference
+732	크라파	trumbeak	노말,비행	55,85,50,40,50,75	날카로운눈,스킬링크,픽업		reference
+733	왕큰부리	toucannon	노말,비행	80,120,75,75,75,60	날카로운눈,스킬링크,우격다짐	hurricane,air-slash,flash-cannon	champions-m-d-candidate
+734	영구스	yungoos	노말	48,70,30,30,30,45	잠복,옹골찬턱,적응력		reference
+735	형사구스	gumshoos	노말	88,110,60,55,60,45	잠복,옹골찬턱,적응력		reference
+736	턱지충이	grubbin	벌레	47,62,45,55,45,46	벌레의알림		reference
+737	전지충이	charjabug	벌레,전기	57,82,95,55,75,36	배터리		reference
+738	투구뿌논	vikavolt	벌레,전기	77,70,90,145,75,43	부유		reference
+739	오기지게	crabrawler	격투	47,82,57,42,47,63	괴력집게,철주먹,분노의경혈		reference
+740	모단단게	crabominable	격투,얼음	97,132,77,62,67,43	괴력집게,철주먹,분노의경혈	close-combat,ice-beam,earthquake,liquidation	champions-m-d-candidate
+741	춤추새	oricorio-baile	불꽃,비행	75,70,70,98,70,93	무희		reference
+742	에블리	cutiefly	벌레,페어리	40,45,40,55,40,84	꿀모으기,인분,스위트베일		reference
+743	에리본	ribombee	벌레,페어리	60,55,60,95,70,124	꿀모으기,인분,스위트베일		reference
+744	암멍이	rockruff	바위	45,65,40,30,40,60	날카로운눈,의기양양,불굴의마음		reference
+745	루가루암	lycanroc-midday	바위	75,115,65,55,65,112	날카로운눈,모래헤치기,불굴의마음	stone-edge,close-combat,play-rough,crunch	champions-m-d-candidate
+746	약어리	wishiwashi-solo	물	45,20,20,25,25,40	어군		reference
+747	시마사리	mareanie	독,물	50,53,62,43,52,45	무도한행동,유연,재생력		reference
+748	더시마사리	toxapex	독,물	50,63,152,53,142,35	무도한행동,유연,재생력	hydro-pump,sludge-bomb,surf,liquidation	champions-m-d-candidate
+749	머드나기	mudbray	땅	70,100,70,45,55,45	마이페이스,지구력,정신력		reference
+750	만마드	mudsdale	땅	100,125,100,55,85,35	마이페이스,지구력,정신력	earthquake,close-combat,stone-edge,iron-head	champions-m-d-candidate
+751	물거미	dewpider	물,벌레	38,40,52,40,72,27	수포,저수		reference
+752	깨비물거미	araquanid	물,벌레	68,70,92,50,132,42	수포,저수	hydro-pump,surf,liquidation,waterfall	champions-m-d-candidate
+753	짜랑랑	fomantis	풀	40,55,35,50,35,35	리프가드,심술꾸러기		reference
+754	라란티스	lurantis	풀	70,105,90,80,90,45	리프가드,심술꾸러기		reference
+755	자마슈	morelull	풀,페어리	40,35,55,65,75,15	발광,포자,젖은접시		reference
+756	마셰이드	shiinotic	풀,페어리	60,45,80,90,100,30	발광,포자,젖은접시		reference
+757	야도뇽	salandit	독,불꽃	48,44,40,71,40,77	부식,둔감		reference
+758	염뉴트	salazzle	독,불꽃	68,64,60,111,60,117	부식,둔감	fire-blast,flamethrower,sludge-bomb,poison-jab	champions-m-d-candidate
+759	포곰곰	stufful	노말,격투	70,75,50,45,50,50	복슬복슬,서투름,헤롱헤롱바디		reference
+760	이븐곰	bewear	노말,격투	120,125,80,55,60,60	복슬복슬,서투름,긴장감		reference
+761	달콤아	bounsweet	풀	42,30,38,30,38,32	리프가드,둔감,스위트베일		reference
+762	달무리나	steenee	풀	52,40,48,40,48,62	리프가드,둔감,스위트베일		reference
+763	달코퀸	tsareena	풀	72,120,98,50,98,72	리프가드,여왕의위엄,스위트베일	energy-ball,play-rough	champions-m-d-candidate
+764	큐아링	comfey	페어리	51,52,90,82,110,100	플라워베일,힐링시프트,자연회복		reference
+765	하랑우탄	oranguru	노말,에스퍼	90,60,80,90,110,60	정신력,텔레파시,공생	psychic,thunder,earthquake,energy-ball	champions-m-d-candidate
+766	내던숭이	passimian	격투	100,120,90,40,60,80	리시버,오기	close-combat,earthquake,energy-ball,iron-head	champions-m-d-candidate
+767	꼬시레	wimpod	벌레,물	25,35,40,20,30,80	도망태세		reference
+768	갑주무사	golisopod	벌레,물	75,125,140,60,90,40	위기회피	surf,liquidation,waterfall,aqua-jet	champions-m-d-candidate
+769	모래꿍	sandygast	고스트,땅	55,55,80,70,45,15	꾸덕꾸덕굳기,모래숨기		reference
+770	모래성이당	palossand	고스트,땅	85,75,110,100,75,35	꾸덕꾸덕굳기,모래숨기		reference
+771	해무기	pyukumuku	물	55,60,130,30,130,5	내용물분출,천진		reference
+772	타입:널	type-null	노말	95,95,95,95,95,59	전투무장		reference
+773	실버디	silvally	노말	95,95,95,95,95,95	AR시스템		reference
+774	메테노	minior-red-meteor	바위,비행	60,60,100,60,100,60	리밋실드		reference
+775	자말라	komala	노말	65,115,65,75,95,65	절대안깸		reference
+776	폭거북스	turtonator	불꽃,드래곤	60,78,135,91,85,36	조가비갑옷		reference
+777	토게데마루	togedemaru	전기,강철	65,98,63,40,73,96	철가시,피뢰침,옹골참		reference
+778	따라큐	mimikyu-disguised	고스트,페어리	55,90,80,50,105,96	탈	play-rough,shadow-sneak,shadow-ball,thunder	champions-m-d-candidate
+779	치갈기	bruxish	물,에스퍼	68,105,70,70,70,92	비비드바디,옹골찬턱,미라클스킨		reference
+780	할비롱	drampa	노말,드래곤	78,60,85,135,91,36	발끈,초식,날씨부정	draco-meteor,dragon-claw,fire-blast,hurricane	champions-m-d-candidate
+781	타타륜	dhelmise	고스트,풀	70,131,100,86,90,40	강철술사		reference
+782	짜랑꼬	jangmo-o	드래곤	45,55,65,45,45,45	방탄,방음,방진		reference
+783	짜랑고우	hakamo-o	드래곤,격투	55,75,90,65,70,65	방탄,방음,방진		reference
+784	짜랑고우거	kommo-o	드래곤,격투	75,110,125,100,105,85	방탄,방음,방진	draco-meteor,close-combat,dragon-claw,earthquake	champions-m-d-candidate
+785	카푸꼬꼬꼭	tapu-koko	전기,페어리	70,115,85,95,75,130	일렉트릭메이커,텔레파시		reference
+786	카푸나비나	tapu-lele	에스퍼,페어리	70,85,75,130,115,95	사이코메이커,텔레파시		reference
+787	카푸브루루	tapu-bulu	풀,페어리	70,130,115,85,95,75	그래스메이커,텔레파시		reference
+788	카푸느지느	tapu-fini	물,페어리	70,75,115,95,130,85	미스트메이커,텔레파시		reference
+789	코스모그	cosmog	에스퍼	43,29,31,29,31,37	천진		reference
+790	코스모움	cosmoem	에스퍼	43,29,131,29,131,37	옹골참		reference
+791	솔가레오	solgaleo	에스퍼,강철	137,137,107,113,89,97	메탈프로텍트		reference
+792	루나아라	lunala	에스퍼,고스트	137,113,89,137,107,97	스펙터가드		reference
+793	텅비드	nihilego	바위,독	109,53,47,127,131,103	비스트부스트		reference
+794	매시붕	buzzwole	벌레,격투	107,139,139,53,53,79	비스트부스트		reference
+795	페로코체	pheromosa	벌레,격투	71,137,37,137,37,151	비스트부스트		reference
+796	전수목	xurkitree	전기	83,89,71,173,71,83	비스트부스트		reference
+797	철화구야	celesteela	강철,비행	97,101,103,107,101,61	비스트부스트		reference
+798	종이신도	kartana	풀,강철	59,181,131,59,31,109	비스트부스트		reference
+799	악식킹	guzzlord	악,드래곤	223,101,53,97,53,43	비스트부스트		reference
+800	네크로즈마	necrozma	에스퍼	97,107,101,127,89,79	프리즘아머		reference
+801	마기아나	magearna	강철,페어리	80,95,115,130,115,65	소울하트		reference
+802	마샤도	marshadow	격투,고스트	90,125,80,90,90,125	테크니션		reference
+803	베베놈	poipole	독	67,73,67,73,67,73	비스트부스트		reference
+804	아고용	naganadel	독,드래곤	73,73,73,127,73,121	비스트부스트		reference
+805	차곡차곡	stakataka	바위,강철	61,131,211,53,101,13	비스트부스트		reference
+806	두파팡	blacephalon	불꽃,고스트	53,127,53,151,79,107	비스트부스트		reference
+807	제라오라	zeraora	전기	88,112,75,102,80,143	축전		reference
+808	멜탄	meltan	강철	46,65,65,55,35,34	자력		reference
+809	멜메탈	melmetal	강철	135,143,143,80,65,34	철주먹		reference
+810	흥나숭	grookey	풀	50,65,50,40,40,65	심록,그래스메이커		reference
+811	채키몽	thwackey	풀	70,85,70,55,60,80	심록,그래스메이커		reference
+812	고릴타	rillaboom	풀	100,125,90,60,70,85	심록,그래스메이커	energy-ball,earthquake	champions-m-d-candidate
+813	염버니	scorbunny	불꽃	50,71,40,40,40,69	맹화,리베로		reference
+814	래비풋	raboot	불꽃	65,86,60,55,60,94	맹화,리베로		reference
+815	에이스번	cinderace	불꽃	80,116,75,65,75,119	맹화,리베로	fire-blast,flamethrower,fire-fang,will-o-wisp	champions-m-d-candidate
+816	울머기	sobble	물	50,40,40,70,40,70	급류,스나이퍼		reference
+817	누겔레온	drizzile	물	65,60,55,95,55,90	급류,스나이퍼		reference
+818	인텔리레온	inteleon	물	70,85,65,125,65,120	급류,스나이퍼	hydro-pump,surf,liquidation,waterfall	champions-m-d-candidate
+819	탐리스	skwovet	노말	70,55,55,35,35,25	볼주머니,먹보		reference
+820	요씽리스	greedent	노말	120,95,95,55,75,20	볼주머니,먹보		reference
+821	파라꼬	rookidee	비행	38,47,35,33,35,57	날카로운눈,긴장감,부풀린가슴		reference
+822	파크로우	corvisquire	비행	68,67,55,43,55,77	날카로운눈,긴장감,부풀린가슴		reference
+823	아머까오	corviknight	비행,강철	98,87,105,53,85,67	프레셔,긴장감,미러아머	hurricane,flash-cannon,iron-head,air-slash	champions-m-d-candidate
+824	두루지벌레	blipbug	벌레	25,20,20,25,45,45	벌레의알림,복안,텔레파시		reference
+825	레돔벌레	dottler	벌레,에스퍼	50,35,80,50,90,30	벌레의알림,복안,텔레파시		reference
+826	이올브	orbeetle	벌레,에스퍼	60,45,110,80,120,90	벌레의알림,통찰,텔레파시		reference
+827	훔처우	nickit	악	40,28,28,47,52,50	도주,곡예,잠복		reference
+828	폭슬라이	thievul	악	70,58,58,87,92,90	도주,곡예,잠복	crunch,dark-pulse,sucker-punch,play-rough	champions-m-d-candidate
+829	꼬모카	gossifleur	풀	40,40,60,40,60,10	솜털,재생력,포자		reference
+830	백솜모카	eldegoss	풀	60,50,90,80,120,60	솜털,재생력,포자		reference
+831	우르	wooloo	노말	42,40,55,40,45,48	복슬복슬,도주,방탄		reference
+832	배우르	dubwool	노말	72,80,100,60,90,88	복슬복슬,불굴의마음,방탄		reference
+833	깨물부기	chewtle	물	50,64,50,38,38,44	옹골찬턱,조가비갑옷,쓱쓱		reference
+834	갈가부기	drednaw	물,바위	90,115,90,48,68,74	옹골찬턱,조가비갑옷,쓱쓱		reference
+835	멍파치	yamper	전기	59,45,50,40,50,26	볼줍기,주눅		reference
+836	펄스멍	boltund	전기	69,90,60,90,60,121	옹골찬턱,승기		reference
+837	탄동	rolycoly	바위	30,40,50,40,50,30	증기기관,내열,타오르는불꽃		reference
+838	탄차곤	carkol	바위,불꽃	80,60,90,60,70,50	증기기관,불꽃몸,타오르는불꽃		reference
+839	석탄산	coalossal	바위,불꽃	110,80,120,80,90,30	증기기관,불꽃몸,타오르는불꽃		reference
+840	과사삭벌레	applin	풀,드래곤	40,40,80,40,40,20	숙성,먹보,방탄		reference
+841	애프룡	flapple	풀,드래곤	70,110,80,95,60,70	숙성,먹보,의욕	draco-meteor,energy-ball,air-slash,sucker-punch	champions-m-d-candidate
+842	단지래플	appletun	풀,드래곤	110,85,80,100,80,30	숙성,먹보,두꺼운지방	draco-meteor,energy-ball,earthquake,iron-head	champions-m-d-candidate
+843	모래뱀	silicobra	땅	52,57,75,35,50,46	모래뿜기,탈피,모래숨기		reference
+844	사다이사	sandaconda	땅	72,107,125,65,70,71	모래뿜기,탈피,모래숨기	earthquake,hurricane,stone-edge,iron-head	champions-m-d-candidate
+845	윽우지	cramorant	비행,물	70,85,55,85,95,85	그대로꿀꺽미사일		reference
+846	찌로꼬치	arrokuda	물	41,63,40,40,30,66	쓱쓱,스크루지느러미		reference
+847	꼬치조	barraskewda	물	61,123,60,60,50,136	쓱쓱,스크루지느러미		reference
+848	일레즌	toxel	전기,독	40,38,35,54,35,40	주눅,정전기,서투름		reference
+849	스트린더	toxtricity-amped	전기,독	75,98,70,114,70,75	펑크록,플러스,테크니션	thunder,sludge-bomb,thunderbolt,poison-jab	champions-m-d-candidate
+850	태우지네	sizzlipede	불꽃,벌레	50,65,45,50,50,45	타오르는불꽃,하얀연기,불꽃몸		reference
+851	다태우지네	centiskorch	불꽃,벌레	100,115,65,90,90,65	타오르는불꽃,하얀연기,불꽃몸		reference
+852	때때무노	clobbopus	격투	50,68,60,50,50,32	유연,테크니션		reference
+853	케오퍼스	grapploct	격투	80,118,90,70,80,42	유연,테크니션	close-combat,hydro-pump,surf,liquidation	champions-m-d-candidate
+854	데인차	sinistea	고스트	40,45,45,74,54,50	깨어진갑옷,저주받은바디		reference
+855	포트데스	polteageist	고스트	60,65,65,134,114,70	깨어진갑옷,저주받은바디	shadow-ball,psychic,dark-pulse,sucker-punch	champions-m-d-candidate
+856	몸지브림	hatenna	에스퍼	42,30,45,56,53,39	치유의마음,위험예지,매직미러		reference
+857	손지브림	hattrem	에스퍼	57,40,65,86,73,49	치유의마음,위험예지,매직미러		reference
+858	브리무음	hatterene	에스퍼,페어리	57,90,95,136,103,29	치유의마음,위험예지,매직미러	play-rough,psychic,dark-pulse,shadow-ball	champions-m-d-candidate
+859	메롱꿍	impidimp	악,페어리	45,45,30,55,40,50	짓궂은마음,통찰,나쁜손버릇		reference
+860	쏘겨모	morgrem	악,페어리	65,60,45,75,55,70	짓궂은마음,통찰,나쁜손버릇		reference
+861	오롱털	grimmsnarl	악,페어리	95,120,65,95,75,60	짓궂은마음,통찰,나쁜손버릇	play-rough,crunch,dark-pulse,sucker-punch	champions-m-d-candidate
+862	가로막구리	obstagoon	악,노말	93,90,101,60,81,95	이판사판,근성,오기		reference
+863	나이킹	perrserker	강철	70,110,100,50,60,50	전투무장,단단한발톱,강철정신	flash-cannon,iron-head,close-combat,thunder	champions-m-d-candidate
+864	산호르곤	cursola	고스트	60,95,50,145,130,30	깨어진갑옷,멸망의바디		reference
+865	창파나이트	sirfetchd	격투	62,135,95,68,82,65	불굴의마음,배짱	close-combat,poison-jab	champions-m-d-candidate
+866	마임꽁꽁	mr-rime	얼음,에스퍼	80,85,75,110,100,70	갈지자걸음,배리어프리,아이스바디	ice-beam,psychic,thunder,energy-ball	champions-m-d-candidate
+867	데스판	runerigus	땅,고스트	58,95,145,50,105,30	떠도는영혼	earthquake,shadow-ball,stone-edge,energy-ball	champions-m-d-candidate
+868	마빌크	milcery	페어리	45,40,40,50,61,34	스위트베일,아로마베일		reference
+869	마휘핑	alcremie	페어리	65,60,75,110,121,64	스위트베일,아로마베일	play-rough,energy-ball,psychic	champions-m-d-candidate
+870	대여르	falinks	격투	65,100,100,70,60,75	전투무장,오기	close-combat,iron-head,poison-jab	champions-m-d-candidate
+871	찌르성게	pincurchin	전기	48,101,95,91,85,15	피뢰침,일렉트릭메이커	thunder,thunderbolt,thunder-wave,hydro-pump	champions-m-d-candidate
+872	누니머기	snom	얼음,벌레	30,25,35,45,30,20	인분,얼음인분		reference
+873	모스노우	frosmoth	얼음,벌레	70,65,60,125,90,65	인분,얼음인분		reference
+874	돌헨진	stonjourner	바위	100,125,135,20,20,70	파워스폿		reference
+875	빙큐보	eiscue-ice	얼음	75,80,110,65,90,50	아이스페이스		reference
+876	에써르	indeedee-male	에스퍼,노말	60,65,55,105,95,95	정신력,싱크로,사이코메이커	psychic,energy-ball,play-rough,shadow-ball	champions-m-d-candidate
+877	모르페코	morpeko-full-belly	전기,악	58,95,58,70,58,97	꼬르륵스위치	thunder,thunderbolt,crunch,dark-pulse	champions-m-d-candidate
+878	끼리동	cufant	강철	72,80,49,40,49,40	우격다짐,헤비메탈		reference
+879	대왕끼리동	copperajah	강철	122,130,69,80,69,30	우격다짐,헤비메탈		reference
+880	파치래곤	dracozolt	전기,드래곤	90,100,90,80,70,75	축전,의욕,모래헤치기		reference
+881	파치르돈	arctozolt	전기,얼음	90,100,90,90,80,55	축전,정전기,눈치우기		reference
+882	어래곤	dracovish	물,드래곤	90,90,100,70,80,75	저수,옹골찬턱,모래헤치기		reference
+883	어치르돈	arctovish	물,얼음	90,90,100,80,90,55	저수,아이스바디,눈치우기		reference
+884	두랄루돈	duraludon	강철,드래곤	70,95,115,120,50,85	라이트메탈,헤비메탈,굳건한신념		reference
+885	드라꼰	dreepy	드래곤,고스트	28,60,30,40,30,82	클리어바디,틈새포착,저주받은바디		reference
+886	드래런치	drakloak	드래곤,고스트	68,80,50,60,50,102	클리어바디,틈새포착,저주받은바디		reference
+887	드래펄트	dragapult	드래곤,고스트	88,120,75,100,75,142	클리어바디,틈새포착,저주받은바디	dragon-claw,shadow-ball,draco-meteor,flamethrower	champions-m-d-candidate
+888	자시안	zacian	페어리	92,120,115,80,115,138	불요의검		reference
+889	자마젠타	zamazenta	격투	92,120,115,80,115,138	불굴의방패		reference
+890	무한다이노	eternatus	독,드래곤	140,85,95,145,95,130	프레셔		reference
+891	치고마	kubfu	격투	60,90,60,53,50,72	정신력		reference
+892	우라오스	urshifu-single-strike	격투,악	100,130,100,63,60,97	보이지않는주먹		reference
+893	자루도	zarude	악,풀	105,120,105,70,95,105	리프가드		reference
+894	레지에레키	regieleki	전기	80,100,50,100,50,200	트랜지스터	thunder,thunderbolt,thunder-wave,extreme-speed	champions-m-d-candidate
+895	레지드래고	regidrago	드래곤	200,100,50,100,50,80	용의턱	draco-meteor,dragon-claw,earthquake,crunch	champions-m-d-candidate
+896	블리자포스	glastrier	얼음	100,145,130,65,110,30	백의울음		reference
+897	레이스포스	spectrier	고스트	100,65,60,145,80,130	흑의울음		reference
+898	버드렉스	calyrex	에스퍼,풀	100,80,80,80,80,80	긴장감		reference
+899	신비록	wyrdeer	노말,에스퍼	103,105,72,105,75,65	위협,통찰,초식	psychic,thunder,earthquake,energy-ball	champions-m-d-candidate
+900	사마자르	kleavor	벌레,바위	70,135,95,45,70,85	벌레의알림,우격다짐,예리함	stone-edge,close-combat,air-slash	champions-m-d-candidate
+901	다투곰	ursaluna	땅,노말	130,140,105,45,80,50	근성,방탄,긴장감		reference
+902	대쓰여너	basculegion-male	물,고스트	120,112,65,80,75,78	쓱쓱,적응력,틀깨기	hydro-pump,surf,liquidation,shadow-ball	champions-m-d-candidate
+903	포푸니크	sneasler	격투,독	80,130,60,40,80,120	프레셔,곡예,독수	close-combat,sludge-bomb,poison-jab,shadow-ball	champions-m-d-candidate
+904	장침바루	overqwil	악,독	85,115,95,65,65,85	독가시,쓱쓱,위협	sludge-bomb,crunch,dark-pulse,poison-jab	champions-m-d-candidate
+905	러브로스	enamorus-incarnate	페어리,비행	74,115,70,135,80,106	헤롱헤롱바디,심술꾸러기		reference
+906	나오하	sprigatito	풀	40,61,54,45,45,65	심록,변환자재		reference
+907	나로테	floragato	풀	61,80,63,60,63,83	심록,변환자재		reference
+908	마스카나	meowscarada	풀,악	76,110,70,81,70,123	심록,변환자재	energy-ball,dark-pulse,sucker-punch,play-rough	champions-m-d-candidate
+909	뜨아거	fuecoco	불꽃	67,45,59,63,40,36	맹화,천진		reference
+910	악뜨거	crocalor	불꽃	81,55,78,90,58,49	맹화,천진		reference
+911	라우드본	skeledirge	불꽃,고스트	104,75,100,110,75,66	맹화,천진	fire-blast,flamethrower,shadow-ball,fire-fang	champions-m-d-candidate
+912	꾸왁스	quaxly	물	55,65,45,50,45,50	급류,자기과신		reference
+913	아꾸왁	quaxwell	물	70,85,65,65,60,65	급류,자기과신		reference
+914	웨이니발	quaquaval	물,격투	85,120,80,85,75,85	급류,자기과신	close-combat,hydro-pump,surf,liquidation	champions-m-d-candidate
+915	맛보돈	lechonk	노말	54,45,40,35,45,35	아로마베일,먹보,두꺼운지방		reference
+916	퍼퓨돈	oinkologne-male	노말	110,100,75,59,80,65	가시지않는향기,먹보,두꺼운지방		reference
+917	타랜툴라	tarountula	벌레	35,41,45,29,40,20	불면,잠복		reference
+918	트래피더	spidops	벌레	60,79,92,52,86,35	불면,잠복		reference
+919	콩알뚜기	nymble	벌레	33,46,40,21,25,45	벌레의알림,색안경		reference
+920	엑스레그	lokix	벌레,악	71,102,78,52,55,92	벌레의알림,색안경		reference
+921	빠모	pawmi	전기	45,50,20,40,25,60	정전기,자연회복,철주먹		reference
+922	빠모트	pawmo	전기,격투	60,75,40,50,40,85	축전,자연회복,철주먹		reference
+923	빠르모트	pawmot	전기,격투	70,115,70,70,60,105	축전,자연회복,철주먹	close-combat,thunder,thunderbolt,thunder-wave	champions-m-d-candidate
+924	두리쥐	tandemaus	노말	50,50,45,40,45,75	도주,픽업,마이페이스		reference
+925	파밀리쥐	maushold-family-of-four	노말	74,75,70,65,75,111	프렌드가드,볼주머니,테크니션	play-rough,crunch,thunder-wave	champions-m-d-candidate
+926	쫀도기	fidough	페어리	37,55,70,30,55,65	마이페이스,서투름		reference
+927	바우첼	dachsbun	페어리	57,80,115,50,80,95	노릇노릇바디,아로마베일		reference
+928	미니브	smoliv	풀,노말	41,35,45,58,51,30	일찍기상,수확		reference
+929	올리뇨	dolliv	풀,노말	52,53,60,78,78,33	일찍기상,수확		reference
+930	올리르바	arboliva	풀,노말	78,69,90,125,109,39	넘치는씨,수확	energy-ball	champions-m-d-candidate
+931	시비꼬	squawkabilly-green-plumage	노말,비행	82,96,51,45,51,92	위협,의욕,근성	hurricane,air-slash	champions-m-d-candidate
+932	베베솔트	nacli	바위	55,55,75,35,35,25	정화의소금,옹골참,클리어바디		reference
+933	스태솔트	naclstack	바위	60,60,100,35,65,35	정화의소금,옹골참,클리어바디		reference
+934	콜로솔트	garganacl	바위	100,100,130,45,90,35	정화의소금,옹골참,클리어바디	stone-edge,earthquake,flash-cannon,iron-head	champions-m-d-candidate
+935	카르본	charcadet	불꽃	40,50,40,50,40,35	타오르는불꽃,불꽃몸		reference
+936	카디나르마	armarouge	불꽃,에스퍼	85,60,100,125,80,75	타오르는불꽃,깨어진갑옷	fire-blast,flamethrower,psychic,will-o-wisp	champions-m-d-candidate
+937	파라블레이즈	ceruledge	불꽃,고스트	75,125,80,60,100,85	타오르는불꽃,깨어진갑옷	fire-blast,flamethrower,shadow-ball,shadow-sneak	champions-m-d-candidate
+938	빈나두	tadbulb	전기	61,31,41,59,35,45	마이페이스,정전기,습기		reference
+939	찌리배리	bellibolt	전기	109,64,91,103,83,45	전기로바꾸기,정전기,습기	thunder,thunderbolt,thunder-wave,sucker-punch	champions-m-d-candidate
+940	찌리비	wattrel	전기,비행	40,40,35,55,40,70	풍력발전,축전,승기		reference
+941	찌리비크	kilowattrel	전기,비행	70,70,60,105,60,125	풍력발전,축전,승기		reference
+942	오라티프	maschiff	악	60,78,60,40,51,51	위협,도주,잠복		reference
+943	마피티프	mabosstiff	악	80,120,90,60,70,85	위협,파수견,잠복	crunch,dark-pulse,play-rough,fire-fang	champions-m-d-candidate
+944	땃쭈르	shroodle	독,노말	40,65,35,40,35,75	곡예,나쁜손버릇,짓궂은마음		reference
+945	태깅구르	grafaiai	독,노말	63,95,65,80,72,110	곡예,독수,짓궂은마음	sludge-bomb,poison-jab	champions-m-d-candidate
+946	그푸리	bramblin	풀,고스트	40,65,30,45,35,60	바람타기,틈새포착		reference
+947	공푸리	brambleghast	풀,고스트	55,115,70,80,70,90	바람타기,틈새포착		reference
+948	들눈해	toedscool	땅,풀	40,40,35,50,100,70	균사의힘		reference
+949	육파리	toedscruel	땅,풀	80,70,65,80,120,100	균사의힘		reference
+950	절벼게	klawf	바위	70,100,115,35,55,75	분노의껍질,조가비갑옷,재생력		reference
+951	캡싸이	capsakid	풀	50,62,40,62,40,50	엽록소,불면,서투름		reference
+952	스코빌런	scovillain	풀,불꽃	65,108,65,108,65,75	엽록소,불면,변덕쟁이	fire-blast,energy-ball,flamethrower,fire-fang	champions-m-d-candidate
+953	구르데	rellor	벌레	41,50,60,31,58,30	복안,탈피		reference
+954	베라카스	rabsca	벌레,에스퍼	75,50,85,115,100,45	싱크로,텔레파시		reference
+955	하느라기	flittle	에스퍼	30,35,30,55,30,75	위험예지,통찰,가속		reference
+956	클레스퍼트라	espathra	에스퍼	95,60,60,101,60,105	편승,통찰,가속	psychic,energy-ball,flash-cannon,shadow-ball	champions-m-d-candidate
+957	어리짱	tinkatink	페어리,강철	50,45,45,35,64,58	틀깨기,마이페이스,나쁜손버릇		reference
+958	벼리짱	tinkatuff	페어리,강철	65,55,55,45,82,78	틀깨기,마이페이스,나쁜손버릇		reference
+959	두드리짱	tinkaton	페어리,강철	85,75,77,70,105,94	틀깨기,마이페이스,나쁜손버릇	play-rough,flash-cannon,stone-edge,thunder-wave	champions-m-d-candidate
+960	바다그다	wiglett	물	10,55,25,35,25,95	미끈미끈,주눅,모래숨기		reference
+961	바닥트리오	wugtrio	물	35,100,50,50,70,120	미끈미끈,주눅,모래숨기		reference
+962	떨구새	bombirdier	비행,악	70,103,85,60,85,82	부풀린가슴,날카로운눈,바위나르기		reference
+963	맨돌핀	finizen	물	70,45,40,45,40,75	수의베일		reference
+964	돌핀맨	palafin-zero	물	100,70,72,53,62,100	마이티체인지	hydro-pump,surf,liquidation,waterfall	champions-m-d-candidate
+965	부르롱	varoom	강철,독	45,70,63,30,45,47	방진,슬로스타트		reference
+966	부르르룸	revavroom	강철,독	80,119,90,54,67,90	방진,필터		reference
+967	모토마	cyclizar	드래곤,노말	70,95,65,85,65,121	탈피,재생력		reference
+968	꿈트렁	orthworm	강철	70,85,145,60,55,65	흙먹기,모래숨기	flash-cannon,iron-head,earthquake	champions-m-d-candidate
+969	초롱순	glimmet	바위,독	48,35,42,105,60,60	독치장,부식		reference
+970	킬라플로르	glimmora	바위,독	83,55,90,130,81,86	독치장,부식	stone-edge,sludge-bomb,energy-ball,flash-cannon	champions-m-d-candidate
+971	망망이	greavard	고스트	50,61,60,30,55,34	픽업,복슬복슬		reference
+972	묘두기	houndstone	고스트	72,101,100,50,97,68	모래헤치기,복슬복슬	shadow-ball,shadow-sneak,play-rough,crunch	champions-m-d-candidate
+973	꼬이밍고	flamigo	비행,격투	82,115,74,75,64,90	배짱,갈지자걸음,협연	close-combat,hurricane,air-slash,liquidation	champions-m-d-candidate
+974	터벅고래	cetoddle	얼음	108,68,45,30,40,43	두꺼운지방,눈숨기,우격다짐		reference
+975	우락고래	cetitan	얼음	170,113,65,45,55,73	두꺼운지방,눈치우기,우격다짐		reference
+976	가비루사	veluza	물,에스퍼	90,102,73,78,65,70	틀깨기,예리함		reference
+977	어써러셔	dondozo	물	150,100,115,65,65,35	천진,둔감,수의베일	hydro-pump,surf,liquidation,waterfall	champions-m-d-candidate
+978	싸리용	tatsugiri-curly	드래곤,물	68,50,60,120,95,82	사령탑,마중물	draco-meteor,hydro-pump,surf	champions-m-d-candidate
+979	저승갓숭	annihilape	격투,고스트	110,115,80,50,90,90	의기양양,정신력,오기	close-combat,shadow-ball,thunder,earthquake	champions-m-d-candidate
+980	토오	clodsire	독,땅	130,75,60,45,100,20	독가시,저수,천진		reference
+981	키키링	farigiraf	노말,에스퍼	120,90,70,110,70,60	되새김질,테일아머,초식	psychic,thunder,earthquake,energy-ball	champions-m-d-candidate
+982	노고고치	dudunsparce-two-segment	노말	125,100,80,85,75,55	하늘의은총,도주,주눅		reference
+983	대도각참	kingambit	악,강철	100,135,120,60,85,50	오기,총대장,프레셔	iron-head,sucker-punch,dark-pulse,flash-cannon	champions-m-d-candidate
+984	위대한엄니	great-tusk	땅,격투	115,131,131,53,53,87	고대활성		reference
+985	우렁찬꼬리	scream-tail	페어리,에스퍼	115,65,99,65,115,111	고대활성		reference
+986	사나운버섯	brute-bonnet	풀,악	111,127,99,79,99,55	고대활성		reference
+987	날개치는머리	flutter-mane	고스트,페어리	55,55,55,135,135,135	고대활성		reference
+988	땅을기는날개	slither-wing	벌레,격투	85,135,79,85,105,81	고대활성		reference
+989	모래털가죽	sandy-shocks	전기,땅	85,81,97,121,85,101	고대활성		reference
+990	무쇠바퀴	iron-treads	땅,강철	90,112,120,72,70,106	쿼크차지		reference
+991	무쇠보따리	iron-bundle	얼음,물	56,80,114,124,60,136	쿼크차지		reference
+992	무쇠손	iron-hands	격투,전기	154,140,108,50,68,50	쿼크차지		reference
+993	무쇠머리	iron-jugulis	악,비행	94,80,86,122,80,108	쿼크차지		reference
+994	무쇠독나방	iron-moth	불꽃,독	80,70,60,140,110,110	쿼크차지		reference
+995	무쇠가시	iron-thorns	바위,전기	100,134,110,70,84,72	쿼크차지		reference
+996	드니차	frigibax	드래곤,얼음	65,75,45,35,45,55	열교환,아이스바디		reference
+997	드니꽁	arctibax	드래곤,얼음	90,95,66,45,65,62	열교환,아이스바디		reference
+998	드닐레이브	baxcalibur	드래곤,얼음	115,145,92,75,86,87	열교환,아이스바디	draco-meteor,ice-beam,dragon-claw,earthquake	champions-m-d-candidate
+999	모으령	gimmighoul	고스트	45,30,70,75,70,10	주눅		reference
+1000	타부자고	gholdengo	강철,고스트	87,60,95,133,91,84	황금몸	shadow-ball,flash-cannon,iron-head,thunder	champions-m-d-candidate
+1001	총지엔	wo-chien	악,풀	85,85,100,95,135,70	재앙의목간		reference
+1002	파오젠	chien-pao	악,얼음	80,120,80,90,65,135	재앙의검		reference
+1003	딩루	ting-lu	악,땅	155,110,125,55,80,45	재앙의그릇		reference
+1004	위유이	chi-yu	악,불꽃	55,80,80,135,120,100	재앙의구슬		reference
+1005	고동치는달	roaring-moon	드래곤,악	105,139,71,55,101,119	고대활성		reference
+1006	무쇠무인	iron-valiant	페어리,격투	74,130,90,120,60,116	쿼크차지		reference
+1007	코라이돈	koraidon	격투,드래곤	100,135,115,85,100,135	진홍빛고동		reference
+1008	미라이돈	miraidon	전기,드래곤	100,85,100,135,115,135	하드론엔진		reference
+1009	굽이치는물결	walking-wake	물,드래곤	99,83,91,125,83,109	고대활성		reference
+1010	무쇠잎새	iron-leaves	풀,에스퍼	90,130,88,70,108,104	쿼크차지		reference
+1011	과미르	dipplin	풀,드래곤	80,80,110,95,80,40	감미로운꿀,먹보,점착		reference
+1012	차데스	poltchageist	풀,고스트	40,45,45,74,54,50	대접,내열		reference
+1013	그우린차	sinistcha	풀,고스트	71,60,106,121,80,70	대접,내열	energy-ball,shadow-ball	champions-m-d-candidate
+1014	조타구	okidogi	독,격투	88,128,115,58,86,80	독사슬,파수견		reference
+1015	이야후	munkidori	독,에스퍼	88,75,66,130,90,106	독사슬,통찰		reference
+1016	기로치	fezandipiti	독,페어리	88,91,82,70,125,99	독사슬,테크니션		reference
+1017	오거폰	ogerpon	풀	80,120,84,60,96,110	오기		reference
+1018	브리두라스	archaludon	강철,드래곤	90,105,130,125,65,85	지구력,옹골참,굳건한신념	draco-meteor,dragon-claw,flash-cannon,iron-head	champions-m-d-candidate
+1019	과미드라	hydrapple	풀,드래곤	106,80,110,120,80,44	감미로운꿀,재생력,점착	draco-meteor,energy-ball,hydro-pump,earthquake	champions-m-d-candidate
+1020	꿰뚫는화염	gouging-fire	불꽃,드래곤	105,115,121,65,93,91	고대활성		reference
+1021	날뛰는우레	raging-bolt	전기,드래곤	125,73,91,137,89,75	고대활성		reference
+1022	무쇠암석	iron-boulder	바위,에스퍼	90,120,80,68,108,124	쿼크차지		reference
+1023	무쇠감투	iron-crown	강철,에스퍼	90,72,100,122,108,98	쿼크차지		reference
+1024	테라파고스	terapagos	노말	90,65,85,65,85,60	테라체인지		reference
+1025	복숭악동	pecharunt	독,고스트	88,88,160,88,88,88	독조종		reference
+10001	테오키스 (deoxys-attack)	deoxys-attack	에스퍼	50,180,20,180,20,150	프레셔		reference
+10002	테오키스 (deoxys-defense)	deoxys-defense	에스퍼	50,70,160,70,160,90	프레셔		reference
+10003	테오키스 (deoxys-speed)	deoxys-speed	에스퍼	50,95,90,95,90,180	프레셔		reference
+10004	도롱마담 (wormadam-sandy)	wormadam-sandy	벌레,땅	60,79,105,59,85,36	위험예지,방진		reference
+10005	도롱마담 (wormadam-trash)	wormadam-trash	벌레,강철	60,69,95,69,95,36	위험예지,방진		reference
+10006	쉐이미 (shaymin-sky)	shaymin-sky	풀,비행	100,103,75,120,75,127	하늘의은총		reference
+10007	기라티나 (giratina-origin)	giratina-origin	고스트,드래곤	150,120,100,120,100,90	부유		reference
+10008	로토무 (rotom-heat)	rotom-heat	전기,불꽃	50,65,107,105,107,86	부유	thunder,thunderbolt,thunder-wave,will-o-wisp	champions-m-d-candidate
+10009	로토무 (rotom-wash)	rotom-wash	전기,물	50,65,107,105,107,86	부유	hydro-pump,thunder,thunderbolt,thunder-wave	champions-m-d-candidate
+10010	로토무 (rotom-frost)	rotom-frost	전기,얼음	50,65,107,105,107,86	부유	thunder,thunderbolt,thunder-wave,dark-pulse	champions-m-d-candidate
+10011	로토무 (rotom-fan)	rotom-fan	전기,비행	50,65,107,105,107,86	부유	thunder,thunderbolt,air-slash,thunder-wave	champions-m-d-candidate
+10012	로토무 (rotom-mow)	rotom-mow	전기,풀	50,65,107,105,107,86	부유	thunder,thunderbolt,thunder-wave,dark-pulse	champions-m-d-candidate
+10013	캐스퐁 (castform-sunny)	castform-sunny	불꽃	70,70,70,70,70,70	기분파	fire-blast,flamethrower,hurricane,hydro-pump	champions-battle-form
+10014	캐스퐁 (castform-rainy)	castform-rainy	물	70,70,70,70,70,70	기분파	hydro-pump,fire-blast,hurricane,thunder	champions-battle-form
+10015	캐스퐁 (castform-snowy)	castform-snowy	얼음	70,70,70,70,70,70	기분파	ice-beam,fire-blast,hurricane,hydro-pump	champions-battle-form
+10016	배쓰나이 (basculin-blue-striped)	basculin-blue-striped	물	70,92,65,80,55,98	돌머리,적응력,틀깨기		reference
+10017	불비달마 (darmanitan-zen)	darmanitan-zen	불꽃,에스퍼	105,30,105,140,105,55	우격다짐,달마모드		reference
+10018	메로엣타 (meloetta-pirouette)	meloetta-pirouette	노말,격투	100,128,90,77,77,128	하늘의은총		reference
+10019	토네로스 (tornadus-therian)	tornadus-therian	비행	79,100,80,110,90,121	재생력		reference
+10020	볼트로스 (thundurus-therian)	thundurus-therian	전기,비행	79,105,70,145,80,101	축전		reference
+10021	랜드로스 (landorus-therian)	landorus-therian	땅,비행	89,145,90,105,80,91	위협		reference
+10022	큐레무 (kyurem-black)	kyurem-black	드래곤,얼음	125,170,100,120,90,95	테라볼티지		reference
+10023	큐레무 (kyurem-white)	kyurem-white	드래곤,얼음	125,120,90,170,100,95	터보블레이즈		reference
+10024	케르디오 (keldeo-resolute)	keldeo-resolute	물,격투	91,72,90,129,90,108	정의의마음		reference
+10025	냐오닉스 (meowstic-female)	meowstic-female	에스퍼	74,48,76,83,81,104	날카로운눈,틈새포착,승기	psychic,energy-ball,play-rough,thunderbolt	champions-m-d-candidate
+10026	킬가르도 (aegislash-blade)	aegislash-blade	강철,고스트	60,140,50,140,50,60	배틀스위치	flash-cannon,iron-head,shadow-ball,shadow-sneak	champions-battle-form
+10027	호바귀 (pumpkaboo-small)	pumpkaboo-small	고스트,풀	44,66,70,44,55,56	픽업,통찰,불면		reference
+10028	호바귀 (pumpkaboo-large)	pumpkaboo-large	고스트,풀	54,66,70,44,55,46	픽업,통찰,불면		reference
+10029	호바귀 (pumpkaboo-super)	pumpkaboo-super	고스트,풀	59,66,70,44,55,41	픽업,통찰,불면		reference
+10030	펌킨인 (gourgeist-small)	gourgeist-small	고스트,풀	55,85,122,58,75,99	픽업,통찰,불면	energy-ball,shadow-ball,shadow-sneak,fire-blast	champions-m-d-candidate
+10031	펌킨인 (gourgeist-large)	gourgeist-large	고스트,풀	75,95,122,58,75,69	픽업,통찰,불면	energy-ball,shadow-ball,shadow-sneak,fire-blast	champions-m-d-candidate
+10032	펌킨인 (gourgeist-super)	gourgeist-super	고스트,풀	85,100,122,58,75,54	픽업,통찰,불면	energy-ball,shadow-ball,shadow-sneak,fire-blast	champions-m-d-candidate
+10033	이상해꽃 (venusaur-mega)	venusaur-mega	풀,독	80,100,123,122,120,80	두꺼운지방	energy-ball,sludge-bomb,poison-jab,earthquake	champions-mega-candidate
+10034	리자몽 (charizard-mega-x)	charizard-mega-x	불꽃,드래곤	78,130,111,130,85,100	단단한발톱	fire-blast,flamethrower,dragon-claw,fire-fang	champions-mega-candidate
+10035	리자몽 (charizard-mega-y)	charizard-mega-y	불꽃,비행	78,104,78,159,115,100	가뭄	fire-blast,hurricane,flamethrower,air-slash	champions-mega-candidate
+10036	거북왕 (blastoise-mega)	blastoise-mega	물	79,103,120,135,115,78	메가런처	hydro-pump,surf,liquidation,waterfall	champions-mega-candidate
+10037	후딘 (alakazam-mega)	alakazam-mega	에스퍼	55,50,65,175,105,150	트레이스	psychic,energy-ball,shadow-ball,thunder-wave	champions-mega-candidate
+10038	팬텀 (gengar-mega)	gengar-mega	고스트,독	60,65,80,170,95,130	그림자밟기	sludge-bomb,poison-jab,shadow-ball,thunder	champions-mega-candidate
+10039	캥카 (kangaskhan-mega)	kangaskhan-mega	노말	105,125,100,60,100,100	부자유친	fire-blast,hydro-pump,thunder,earthquake	champions-mega-candidate
+10040	쁘사이저 (pinsir-mega)	pinsir-mega	벌레,비행	65,155,120,65,90,105	스카이스킨	close-combat,earthquake,stone-edge	champions-mega-candidate
+10041	갸라도스 (gyarados-mega)	gyarados-mega	물,악	95,155,109,70,130,81	틀깨기	hydro-pump,surf,crunch,dark-pulse	champions-mega-candidate
+10042	프테라 (aerodactyl-mega)	aerodactyl-mega	바위,비행	80,135,85,70,95,150	단단한발톱	hurricane,stone-edge,fire-blast,earthquake	champions-mega-candidate
+10043	뮤츠 (mewtwo-mega-x)	mewtwo-mega-x	에스퍼,격투	106,190,100,154,100,130	불굴의마음		reference
+10044	뮤츠 (mewtwo-mega-y)	mewtwo-mega-y	에스퍼	106,150,70,194,120,140	불면		reference
+10045	전룡 (ampharos-mega)	ampharos-mega	전기,드래곤	90,95,105,165,110,45	틀깨기	thunder,thunderbolt,thunder-wave	champions-mega-candidate
+10046	핫삼 (scizor-mega)	scizor-mega	벌레,강철	70,150,140,65,100,75	테크니션	flash-cannon,iron-head,bullet-punch,close-combat	champions-mega-candidate
+10047	헤라크로스 (heracross-mega)	heracross-mega	벌레,격투	80,185,115,40,105,75	스킬링크	close-combat,earthquake,stone-edge	champions-mega-candidate
+10048	헬가 (houndoom-mega)	houndoom-mega	악,불꽃	75,90,90,140,90,115	선파워	fire-blast,flamethrower,crunch,dark-pulse	champions-mega-candidate
+10049	마기라스 (tyranitar-mega)	tyranitar-mega	바위,악	100,164,150,95,120,71	모래날림	stone-edge,crunch,dark-pulse,fire-blast	champions-mega-candidate
+10050	번치코 (blaziken-mega)	blaziken-mega	불꽃,격투	80,160,80,130,80,100	가속	close-combat,fire-blast,flamethrower,will-o-wisp	champions-mega-candidate
+10051	가디안 (gardevoir-mega)	gardevoir-mega	에스퍼,페어리	68,85,65,165,135,100	페어리스킨	moonblast,psychic,energy-ball,thunderbolt	champions-mega-candidate
+10052	입치트 (mawile-mega)	mawile-mega	강철,페어리	50,105,125,55,95,50	천하장사	play-rough,flash-cannon,iron-head,fire-blast	champions-mega-candidate
+10053	보스로라 (aggron-mega)	aggron-mega	강철	70,140,230,60,80,50	필터	flash-cannon,iron-head,fire-blast,hydro-pump	champions-mega-candidate
+10054	요가램 (medicham-mega)	medicham-mega	격투,에스퍼	60,100,85,80,85,100	순수한힘	close-combat,psychic,energy-ball,poison-jab	champions-mega-candidate
+10055	썬더볼트 (manectric-mega)	manectric-mega	전기	70,75,80,135,80,135	위협	thunder,thunderbolt,thunder-wave,flamethrower	champions-mega-candidate
+10056	다크펫 (banette-mega)	banette-mega	고스트	64,165,75,93,83,75	짓궂은마음	shadow-ball,shadow-sneak,thunder,psychic	champions-mega-candidate
+10057	앱솔 (absol-mega)	absol-mega	악	65,150,60,115,60,115	매직미러	dark-pulse,sucker-punch,close-combat,fire-blast	champions-mega-candidate
+10058	한카리아스 (garchomp-mega)	garchomp-mega	드래곤,땅	108,170,115,120,95,92	모래의힘	draco-meteor,earthquake,dragon-claw,fire-blast	champions-mega-candidate
+10059	루카리오 (lucario-mega)	lucario-mega	격투,강철	70,145,88,140,70,112	적응력	close-combat,flash-cannon,bullet-punch,earthquake	champions-mega-candidate
+10060	눈설왕 (abomasnow-mega)	abomasnow-mega	풀,얼음	90,132,105,132,105,30	눈퍼뜨리기	energy-ball,ice-beam,earthquake,shadow-ball	champions-mega-candidate
+10061	플라엣테 (floette-eternal)	floette-eternal	페어리	74,65,67,125,128,92	플라워베일,공생	moonblast,energy-ball,psychic	champions-m-d-candidate
+10062	라티아스 (latias-mega)	latias-mega	드래곤,에스퍼	80,100,120,140,150,110	부유	draco-meteor,psychic,dragon-claw,thunder	champions-mega-candidate
+10063	라티오스 (latios-mega)	latios-mega	드래곤,에스퍼	80,130,100,160,120,110	부유	draco-meteor,psychic,dragon-claw,thunder	champions-mega-candidate
+10064	대짱이 (swampert-mega)	swampert-mega	물,땅	100,150,110,95,110,70	쓱쓱	hydro-pump,earthquake,surf,liquidation	champions-mega-candidate
+10065	나무킹 (sceptile-mega)	sceptile-mega	풀,드래곤	70,110,75,145,85,145	피뢰침	energy-ball,dragon-claw,earthquake,crunch	champions-mega-candidate
+10066	깜까미 (sableye-mega)	sableye-mega	악,고스트	50,85,125,85,115,20	매직미러	dark-pulse,shadow-ball,sucker-punch,shadow-sneak	champions-mega-candidate
+10067	파비코리 (altaria-mega)	altaria-mega	드래곤,페어리	75,110,110,110,105,80	페어리스킨	draco-meteor,moonblast,play-rough,dragon-claw	champions-mega-candidate
+10068	엘레이드 (gallade-mega)	gallade-mega	에스퍼,격투	68,165,95,65,115,110	정신력	close-combat,psychic,earthquake,stone-edge	champions-mega-candidate
+10069	다부니 (audino-mega)	audino-mega	노말,페어리	103,60,126,80,126,50	치유의마음	fire-blast,thunder,flamethrower,ice-beam	champions-mega-candidate
+10070	샤크니아 (sharpedo-mega)	sharpedo-mega	물,악	70,140,70,110,65,105	옹골찬턱	hydro-pump,surf,liquidation,crunch	champions-mega-candidate
+10071	야도란 (slowbro-mega)	slowbro-mega	물,에스퍼	95,75,180,130,80,30	조가비갑옷	hydro-pump,psychic,surf,liquidation	champions-mega-candidate
+10072	강철톤 (steelix-mega)	steelix-mega	강철,땅	75,125,230,55,95,30	모래의힘	earthquake,flash-cannon,iron-head,stone-edge	champions-mega-candidate
+10073	피죤투 (pidgeot-mega)	pidgeot-mega	노말,비행	83,80,80,135,80,121	노가드	hurricane,air-slash	champions-mega-candidate
+10074	얼음귀신 (glalie-mega)	glalie-mega	얼음	80,120,80,120,80,100	프리즈스킨	ice-beam,earthquake,crunch,dark-pulse	champions-mega-candidate
+10075	디안시 (diancie-mega)	diancie-mega	바위,페어리	50,160,110,160,110,110	매직미러		reference
+10076	메타그로스 (metagross-mega)	metagross-mega	강철,에스퍼	80,145,150,105,110,110	단단한발톱	psychic,flash-cannon,iron-head,bullet-punch	champions-mega-candidate
+10077	가이오가 (kyogre-primal)	kyogre-primal	물	100,150,90,180,160,90	시작의바다		reference
+10078	그란돈 (groudon-primal)	groudon-primal	땅,불꽃	100,180,160,150,90,90	끝의대지		reference
+10079	레쿠쟈 (rayquaza-mega)	rayquaza-mega	드래곤,비행	105,180,100,180,100,115	델타스트림		reference
+10080	피카츄 (pikachu-rock-star)	pikachu-rock-star	전기	35,55,40,50,50,90	정전기,피뢰침		reference
+10081	피카츄 (pikachu-belle)	pikachu-belle	전기	35,55,40,50,50,90	정전기,피뢰침		reference
+10082	피카츄 (pikachu-pop-star)	pikachu-pop-star	전기	35,55,40,50,50,90	정전기,피뢰침		reference
+10083	피카츄 (pikachu-phd)	pikachu-phd	전기	35,55,40,50,50,90	정전기,피뢰침		reference
+10084	피카츄 (pikachu-libre)	pikachu-libre	전기	35,55,40,50,50,90	정전기,피뢰침		reference
+10085	피카츄 (pikachu-cosplay)	pikachu-cosplay	전기	35,55,40,50,50,90	정전기,피뢰침		reference
+10086	후파 (hoopa-unbound)	hoopa-unbound	에스퍼,악	80,160,60,170,130,80	매지션		reference
+10087	폭타 (camerupt-mega)	camerupt-mega	불꽃,땅	70,120,100,145,105,20	우격다짐	fire-blast,earthquake,flamethrower,will-o-wisp	champions-mega-candidate
+10088	이어롭 (lopunny-mega)	lopunny-mega	노말,격투	65,136,94,54,96,135	배짱	close-combat,thunder,ice-beam,play-rough	champions-mega-candidate
+10089	보만다 (salamence-mega)	salamence-mega	드래곤,비행	95,145,130,120,90,120	스카이스킨	draco-meteor,hurricane,dragon-claw,air-slash	champions-mega-candidate
+10090	독침붕 (beedrill-mega)	beedrill-mega	벌레,독	65,150,40,15,80,145	적응력	sludge-bomb,poison-jab	champions-mega-candidate
+10091	꼬렛 (rattata-alola)	rattata-alola	악,노말	30,56,35,25,35,72	먹보,의욕,두꺼운지방		reference
+10092	레트라 (raticate-alola)	raticate-alola	악,노말	75,71,70,40,80,77	먹보,의욕,두꺼운지방		reference
+10093	레트라 (raticate-totem-alola)	raticate-totem-alola	악,노말	75,71,70,40,80,77	먹보,의욕,두꺼운지방		reference
+10094	피카츄 (pikachu-original-cap)	pikachu-original-cap	전기	35,55,40,50,50,90	정전기,피뢰침		reference
+10095	피카츄 (pikachu-hoenn-cap)	pikachu-hoenn-cap	전기	35,55,40,50,50,90	정전기,피뢰침		reference
+10096	피카츄 (pikachu-sinnoh-cap)	pikachu-sinnoh-cap	전기	35,55,40,50,50,90	정전기,피뢰침		reference
+10097	피카츄 (pikachu-unova-cap)	pikachu-unova-cap	전기	35,55,40,50,50,90	정전기,피뢰침		reference
+10098	피카츄 (pikachu-kalos-cap)	pikachu-kalos-cap	전기	35,55,40,50,50,90	정전기,피뢰침		reference
+10099	피카츄 (pikachu-alola-cap)	pikachu-alola-cap	전기	35,55,40,50,50,90	정전기,피뢰침		reference
+10100	라이츄 (raichu-alola)	raichu-alola	전기,에스퍼	60,85,50,95,85,110	서핑테일	thunder,psychic,thunderbolt,thunder-wave	champions-m-d-candidate
+10101	모래두지 (sandshrew-alola)	sandshrew-alola	얼음,강철	50,75,90,10,35,40	눈숨기,눈치우기		reference
+10102	고지 (sandslash-alola)	sandslash-alola	얼음,강철	75,100,120,25,65,65	눈숨기,눈치우기		reference
+10103	식스테일 (vulpix-alola)	vulpix-alola	얼음	38,41,40,50,65,65	눈숨기,눈퍼뜨리기		reference
+10104	나인테일 (ninetales-alola)	ninetales-alola	얼음,페어리	73,67,75,81,100,109	눈숨기,눈퍼뜨리기	moonblast,ice-beam,play-rough,dark-pulse	champions-m-d-candidate
+10105	디그다 (diglett-alola)	diglett-alola	땅,강철	10,55,30,35,45,90	모래숨기,컬리헤어,모래의힘		reference
+10106	닥트리오 (dugtrio-alola)	dugtrio-alola	땅,강철	35,100,60,50,70,110	모래숨기,컬리헤어,모래의힘		reference
+10107	나옹 (meowth-alola)	meowth-alola	악	40,35,35,50,40,90	픽업,테크니션,주눅		reference
+10108	페르시온 (persian-alola)	persian-alola	악	65,60,60,75,65,115	퍼코트,테크니션,주눅	dark-pulse,thunder,play-rough,thunderbolt	champions-m-d-candidate
+10109	꼬마돌 (geodude-alola)	geodude-alola	바위,전기	40,80,100,30,30,20	자력,옹골참,일렉트릭스킨		reference
+10110	데구리 (graveler-alola)	graveler-alola	바위,전기	55,95,115,45,45,35	자력,옹골참,일렉트릭스킨		reference
+10111	딱구리 (golem-alola)	golem-alola	바위,전기	80,120,130,55,65,45	자력,옹골참,일렉트릭스킨		reference
+10112	질퍽이 (grimer-alola)	grimer-alola	독,악	80,80,50,40,50,25	독수,먹보,과학의힘		reference
+10113	질뻐기 (muk-alola)	muk-alola	독,악	105,105,75,65,100,50	독수,먹보,과학의힘		reference
+10114	나시 (exeggutor-alola)	exeggutor-alola	풀,드래곤	95,105,85,125,75,45	통찰,수확		reference
+10115	텅구리 (marowak-alola)	marowak-alola	불꽃,고스트	60,80,110,50,80,45	저주받은바디,피뢰침,돌머리		reference
+10116	개굴닌자 (greninja-battle-bond)	greninja-battle-bond	물,악	72,95,67,103,71,122	유대변화	hydro-pump,surf,liquidation,dark-pulse	champions-m-d-candidate
+10117	개굴닌자 (greninja-ash)	greninja-ash	물,악	72,145,67,153,71,132	유대변화		reference
+10118	지가르데 (zygarde-10-power-construct)	zygarde-10-power-construct	드래곤,땅	54,100,71,61,85,115	스웜체인지		reference
+10119	지가르데 (zygarde-50-power-construct)	zygarde-50-power-construct	드래곤,땅	108,100,121,81,95,95	스웜체인지		reference
+10120	지가르데 (zygarde-complete)	zygarde-complete	드래곤,땅	216,100,121,91,95,85	스웜체인지		reference
+10121	형사구스 (gumshoos-totem)	gumshoos-totem	노말	88,110,60,55,60,45	잠복,옹골찬턱,적응력		reference
+10122	투구뿌논 (vikavolt-totem)	vikavolt-totem	벌레,전기	77,70,90,145,75,43	부유		reference
+10123	춤추새 (oricorio-pom-pom)	oricorio-pom-pom	전기,비행	75,70,70,98,70,93	무희		reference
+10124	춤추새 (oricorio-pau)	oricorio-pau	에스퍼,비행	75,70,70,98,70,93	무희		reference
+10125	춤추새 (oricorio-sensu)	oricorio-sensu	고스트,비행	75,70,70,98,70,93	무희		reference
+10126	루가루암 (lycanroc-midnight)	lycanroc-midnight	바위	85,115,75,55,75,82	날카로운눈,의기양양,노가드	stone-edge,close-combat,play-rough,crunch	champions-m-d-candidate
+10127	약어리 (wishiwashi-school)	wishiwashi-school	물	45,140,130,140,135,30	어군		reference
+10128	라란티스 (lurantis-totem)	lurantis-totem	풀	70,105,90,80,90,45	리프가드,심술꾸러기		reference
+10129	염뉴트 (salazzle-totem)	salazzle-totem	독,불꽃	68,64,60,111,60,117	부식,둔감		reference
+10130	메테노 (minior-orange-meteor)	minior-orange-meteor	바위,비행	60,60,100,60,100,60	리밋실드		reference
+10131	메테노 (minior-yellow-meteor)	minior-yellow-meteor	바위,비행	60,60,100,60,100,60	리밋실드		reference
+10132	메테노 (minior-green-meteor)	minior-green-meteor	바위,비행	60,60,100,60,100,60	리밋실드		reference
+10133	메테노 (minior-blue-meteor)	minior-blue-meteor	바위,비행	60,60,100,60,100,60	리밋실드		reference
+10134	메테노 (minior-indigo-meteor)	minior-indigo-meteor	바위,비행	60,60,100,60,100,60	리밋실드		reference
+10135	메테노 (minior-violet-meteor)	minior-violet-meteor	바위,비행	60,60,100,60,100,60	리밋실드		reference
+10136	메테노 (minior-red)	minior-red	바위,비행	60,100,60,100,60,120	리밋실드		reference
+10137	메테노 (minior-orange)	minior-orange	바위,비행	60,100,60,100,60,120	리밋실드		reference
+10138	메테노 (minior-yellow)	minior-yellow	바위,비행	60,100,60,100,60,120	리밋실드		reference
+10139	메테노 (minior-green)	minior-green	바위,비행	60,100,60,100,60,120	리밋실드		reference
+10140	메테노 (minior-blue)	minior-blue	바위,비행	60,100,60,100,60,120	리밋실드		reference
+10141	메테노 (minior-indigo)	minior-indigo	바위,비행	60,100,60,100,60,120	리밋실드		reference
+10142	메테노 (minior-violet)	minior-violet	바위,비행	60,100,60,100,60,120	리밋실드		reference
+10143	따라큐 (mimikyu-busted)	mimikyu-busted	고스트,페어리	55,90,80,50,105,96	탈	play-rough,shadow-ball,shadow-sneak,thunder	champions-battle-form
+10144	따라큐 (mimikyu-totem-disguised)	mimikyu-totem-disguised	고스트,페어리	55,90,80,50,105,96	탈		reference
+10145	따라큐 (mimikyu-totem-busted)	mimikyu-totem-busted	고스트,페어리	55,90,80,50,105,96	탈		reference
+10146	짜랑고우거 (kommo-o-totem)	kommo-o-totem	드래곤,격투	75,110,125,100,105,85	방탄,방음,방진		reference
+10147	마기아나 (magearna-original)	magearna-original	강철,페어리	80,95,115,130,115,65	소울하트		reference
+10148	피카츄 (pikachu-partner-cap)	pikachu-partner-cap	전기	35,55,40,50,50,90	정전기,피뢰침		reference
+10149	텅구리 (marowak-totem)	marowak-totem	불꽃,고스트	60,80,110,50,80,45	저주받은바디,피뢰침,돌머리		reference
+10150	에리본 (ribombee-totem)	ribombee-totem	벌레,페어리	60,55,60,95,70,124	꿀모으기,인분,스위트베일		reference
+10151	암멍이 (rockruff-own-tempo)	rockruff-own-tempo	바위	45,65,40,30,40,60	마이페이스		reference
+10152	루가루암 (lycanroc-dusk)	lycanroc-dusk	바위	75,117,65,55,65,110	단단한발톱	stone-edge,close-combat,play-rough,crunch	champions-m-d-candidate
+10153	깨비물거미 (araquanid-totem)	araquanid-totem	물,벌레	68,70,92,50,132,42	수포,저수		reference
+10154	토게데마루 (togedemaru-totem)	togedemaru-totem	전기,강철	65,98,63,40,73,96	철가시,피뢰침,옹골참		reference
+10155	네크로즈마 (necrozma-dusk)	necrozma-dusk	에스퍼,강철	97,157,127,113,109,77	프리즘아머		reference
+10156	네크로즈마 (necrozma-dawn)	necrozma-dawn	에스퍼,고스트	97,113,109,157,127,77	프리즘아머		reference
+10157	네크로즈마 (necrozma-ultra)	necrozma-ultra	에스퍼,드래곤	97,167,97,167,97,129	브레인포스		reference
+10158	피카츄 (pikachu-starter)	pikachu-starter	전기	45,80,50,75,60,120	정전기,피뢰침		reference
+10159	이브이 (eevee-starter)	eevee-starter	노말	65,75,70,65,85,75	도주,적응력,위험예지		reference
+10160	피카츄 (pikachu-world-cap)	pikachu-world-cap	전기	35,55,40,50,50,90	정전기,피뢰침		reference
+10161	나옹 (meowth-galar)	meowth-galar	강철	50,65,55,40,40,40	픽업,단단한발톱,긴장감		reference
+10162	포니타 (ponyta-galar)	ponyta-galar	에스퍼	50,85,55,65,65,90	도주,파스텔베일,위험예지		reference
+10163	날쌩마 (rapidash-galar)	rapidash-galar	에스퍼,페어리	65,100,70,80,80,105	도주,파스텔베일,위험예지		reference
+10164	야돈 (slowpoke-galar)	slowpoke-galar	에스퍼	90,65,65,40,40,15	먹보,마이페이스,재생력		reference
+10165	야도란 (slowbro-galar)	slowbro-galar	독,에스퍼	95,100,95,100,70,30	퀵드로,마이페이스,재생력	psychic,sludge-bomb,poison-jab,fire-blast	champions-m-d-candidate
+10166	파오리 (farfetchd-galar)	farfetchd-galar	격투	52,95,55,58,62,55	불굴의마음,배짱		reference
+10167	또도가스 (weezing-galar)	weezing-galar	독,페어리	65,90,120,85,70,60	부유,화학변화가스,미스트메이커		reference
+10168	마임맨 (mr-mime-galar)	mr-mime-galar	얼음,에스퍼	50,65,65,90,90,100	의기양양,배리어프리,아이스바디		reference
+10169	프리져 (articuno-galar)	articuno-galar	에스퍼,비행	90,85,85,125,100,95	승기		reference
+10170	썬더 (zapdos-galar)	zapdos-galar	격투,비행	90,125,90,85,90,100	오기		reference
+10171	파이어 (moltres-galar)	moltres-galar	악,비행	90,85,90,100,125,90	발끈		reference
+10172	야도킹 (slowking-galar)	slowking-galar	독,에스퍼	95,65,80,110,110,30	기묘한약,마이페이스,재생력	psychic,sludge-bomb,poison-jab,fire-blast	champions-m-d-candidate
+10173	코산호 (corsola-galar)	corsola-galar	고스트	60,55,100,65,100,30	깨어진갑옷,저주받은바디		reference
+10174	지그제구리 (zigzagoon-galar)	zigzagoon-galar	악,노말	38,30,41,30,41,60	픽업,먹보,속보		reference
+10175	직구리 (linoone-galar)	linoone-galar	악,노말	78,70,61,50,61,100	픽업,먹보,속보		reference
+10176	달막화 (darumaka-galar)	darumaka-galar	얼음	70,90,45,15,45,50	의욕,정신력		reference
+10177	불비달마 (darmanitan-galar-standard)	darmanitan-galar-standard	얼음	105,140,55,30,55,95	무아지경,달마모드		reference
+10178	불비달마 (darmanitan-galar-zen)	darmanitan-galar-zen	얼음,불꽃	105,160,55,30,55,135	무아지경,달마모드		reference
+10179	데스마스 (yamask-galar)	yamask-galar	땅,고스트	38,55,85,30,65,30	떠도는영혼		reference
+10180	메더 (stunfisk-galar)	stunfisk-galar	땅,강철	109,81,99,66,84,32	의태	earthquake,flash-cannon,stone-edge,sludge-bomb	champions-m-d-candidate
+10181	지가르데 (zygarde-10)	zygarde-10	드래곤,땅	54,100,71,61,85,115	오라브레이크		reference
+10182	윽우지 (cramorant-gulping)	cramorant-gulping	비행,물	70,85,55,85,95,85	그대로꿀꺽미사일		reference
+10183	윽우지 (cramorant-gorging)	cramorant-gorging	비행,물	70,85,55,85,95,85	그대로꿀꺽미사일		reference
+10184	스트린더 (toxtricity-low-key)	toxtricity-low-key	전기,독	75,98,70,114,70,75	펑크록,마이너스,테크니션	thunder,sludge-bomb,thunderbolt,poison-jab	champions-m-d-candidate
+10185	빙큐보 (eiscue-noice)	eiscue-noice	얼음	75,80,70,65,50,130	아이스페이스		reference
+10186	에써르 (indeedee-female)	indeedee-female	에스퍼,노말	70,55,65,95,105,85	마이페이스,싱크로,사이코메이커	psychic,energy-ball,play-rough,shadow-ball	champions-m-d-candidate
+10187	모르페코 (morpeko-hangry)	morpeko-hangry	전기,악	58,95,58,70,58,97	꼬르륵스위치	thunder,thunderbolt,crunch,dark-pulse	champions-battle-form
+10188	자시안 (zacian-crowned)	zacian-crowned	페어리,강철	92,150,115,80,115,148	불요의검		reference
+10189	자마젠타 (zamazenta-crowned)	zamazenta-crowned	격투,강철	92,120,140,80,140,128	불굴의방패		reference
+10190	무한다이노 (eternatus-eternamax)	eternatus-eternamax	독,드래곤	255,115,250,125,250,130	프레셔		reference
+10191	우라오스 (urshifu-rapid-strike)	urshifu-rapid-strike	격투,물	100,130,100,63,60,97	보이지않는주먹		reference
+10192	자루도 (zarude-dada)	zarude-dada	악,풀	105,120,105,70,95,105	리프가드		reference
+10193	버드렉스 (calyrex-ice)	calyrex-ice	에스퍼,얼음	100,165,150,85,130,50	혼연일체		reference
+10194	버드렉스 (calyrex-shadow)	calyrex-shadow	에스퍼,고스트	100,85,80,165,100,150	혼연일체		reference
+10195	이상해꽃 (venusaur-gmax)	venusaur-gmax	풀,독	80,82,83,100,100,80	심록,엽록소		reference
+10196	리자몽 (charizard-gmax)	charizard-gmax	불꽃,비행	78,84,78,109,85,100	맹화,선파워		reference
+10197	거북왕 (blastoise-gmax)	blastoise-gmax	물	79,83,100,85,105,78	급류,젖은접시		reference
+10198	버터플 (butterfree-gmax)	butterfree-gmax	벌레,비행	60,45,50,90,80,70	복안,색안경		reference
+10199	피카츄 (pikachu-gmax)	pikachu-gmax	전기	35,55,40,50,50,90	정전기,피뢰침		reference
+10200	나옹 (meowth-gmax)	meowth-gmax	노말	40,45,35,40,40,90	픽업,테크니션,긴장감		reference
+10201	괴력몬 (machamp-gmax)	machamp-gmax	격투	90,130,80,65,85,55	근성,노가드,불굴의마음		reference
+10202	팬텀 (gengar-gmax)	gengar-gmax	고스트,독	60,65,60,130,75,110	저주받은바디		reference
+10203	킹크랩 (kingler-gmax)	kingler-gmax	물	55,130,115,50,50,75	괴력집게,조가비갑옷,우격다짐		reference
+10204	라프라스 (lapras-gmax)	lapras-gmax	물,얼음	130,85,80,85,95,60	저수,조가비갑옷,촉촉바디		reference
+10205	이브이 (eevee-gmax)	eevee-gmax	노말	55,55,50,45,65,55	도주,적응력,위험예지		reference
+10206	잠만보 (snorlax-gmax)	snorlax-gmax	노말	160,110,65,65,110,30	면역,두꺼운지방,먹보		reference
+10207	더스트나 (garbodor-gmax)	garbodor-gmax	독	80,95,82,60,82,75	악취,깨어진갑옷,유폭		reference
+10208	멜메탈 (melmetal-gmax)	melmetal-gmax	강철	135,143,143,80,65,34	철주먹		reference
+10209	고릴타 (rillaboom-gmax)	rillaboom-gmax	풀	100,125,90,60,70,85	심록,그래스메이커		reference
+10210	에이스번 (cinderace-gmax)	cinderace-gmax	불꽃	80,116,75,65,75,119	맹화,리베로		reference
+10211	인텔리레온 (inteleon-gmax)	inteleon-gmax	물	70,85,65,125,65,120	급류,스나이퍼		reference
+10212	아머까오 (corviknight-gmax)	corviknight-gmax	비행,강철	98,87,105,53,85,67	프레셔,긴장감,미러아머		reference
+10213	이올브 (orbeetle-gmax)	orbeetle-gmax	벌레,에스퍼	60,45,110,80,120,90	벌레의알림,통찰,텔레파시		reference
+10214	갈가부기 (drednaw-gmax)	drednaw-gmax	물,바위	90,115,90,48,68,74	옹골찬턱,조가비갑옷,쓱쓱		reference
+10215	석탄산 (coalossal-gmax)	coalossal-gmax	바위,불꽃	110,80,120,80,90,30	증기기관,불꽃몸,타오르는불꽃		reference
+10216	애프룡 (flapple-gmax)	flapple-gmax	풀,드래곤	70,110,80,95,60,70	숙성,먹보,의욕		reference
+10217	단지래플 (appletun-gmax)	appletun-gmax	풀,드래곤	110,85,80,100,80,30	숙성,먹보,두꺼운지방		reference
+10218	사다이사 (sandaconda-gmax)	sandaconda-gmax	땅	72,107,125,65,70,71	모래뿜기,탈피,모래숨기		reference
+10219	스트린더 (toxtricity-amped-gmax)	toxtricity-amped-gmax	전기,독	75,98,70,114,70,75	펑크록,플러스,테크니션		reference
+10220	다태우지네 (centiskorch-gmax)	centiskorch-gmax	불꽃,벌레	100,115,65,90,90,65	타오르는불꽃,하얀연기,불꽃몸		reference
+10221	브리무음 (hatterene-gmax)	hatterene-gmax	에스퍼,페어리	57,90,95,136,103,29	치유의마음,위험예지,매직미러		reference
+10222	오롱털 (grimmsnarl-gmax)	grimmsnarl-gmax	악,페어리	95,120,65,95,75,60	짓궂은마음,통찰,나쁜손버릇		reference
+10223	마휘핑 (alcremie-gmax)	alcremie-gmax	페어리	65,60,75,110,121,64	스위트베일,아로마베일		reference
+10224	대왕끼리동 (copperajah-gmax)	copperajah-gmax	강철	122,130,69,80,69,30	우격다짐,헤비메탈		reference
+10225	두랄루돈 (duraludon-gmax)	duraludon-gmax	강철,드래곤	70,95,115,120,50,85	라이트메탈,헤비메탈,굳건한신념		reference
+10226	우라오스 (urshifu-single-strike-gmax)	urshifu-single-strike-gmax	격투,악	100,130,100,63,60,97	보이지않는주먹		reference
+10227	우라오스 (urshifu-rapid-strike-gmax)	urshifu-rapid-strike-gmax	격투,물	100,130,100,63,60,97	보이지않는주먹		reference
+10228	스트린더 (toxtricity-low-key-gmax)	toxtricity-low-key-gmax	전기,독	75,98,70,114,70,75	펑크록,마이너스,테크니션		reference
+10229	가디 (growlithe-hisui)	growlithe-hisui	불꽃,바위	60,75,45,65,50,55	위협,타오르는불꽃,돌머리		reference
+10230	윈디 (arcanine-hisui)	arcanine-hisui	불꽃,바위	95,115,80,95,80,90	위협,타오르는불꽃,돌머리	fire-blast,stone-edge,flamethrower,fire-fang	champions-m-d-candidate
+10231	찌리리공 (voltorb-hisui)	voltorb-hisui	전기,풀	40,30,50,55,55,100	방음,정전기,유폭		reference
+10232	붐볼 (electrode-hisui)	electrode-hisui	전기,풀	60,50,70,80,80,150	방음,정전기,유폭		reference
+10233	블레이범 (typhlosion-hisui)	typhlosion-hisui	불꽃,고스트	73,84,78,119,85,95	맹화,통찰	fire-blast,flamethrower,shadow-ball,fire-fang	champions-m-d-candidate
+10234	침바루 (qwilfish-hisui)	qwilfish-hisui	악,독	65,95,85,55,55,85	독가시,쓱쓱,위협		reference
+10235	포푸니 (sneasel-hisui)	sneasel-hisui	격투,독	55,95,55,35,75,115	정신력,날카로운눈,나쁜손버릇		reference
+10236	대검귀 (samurott-hisui)	samurott-hisui	물,악	90,108,80,100,65,85	급류,예리함	hydro-pump,surf,liquidation,dark-pulse	champions-m-d-candidate
+10237	드레디어 (lilligant-hisui)	lilligant-hisui	풀,격투	70,105,75,50,75,105	엽록소,의욕,리프가드		reference
+10238	조로아 (zorua-hisui)	zorua-hisui	노말,고스트	35,60,40,85,40,70	일루전		reference
+10239	조로아크 (zoroark-hisui)	zoroark-hisui	노말,고스트	55,100,60,125,60,110	일루전	shadow-ball,shadow-sneak,flamethrower,psychic	champions-m-d-candidate
+10240	워글 (braviary-hisui)	braviary-hisui	에스퍼,비행	110,83,70,112,70,65	날카로운눈,우격다짐,색안경		reference
+10241	미끄네일 (sliggoo-hisui)	sliggoo-hisui	강철,드래곤	58,75,83,83,113,40	초식,조가비갑옷,미끈미끈		reference
+10242	미끄래곤 (goodra-hisui)	goodra-hisui	강철,드래곤	80,100,100,110,150,60	초식,조가비갑옷,미끈미끈	draco-meteor,dragon-claw,flash-cannon,iron-head	champions-m-d-candidate
+10243	크레베이스 (avalugg-hisui)	avalugg-hisui	얼음,바위	95,127,184,34,36,38	옹골찬턱,아이스바디,옹골참	stone-edge,ice-beam,earthquake,crunch	champions-m-d-candidate
+10244	모크나이퍼 (decidueye-hisui)	decidueye-hisui	풀,격투	88,112,80,95,95,60	심록,배짱	close-combat,energy-ball,air-slash,sucker-punch	champions-m-d-candidate
+10245	디아루가 (dialga-origin)	dialga-origin	강철,드래곤	100,100,120,150,120,90	프레셔,텔레파시		reference
+10246	펄기아 (palkia-origin)	palkia-origin	물,드래곤	90,100,100,150,120,120	프레셔,텔레파시		reference
+10247	배쓰나이 (basculin-white-striped)	basculin-white-striped	물	70,92,65,80,55,98	주눅,적응력,틀깨기		reference
+10248	대쓰여너 (basculegion-female)	basculegion-female	물,고스트	120,92,65,100,75,78	쓱쓱,적응력,틀깨기	hydro-pump,surf,liquidation,shadow-ball	champions-m-d-candidate
+10249	러브로스 (enamorus-therian)	enamorus-therian	페어리,비행	74,115,110,135,100,46	방진		reference
+10250	켄타로스 (tauros-paldea-combat-breed)	tauros-paldea-combat-breed	격투	75,110,105,30,70,100	위협,분노의경혈,되새김질	close-combat,earthquake,stone-edge,surf	champions-m-d-candidate
+10251	켄타로스 (tauros-paldea-blaze-breed)	tauros-paldea-blaze-breed	격투,불꽃	75,110,105,30,70,100	위협,분노의경혈,되새김질	close-combat,fire-blast,flamethrower,will-o-wisp	champions-m-d-candidate
+10252	켄타로스 (tauros-paldea-aqua-breed)	tauros-paldea-aqua-breed	격투,물	75,110,105,30,70,100	위협,분노의경혈,되새김질	close-combat,hydro-pump,surf,liquidation	champions-m-d-candidate
+10253	우파 (wooper-paldea)	wooper-paldea	독,땅	55,45,45,25,25,15	독가시,저수,천진		reference
+10254	퍼퓨돈 (oinkologne-female)	oinkologne-female	노말	115,90,70,59,90,65	아로마베일,먹보,두꺼운지방		reference
+10255	노고고치 (dudunsparce-three-segment)	dudunsparce-three-segment	노말	125,100,80,85,75,55	하늘의은총,도주,주눅		reference
+10256	돌핀맨 (palafin-hero)	palafin-hero	물	100,160,97,106,87,100	마이티체인지	hydro-pump,surf,liquidation,waterfall	champions-battle-form
+10257	파밀리쥐 (maushold-family-of-three)	maushold-family-of-three	노말	74,75,70,65,75,111	프렌드가드,볼주머니,테크니션	play-rough,crunch,thunder-wave	champions-m-d-candidate
+10258	싸리용 (tatsugiri-droopy)	tatsugiri-droopy	드래곤,물	68,50,60,120,95,82	사령탑,마중물	draco-meteor,hydro-pump,surf	champions-m-d-candidate
+10259	싸리용 (tatsugiri-stretchy)	tatsugiri-stretchy	드래곤,물	68,50,60,120,95,82	사령탑,마중물	draco-meteor,hydro-pump,surf	champions-m-d-candidate
+10260	시비꼬 (squawkabilly-blue-plumage)	squawkabilly-blue-plumage	노말,비행	82,96,51,45,51,92	위협,의욕,근성	hurricane,air-slash	champions-m-d-candidate
+10261	시비꼬 (squawkabilly-yellow-plumage)	squawkabilly-yellow-plumage	노말,비행	82,96,51,45,51,92	위협,의욕,우격다짐	hurricane,air-slash	champions-m-d-candidate
+10262	시비꼬 (squawkabilly-white-plumage)	squawkabilly-white-plumage	노말,비행	82,96,51,45,51,92	위협,의욕,우격다짐	hurricane,air-slash	champions-m-d-candidate
+10263	모으령 (gimmighoul-roaming)	gimmighoul-roaming	고스트	45,30,25,75,45,80	도주		reference
+10264	코라이돈 (koraidon-limited-build)	koraidon-limited-build	격투,드래곤	100,135,115,85,100,135	진홍빛고동		reference
+10265	코라이돈 (koraidon-sprinting-build)	koraidon-sprinting-build	격투,드래곤	100,135,115,85,100,135	진홍빛고동		reference
+10266	코라이돈 (koraidon-swimming-build)	koraidon-swimming-build	격투,드래곤	100,135,115,85,100,135	진홍빛고동		reference
+10267	코라이돈 (koraidon-gliding-build)	koraidon-gliding-build	격투,드래곤	100,135,115,85,100,135	진홍빛고동		reference
+10268	미라이돈 (miraidon-low-power-mode)	miraidon-low-power-mode	전기,드래곤	100,85,100,135,115,135	하드론엔진		reference
+10269	미라이돈 (miraidon-drive-mode)	miraidon-drive-mode	전기,드래곤	100,85,100,135,115,135	하드론엔진		reference
+10270	미라이돈 (miraidon-aquatic-mode)	miraidon-aquatic-mode	전기,드래곤	100,85,100,135,115,135	하드론엔진		reference
+10271	미라이돈 (miraidon-glide-mode)	miraidon-glide-mode	전기,드래곤	100,85,100,135,115,135	하드론엔진		reference
+10272	다투곰 (ursaluna-bloodmoon)	ursaluna-bloodmoon	땅,노말	113,70,120,135,65,52	심안		reference
+10273	오거폰 (ogerpon-wellspring-mask)	ogerpon-wellspring-mask	풀,물	80,120,84,60,96,110	저수		reference
+10274	오거폰 (ogerpon-hearthflame-mask)	ogerpon-hearthflame-mask	풀,불꽃	80,120,84,60,96,110	틀깨기		reference
+10275	오거폰 (ogerpon-cornerstone-mask)	ogerpon-cornerstone-mask	풀,바위	80,120,84,60,96,110	옹골참		reference
+10276	테라파고스 (terapagos-terastal)	terapagos-terastal	노말	95,95,110,105,110,85	테라셸		reference
+10277	테라파고스 (terapagos-stellar)	terapagos-stellar	노말	160,105,110,130,110,85	제로포밍		reference
+10278	픽시 (clefable-mega)	clefable-mega	페어리,비행	95,80,93,135,110,70	매직미러	moonblast,play-rough,air-slash,fire-blast	champions-mega-candidate
+10279	우츠보트 (victreebel-mega)	victreebel-mega	풀,독	80,125,85,135,95,70	내용물분출	energy-ball,sludge-bomb,poison-jab,sucker-punch	champions-mega-candidate
+10280	아쿠스타 (starmie-mega)	starmie-mega	물,에스퍼	60,100,105,130,105,120	천하장사	hydro-pump,psychic,surf,liquidation	champions-mega-candidate
+10281	망나뇽 (dragonite-mega)	dragonite-mega	드래곤,비행	91,124,115,145,125,100	멀티스케일	draco-meteor,hurricane,dragon-claw,air-slash	champions-mega-candidate
+10282	메가니움 (meganium-mega)	meganium-mega	풀,페어리	80,92,115,143,115,80	메가솔라	energy-ball,earthquake	champions-mega-candidate
+10283	장크로다일 (feraligatr-mega)	feraligatr-mega	물,드래곤	85,160,125,89,93,78	드래곤스킨	hydro-pump,surf,liquidation,dragon-claw	champions-mega-candidate
+10284	무장조 (skarmory-mega)	skarmory-mega	강철,비행	65,140,110,40,100,110	굳건한신념	hurricane,flash-cannon,iron-head,air-slash	champions-mega-candidate
+10285	눈여아 (froslass-mega)	froslass-mega	얼음,고스트	70,80,70,140,100,120	눈퍼뜨리기	ice-beam,shadow-ball,thunder,psychic	champions-mega-candidate
+10286	염무왕 (emboar-mega)	emboar-mega	불꽃,격투	110,148,75,110,110,75	틀깨기	close-combat,fire-blast,flamethrower,will-o-wisp	champions-mega-candidate
+10287	몰드류 (excadrill-mega)	excadrill-mega	땅,강철	110,165,100,65,65,103	관통드릴	earthquake,iron-head,sludge-bomb,poison-jab	champions-mega-candidate
+10288	펜드라 (scolipede-mega)	scolipede-mega	벌레,독	60,140,149,75,99,62	조가비갑옷	sludge-bomb,poison-jab,earthquake	champions-mega-candidate
+10289	곤율거니 (scrafty-mega)	scrafty-mega	악,격투	65,130,135,55,135,68	위협	close-combat,crunch,dark-pulse,stone-edge	champions-mega-candidate
+10290	저리더프 (eelektross-mega)	eelektross-mega	전기	85,145,80,135,90,80	천정부지	thunder,thunderbolt,thunder-wave,close-combat	champions-mega-candidate
+10291	샹델라 (chandelure-mega)	chandelure-mega	고스트,불꽃	60,75,110,175,110,90	틈새포착	fire-blast,flamethrower,shadow-ball,will-o-wisp	champions-mega-candidate
+10292	브리가론 (chesnaught-mega)	chesnaught-mega	풀,격투	88,137,172,74,115,44	방탄	close-combat,energy-ball,earthquake,stone-edge	champions-mega-candidate
+10293	마폭시 (delphox-mega)	delphox-mega	불꽃,에스퍼	75,69,72,159,125,134	부유	fire-blast,flamethrower,psychic,will-o-wisp	champions-mega-candidate
+10294	개굴닌자 (greninja-mega)	greninja-mega	물,악	72,125,77,133,81,142	변환자재	hydro-pump,surf,liquidation,dark-pulse	champions-mega-candidate
+10295	화염레오 (pyroar-mega)	pyroar-mega	불꽃,노말	86,88,92,129,86,126	불꽃의갈기	fire-blast,flamethrower,fire-fang,will-o-wisp	champions-mega-candidate
+10296	플라엣테 (floette-mega)	floette-mega	페어리	74,85,87,155,148,102	페어리오라		champions-mega-candidate
+10297	칼라마네로 (malamar-mega)	malamar-mega	악,에스퍼	86,102,88,98,120,88	심술꾸러기	psychic,dark-pulse,flamethrower,thunderbolt	champions-mega-candidate
+10298	거북손데스 (barbaracle-mega)	barbaracle-mega	바위,격투	72,140,130,64,106,88	단단한발톱	close-combat,stone-edge,earthquake,ice-beam	champions-mega-candidate
+10299	드래캄 (dragalge-mega)	dragalge-mega	독,드래곤	65,85,105,132,163,44	재생력	draco-meteor,sludge-bomb,poison-jab,hydro-pump	champions-mega-candidate
+10300	루차불 (hawlucha-mega)	hawlucha-mega	격투,비행	78,137,100,74,93,118	노가드	close-combat,air-slash,stone-edge,iron-head	champions-mega-candidate
+10301	지가르데 (zygarde-mega)	zygarde-mega	드래곤,땅	216,70,91,216,85,100			reference
+10302	할비롱 (drampa-mega)	drampa-mega	노말,드래곤	78,85,110,160,116,36	발끈	draco-meteor,dragon-claw,fire-blast,hurricane	champions-mega-candidate
+10303	대여르 (falinks-mega)	falinks-mega	격투	65,135,135,70,65,100	오기	close-combat,iron-head,poison-jab	champions-mega-candidate
+10304	라이츄 (raichu-mega-x)	raichu-mega-x	전기	60,135,95,90,95,110	일렉트릭메이커	thunder,thunderbolt,thunder-wave,play-rough	champions-mega-candidate
+10305	라이츄 (raichu-mega-y)	raichu-mega-y	전기	60,100,55,160,80,130	노가드	thunder,thunderbolt,thunder-wave,play-rough	champions-mega-candidate
+10306	치렁 (chimecho-mega)	chimecho-mega	에스퍼,강철	75,50,110,135,120,65	부유	psychic,flash-cannon,energy-ball,shadow-ball	champions-mega-candidate
+10307	앱솔 (absol-mega-z)	absol-mega-z	악,고스트	65,154,60,75,60,151	예리함	dark-pulse,shadow-ball,sucker-punch,shadow-sneak	champions-mega-candidate
+10308	찌르호크 (staraptor-mega)	staraptor-mega	격투,비행	85,140,100,60,90,110	심술꾸러기	close-combat,hurricane,air-slash	champions-mega-candidate
+10309	한카리아스 (garchomp-mega-z)	garchomp-mega-z	드래곤	108,130,85,141,85,151	부유	draco-meteor,dragon-claw,fire-blast,earthquake	champions-mega-candidate
+10310	루카리오 (lucario-mega-z)	lucario-mega-z	격투,강철	70,100,70,164,70,151	파동의방호	close-combat,flash-cannon,bullet-punch,earthquake	champions-mega-candidate
+10311	히드런 (heatran-mega)	heatran-mega	불꽃,강철	91,120,106,175,141,67	꾸덕꾸덕굳기	fire-blast,flamethrower,flash-cannon,iron-head	champions-mega-candidate
+10312	다크라이 (darkrai-mega)	darkrai-mega	악	70,120,130,165,130,85			reference
+10313	골루그 (golurk-mega)	golurk-mega	땅,고스트	89,159,105,70,105,55	보이지않는주먹	earthquake,shadow-ball,close-combat,stone-edge	champions-mega-candidate
+10314	냐오닉스 (meowstic-male-mega)	meowstic-male-mega	에스퍼	74,48,76,143,101,124	트레이스	psychic,energy-ball,play-rough,thunderbolt	champions-mega-candidate
+10315	모단단게 (crabominable-mega)	crabominable-mega	격투,얼음	97,157,122,62,107,33	철주먹	close-combat,ice-beam,earthquake,liquidation	champions-mega-candidate
+10316	갑주무사 (golisopod-mega)	golisopod-mega	벌레,강철	75,150,175,70,120,40	단단한발톱	iron-head,close-combat,ice-beam,sludge-bomb	champions-mega-candidate
+10317	마기아나 (magearna-mega)	magearna-mega	강철,페어리	80,125,115,170,115,95			reference
+10318	마기아나 (magearna-original-mega)	magearna-original-mega	강철,페어리	80,125,115,170,115,95			reference
+10319	제라오라 (zeraora-mega)	zeraora-mega	전기	88,157,75,147,80,153			reference
+10320	스코빌런 (scovillain-mega)	scovillain-mega	풀,불꽃	65,138,85,138,85,75	하바네로분출	fire-blast,energy-ball,flamethrower,fire-fang	champions-mega-candidate
+10321	킬라플로르 (glimmora-mega)	glimmora-mega	바위,독	83,90,105,150,96,101	적응력	stone-edge,sludge-bomb,energy-ball,flash-cannon	champions-mega-candidate
+10322	싸리용 (tatsugiri-curly-mega)	tatsugiri-curly-mega	드래곤,물	68,65,90,135,125,92	Special Order	draco-meteor,hydro-pump,surf	champions-mega-candidate
+10323	싸리용 (tatsugiri-droopy-mega)	tatsugiri-droopy-mega	드래곤,물	68,65,90,135,125,92	Special Order	draco-meteor,hydro-pump,surf	champions-mega-candidate
+10324	싸리용 (tatsugiri-stretchy-mega)	tatsugiri-stretchy-mega	드래곤,물	68,65,90,135,125,92	Special Order	draco-meteor,hydro-pump,surf	champions-mega-candidate
+10325	드닐레이브 (baxcalibur-mega)	baxcalibur-mega	드래곤,얼음	115,175,117,105,101,87	열교환	draco-meteor,ice-beam,dragon-claw,earthquake	champions-mega-candidate
+10326	냐오닉스 (meowstic-female-mega)	meowstic-female-mega	에스퍼	74,48,76,143,101,124	트레이스	psychic,energy-ball,play-rough,thunderbolt	champions-mega-candidate

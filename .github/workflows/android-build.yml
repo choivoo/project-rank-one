@@ -3,7 +3,6 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths-ignore: ['signing/**']
 permissions:
   contents: read
 jobs:
@@ -21,25 +20,11 @@ jobs:
           gradle-version: '8.9'
       - name: Install Android SDK
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
-      - name: Verify core
+      - name: Verify core and bundled full catalog
         run: |
           sh build_core.sh
+          java -cp build/core tests/FullCatalogTest.java
           python3 tests/test_import.py
-      - name: Fetch pinned catalog
-        uses: actions/checkout@v4
-        with:
-          repository: PokeAPI/pokeapi
-          ref: 8ad646541e6b13fd4a51734ea7444bfd4da224be
-          path: upstream-pokeapi
-          persist-credentials: false
-          sparse-checkout: |
-            data/v2/csv
-            LICENSE.md
-          sparse-checkout-cone-mode: false
-      - name: Build catalog
-        run: |
-          python3 tools/build_champions_catalog.py upstream-pokeapi/data/v2/csv app/src/main/assets/generated --snapshot 8ad646541e6b13fd4a51734ea7444bfd4da224be
-          cp upstream-pokeapi/LICENSE.md app/src/main/assets/generated/THIRD_PARTY_POKEAPI_LICENSE.txt
       - name: Build smoke APK
         run: |
           gradle :app:assembleDebug --no-daemon
@@ -47,6 +32,7 @@ jobs:
           cp app/build/outputs/apk/debug/app-debug.apk dist/RANK_ONE_RC_SMOKE_ONLY.apk
           cp app/src/main/assets/generated/manifest.json dist/catalog-manifest.json
           cp app/src/main/assets/generated/THIRD_PARTY_POKEAPI_LICENSE.txt dist/
+          cp app/src/main/assets/generated/THIRD_PARTY_SHOWDOWN_LICENSE.txt dist/
           sha256sum dist/RANK_ONE_RC_SMOKE_ONLY.apk > dist/SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:

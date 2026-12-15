@@ -1,0 +1,938 @@
+1	pound	막치기	1	40	100	35	0	2	reference
+2	karate-chop	태권당수	2	50	100	25	0	2	reference
+3	double-slap	연속뺨치기	1	15	85	10	0	2	reference
+4	comet-punch	연속펀치	1	18	85	15	0	2	reference
+5	mega-punch	메가톤펀치	1	80	85	20	0	2	reference
+6	pay-day	고양이돈받기	1	40	100	20	0	2	reference
+7	fire-punch	불꽃펀치	10	75	100	15	0	2	champions-learnset
+8	ice-punch	냉동펀치	15	75	100	15	0	2	champions-learnset
+9	thunder-punch	번개펀치	13	75	100	15	0	2	champions-learnset
+10	scratch	할퀴기	1	40	100	35	0	2	reference
+11	vice-grip	찝기	1	55	100	30	0	2	reference
+12	guillotine	가위자르기	1		30	5	0	2	champions-learnset
+13	razor-wind	칼바람	1	80	100	10	0	3	reference
+14	swords-dance	칼춤	1			20	0	1	champions-learnset
+15	cut	풀베기	1	50	95	30	0	2	reference
+16	gust	바람일으키기	3	40	100	35	0	3	reference
+17	wing-attack	날개치기	3	60	100	35	0	2	reference
+18	whirlwind	날려버리기	1			20	-6	1	champions-learnset
+19	fly	공중날기	3	90	95	15	0	2	champions-learnset
+20	bind	조이기	1	15	85	20	0	2	champions-learnset
+21	slam	힘껏치기	1	80	75	20	0	2	reference
+22	vine-whip	덩굴채찍	12	45	100	25	0	2	reference
+23	stomp	짓밟기	1	65	100	20	0	2	reference
+24	double-kick	두번차기	2	30	100	30	0	2	reference
+25	mega-kick	메가톤킥	1	120	75	5	0	2	champions-learnset
+26	jump-kick	점프킥	2	100	95	10	0	2	reference
+27	rolling-kick	돌려차기	2	60	85	15	0	2	reference
+28	sand-attack	모래뿌리기	5		100	15	0	1	reference
+29	headbutt	박치기	1	70	100	15	0	2	reference
+30	horn-attack	뿔찌르기	1	65	100	25	0	2	reference
+31	fury-attack	마구찌르기	1	15	85	20	0	2	reference
+32	horn-drill	뿔드릴	1		30	5	0	2	champions-learnset
+33	tackle	몸통박치기	1	40	100	35	0	2	reference
+34	body-slam	누르기	1	85	100	15	0	2	champions-learnset
+35	wrap	김밥말이	1	15	90	20	0	2	champions-learnset
+36	take-down	돌진	1	90	85	20	0	2	reference
+37	thrash	난동부리기	1	120	100	10	0	2	champions-learnset
+38	double-edge	이판사판태클	1	120	100	15	0	2	champions-learnset
+39	tail-whip	꼬리흔들기	1		100	30	0	1	reference
+40	poison-sting	독침	4	15	100	35	0	2	reference
+41	twineedle	더블니들	7	25	100	20	0	2	reference
+42	pin-missile	바늘미사일	7	25	95	20	0	2	champions-learnset
+43	leer	째려보기	1		100	30	0	1	reference
+44	bite	물기	17	60	100	25	0	2	champions-learnset
+45	growl	울음소리	1		100	40	0	1	reference
+46	roar	울부짖기	1			20	-6	1	champions-learnset
+47	sing	노래하기	1		55	15	0	1	champions-learnset
+48	supersonic	초음파	1		55	20	0	1	reference
+49	sonic-boom	소닉붐	1		90	20	0	3	reference
+50	disable	사슬묶기	1		100	20	0	1	champions-learnset
+51	acid	용해액	4	40	100	30	0	3	reference
+52	ember	불꽃세례	10	40	100	25	0	3	reference
+53	flamethrower	화염방사	10	90	100	15	0	3	champions-learnset
+54	mist	흰안개	15			30	0	1	reference
+55	water-gun	물대포	11	40	100	25	0	3	reference
+56	hydro-pump	하이드로펌프	11	110	80	5	0	3	champions-learnset
+57	surf	파도타기	11	90	100	15	0	3	champions-learnset
+58	ice-beam	냉동빔	15	90	100	10	0	3	champions-learnset
+59	blizzard	눈보라	15	110	70	5	0	3	champions-learnset
+60	psybeam	환상빔	14	65	100	20	0	3	reference
+61	bubble-beam	거품광선	11	65	100	20	0	3	reference
+62	aurora-beam	오로라빔	15	65	100	20	0	3	reference
+63	hyper-beam	파괴광선	1	150	90	5	0	3	champions-learnset
+64	peck	쪼기	3	35	100	35	0	2	reference
+65	drill-peck	회전부리	3	80	100	20	0	2	champions-learnset
+66	submission	지옥의바퀴	2	80	80	20	0	2	reference
+67	low-kick	안다리걸기	2		100	20	0	2	champions-learnset
+68	counter	카운터	2		100	20	-5	2	champions-learnset
+69	seismic-toss	지구던지기	2		100	20	0	2	champions-learnset
+70	strength	괴력	1	80	100	15	0	2	reference
+71	absorb	흡수	12	20	100	25	0	3	reference
+72	mega-drain	메가드레인	12	40	100	15	0	3	reference
+73	leech-seed	씨뿌리기	12		90	10	0	1	champions-learnset
+74	growth	성장	1			20	0	1	champions-learnset
+75	razor-leaf	잎날가르기	12	55	95	25	0	2	reference
+76	solar-beam	솔라빔	12	120	100	10	0	3	champions-learnset
+77	poison-powder	독가루	4		75	35	0	1	champions-learnset
+78	stun-spore	저리가루	12		75	30	0	1	champions-learnset
+79	sleep-powder	수면가루	12		75	15	0	1	champions-learnset
+80	petal-dance	꽃잎댄스	12	120	100	10	0	3	champions-learnset
+81	string-shot	실뿜기	7		95	40	0	1	champions-learnset
+82	dragon-rage	용의분노	16		100	10	0	3	reference
+83	fire-spin	회오리불꽃	10	35	85	15	0	3	champions-learnset
+84	thunder-shock	전기쇼크	13	40	100	30	0	3	reference
+85	thunderbolt	10만볼트	13	90	100	15	0	3	champions-learnset
+86	thunder-wave	전기자석파	13		90	20	0	1	champions-learnset
+87	thunder	번개	13	110	70	10	0	3	champions-learnset
+88	rock-throw	돌떨구기	6	50	90	15	0	2	reference
+89	earthquake	지진	5	100	100	10	0	2	champions-learnset
+90	fissure	땅가르기	5		30	5	0	2	champions-learnset
+91	dig	구멍파기	5	80	100	10	0	2	champions-learnset
+92	toxic	맹독	4		90	10	0	1	champions-learnset
+93	confusion	염동력	14	50	100	25	0	3	reference
+94	psychic	사이코키네시스	14	90	100	10	0	3	champions-learnset
+95	hypnosis	최면술	14		60	20	0	1	champions-learnset
+96	meditate	요가포즈	14			40	0	1	reference
+97	agility	고속이동	14			30	0	1	champions-learnset
+98	quick-attack	전광석화	1	40	100	30	1	2	champions-learnset
+99	rage	분노	1	20	100	20	0	2	reference
+100	teleport	순간이동	14			20	-6	1	reference
+101	night-shade	나이트헤드	8		100	15	0	3	champions-learnset
+102	mimic	흉내내기	1			10	0	1	reference
+103	screech	싫은소리	1		85	40	0	1	champions-learnset
+104	double-team	그림자분신	1			15	0	1	champions-learnset
+105	recover	HP회복	1			5	0	1	champions-learnset
+106	harden	단단해지기	1			30	0	1	reference
+107	minimize	작아지기	1			10	0	1	champions-learnset
+108	smokescreen	연막	1		100	20	0	1	reference
+109	confuse-ray	이상한빛	8		100	10	0	1	champions-learnset
+110	withdraw	껍질에숨기	11			40	0	1	reference
+111	defense-curl	웅크리기	1			40	0	1	reference
+112	barrier	배리어	14			20	0	1	reference
+113	light-screen	빛의장막	14			30	0	1	champions-learnset
+114	haze	흑안개	15			30	0	1	champions-learnset
+115	reflect	리플렉터	14			20	0	1	champions-learnset
+116	focus-energy	기충전	1			30	0	1	champions-learnset
+117	bide	참기	1			10	1	2	reference
+118	metronome	손가락흔들기	1			10	0	1	reference
+119	mirror-move	따라하기	3			20	0	1	reference
+120	self-destruct	자폭	1	200	100	5	0	2	champions-learnset
+121	egg-bomb	알폭탄	1	100	75	10	0	2	reference
+122	lick	핥기	8	30	100	30	0	2	reference
+123	smog	스모그	4	30	70	20	0	3	reference
+124	sludge	오물공격	4	65	100	20	0	3	reference
+125	bone-club	뼈다귀치기	5	65	85	20	0	2	reference
+126	fire-blast	불대문자	10	110	85	5	0	3	champions-learnset
+127	waterfall	폭포오르기	11	80	100	15	0	2	champions-learnset
+128	clamp	껍질끼우기	11	35	85	15	0	2	reference
+129	swift	스피드스타	1	60		20	0	3	reference
+130	skull-bash	로켓박치기	1	130	100	10	0	2	reference
+131	spike-cannon	가시대포	1	20	100	15	0	2	reference
+132	constrict	휘감기	1	10	100	35	0	2	reference
+133	amnesia	망각술	14			20	0	1	champions-learnset
+134	kinesis	숟가락휘기	14		80	15	0	1	reference
+135	soft-boiled	알낳기	1			5	0	1	reference
+136	high-jump-kick	무릎차기	2	130	90	10	0	2	champions-learnset
+137	glare	뱀눈초리	1		100	30	0	1	champions-learnset
+138	dream-eater	꿈먹기	14	100	100	15	0	3	reference
+139	poison-gas	독가스	4		90	40	0	1	reference
+140	barrage	구슬던지기	1	15	85	20	0	2	reference
+141	leech-life	흡혈	7	80	100	10	0	2	champions-learnset
+142	lovely-kiss	악마의키스	1		75	10	0	1	reference
+143	sky-attack	불새	3	140	90	5	0	2	champions-learnset
+144	transform	변신	1			10	0	1	champions-learnset
+145	bubble	거품	11	40	100	30	0	3	reference
+146	dizzy-punch	잼잼펀치	1	70	100	10	0	2	reference
+147	spore	버섯포자	12		100	15	0	1	reference
+148	flash	플래시	1		100	20	0	1	reference
+149	psywave	사이코웨이브	14		100	15	0	3	reference
+150	splash	튀어오르기	1			40	0	1	reference
+151	acid-armor	녹기	4			20	0	1	champions-learnset
+152	crabhammer	집게해머	11	100	90	10	0	2	champions-learnset
+153	explosion	대폭발	1	250	100	5	0	2	champions-learnset
+154	fury-swipes	마구할퀴기	1	18	80	15	0	2	reference
+155	bonemerang	뼈다귀부메랑	5	50	90	10	0	2	reference
+156	rest	잠자기	14			5	0	1	champions-learnset
+157	rock-slide	스톤샤워	6	75	90	10	0	2	champions-learnset
+158	hyper-fang	필살앞니	1	80	90	15	0	2	reference
+159	sharpen	각지기	1			30	0	1	reference
+160	conversion	텍스처	1			30	0	1	champions-learnset
+161	tri-attack	트라이어택	1	80	100	10	0	3	champions-learnset
+162	super-fang	분노의앞니	1		90	10	0	2	champions-learnset
+163	slash	베어가르기	1	70	100	20	0	2	champions-learnset
+164	substitute	대타출동	1			10	0	1	champions-learnset
+165	struggle	발버둥	1	50		1	0	2	reference
+166	sketch	스케치	1			1	0	1	reference
+167	triple-kick	트리플킥	2	10	90	10	0	2	reference
+168	thief	도둑질	17	60	100	25	0	2	champions-learnset
+169	spider-web	거미집	7			10	0	1	reference
+170	mind-reader	마음의눈	1			5	0	1	reference
+171	nightmare	악몽	8		100	15	0	1	reference
+172	flame-wheel	화염바퀴	10	60	100	25	0	2	reference
+173	snore	코골기	1	50	100	15	0	3	champions-learnset
+174	curse	저주	8			10	0	1	champions-learnset
+175	flail	바둥바둥	1		100	15	0	2	champions-learnset
+176	conversion-2	텍스처2	1			30	0	1	champions-learnset
+177	aeroblast	에어로블라스트	3	100	95	5	0	3	reference
+178	cotton-spore	목화포자	12		100	40	0	1	champions-learnset
+179	reversal	기사회생	2		100	15	0	2	champions-learnset
+180	spite	원한	8		100	10	0	1	champions-learnset
+181	powder-snow	눈싸라기	15	40	100	25	0	3	reference
+182	protect	방어	1			10	4	1	champions-learnset
+183	mach-punch	마하펀치	2	40	100	30	1	2	champions-learnset
+184	scary-face	겁나는얼굴	1		100	10	0	1	champions-learnset
+185	feint-attack	속여때리기	17	60		20	0	2	reference
+186	sweet-kiss	천사의키스	18		75	10	0	1	champions-learnset
+187	belly-drum	배북	1			10	0	1	champions-learnset
+188	sludge-bomb	오물폭탄	4	90	100	10	0	3	champions-learnset
+189	mud-slap	진흙뿌리기	5	20	100	10	0	3	champions-learnset
+190	octazooka	대포무노포	11	65	85	10	0	3	reference
+191	spikes	압정뿌리기	5			20	0	1	champions-learnset
+192	zap-cannon	전자포	13	120	50	5	0	3	champions-learnset
+193	foresight	꿰뚫어보기	1			40	0	1	reference
+194	destiny-bond	길동무	8			5	0	1	champions-learnset
+195	perish-song	멸망의노래	1			5	0	1	champions-learnset
+196	icy-wind	얼어붙은바람	15	55	95	15	0	3	champions-learnset
+197	detect	판별	2			5	4	1	champions-learnset
+198	bone-rush	본러시	5	25	90	10	0	2	champions-learnset
+199	lock-on	록온	1			5	0	1	champions-learnset
+200	outrage	역린	16	120	100	10	0	2	champions-learnset
+201	sandstorm	모래바람	6			10	0	1	champions-learnset
+202	giga-drain	기가드레인	12	75	100	10	0	3	champions-learnset
+203	endure	버티기	1			10	4	1	champions-learnset
+204	charm	애교부리기	18		100	20	0	1	champions-learnset
+205	rollout	구르기	6	30	90	20	0	2	reference
+206	false-swipe	칼등치기	1	40	100	40	0	2	reference
+207	swagger	뽐내기	1		85	15	0	1	champions-learnset
+208	milk-drink	우유마시기	1			5	0	1	champions-learnset
+209	spark	스파크	13	65	100	20	0	2	reference
+210	fury-cutter	연속자르기	7	40	95	20	0	2	reference
+211	steel-wing	강철날개	9	70	90	25	0	2	champions-learnset
+212	mean-look	검은눈빛	1			5	0	1	champions-learnset
+213	attract	헤롱헤롱	1		100	15	0	1	champions-learnset
+214	sleep-talk	잠꼬대	1			10	0	1	champions-learnset
+215	heal-bell	치료방울	1			5	0	1	champions-learnset
+216	return	은혜갚기	1		100	20	0	2	reference
+217	present	프레젠트	1		90	15	0	2	reference
+218	frustration	화풀이	1		100	20	0	2	reference
+219	safeguard	신비의부적	1			25	0	1	champions-learnset
+220	pain-split	아픔나누기	1			20	0	1	champions-learnset
+221	sacred-fire	성스러운불꽃	10	100	95	5	0	2	reference
+222	magnitude	매그니튜드	5		100	30	0	2	reference
+223	dynamic-punch	폭발펀치	2	100	50	5	0	2	champions-learnset
+224	megahorn	메가혼	7	120	85	10	0	2	champions-learnset
+225	dragon-breath	용의숨결	16	60	100	20	0	3	reference
+226	baton-pass	배턴터치	1			40	0	1	champions-learnset
+227	encore	앙코르	1		100	5	0	1	champions-learnset
+228	pursuit	따라가때리기	17	40	100	20	0	2	reference
+229	rapid-spin	고속스핀	1	50	100	40	0	2	champions-learnset
+230	sweet-scent	달콤한향기	1		100	20	0	1	champions-learnset
+231	iron-tail	아이언테일	9	100	75	15	0	2	champions-learnset
+232	metal-claw	메탈클로	9	50	95	35	0	2	reference
+233	vital-throw	받아던지기	2	70		10	-1	2	reference
+234	morning-sun	아침햇살	1			5	0	1	champions-learnset
+235	synthesis	광합성	12			5	0	1	champions-learnset
+236	moonlight	달빛	18			5	0	1	champions-learnset
+237	hidden-power	잠재파워	1	60	100	15	0	3	reference
+238	cross-chop	크로스촙	2	100	80	5	0	2	champions-learnset
+239	twister	회오리	16	40	100	20	0	3	reference
+240	rain-dance	비바라기	11			5	0	1	champions-learnset
+241	sunny-day	쾌청	10			5	0	1	champions-learnset
+242	crunch	깨물어부수기	17	80	100	15	0	2	champions-learnset
+243	mirror-coat	미러코트	14		100	20	-5	3	champions-learnset
+244	psych-up	자기암시	1			10	0	1	champions-learnset
+245	extreme-speed	신속	1	80	100	5	2	2	champions-learnset
+246	ancient-power	원시의힘	6	60	100	5	0	3	champions-learnset
+247	shadow-ball	섀도볼	8	80	100	15	0	3	champions-learnset
+248	future-sight	미래예지	14	120	100	10	0	3	champions-learnset
+249	rock-smash	바위깨기	2	40	100	15	0	2	reference
+250	whirlpool	바다회오리	11	35	85	15	0	3	champions-learnset
+251	beat-up	집단구타	17		100	10	0	2	champions-learnset
+252	fake-out	속이기	1	40	100	10	3	2	champions-learnset
+253	uproar	소란피기	1	90	100	10	0	3	champions-learnset
+254	stockpile	비축하기	1			20	0	1	champions-learnset
+255	spit-up	토해내기	1		100	10	0	3	champions-learnset
+256	swallow	꿀꺽	1			10	0	1	champions-learnset
+257	heat-wave	열풍	10	95	90	10	0	3	champions-learnset
+258	hail	싸라기눈	15			10	0	1	reference
+259	torment	트집	17		100	15	0	1	champions-learnset
+260	flatter	부추기기	17		100	15	0	1	champions-learnset
+261	will-o-wisp	도깨비불	10		85	15	0	1	champions-learnset
+262	memento	추억의선물	17		100	10	0	1	champions-learnset
+263	facade	객기	1	70	100	20	0	2	champions-learnset
+264	focus-punch	힘껏펀치	2	150	100	20	-3	2	champions-learnset
+265	smelling-salts	정신차리기	1	70	100	10	0	2	reference
+266	follow-me	날따름	1			20	2	1	champions-learnset
+267	nature-power	자연의힘	1			20	0	1	reference
+268	charge	충전	13			20	0	1	champions-learnset
+269	taunt	도발	17		100	20	0	1	champions-learnset
+270	helping-hand	도우미	1			20	5	1	champions-learnset
+271	trick	트릭	14		100	10	0	1	champions-learnset
+272	role-play	역할	14			10	0	1	champions-learnset
+273	wish	희망사항	1			10	0	1	champions-learnset
+274	assist	조수	1			20	0	1	reference
+275	ingrain	뿌리박기	12			20	0	1	champions-learnset
+276	superpower	엄청난힘	2	120	100	5	0	2	champions-learnset
+277	magic-coat	매직코트	14			15	4	1	reference
+278	recycle	리사이클	1			10	0	1	champions-learnset
+279	revenge	리벤지	2	60	100	10	-4	2	reference
+280	brick-break	깨뜨리다	2	75	100	15	0	2	champions-learnset
+281	yawn	하품	1			10	0	1	champions-learnset
+282	knock-off	탁쳐서떨구기	17	65	100	20	0	2	champions-learnset
+283	endeavor	죽기살기	1		100	5	0	2	champions-learnset
+284	eruption	분화	10	150	100	5	0	3	champions-learnset
+285	skill-swap	스킬스왑	14			10	0	1	champions-learnset
+286	imprison	봉인	14			10	0	1	champions-learnset
+287	refresh	리프레시	1			20	0	1	reference
+288	grudge	원념	8			5	0	1	reference
+289	snatch	가로채기	17			10	4	1	reference
+290	secret-power	비밀의힘	1	70	100	20	0	2	reference
+291	dive	다이빙	11	80	100	10	0	2	champions-learnset
+292	arm-thrust	손바닥치기	2	15	100	20	0	2	reference
+293	camouflage	보호색	1			20	0	1	reference
+294	tail-glow	반딧불	7			20	0	1	reference
+295	luster-purge	러스터퍼지	14	95	100	5	0	3	champions-learnset
+296	mist-ball	미스트볼	14	95	100	5	0	3	champions-learnset
+297	feather-dance	깃털댄스	3		100	15	0	1	champions-learnset
+298	teeter-dance	흔들흔들댄스	1		100	20	0	1	champions-learnset
+299	blaze-kick	블레이즈킥	10	85	90	10	0	2	champions-learnset
+300	mud-sport	흙놀이	5			15	0	1	reference
+301	ice-ball	아이스볼	15	30	90	20	0	2	reference
+302	needle-arm	바늘팔	12	60	100	15	0	2	reference
+303	slack-off	게으름피우기	1			5	0	1	champions-learnset
+304	hyper-voice	하이퍼보이스	1	90	100	10	0	3	champions-learnset
+305	poison-fang	맹독엄니	4	50	100	15	0	2	champions-learnset
+306	crush-claw	브레이크클로	1	75	95	10	0	2	champions-learnset
+307	blast-burn	블라스트번	10	150	90	5	0	3	champions-learnset
+308	hydro-cannon	하이드로캐논	11	150	90	5	0	3	champions-learnset
+309	meteor-mash	코멧펀치	9	90	90	10	0	2	champions-learnset
+310	astonish	놀래키기	8	30	100	15	0	2	reference
+311	weather-ball	웨더볼	1	50	100	10	0	3	champions-learnset
+312	aromatherapy	아로마테라피	12			5	0	1	reference
+313	fake-tears	거짓울음	17		100	20	0	1	champions-learnset
+314	air-cutter	에어커터	3	60	95	25	0	3	champions-learnset
+315	overheat	오버히트	10	130	90	5	0	3	champions-learnset
+316	odor-sleuth	냄새구별	1			40	0	1	reference
+317	rock-tomb	암석봉인	6	60	95	15	0	2	champions-learnset
+318	silver-wind	은빛바람	7	60	100	5	0	3	reference
+319	metal-sound	금속음	9		85	40	0	1	champions-learnset
+320	grass-whistle	풀피리	12		55	15	0	1	reference
+321	tickle	간지르기	1		100	20	0	1	champions-learnset
+322	cosmic-power	코스믹파워	14			20	0	1	champions-learnset
+323	water-spout	해수스파우팅	11	150	100	5	0	3	champions-learnset
+324	signal-beam	시그널빔	7	75	100	15	0	3	reference
+325	shadow-punch	섀도펀치	8	60		20	0	2	champions-learnset
+326	extrasensory	신통력	14	80	100	20	0	3	champions-learnset
+327	sky-uppercut	스카이어퍼	2	85	90	15	0	2	reference
+328	sand-tomb	모래지옥	5	35	85	15	0	2	champions-learnset
+329	sheer-cold	절대영도	15		30	5	0	3	champions-learnset
+330	muddy-water	탁류	11	90	85	10	0	3	champions-learnset
+331	bullet-seed	씨기관총	12	25	100	30	0	2	champions-learnset
+332	aerial-ace	제비반환	3	60		20	0	2	champions-learnset
+333	icicle-spear	고드름침	15	25	100	30	0	2	champions-learnset
+334	iron-defense	철벽	9			15	0	1	champions-learnset
+335	block	블록	1			5	0	1	champions-learnset
+336	howl	멀리짖기	1			40	0	1	champions-learnset
+337	dragon-claw	드래곤클로	16	80	100	15	0	2	champions-learnset
+338	frenzy-plant	하드플랜트	12	150	90	5	0	3	champions-learnset
+339	bulk-up	벌크업	2			20	0	1	champions-learnset
+340	bounce	뛰어오르기	3	85	85	5	0	2	champions-learnset
+341	mud-shot	머드샷	5	55	95	15	0	3	champions-learnset
+342	poison-tail	포이즌테일	4	50	100	25	0	2	reference
+343	covet	탐내다	1	60	100	25	0	2	champions-learnset
+344	volt-tackle	볼트태클	13	120	100	15	0	2	champions-learnset
+345	magical-leaf	매지컬리프	12	60		20	0	3	reference
+346	water-sport	물놀이	11			15	0	1	reference
+347	calm-mind	명상	14			20	0	1	champions-learnset
+348	leaf-blade	리프블레이드	12	90	100	15	0	2	champions-learnset
+349	dragon-dance	용의춤	16			20	0	1	champions-learnset
+350	rock-blast	록블라스트	6	25	90	10	0	2	champions-learnset
+351	shock-wave	전격파	13	60		20	0	3	reference
+352	water-pulse	물의파동	11	60	100	20	0	3	champions-learnset
+353	doom-desire	파멸의소원	9	140	100	5	0	3	reference
+354	psycho-boost	사이코부스트	14	140	90	5	0	3	reference
+355	roost	날개쉬기	3			5	0	1	champions-learnset
+356	gravity	중력	14			5	0	1	champions-learnset
+357	miracle-eye	미라클아이	14			40	0	1	reference
+358	wake-up-slap	잠깨움뺨치기	2	70	100	10	0	2	reference
+359	hammer-arm	암해머	2	100	90	10	0	2	champions-learnset
+360	gyro-ball	자이로볼	9		100	5	0	2	champions-learnset
+361	healing-wish	치유소원	14			10	0	1	champions-learnset
+362	brine	소금물	11	65	100	10	0	3	reference
+363	natural-gift	자연의은혜	1		100	15	0	2	reference
+364	feint	페인트	1	30	100	10	2	2	champions-learnset
+365	pluck	쪼아대기	3	60	100	20	0	2	champions-learnset
+366	tailwind	순풍	3			15	0	1	champions-learnset
+367	acupressure	경혈찌르기	1			30	0	1	champions-learnset
+368	metal-burst	메탈버스트	9		100	10	0	2	champions-learnset
+369	u-turn	유턴	7	70	100	20	0	2	champions-learnset
+370	close-combat	인파이트	2	120	100	5	0	2	champions-learnset
+371	payback	보복	17	50	100	10	0	2	champions-learnset
+372	assurance	승부굳히기	17	60	100	10	0	2	champions-learnset
+373	embargo	금제	17		100	15	0	1	reference
+374	fling	내던지기	17		100	10	0	2	champions-learnset
+375	psycho-shift	사이코시프트	14		100	10	0	1	reference
+376	trump-card	마지막수단	1			5	0	3	reference
+377	heal-block	회복봉인	14		100	15	0	1	reference
+378	wring-out	쥐어짜기	1		100	5	0	3	reference
+379	power-trick	파워트릭	14			10	0	1	champions-learnset
+380	gastro-acid	위액	4		100	10	0	1	champions-learnset
+381	lucky-chant	주술	1			30	0	1	reference
+382	me-first	선취	1			20	0	1	reference
+383	copycat	흉내쟁이	1			20	0	1	champions-learnset
+384	power-swap	파워스왑	14			10	0	1	champions-learnset
+385	guard-swap	가드스왑	14			10	0	1	champions-learnset
+386	punishment	혼내기	17		100	5	0	2	reference
+387	last-resort	비장의무기	1	140	100	5	0	2	champions-learnset
+388	worry-seed	고민씨	12		100	10	0	1	champions-learnset
+389	sucker-punch	기습	17	70	100	5	1	2	champions-learnset
+390	toxic-spikes	독압정	4			20	0	1	champions-learnset
+391	heart-swap	하트스왑	14			10	0	1	reference
+392	aqua-ring	아쿠아링	11			20	0	1	champions-learnset
+393	magnet-rise	전자부유	13			10	0	1	champions-learnset
+394	flare-blitz	플레어드라이브	10	120	100	15	0	2	champions-learnset
+395	force-palm	발경	2	60	100	10	0	2	reference
+396	aura-sphere	파동탄	2	80		20	0	3	champions-learnset
+397	rock-polish	록커트	6			20	0	1	champions-learnset
+398	poison-jab	독찌르기	4	80	100	20	0	2	champions-learnset
+399	dark-pulse	악의파동	17	80	100	15	0	3	champions-learnset
+400	night-slash	깜짝베기	17	70	100	15	0	2	champions-learnset
+401	aqua-tail	아쿠아테일	11	90	90	10	0	2	champions-learnset
+402	seed-bomb	씨폭탄	12	80	100	15	0	2	champions-learnset
+403	air-slash	에어슬래시	3	75	95	15	0	3	champions-learnset
+404	x-scissor	시저크로스	7	80	100	15	0	2	champions-learnset
+405	bug-buzz	벌레의야단법석	7	90	100	10	0	3	champions-learnset
+406	dragon-pulse	용의파동	16	85	100	10	0	3	champions-learnset
+407	dragon-rush	드래곤다이브	16	100	75	10	0	2	champions-learnset
+408	power-gem	파워젬	6	80	100	20	0	3	champions-learnset
+409	drain-punch	드레인펀치	2	75	100	10	0	2	champions-learnset
+410	vacuum-wave	진공파	2	40	100	30	1	3	champions-learnset
+411	focus-blast	기합구슬	2	120	70	5	0	3	champions-learnset
+412	energy-ball	에너지볼	12	90	100	10	0	3	champions-learnset
+413	brave-bird	브레이브버드	3	120	100	15	0	2	champions-learnset
+414	earth-power	대지의힘	5	90	100	10	0	3	champions-learnset
+415	switcheroo	바꿔치기	17		100	10	0	1	champions-learnset
+416	giga-impact	기가임팩트	1	150	90	5	0	2	champions-learnset
+417	nasty-plot	나쁜음모	17			20	0	1	champions-learnset
+418	bullet-punch	불릿펀치	9	40	100	30	1	2	champions-learnset
+419	avalanche	눈사태	15	60	100	10	-4	2	champions-learnset
+420	ice-shard	얼음뭉치	15	40	100	30	1	2	champions-learnset
+421	shadow-claw	섀도클로	8	70	100	15	0	2	champions-learnset
+422	thunder-fang	번개엄니	13	65	95	15	0	2	champions-learnset
+423	ice-fang	얼음엄니	15	65	95	15	0	2	champions-learnset
+424	fire-fang	불꽃엄니	10	65	95	15	0	2	champions-learnset
+425	shadow-sneak	야습	8	40	100	30	1	2	champions-learnset
+426	mud-bomb	진흙폭탄	5	65	85	10	0	3	reference
+427	psycho-cut	사이코커터	14	70	100	20	0	2	champions-learnset
+428	zen-headbutt	사념의박치기	14	80	90	15	0	2	champions-learnset
+429	mirror-shot	미러샷	9	65	85	10	0	3	reference
+430	flash-cannon	러스터캐논	9	80	100	10	0	3	champions-learnset
+431	rock-climb	록클라임	1	90	85	20	0	2	reference
+432	defog	안개제거	3			15	0	1	champions-learnset
+433	trick-room	트릭룸	14			5	-7	1	champions-learnset
+434	draco-meteor	용성군	16	130	90	5	0	3	champions-learnset
+435	discharge	방전	13	80	100	15	0	3	champions-learnset
+436	lava-plume	분연	10	80	100	15	0	3	champions-learnset
+437	leaf-storm	리프스톰	12	130	90	5	0	3	champions-learnset
+438	power-whip	파워휩	12	120	85	10	0	2	champions-learnset
+439	rock-wrecker	암석포	6	150	90	5	0	2	champions-learnset
+440	cross-poison	크로스포이즌	4	70	100	20	0	2	champions-learnset
+441	gunk-shot	더스트슈트	4	120	80	5	0	2	champions-learnset
+442	iron-head	아이언헤드	9	80	100	15	0	2	champions-learnset
+443	magnet-bomb	마그넷봄	9	60		20	0	2	reference
+444	stone-edge	스톤에지	6	100	80	5	0	2	champions-learnset
+445	captivate	유혹	1		100	20	0	1	reference
+446	stealth-rock	스텔스록	6			20	0	1	champions-learnset
+447	grass-knot	풀묶기	12		100	20	0	3	champions-learnset
+448	chatter	수다	3	65	100	20	0	3	reference
+449	judgment	심판의뭉치	1	100	100	10	0	3	reference
+450	bug-bite	벌레먹기	7	60	100	20	0	2	champions-learnset
+451	charge-beam	차지빔	13	50	90	10	0	3	champions-learnset
+452	wood-hammer	우드해머	12	120	100	15	0	2	champions-learnset
+453	aqua-jet	아쿠아제트	11	40	100	20	1	2	champions-learnset
+454	attack-order	공격지령	7	90	100	15	0	2	reference
+455	defend-order	방어지령	7			10	0	1	reference
+456	heal-order	회복지령	7			10	0	1	reference
+457	head-smash	양날박치기	6	150	80	5	0	2	champions-learnset
+458	double-hit	더블어택	1	35	90	10	0	2	champions-learnset
+459	roar-of-time	시간의포효	16	150	90	5	0	3	reference
+460	spacial-rend	공간절단	16	100	95	5	0	3	reference
+461	lunar-dance	초승달춤	14			10	0	1	reference
+462	crush-grip	묵사발	1		100	5	0	2	champions-learnset
+463	magma-storm	마그마스톰	10	100	75	5	0	3	champions-learnset
+464	dark-void	다크홀	17		50	10	0	1	reference
+465	seed-flare	시드플레어	12	120	85	5	0	3	reference
+466	ominous-wind	괴상한바람	8	60	100	5	0	3	reference
+467	shadow-force	섀도다이브	8	120	100	5	0	2	reference
+468	hone-claws	손톱갈기	17			15	0	1	reference
+469	wide-guard	와이드가드	6			10	3	1	champions-learnset
+470	guard-split	가드셰어	14			10	0	1	champions-learnset
+471	power-split	파워셰어	14			10	0	1	champions-learnset
+472	wonder-room	원더룸	14			10	0	1	champions-learnset
+473	psyshock	사이코쇼크	14	80	100	10	0	3	champions-learnset
+474	venoshock	베놈쇼크	4	65	100	10	0	3	champions-learnset
+475	autotomize	바디퍼지	9			15	0	1	reference
+476	rage-powder	분노가루	7			20	2	1	champions-learnset
+477	telekinesis	텔레키네시스	14			15	0	1	reference
+478	magic-room	매직룸	14			10	0	1	champions-learnset
+479	smack-down	떨어뜨리기	6	50	100	15	0	2	champions-learnset
+480	storm-throw	업어후리기	2	60	100	10	0	2	champions-learnset
+481	flame-burst	불꽃튀기기	10	70	100	15	0	3	reference
+482	sludge-wave	오물웨이브	4	95	100	10	0	3	champions-learnset
+483	quiver-dance	나비춤	7			20	0	1	champions-learnset
+484	heavy-slam	헤비봄버	9		100	10	0	2	champions-learnset
+485	synchronoise	싱크로노이즈	14	120	100	10	0	3	reference
+486	electro-ball	일렉트릭볼	13		100	10	0	3	champions-learnset
+487	soak	물붓기	11		100	20	0	1	champions-learnset
+488	flame-charge	니트로차지	10	50	100	20	0	2	champions-learnset
+489	coil	똬리틀기	4			20	0	1	champions-learnset
+490	low-sweep	로킥	2	65	100	20	0	2	champions-learnset
+491	acid-spray	애시드봄	4	40	100	20	0	3	champions-learnset
+492	foul-play	속임수	17	95	100	15	0	2	champions-learnset
+493	simple-beam	심플빔	1		100	15	0	1	champions-learnset
+494	entrainment	동료만들기	1		100	15	0	1	champions-learnset
+495	after-you	당신먼저	1			15	0	1	champions-learnset
+496	round	돌림노래	1	60	100	15	0	3	champions-learnset
+497	echoed-voice	에코보이스	1	40	100	15	0	3	reference
+498	chip-away	야금야금	1	70	100	20	0	2	reference
+499	clear-smog	클리어스모그	4	50		15	0	3	champions-learnset
+500	stored-power	어시스트파워	14	20	100	10	0	3	champions-learnset
+501	quick-guard	패스트가드	2			15	3	1	champions-learnset
+502	ally-switch	사이드체인지	14			15	2	1	champions-learnset
+503	scald	열탕	11	80	100	15	0	3	champions-learnset
+504	shell-smash	껍질깨기	1			15	0	1	champions-learnset
+505	heal-pulse	치유파동	14			10	0	1	champions-learnset
+506	hex	병상첨병	8	65	100	10	0	3	champions-learnset
+507	sky-drop	프리폴	3	60	100	10	0	2	reference
+508	shift-gear	기어체인지	9			10	0	1	champions-learnset
+509	circle-throw	배대뒤치기	2	60	90	10	-6	2	champions-learnset
+510	incinerate	불태우기	10	60	100	15	0	3	reference
+511	quash	순서미루기	17		100	15	0	1	champions-learnset
+512	acrobatics	애크러뱃	3	55	100	15	0	2	champions-learnset
+513	reflect-type	미러타입	1			15	0	1	champions-learnset
+514	retaliate	원수갚기	1	70	100	5	0	2	reference
+515	final-gambit	목숨걸기	2		100	5	0	3	champions-learnset
+516	bestow	기프트패스	1			15	0	1	reference
+517	inferno	연옥	10	100	50	5	0	3	champions-learnset
+518	water-pledge	물의맹세	11	80	100	10	0	3	reference
+519	fire-pledge	불꽃의맹세	10	80	100	10	0	3	reference
+520	grass-pledge	풀의맹세	12	80	100	10	0	3	reference
+521	volt-switch	볼트체인지	13	70	100	20	0	3	champions-learnset
+522	struggle-bug	벌레의저항	7	50	100	20	0	3	champions-learnset
+523	bulldoze	땅고르기	5	60	100	20	0	2	champions-learnset
+524	frost-breath	얼음숨결	15	60	90	10	0	3	champions-learnset
+525	dragon-tail	드래곤테일	16	60	90	10	-6	2	champions-learnset
+526	work-up	분발	1			30	0	1	reference
+527	electroweb	일렉트릭네트	13	55	95	15	0	3	champions-learnset
+528	wild-charge	와일드볼트	13	90	100	15	0	2	champions-learnset
+529	drill-run	드릴라이너	5	80	95	10	0	2	champions-learnset
+530	dual-chop	더블촙	16	40	90	15	0	2	reference
+531	heart-stamp	하트스탬프	14	60	100	25	0	2	reference
+532	horn-leech	우드혼	12	75	100	10	0	2	champions-learnset
+533	sacred-sword	성스러운칼	2	90	100	15	0	2	champions-learnset
+534	razor-shell	셸블레이드	11	75	95	10	0	2	champions-learnset
+535	heat-crash	히트스탬프	10		100	10	0	2	champions-learnset
+536	leaf-tornado	그래스믹서	12	65	90	10	0	3	reference
+537	steamroller	하드롤러	7	65	100	20	0	2	reference
+538	cotton-guard	코튼가드	12			10	0	1	champions-learnset
+539	night-daze	나이트버스트	17	85	95	10	0	3	champions-learnset
+540	psystrike	사이코브레이크	14	100	100	10	0	3	reference
+541	tail-slap	스위프뺨치기	1	25	85	10	0	2	champions-learnset
+542	hurricane	폭풍	3	110	70	10	0	3	champions-learnset
+543	head-charge	아프로브레이크	1	120	100	15	0	2	reference
+544	gear-grind	기어소서	9	50	85	15	0	2	reference
+545	searing-shot	화염탄	10	100	100	5	0	3	reference
+546	techno-blast	테크노버스터	1	120	100	5	0	3	reference
+547	relic-song	옛노래	1	75	100	10	0	3	reference
+548	secret-sword	신비의칼	2	85	100	10	0	3	reference
+549	glaciate	얼어붙은세계	15	65	95	10	0	3	reference
+550	bolt-strike	뇌격	13	130	85	5	0	2	reference
+551	blue-flare	푸른불꽃	10	130	85	5	0	3	reference
+552	fiery-dance	불꽃춤	10	80	100	10	0	3	champions-learnset
+553	freeze-shock	프리즈볼트	15	140	90	5	0	2	reference
+554	ice-burn	콜드플레어	15	140	90	5	0	3	reference
+555	snarl	바크아웃	17	55	95	15	0	3	champions-learnset
+556	icicle-crash	고드름떨구기	15	85	90	10	0	2	champions-learnset
+557	v-create	V제너레이트	10	180	95	5	0	2	reference
+558	fusion-flare	크로스플레임	10	100	100	5	0	3	reference
+559	fusion-bolt	크로스썬더	13	100	100	5	0	2	reference
+560	flying-press	플라잉프레스	2	100	95	10	0	2	champions-learnset
+561	mat-block	마룻바닥세워막기	2			10	0	1	reference
+562	belch	트림	4	120	90	10	0	3	champions-learnset
+563	rototiller	일구기	5			10	0	1	reference
+564	sticky-web	끈적끈적네트	7			20	0	1	champions-learnset
+565	fell-stinger	마지막일침	7	50	100	25	0	2	champions-learnset
+566	phantom-force	고스트다이브	8	90	100	10	0	2	champions-learnset
+567	trick-or-treat	핼러윈	8		100	20	0	1	champions-learnset
+568	noble-roar	부르짖기	1		100	30	0	1	champions-learnset
+569	ion-deluge	플라스마샤워	13			25	1	1	reference
+570	parabolic-charge	파라볼라차지	13	65	100	20	0	3	champions-learnset
+571	forests-curse	숲의저주	12		100	20	0	1	champions-learnset
+572	petal-blizzard	꽃보라	12	90	100	15	0	2	champions-learnset
+573	freeze-dry	프리즈드라이	15	70	100	20	0	3	champions-learnset
+574	disarming-voice	차밍보이스	18	40		15	0	3	reference
+575	parting-shot	막말내뱉기	17		100	20	0	1	champions-learnset
+576	topsy-turvy	뒤집어엎기	17			20	0	1	champions-learnset
+577	draining-kiss	드레인키스	18	50	100	10	0	3	champions-learnset
+578	crafty-shield	트릭가드	18			10	3	1	reference
+579	flower-shield	플라워가드	18			10	0	1	reference
+580	grassy-terrain	그래스필드	12			10	0	1	champions-learnset
+581	misty-terrain	미스트필드	18			10	0	1	champions-learnset
+582	electrify	송전	13			20	0	1	champions-learnset
+583	play-rough	치근거리기	18	90	90	10	0	2	champions-learnset
+584	fairy-wind	요정의바람	18	40	100	30	0	3	reference
+585	moonblast	문포스	18	95	100	15	0	3	champions-learnset
+586	boomburst	폭음파	1	140	100	10	0	3	champions-learnset
+587	fairy-lock	페어리록	18			10	0	1	champions-learnset
+588	kings-shield	킹실드	9			10	4	1	champions-learnset
+589	play-nice	친해지기	1			20	0	1	reference
+590	confide	비밀이야기	1			20	0	1	reference
+591	diamond-storm	다이아스톰	6	100	95	5	0	2	reference
+592	steam-eruption	스팀버스트	11	110	95	5	0	3	reference
+593	hyperspace-hole	이차원홀	14	80		5	0	3	reference
+594	water-shuriken	물수리검	11	15	100	20	1	3	champions-learnset
+595	mystical-fire	매지컬플레임	10	75	100	10	0	3	champions-learnset
+596	spiky-shield	니들가드	12			10	4	1	champions-learnset
+597	aromatic-mist	아로마미스트	18			20	0	1	champions-learnset
+598	eerie-impulse	괴전파	13		100	15	0	1	champions-learnset
+599	venom-drench	베놈트랩	4		100	20	0	1	reference
+600	powder	분진	7		100	20	1	1	reference
+601	geomancy	지오컨트롤	18			10	0	1	reference
+602	magnetic-flux	자기장조작	13			20	0	1	champions-learnset
+603	happy-hour	해피타임	1			30	0	1	reference
+604	electric-terrain	일렉트릭필드	13			10	0	1	champions-learnset
+605	dazzling-gleam	매지컬샤인	18	80	100	10	0	3	champions-learnset
+606	celebrate	축하	1			40	0	1	reference
+607	hold-hands	손에손잡기	1			40	0	1	reference
+608	baby-doll-eyes	초롱초롱눈동자	18		100	30	1	1	champions-learnset
+609	nuzzle	볼부비부비	13	20	100	20	0	2	champions-learnset
+610	hold-back	적당히손봐주기	1	40	100	40	0	2	reference
+611	infestation	엉겨붙기	7	20	100	20	0	3	champions-learnset
+612	power-up-punch	그로우펀치	2	40	100	20	0	2	reference
+613	oblivion-wing	데스윙	3	80	100	10	0	3	reference
+614	thousand-arrows	사우전드애로	5	90	100	10	0	2	reference
+615	thousand-waves	사우전드웨이브	5	90	100	10	0	2	reference
+616	lands-wrath	그라운드포스	5	90	100	10	0	2	reference
+617	light-of-ruin	파멸의빛	18	140	90	5	0	3	champions-learnset
+618	origin-pulse	근원의파동	11	110	85	10	0	3	reference
+619	precipice-blades	단애의칼	5	120	85	10	0	2	reference
+620	dragon-ascent	화룡점정	3	120	100	5	0	2	reference
+621	hyperspace-fury	이차원러시	17	100		5	0	2	reference
+622	breakneck-blitz--physical	울트라대시어택	1			1	0	2	reference
+623	breakneck-blitz--special	울트라대시어택	1			1	0	3	reference
+624	all-out-pummeling--physical	전력무쌍격렬권	2			1	0	2	reference
+625	all-out-pummeling--special	전력무쌍격렬권	2			1	0	3	reference
+626	supersonic-skystrike--physical	파이널다이브클래시	3			1	0	2	reference
+627	supersonic-skystrike--special	파이널다이브클래시	3			1	0	3	reference
+628	acid-downpour--physical	애시드포이즌딜리트	4			1	0	2	reference
+629	acid-downpour--special	애시드포이즌딜리트	4			1	0	3	reference
+630	tectonic-rage--physical	라이징랜드오버	5			1	0	2	reference
+631	tectonic-rage--special	라이징랜드오버	5			1	0	3	reference
+632	continental-crush--physical	월즈엔드폴	6			1	0	2	reference
+633	continental-crush--special	월즈엔드폴	6			1	0	3	reference
+634	savage-spin-out--physical	절대포식회전참	7			1	0	2	reference
+635	savage-spin-out--special	절대포식회전참	7			1	0	3	reference
+636	never-ending-nightmare--physical	무한암야로의유인	8			1	0	2	reference
+637	never-ending-nightmare--special	무한암야로의유인	8			1	0	3	reference
+638	corkscrew-crash--physical	초월나선연격	9			1	0	2	reference
+639	corkscrew-crash--special	초월나선연격	9			1	0	3	reference
+640	inferno-overdrive--physical	다이내믹풀플레임	10			1	0	2	reference
+641	inferno-overdrive--special	다이내믹풀플레임	10			1	0	3	reference
+642	hydro-vortex--physical	슈퍼아쿠아토네이도	11			1	0	2	reference
+643	hydro-vortex--special	슈퍼아쿠아토네이도	11			1	0	3	reference
+644	bloom-doom--physical	블룸샤인엑스트라	12			1	0	2	reference
+645	bloom-doom--special	블룸샤인엑스트라	12			1	0	3	reference
+646	gigavolt-havoc--physical	스파킹기가볼트	13			1	0	2	reference
+647	gigavolt-havoc--special	스파킹기가볼트	13			1	0	3	reference
+648	shattered-psyche--physical	맥시멈사이브레이커	14			1	0	2	reference
+649	shattered-psyche--special	맥시멈사이브레이커	14			1	0	3	reference
+650	subzero-slammer--physical	레이징지오프리즈	15			1	0	2	reference
+651	subzero-slammer--special	레이징지오프리즈	15			1	0	3	reference
+652	devastating-drake--physical	얼티메이트드래곤번	16			1	0	2	reference
+653	devastating-drake--special	얼티메이트드래곤번	16			1	0	3	reference
+654	black-hole-eclipse--physical	블랙홀이클립스	17			1	0	2	reference
+655	black-hole-eclipse--special	블랙홀이클립스	17			1	0	3	reference
+656	twinkle-tackle--physical	러블리스타임팩트	18			1	0	2	reference
+657	twinkle-tackle--special	러블리스타임팩트	18			1	0	3	reference
+658	catastropika	필살피카슛	13	210		1	0	2	reference
+659	shore-up	모래모으기	5			5	0	1	reference
+660	first-impression	만나자마자	7	90	100	10	2	2	champions-learnset
+661	baneful-bunker	토치카	4			10	4	1	champions-learnset
+662	spirit-shackle	그림자꿰매기	8	80	100	10	0	2	champions-learnset
+663	darkest-lariat	DD래리어트	17	85	100	10	0	2	champions-learnset
+664	sparkling-aria	물거품아리아	11	90	100	10	0	3	champions-learnset
+665	ice-hammer	아이스해머	15	100	90	10	0	2	champions-learnset
+666	floral-healing	플라워힐	18			10	0	1	reference
+667	high-horsepower	10만마력	5	95	95	10	0	2	champions-learnset
+668	strength-sap	힘흡수	12		100	10	0	1	champions-learnset
+669	solar-blade	솔라블레이드	12	125	100	10	0	2	champions-learnset
+670	leafage	나뭇잎	12	40	100	40	0	2	reference
+671	spotlight	스포트라이트	1			15	3	1	reference
+672	toxic-thread	독실	4		100	20	0	1	champions-learnset
+673	laser-focus	예민해지기	1			30	0	1	reference
+674	gear-up	어시스트기어	9			20	0	1	reference
+675	throat-chop	지옥찌르기	17	80	100	15	0	2	champions-learnset
+676	pollen-puff	꽃가루경단	7	90	100	15	0	3	champions-learnset
+677	anchor-shot	앵커샷	9	80	100	20	0	2	reference
+678	psychic-terrain	사이코필드	14			10	0	1	champions-learnset
+679	lunge	덤벼들기	7	80	100	15	0	2	champions-learnset
+680	fire-lash	불꽃채찍	10	80	100	15	0	2	champions-learnset
+681	power-trip	기어오르기	17	20	100	10	0	2	champions-learnset
+682	burn-up	불사르기	10	130	100	5	0	3	champions-learnset
+683	speed-swap	스피드스왑	14			10	0	1	champions-learnset
+684	smart-strike	스마트혼	9	70		10	0	2	champions-learnset
+685	purify	정화	4			20	0	1	reference
+686	revelation-dance	잠재댄스	1	90	100	15	0	3	reference
+687	core-enforcer	코어퍼니셔	16	100	100	10	0	3	reference
+688	trop-kick	트로피컬킥	12	70	100	15	0	2	champions-learnset
+689	instruct	지휘	14			15	0	1	champions-learnset
+690	beak-blast	부리캐논	3	100	100	15	-3	2	champions-learnset
+691	clanging-scales	스케일노이즈	16	110	100	5	0	3	champions-learnset
+692	dragon-hammer	드래곤해머	16	90	100	15	0	2	reference
+693	brutal-swing	세차게휘두르기	17	60	100	20	0	2	champions-learnset
+694	aurora-veil	오로라베일	15			20	0	1	champions-learnset
+695	sinister-arrow-raid	섀도애로우즈스트라이크	8	180		1	0	2	reference
+696	malicious-moonsault	하이퍼다크크러셔	17	180		1	0	2	reference
+697	oceanic-operetta	바다의심포니	11	195		1	0	3	reference
+698	guardian-of-alola	알로라의수호자	18			1	0	3	reference
+699	soul-stealing-7-star-strike	칠성탈혼퇴	8	195		1	0	2	reference
+700	stoked-sparksurfer	라이트닝서프라이드	13	175		1	0	3	reference
+701	pulverizing-pancake	진심의공격	1	210		1	0	2	reference
+702	extreme-evoboost	나인이볼부스트	1			1	0	1	reference
+703	genesis-supernova	오리진즈슈퍼노바	14	185		1	0	3	reference
+704	shell-trap	트랩셸	10	150	100	5	-3	3	reference
+705	fleur-cannon	플뢰르캐논	18	130	90	5	0	3	reference
+706	psychic-fangs	사이코팽	14	85	100	10	0	2	champions-learnset
+707	stomping-tantrum	분함의발구르기	5	75	100	10	0	2	champions-learnset
+708	shadow-bone	섀도본	8	85	100	10	0	2	reference
+709	accelerock	액셀록	6	40	100	20	1	2	champions-learnset
+710	liquidation	아쿠아브레이크	11	85	100	10	0	2	champions-learnset
+711	prismatic-laser	프리즘레이저	14	160	100	10	0	3	reference
+712	spectral-thief	섀도스틸	8	90	100	10	0	2	reference
+713	sunsteel-strike	메테오드라이브	9	100	100	5	0	2	reference
+714	moongeist-beam	섀도레이	8	100	100	5	0	3	reference
+715	tearful-look	눈물그렁그렁	1			20	0	1	champions-learnset
+716	zing-zap	찌리리따끔따끔	13	80	100	10	0	2	champions-learnset
+717	natures-madness	자연의분노	18		90	10	0	3	reference
+718	multi-attack	멀티어택	1	120	100	10	0	2	reference
+719	10-000-000-volt-thunderbolt	1000만볼트	13	195		1	0	3	reference
+720	mind-blown	깜짝헤드	10	150	100	5	0	3	reference
+721	plasma-fists	플라스마피스트	13	100	100	15	0	2	reference
+722	photon-geyser	포톤가이저	14	100	100	5	0	3	reference
+723	light-that-burns-the-sky	하늘을태우는멸망의빛	14	200		1	0	3	reference
+724	searing-sunraze-smash	선샤인스매셔	9	200		1	0	2	reference
+725	menacing-moonraze-maelstrom	문라이트블래스터	8	200		1	0	3	reference
+726	lets-snuggle-forever	투닥투닥프렌드타임	18	190		1	0	2	reference
+727	splintered-stormshards	레이디얼에지스톰	6	190		1	0	2	reference
+728	clangorous-soulblaze	브레이징소울비트	16	185		1	0	3	reference
+729	zippy-zap	파찌파찌액셀	13	80	100	10	2	2	reference
+730	splishy-splash	참방참방서핑	11	90	100	15	0	3	reference
+731	floaty-fall	둥실둥실폴	3	90	95	15	0	2	reference
+732	pika-papow	피카피카썬더	13			20	0	3	reference
+733	bouncy-bubble	생생버블	11	60	100	20	0	3	reference
+734	buzzy-buzz	찌릿찌릿일렉	13	60	100	20	0	3	reference
+735	sizzly-slide	이글이글번	10	60	100	20	0	2	reference
+736	glitzy-glow	콸콸오라	14	80	95	15	0	3	reference
+737	baddy-bad	아그아그존	17	80	95	15	0	3	reference
+738	sappy-seed	쑥쑥봄버	12	100	90	10	0	2	reference
+739	freezy-frost	꽁꽁프로스트	15	100	90	10	0	3	reference
+740	sparkly-swirl	반짝반짝스톰	18	120	85	5	0	3	reference
+741	veevee-volley	브이브이브레이크	1			20	0	2	reference
+742	double-iron-bash	더블펀처	9	60	100	5	0	2	reference
+743	max-guard	다이월	1			10	4	1	reference
+744	dynamax-cannon	다이맥스포	16	100	100	5	0	3	reference
+745	snipe-shot	노려맞히기	11	80	100	15	0	3	champions-learnset
+746	jaw-lock	물고버티기	17	80	100	10	0	2	champions-learnset
+747	stuff-cheeks	볼가득넣기	1			10	0	1	champions-learnset
+748	no-retreat	배수의진	2			5	0	1	champions-learnset
+749	tar-shot	타르샷	6		100	15	0	1	reference
+750	magic-powder	마법가루	14		100	20	0	1	champions-learnset
+751	dragon-darts	드래곤애로	16	50	100	10	0	2	champions-learnset
+752	teatime	다과회	1			10	0	1	champions-learnset
+753	octolock	문어굳히기	2		100	15	0	1	champions-learnset
+754	bolt-beak	전격부리	13	85	100	10	0	2	reference
+755	fishious-rend	아가미물기	11	85	100	10	0	2	reference
+756	court-change	코트체인지	1		100	10	0	1	champions-learnset
+757	max-flare	다이번	10	100		10	0	2	reference
+758	max-flutterby	다이웜	7	10		10	0	2	reference
+759	max-lightning	다이썬더	13	10		10	0	2	reference
+760	max-strike	다이어택	1	10		10	0	2	reference
+761	max-knuckle	다이너클	2	10		10	0	2	reference
+762	max-phantasm	다이할로우	8	10		10	0	2	reference
+763	max-hailstorm	다이아이스	15	10		10	0	2	reference
+764	max-ooze	다이애시드	4	10		10	0	2	reference
+765	max-geyser	다이스트림	11	10		10	0	2	reference
+766	max-airstream	다이제트	3	10		10	0	2	reference
+767	max-starfall	다이페어리	18	10		10	0	2	reference
+768	max-wyrmwind	다이드라군	16	10		10	0	2	reference
+769	max-mindstorm	다이사이코	14	10		10	0	2	reference
+770	max-rockfall	다이록	6	10		10	0	2	reference
+771	max-quake	다이어스	5	10		10	0	2	reference
+772	max-darkness	다이아크	17	10		10	0	2	reference
+773	max-overgrowth	다이그래스	12	10		10	0	2	reference
+774	max-steelspike	다이스틸	9	10		10	0	2	reference
+775	clangorous-soul	소울비트	16		100	5	0	1	champions-learnset
+776	body-press	바디프레스	2	80	100	10	0	2	champions-learnset
+777	decorate	데코레이션	18			15	0	1	champions-learnset
+778	drum-beating	드럼어택	12	80	100	10	0	2	champions-learnset
+779	snap-trap	집게덫	12	35	100	15	0	2	champions-learnset
+780	pyro-ball	화염볼	10	120	90	5	0	2	champions-learnset
+781	behemoth-blade	거수참	9	100	100	5	0	2	reference
+782	behemoth-bash	거수탄	9	100	100	5	0	2	reference
+783	aura-wheel	오라휠	13	110	100	10	0	2	champions-learnset
+784	breaking-swipe	와이드브레이커	16	60	100	15	0	2	champions-learnset
+785	branch-poke	가지찌르기	12	40	100	40	0	2	reference
+786	overdrive	오버드라이브	13	80	100	10	0	3	champions-learnset
+787	apple-acid	사과산	12	80	100	10	0	3	champions-learnset
+788	grav-apple	G의힘	12	80	100	10	0	2	champions-learnset
+789	spirit-break	소울크래시	18	75	100	15	0	2	champions-learnset
+790	strange-steam	원더스팀	18	90	95	10	0	3	reference
+791	life-dew	생명의물방울	11			10	0	1	champions-learnset
+792	obstruct	블로킹	17		100	10	4	1	reference
+793	false-surrender	사죄의찌르기	17	80		10	0	2	reference
+794	meteor-assault	스타어설트	2	150	100	5	0	2	champions-learnset
+795	eternabeam	무한다이빔	16	160	90	5	0	3	reference
+796	steel-beam	철제광선	9	140	95	5	0	3	champions-learnset
+797	expanding-force	와이드포스	14	80	100	10	0	3	champions-learnset
+798	steel-roller	아이언롤러	9	130	100	5	0	2	champions-learnset
+799	scale-shot	스케일샷	16	25	90	20	0	2	champions-learnset
+800	meteor-beam	메테오빔	6	120	90	10	0	3	champions-learnset
+801	shell-side-arm	셸암즈	4	90	100	10	0	3	champions-learnset
+802	misty-explosion	미스트버스트	18	100	100	5	0	3	champions-learnset
+803	grassy-glide	그래스슬라이더	12	55	100	20	0	2	champions-learnset
+804	rising-voltage	라이징볼트	13	70	100	20	0	3	champions-learnset
+805	terrain-pulse	대지의파동	1	50	100	10	0	3	champions-learnset
+806	skitter-smack	엄습하는일격	7	70	90	10	0	2	champions-learnset
+807	burning-jealousy	질투의불꽃	10	70	100	5	0	3	champions-learnset
+808	lash-out	분풀이	17	75	100	5	0	2	champions-learnset
+809	poltergeist	폴터가이스트	8	110	90	5	0	2	champions-learnset
+810	corrosive-gas	부식가스	4		100	40	0	1	champions-learnset
+811	coaching	코칭	2			10	0	1	champions-learnset
+812	flip-turn	퀵턴	11	60	100	20	0	2	champions-learnset
+813	triple-axel	트리플악셀	15	20	90	10	0	2	champions-learnset
+814	dual-wingbeat	더블윙	3	40	90	10	0	2	champions-learnset
+815	scorching-sands	열사의대지	5	70	100	10	0	3	champions-learnset
+816	jungle-healing	정글힐	12			10	0	1	reference
+817	wicked-blow	암흑강타	17	75	100	5	0	2	reference
+818	surging-strikes	수류연타	11	25	100	5	0	2	reference
+819	thunder-cage	썬더프리즌	13	80	90	15	0	3	champions-learnset
+820	dragon-energy	드래곤에너지	16	150	100	5	0	3	champions-learnset
+821	freezing-glare	얼어붙는시선	14	90	100	10	0	3	reference
+822	fiery-wrath	타오르는분노	17	90	100	10	0	3	reference
+823	thunderous-kick	천둥차기	2	90	100	10	0	2	reference
+824	glacial-lance	블리자드랜스	15	120	100	5	0	2	reference
+825	astral-barrage	아스트랄비트	8	120	100	5	0	3	reference
+826	eerie-spell	섬뜩한주문	14	80	100	5	0	3	champions-learnset
+827	dire-claw	페이탈클로	4	80	100	15	0	2	champions-learnset
+828	psyshield-bash	배리어러시	14	70	90	10	0	2	champions-learnset
+829	power-shift	파워시프트	1	0		10	0	1	reference
+830	stone-axe	암석액스	6	65	90	15	0	2	champions-learnset
+831	springtide-storm	봄의폭풍	18	100	80	5	0	3	reference
+832	mystical-power	신비의힘	14	70	90	10	0	3	reference
+833	raging-fury	대격분	10	120	100	10	0	2	champions-learnset
+834	wave-crash	웨이브태클	11	120	100	10	0	2	champions-learnset
+835	chloroblast	클로로블라스트	12	150	95	5	0	3	reference
+836	mountain-gale	빙산바람	15	100	85	10	0	2	champions-learnset
+837	victory-dance	승리의춤	2	0		10	0	1	reference
+838	headlong-rush	들이받기	5	120	100	5	0	2	champions-learnset
+839	barb-barrage	독침천발	4	60	100	10	0	2	champions-learnset
+840	esper-wing	오라윙	14	80	100	10	0	3	reference
+841	bitter-malice	천추지한	8	75	100	10	0	3	champions-learnset
+842	shelter	농성	9	0		10	0	1	champions-learnset
+843	triple-arrows	3연화살	2	90	100	10	0	2	champions-learnset
+844	infernal-parade	백귀야행	8	60	100	15	0	3	champions-learnset
+845	ceaseless-edge	비검천중파	17	65	90	15	0	2	champions-learnset
+846	bleakwind-storm	찬바람폭풍	3	100	80	10	0	3	reference
+847	wildbolt-storm	번개폭풍	13	100	80	10	0	3	reference
+848	sandsear-storm	열사의폭풍	5	100	80	10	0	3	reference
+849	lunar-blessing	초승달의기도	14	0		5	0	1	reference
+850	take-heart	브레이브차지	14	0		10	0	1	reference
+851	tera-blast	테라버스트	1	80	100	10	0	3	reference
+852	silk-trap	스레드트랩	7	0		10	4	1	reference
+853	axe-kick	발꿈치찍기	2	120	90	10	0	2	champions-learnset
+854	last-respects	성묘	8	50	100	10	0	2	champions-learnset
+855	lumina-crash	루미나콜리전	14	80	100	10	0	3	champions-learnset
+856	order-up	한판내기	16	80	100	10	0	2	champions-learnset
+857	jet-punch	제트펀치	11	60	100	15	1	2	champions-learnset
+858	spicy-extract	하바네로엑기스	12	0		15	0	1	champions-learnset
+859	spin-out	휠스핀	9	100	100	5	0	2	reference
+860	population-bomb	찍찍베기	1	20	90	10	0	2	champions-learnset
+861	ice-spinner	아이스스피너	15	80	100	15	0	2	champions-learnset
+862	glaive-rush	대검돌격	16	120	100	5	0	2	champions-learnset
+863	revival-blessing	회생의기도	1	0		1	0	1	champions-learnset
+864	salt-cure	소금절이	6	40	100	15	0	2	champions-learnset
+865	triple-dive	트리플다이브	11	30	95	10	0	2	reference
+866	mortal-spin	킬러스핀	4	30	100	15	0	2	champions-learnset
+867	doodle	배껴그리기	1	0	100	10	0	1	champions-learnset
+868	fillet-away	제살깎기	1	0		10	0	1	reference
+869	kowtow-cleave	도각참	17	85		10	0	2	champions-learnset
+870	flower-trick	트릭플라워	12	70		10	0	2	champions-learnset
+871	torch-song	플레어송	10	80	100	10	0	3	champions-learnset
+872	aqua-step	아쿠아스텝	11	80	100	10	0	2	champions-learnset
+873	raging-bull	레이징불	1	90	100	10	0	2	champions-learnset
+874	make-it-rain	골드러시	9	120	100	5	0	3	champions-learnset
+875	psyblade	사이코블레이드	14	80	100	15	0	2	reference
+876	hydro-steam	하이드로스팀	11	80	100	15	0	3	reference
+877	ruination	카타스트로피	17	1	90	10	0	3	reference
+878	collision-course	엑셀브레이크	2	100	100	5	0	2	reference
+879	electro-drift	라이트닝드라이브	13	100	100	5	0	3	reference
+880	shed-tail	꼬리자르기	1	0		10	0	1	champions-learnset
+881	chilly-reception	썰렁개그	15	0		10	0	1	champions-learnset
+882	tidy-up	정리정돈	1	0		10	0	1	champions-learnset
+883	snowscape	설경	15	0		10	0	1	champions-learnset
+884	pounce	달려들기	7	50	100	20	0	2	champions-learnset
+885	trailblaze	개척하기	12	50	100	20	0	2	champions-learnset
+886	chilling-water	찬물끼얹기	11	50	100	20	0	3	champions-learnset
+887	hyper-drill	하이퍼드릴	1	100	100	5	0	2	reference
+888	twin-beam	트윈빔	14	40	100	10	0	3	champions-learnset
+889	rage-fist	분노의주먹	8	50	100	10	0	2	champions-learnset
+890	armor-cannon	아머캐논	10	120	100	5	0	3	champions-learnset
+891	bitter-blade	원념의칼	10	90	100	10	0	2	champions-learnset
+892	double-shock	전광쌍격	13	120	100	5	0	2	champions-learnset
+893	gigaton-hammer	거대해머	9	160	100	5	0	2	champions-learnset
+894	comeuppance	앙갚음	17	1	100	10	0	2	champions-learnset
+895	aqua-cutter	아쿠아커터	11	70	100	20	0	2	champions-learnset
+896	blazing-torque	번액셀	10	80	100	10	0	2	reference
+897	wicked-torque	다크액셀	17	80	100	10	0	2	reference
+898	noxious-torque	포이즌액셀	4	100	100	10	0	2	reference
+899	combat-torque	파이트액셀	2	100	100	10	0	2	reference
+900	magical-torque	매지컬액셀	18	100	100	10	0	2	reference
+901	blood-moon	블러드문	1	140	100	5	0	3	reference
+902	matcha-gotcha	휘적휘적포	12	80	90	15	0	3	champions-learnset
+903	syrup-bomb	시럽봄	12	60	85	10	0	3	champions-learnset
+904	ivy-cudgel	덩굴방망이	12	100	100	10	0	2	reference
+905	electro-shot	일렉트로빔	13	130	100	10	0	3	champions-learnset
+906	tera-starstorm	테라클러스터	1	120	100	5	0	3	reference
+907	fickle-beam	변덕레이저	16	80	100	5	0	3	champions-learnset
+908	burning-bulwark	화염의수호	10	0	0	10	4	1	reference
+909	thunderclap	질풍신뢰	13	70	100	5	1	3	reference
+910	mighty-cleave	파워풀에지	6	95	100	5	0	2	reference
+911	tachyon-cutter	타키온커터	9	50	0	10	0	3	reference
+912	hard-press	하드프레스	9	0	100	10	0	2	champions-learnset
+913	dragon-cheer	드래곤옐	16	0	0	15	0	1	champions-learnset
+914	alluring-voice	매혹의보이스	18	80	100	10	0	3	champions-learnset
+915	temper-flare	열불내기	10	75	100	10	0	2	champions-learnset
+916	supercell-slam	썬더다이브	13	100	95	15	0	2	champions-learnset
+917	psychic-noise	사이코노이즈	14	75	100	10	0	3	champions-learnset
+918	upper-hand	기선제압	2	65	100	15	3	2	champions-learnset
+919	malignant-chain	악독사슬	4	100	100	5	0	3	reference
+920	nihil-light	니힐레이저	16	100	100	10	0	3	reference
+10001	shadow-rush	다크러시	10002	55	100		0	2	reference
+10002	shadow-blast	다크블라스트	10002	80	100		0	2	reference
+10003	shadow-blitz	다크어택	10002	40	100		0	2	reference
+10004	shadow-bolt	다크볼트	10002	75	100		0	3	reference
+10005	shadow-break	다크브레이크	10002	75	100		0	2	reference
+10006	shadow-chill	다크칠	10002	75	100		0	3	reference
+10007	shadow-end	다크엔드	10002	120	60		0	2	reference
+10008	shadow-fire	다크파이어	10002	75	100		0	3	reference
+10009	shadow-rave	다크레이브	10002	70	100		0	3	reference
+10010	shadow-storm	다크스톰	10002	95	100		0	3	reference
+10011	shadow-wave	다크웨이브	10002	50	100		0	3	reference
+10012	shadow-down	다크다운	10002		100		0	1	reference
+10013	shadow-half	다크하프	10002		100		0	3	reference
+10014	shadow-hold	다크홀드	10002				0	1	reference
+10015	shadow-mist	다크미스트	10002		100		0	1	reference
+10016	shadow-panic	다크패닉	10002		90		0	1	reference
+10017	shadow-shed	다크셰드	10002				0	1	reference
+10018	shadow-sky	다크스카이	10002				0	1	reference

@@ -1,7 +1,9 @@
 # 데이터 출처 및 사용 범위
 - PokéAPI / PokeAPI/pokeapi, commit 8ad646541e6b13fd4a51734ea7444bfd4da224be (2026-12-13).
-- Champions 버전 그룹 ID 32의 기술 습득 데이터로 참전 후보 및 기술 후보를 구성합니다.
-- 공식 M-D 규정: https://news.pokemon-home.com/en/page/878.html
-- 룰의 데이터 후보 여부는 정확한 시즌 합법성 검증과 별개입니다. 메가진화는 배틀당 1회만 허용되는 것으로 공식 공지되었고, 거다이맥스와 테라스탈은 일반 편람 참조로만 표시합니다.
-- 포켓몬 이미지/스프라이트/모델은 재배포하지 않습니다.
-- 일반 포켓몬 데이터의 라이선스: THIRD_PARTY_POKEAPI_LICENSE.txt
+- Pokémon Showdown / smogon/pokemon-showdown, Champions mod commit dd7a835cdc34cc02cbbfbc5c2e5dd6e21179ed24 (2026-12-03). 커뮤니티 관리 데이터입니다.
+- 일반 도감 1~1025번 전국도감 기본 종 전수, 추가 능력치/시각 형태, 일반 기술 메타데이터. Showdown Champions 폼 및 학습 기술 후보와 매핑하고 숫자 기술 보정을 적용했습니다.
+- 공식 M-D: https://news.pokemon-home.com/en/page/878.html
+- 각 레코드는 커뮤니티 참전 후보 또는 일반 참조로 구분되며 시즌·폼별 공식 합법성을 완전히 검증한 것은 아닙니다. 특수 변신을 파티로 직접 선출하지 않도록 구분하며, 메가진화는 공식 규정에서 한 번 사용 가능합니다. 실제 메가진화 시뮬레이터 미구현. 거다이맥스·테라스탈은 레퍼런스 전용.
+- 포켓몬 이미지/스프라이트/3D 모델은 재배포하지 않습니다.
+- 라이선스: app/src/main/assets/generated/THIRD_PARTY_POKEAPI_LICENSE.txt 및 THIRD_PARTY_SHOWDOWN_LICENSE.txt.
+- 생성 데이터 버전, 개수 및 매칭 누락: app/src/main/assets/generated/manifest.json.

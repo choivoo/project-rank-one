@@ -17,6 +17,8 @@ public final class Dex {
  }
  static List<String[]> rows(InputStream in)throws IOException{List<String[]> out=new ArrayList<>();try(BufferedReader r=new BufferedReader(new InputStreamReader(in,StandardCharsets.UTF_8))){String line;while((line=r.readLine())!=null)if(!line.trim().isEmpty()&&!line.startsWith("#"))out.add(line.split("\t",-1));}return out;}
  public final Map<String,Set<String>> learnsets=new HashMap<>();
+ public final Set<String> championsMoves=new HashSet<>();
+ public void loadChampionMoves(InputStream in)throws IOException{for(String[] r:rows(in)){if(r.length==1)championsMoves.add(r[0]);}}
  public void loadLearnsets(InputStream in)throws IOException{for(String[] r:rows(in)){if(r.length!=2)throw new IOException("기술습득 형식 오류");learnsets.put(r[0],new HashSet<>(Arrays.asList(r[1].split(","))));}}
  public boolean championsData(){return species.values().stream().anyMatch(s->s.availability.startsWith("champions-"));}
  public List<Species> battleList(){boolean has=championsData();List<Species> out=new ArrayList<>();for(Species s:species.values())if(!has||s.availability.equals("champions-m-d-candidate"))out.add(s);return out;}

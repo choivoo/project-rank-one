@@ -5,18 +5,15 @@ concurrency:
   group: rankone-release-signing
   cancel-in-progress: false
 permissions:
-  contents: write
+  contents: read
 jobs:
   signed:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
-      RANKONE_KEY_PASSWORD: ${{ secrets.RANKONE_KEY_PASSWORD }}
       RANKONE_VERSION_NAME: 0.2-rc1
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: main
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -24,56 +21,37 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - name: Require protected signing passphrase
-        run: |
-          if [ "${#RANKONE_KEY_PASSWORD}" -lt 20 ]; then
-            echo "::error::Set the private Actions repository secret RANKONE_KEY_PASSWORD (at least 20 random characters)."
-            exit 1
-          fi
-          echo "RANKONE_VERSION_CODE=$((10000 + GITHUB_RUN_NUMBER))" >> "$GITHUB_ENV"
-          echo "RANKONE_KEYSTORE=$RUNNER_TEMP/rankone-release.p12" >> "$GITHUB_ENV"
       - name: Install Android SDK
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
-      - name: Restore or initialize encrypted signing key
+      - name: Restore protected signing key
+        env:
+          SIGNING_B64: ${{ secrets.RANKONE_KEYSTORE_B64 }}
+          RANKONE_KEY_PASSWORD: ${{ secrets.RANKONE_KEY_PASSWORD }}
         run: |
+          set +x
           umask 077
-          mkdir -p signing
-          if [ -f signing/rankone-release.p12.enc ]; then
-            openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in signing/rankone-release.p12.enc -out "$RANKONE_KEYSTORE" -pass env:RANKONE_KEY_PASSWORD
-          else
-            keytool -genkeypair -keystore "$RANKONE_KEYSTORE" -storetype PKCS12 -storepass:env RANKONE_KEY_PASSWORD -alias rankone -keyalg RSA -keysize 3072 -validity 10000 -dname "CN=Project Rank One"
-            openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -in "$RANKONE_KEYSTORE" -out signing/rankone-release.p12.enc -pass env:RANKONE_KEY_PASSWORD
-            git config user.name "rankone-release-bot"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add signing/rankone-release.p12.enc
-            git commit -m "Initialize encrypted stable APK signing key"
-            git push origin HEAD:main
+          if [ -z "$SIGNING_B64" ] || [ -z "$RANKONE_KEY_PASSWORD" ]; then
+            echo "::error::Configure private Actions signing secrets before running."
+            exit 1
           fi
-          keytool -list -keystore "$RANKONE_KEYSTORE" -storepass:env RANKONE_KEY_PASSWORD -alias rankone >/dev/null
-      - name: Verify core
-        run: sh build_core.sh
-      - uses: actions/checkout@v4
-        with:
-          repository: PokeAPI/pokeapi
-          ref: 8ad646541e6b13fd4a51734ea7444bfd4da224be
-          path: upstream-pokeapi
-          persist-credentials: false
-          sparse-checkout: |
-            data/v2/csv
-            LICENSE.md
-          sparse-checkout-cone-mode: false
-      - name: Generate reference catalog
+          printf '%s' "$SIGNING_B64" | base64 --decode > "$RUNNER_TEMP/rankone-release.p12"
+          keytool -list -keystore "$RUNNER_TEMP/rankone-release.p12" -storepass:env RANKONE_KEY_PASSWORD -alias rankone >/dev/null
+          echo "RANKONE_KEYSTORE=$RUNNER_TEMP/rankone-release.p12" >> "$GITHUB_ENV"
+          echo "RANKONE_VERSION_CODE=$((10000 + GITHUB_RUN_NUMBER))" >> "$GITHUB_ENV"
+      - name: Verify core and bundled data
         run: |
-          python3 tools/build_champions_catalog.py upstream-pokeapi/data/v2/csv app/src/main/assets/generated --snapshot 8ad646541e6b13fd4a51734ea7444bfd4da224be
-          cp upstream-pokeapi/LICENSE.md app/src/main/assets/generated/THIRD_PARTY_POKEAPI_LICENSE.txt
-      - name: Build and verify stable-signature APK
+          sh build_core.sh
+          java -cp build/core tests/FullCatalogTest.java
+      - name: Build and verify signed APK
+        env:
+          RANKONE_KEY_PASSWORD: ${{ secrets.RANKONE_KEY_PASSWORD }}
         run: |
           gradle :app:assembleRelease --no-daemon
           mkdir -p dist
           cp app/build/outputs/apk/release/app-release.apk dist/PROJECT_RANK_ONE_UPDATE_RC.apk
           "${ANDROID_HOME}/build-tools/35.0.0/apksigner" verify --verbose --print-certs dist/PROJECT_RANK_ONE_UPDATE_RC.apk | tee dist/signing-certificate.txt
           cp app/src/main/assets/generated/manifest.json dist/catalog-manifest.json
-          cp app/src/main/assets/generated/THIRD_PARTY_POKEAPI_LICENSE.txt dist/
+          cp app/src/main/assets/generated/*LICENSE.txt dist/
           sha256sum dist/PROJECT_RANK_ONE_UPDATE_RC.apk > dist/SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:
@@ -82,4 +60,4 @@ jobs:
           retention-days: 30
       - name: Remove decrypted key
         if: always()
-        run: rm -f "$RANKONE_KEYSTORE"
+        run: rm -f "$RUNNER_TEMP/rankone-release.p12"

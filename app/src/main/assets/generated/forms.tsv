@@ -1,0 +1,1579 @@
+1	1	bulbasaur		1	0	0	28
+2	2	ivysaur		1	0	0	28
+3	3	venusaur		1	0	0	28
+4	4	charmander		1	0	0	28
+5	5	charmeleon		1	0	0	28
+6	6	charizard		1	0	0	28
+7	7	squirtle		1	0	0	28
+8	8	wartortle		1	0	0	28
+9	9	blastoise		1	0	0	28
+10	10	caterpie		1	0	0	28
+11	11	metapod		1	0	0	28
+12	12	butterfree		1	0	0	28
+13	13	weedle		1	0	0	28
+14	14	kakuna		1	0	0	28
+15	15	beedrill		1	0	0	28
+16	16	pidgey		1	0	0	28
+17	17	pidgeotto		1	0	0	28
+18	18	pidgeot		1	0	0	28
+19	19	rattata		1	0	0	28
+20	20	raticate		1	0	0	28
+21	21	spearow		1	0	0	28
+22	22	fearow		1	0	0	28
+23	23	ekans		1	0	0	28
+24	24	arbok		1	0	0	28
+25	25	pikachu		1	0	0	28
+26	26	raichu		1	0	0	28
+27	27	sandshrew		1	0	0	28
+28	28	sandslash		1	0	0	28
+29	29	nidoran-f		1	0	0	28
+30	30	nidorina		1	0	0	28
+31	31	nidoqueen		1	0	0	28
+32	32	nidoran-m		1	0	0	28
+33	33	nidorino		1	0	0	28
+34	34	nidoking		1	0	0	28
+35	35	clefairy		1	0	0	28
+36	36	clefable		1	0	0	28
+37	37	vulpix		1	0	0	28
+38	38	ninetales		1	0	0	28
+39	39	jigglypuff		1	0	0	28
+40	40	wigglytuff		1	0	0	28
+41	41	zubat		1	0	0	28
+42	42	golbat		1	0	0	28
+43	43	oddish		1	0	0	28
+44	44	gloom		1	0	0	28
+45	45	vileplume		1	0	0	28
+46	46	paras		1	0	0	28
+47	47	parasect		1	0	0	28
+48	48	venonat		1	0	0	28
+49	49	venomoth		1	0	0	28
+50	50	diglett		1	0	0	28
+51	51	dugtrio		1	0	0	28
+52	52	meowth		1	0	0	28
+53	53	persian		1	0	0	28
+54	54	psyduck		1	0	0	28
+55	55	golduck		1	0	0	28
+56	56	mankey		1	0	0	28
+57	57	primeape		1	0	0	28
+58	58	growlithe		1	0	0	28
+59	59	arcanine		1	0	0	28
+60	60	poliwag		1	0	0	28
+61	61	poliwhirl		1	0	0	28
+62	62	poliwrath		1	0	0	28
+63	63	abra		1	0	0	28
+64	64	kadabra		1	0	0	28
+65	65	alakazam		1	0	0	28
+66	66	machop		1	0	0	28
+67	67	machoke		1	0	0	28
+68	68	machamp		1	0	0	28
+69	69	bellsprout		1	0	0	28
+70	70	weepinbell		1	0	0	28
+71	71	victreebel		1	0	0	28
+72	72	tentacool		1	0	0	28
+73	73	tentacruel		1	0	0	28
+74	74	geodude		1	0	0	28
+75	75	graveler		1	0	0	28
+76	76	golem		1	0	0	28
+77	77	ponyta		1	0	0	28
+78	78	rapidash		1	0	0	28
+79	79	slowpoke		1	0	0	28
+80	80	slowbro		1	0	0	28
+81	81	magnemite		1	0	0	28
+82	82	magneton		1	0	0	28
+83	83	farfetchd		1	0	0	28
+84	84	doduo		1	0	0	28
+85	85	dodrio		1	0	0	28
+86	86	seel		1	0	0	28
+87	87	dewgong		1	0	0	28
+88	88	grimer		1	0	0	28
+89	89	muk		1	0	0	28
+90	90	shellder		1	0	0	28
+91	91	cloyster		1	0	0	28
+92	92	gastly		1	0	0	28
+93	93	haunter		1	0	0	28
+94	94	gengar		1	0	0	28
+95	95	onix		1	0	0	28
+96	96	drowzee		1	0	0	28
+97	97	hypno		1	0	0	28
+98	98	krabby		1	0	0	28
+99	99	kingler		1	0	0	28
+100	100	voltorb		1	0	0	28
+101	101	electrode		1	0	0	28
+102	102	exeggcute		1	0	0	28
+103	103	exeggutor		1	0	0	28
+104	104	cubone		1	0	0	28
+105	105	marowak		1	0	0	28
+106	106	hitmonlee		1	0	0	28
+107	107	hitmonchan		1	0	0	28
+108	108	lickitung		1	0	0	28
+109	109	koffing		1	0	0	28
+110	110	weezing		1	0	0	28
+111	111	rhyhorn		1	0	0	28
+112	112	rhydon		1	0	0	28
+113	113	chansey		1	0	0	28
+114	114	tangela		1	0	0	28
+115	115	kangaskhan		1	0	0	28
+116	116	horsea		1	0	0	28
+117	117	seadra		1	0	0	28
+118	118	goldeen		1	0	0	28
+119	119	seaking		1	0	0	28
+120	120	staryu		1	0	0	28
+121	121	starmie		1	0	0	28
+122	122	mr-mime		1	0	0	28
+123	123	scyther		1	0	0	28
+124	124	jynx		1	0	0	28
+125	125	electabuzz		1	0	0	28
+126	126	magmar		1	0	0	28
+127	127	pinsir		1	0	0	28
+128	128	tauros		1	0	0	28
+129	129	magikarp		1	0	0	28
+130	130	gyarados		1	0	0	28
+131	131	lapras		1	0	0	28
+132	132	ditto		1	0	0	28
+133	133	eevee		1	0	0	28
+134	134	vaporeon		1	0	0	28
+135	135	jolteon		1	0	0	28
+136	136	flareon		1	0	0	28
+137	137	porygon		1	0	0	28
+138	138	omanyte		1	0	0	28
+139	139	omastar		1	0	0	28
+140	140	kabuto		1	0	0	28
+141	141	kabutops		1	0	0	28
+142	142	aerodactyl		1	0	0	28
+143	143	snorlax		1	0	0	28
+144	144	articuno		1	0	0	28
+145	145	zapdos		1	0	0	28
+146	146	moltres		1	0	0	28
+147	147	dratini		1	0	0	28
+148	148	dragonair		1	0	0	28
+149	149	dragonite		1	0	0	28
+150	150	mewtwo		1	0	0	28
+151	151	mew		1	0	0	28
+152	152	chikorita		1	0	0	3
+153	153	bayleef		1	0	0	3
+154	154	meganium		1	0	0	3
+155	155	cyndaquil		1	0	0	3
+156	156	quilava		1	0	0	3
+157	157	typhlosion		1	0	0	3
+158	158	totodile		1	0	0	3
+159	159	croconaw		1	0	0	3
+160	160	feraligatr		1	0	0	3
+161	161	sentret		1	0	0	3
+162	162	furret		1	0	0	3
+163	163	hoothoot		1	0	0	3
+164	164	noctowl		1	0	0	3
+165	165	ledyba		1	0	0	3
+166	166	ledian		1	0	0	3
+167	167	spinarak		1	0	0	3
+168	168	ariados		1	0	0	3
+169	169	crobat		1	0	0	3
+170	170	chinchou		1	0	0	3
+171	171	lanturn		1	0	0	3
+172	172	pichu		1	0	0	3
+173	173	cleffa		1	0	0	3
+174	174	igglybuff		1	0	0	3
+175	175	togepi		1	0	0	3
+176	176	togetic		1	0	0	3
+177	177	natu		1	0	0	3
+178	178	xatu		1	0	0	3
+179	179	mareep		1	0	0	3
+180	180	flaaffy		1	0	0	3
+181	181	ampharos		1	0	0	3
+182	182	bellossom		1	0	0	3
+183	183	marill		1	0	0	3
+184	184	azumarill		1	0	0	3
+185	185	sudowoodo		1	0	0	3
+186	186	politoed		1	0	0	3
+187	187	hoppip		1	0	0	3
+188	188	skiploom		1	0	0	3
+189	189	jumpluff		1	0	0	3
+190	190	aipom		1	0	0	3
+191	191	sunkern		1	0	0	3
+192	192	sunflora		1	0	0	3
+193	193	yanma		1	0	0	3
+194	194	wooper		1	0	0	3
+195	195	quagsire		1	0	0	3
+196	196	espeon		1	0	0	3
+197	197	umbreon		1	0	0	3
+198	198	murkrow		1	0	0	3
+199	199	slowking		1	0	0	3
+200	200	misdreavus		1	0	0	3
+201	201	unown-a	a	1	0	0	3
+202	202	wobbuffet		1	0	0	3
+203	203	girafarig		1	0	0	3
+204	204	pineco		1	0	0	3
+205	205	forretress		1	0	0	3
+206	206	dunsparce		1	0	0	3
+207	207	gligar		1	0	0	3
+208	208	steelix		1	0	0	3
+209	209	snubbull		1	0	0	3
+210	210	granbull		1	0	0	3
+211	211	qwilfish		1	0	0	3
+212	212	scizor		1	0	0	3
+213	213	shuckle		1	0	0	3
+214	214	heracross		1	0	0	3
+215	215	sneasel		1	0	0	3
+216	216	teddiursa		1	0	0	3
+217	217	ursaring		1	0	0	3
+218	218	slugma		1	0	0	3
+219	219	magcargo		1	0	0	3
+220	220	swinub		1	0	0	3
+221	221	piloswine		1	0	0	3
+222	222	corsola		1	0	0	3
+223	223	remoraid		1	0	0	3
+224	224	octillery		1	0	0	3
+225	225	delibird		1	0	0	3
+226	226	mantine		1	0	0	3
+227	227	skarmory		1	0	0	3
+228	228	houndour		1	0	0	3
+229	229	houndoom		1	0	0	3
+230	230	kingdra		1	0	0	3
+231	231	phanpy		1	0	0	3
+232	232	donphan		1	0	0	3
+233	233	porygon2		1	0	0	3
+234	234	stantler		1	0	0	3
+235	235	smeargle		1	0	0	3
+236	236	tyrogue		1	0	0	3
+237	237	hitmontop		1	0	0	3
+238	238	smoochum		1	0	0	3
+239	239	elekid		1	0	0	3
+240	240	magby		1	0	0	3
+241	241	miltank		1	0	0	3
+242	242	blissey		1	0	0	3
+243	243	raikou		1	0	0	3
+244	244	entei		1	0	0	3
+245	245	suicune		1	0	0	3
+246	246	larvitar		1	0	0	3
+247	247	pupitar		1	0	0	3
+248	248	tyranitar		1	0	0	3
+249	249	lugia		1	0	0	3
+250	250	ho-oh		1	0	0	3
+251	251	celebi		1	0	0	3
+252	252	treecko		1	0	0	5
+253	253	grovyle		1	0	0	5
+254	254	sceptile		1	0	0	5
+255	255	torchic		1	0	0	5
+256	256	combusken		1	0	0	5
+257	257	blaziken		1	0	0	5
+258	258	mudkip		1	0	0	5
+259	259	marshtomp		1	0	0	5
+260	260	swampert		1	0	0	5
+261	261	poochyena		1	0	0	5
+262	262	mightyena		1	0	0	5
+263	263	zigzagoon		1	0	0	5
+264	264	linoone		1	0	0	5
+265	265	wurmple		1	0	0	5
+266	266	silcoon		1	0	0	5
+267	267	beautifly		1	0	0	5
+268	268	cascoon		1	0	0	5
+269	269	dustox		1	0	0	5
+270	270	lotad		1	0	0	5
+271	271	lombre		1	0	0	5
+272	272	ludicolo		1	0	0	5
+273	273	seedot		1	0	0	5
+274	274	nuzleaf		1	0	0	5
+275	275	shiftry		1	0	0	5
+276	276	taillow		1	0	0	5
+277	277	swellow		1	0	0	5
+278	278	wingull		1	0	0	5
+279	279	pelipper		1	0	0	5
+280	280	ralts		1	0	0	5
+281	281	kirlia		1	0	0	5
+282	282	gardevoir		1	0	0	5
+283	283	surskit		1	0	0	5
+284	284	masquerain		1	0	0	5
+285	285	shroomish		1	0	0	5
+286	286	breloom		1	0	0	5
+287	287	slakoth		1	0	0	5
+288	288	vigoroth		1	0	0	5
+289	289	slaking		1	0	0	5
+290	290	nincada		1	0	0	5
+291	291	ninjask		1	0	0	5
+292	292	shedinja		1	0	0	5
+293	293	whismur		1	0	0	5
+294	294	loudred		1	0	0	5
+295	295	exploud		1	0	0	5
+296	296	makuhita		1	0	0	5
+297	297	hariyama		1	0	0	5
+298	298	azurill		1	0	0	5
+299	299	nosepass		1	0	0	5
+300	300	skitty		1	0	0	5
+301	301	delcatty		1	0	0	5
+302	302	sableye		1	0	0	5
+303	303	mawile		1	0	0	5
+304	304	aron		1	0	0	5
+305	305	lairon		1	0	0	5
+306	306	aggron		1	0	0	5
+307	307	meditite		1	0	0	5
+308	308	medicham		1	0	0	5
+309	309	electrike		1	0	0	5
+310	310	manectric		1	0	0	5
+311	311	plusle		1	0	0	5
+312	312	minun		1	0	0	5
+313	313	volbeat		1	0	0	5
+314	314	illumise		1	0	0	5
+315	315	roselia		1	0	0	5
+316	316	gulpin		1	0	0	5
+317	317	swalot		1	0	0	5
+318	318	carvanha		1	0	0	5
+319	319	sharpedo		1	0	0	5
+320	320	wailmer		1	0	0	5
+321	321	wailord		1	0	0	5
+322	322	numel		1	0	0	5
+323	323	camerupt		1	0	0	5
+324	324	torkoal		1	0	0	5
+325	325	spoink		1	0	0	5
+326	326	grumpig		1	0	0	5
+327	327	spinda		1	0	0	5
+328	328	trapinch		1	0	0	5
+329	329	vibrava		1	0	0	5
+330	330	flygon		1	0	0	5
+331	331	cacnea		1	0	0	5
+332	332	cacturne		1	0	0	5
+333	333	swablu		1	0	0	5
+334	334	altaria		1	0	0	5
+335	335	zangoose		1	0	0	5
+336	336	seviper		1	0	0	5
+337	337	lunatone		1	0	0	5
+338	338	solrock		1	0	0	5
+339	339	barboach		1	0	0	5
+340	340	whiscash		1	0	0	5
+341	341	corphish		1	0	0	5
+342	342	crawdaunt		1	0	0	5
+343	343	baltoy		1	0	0	5
+344	344	claydol		1	0	0	5
+345	345	lileep		1	0	0	5
+346	346	cradily		1	0	0	5
+347	347	anorith		1	0	0	5
+348	348	armaldo		1	0	0	5
+349	349	feebas		1	0	0	5
+350	350	milotic		1	0	0	5
+351	351	castform		1	0	0	5
+352	352	kecleon		1	0	0	5
+353	353	shuppet		1	0	0	5
+354	354	banette		1	0	0	5
+355	355	duskull		1	0	0	5
+356	356	dusclops		1	0	0	5
+357	357	tropius		1	0	0	5
+358	358	chimecho		1	0	0	5
+359	359	absol		1	0	0	5
+360	360	wynaut		1	0	0	5
+361	361	snorunt		1	0	0	5
+362	362	glalie		1	0	0	5
+363	363	spheal		1	0	0	5
+364	364	sealeo		1	0	0	5
+365	365	walrein		1	0	0	5
+366	366	clamperl		1	0	0	5
+367	367	huntail		1	0	0	5
+368	368	gorebyss		1	0	0	5
+369	369	relicanth		1	0	0	5
+370	370	luvdisc		1	0	0	5
+371	371	bagon		1	0	0	5
+372	372	shelgon		1	0	0	5
+373	373	salamence		1	0	0	5
+374	374	beldum		1	0	0	5
+375	375	metang		1	0	0	5
+376	376	metagross		1	0	0	5
+377	377	regirock		1	0	0	5
+378	378	regice		1	0	0	5
+379	379	registeel		1	0	0	5
+380	380	latias		1	0	0	5
+381	381	latios		1	0	0	5
+382	382	kyogre		1	0	0	5
+383	383	groudon		1	0	0	5
+384	384	rayquaza		1	0	0	5
+385	385	jirachi		1	0	0	5
+386	386	deoxys-normal	normal	1	0	0	5
+387	387	turtwig		1	0	0	8
+388	388	grotle		1	0	0	8
+389	389	torterra		1	0	0	8
+390	390	chimchar		1	0	0	8
+391	391	monferno		1	0	0	8
+392	392	infernape		1	0	0	8
+393	393	piplup		1	0	0	8
+394	394	prinplup		1	0	0	8
+395	395	empoleon		1	0	0	8
+396	396	starly		1	0	0	8
+397	397	staravia		1	0	0	8
+398	398	staraptor		1	0	0	8
+399	399	bidoof		1	0	0	8
+400	400	bibarel		1	0	0	8
+401	401	kricketot		1	0	0	8
+402	402	kricketune		1	0	0	8
+403	403	shinx		1	0	0	8
+404	404	luxio		1	0	0	8
+405	405	luxray		1	0	0	8
+406	406	budew		1	0	0	8
+407	407	roserade		1	0	0	8
+408	408	cranidos		1	0	0	8
+409	409	rampardos		1	0	0	8
+410	410	shieldon		1	0	0	8
+411	411	bastiodon		1	0	0	8
+412	412	burmy-plant	plant	1	0	0	8
+413	413	wormadam-plant	plant	1	0	0	8
+414	414	mothim-plant	plant	1	0	0	8
+415	415	combee		1	0	0	8
+416	416	vespiquen		1	0	0	8
+417	417	pachirisu		1	0	0	8
+418	418	buizel		1	0	0	8
+419	419	floatzel		1	0	0	8
+420	420	cherubi		1	0	0	8
+421	421	cherrim-overcast	overcast	1	0	0	8
+422	422	shellos-west	west	1	0	0	8
+423	423	gastrodon-west	west	1	0	0	8
+424	424	ambipom		1	0	0	8
+425	425	drifloon		1	0	0	8
+426	426	drifblim		1	0	0	8
+427	427	buneary		1	0	0	8
+428	428	lopunny		1	0	0	8
+429	429	mismagius		1	0	0	8
+430	430	honchkrow		1	0	0	8
+431	431	glameow		1	0	0	8
+432	432	purugly		1	0	0	8
+433	433	chingling		1	0	0	8
+434	434	stunky		1	0	0	8
+435	435	skuntank		1	0	0	8
+436	436	bronzor		1	0	0	8
+437	437	bronzong		1	0	0	8
+438	438	bonsly		1	0	0	8
+439	439	mime-jr		1	0	0	8
+440	440	happiny		1	0	0	8
+441	441	chatot		1	0	0	8
+442	442	spiritomb		1	0	0	8
+443	443	gible		1	0	0	8
+444	444	gabite		1	0	0	8
+445	445	garchomp		1	0	0	8
+446	446	munchlax		1	0	0	8
+447	447	riolu		1	0	0	8
+448	448	lucario		1	0	0	8
+449	449	hippopotas		1	0	0	8
+450	450	hippowdon		1	0	0	8
+451	451	skorupi		1	0	0	8
+452	452	drapion		1	0	0	8
+453	453	croagunk		1	0	0	8
+454	454	toxicroak		1	0	0	8
+455	455	carnivine		1	0	0	8
+456	456	finneon		1	0	0	8
+457	457	lumineon		1	0	0	8
+458	458	mantyke		1	0	0	8
+459	459	snover		1	0	0	8
+460	460	abomasnow		1	0	0	8
+461	461	weavile		1	0	0	8
+462	462	magnezone		1	0	0	8
+463	463	lickilicky		1	0	0	8
+464	464	rhyperior		1	0	0	8
+465	465	tangrowth		1	0	0	8
+466	466	electivire		1	0	0	8
+467	467	magmortar		1	0	0	8
+468	468	togekiss		1	0	0	8
+469	469	yanmega		1	0	0	8
+470	470	leafeon		1	0	0	8
+471	471	glaceon		1	0	0	8
+472	472	gliscor		1	0	0	8
+473	473	mamoswine		1	0	0	8
+474	474	porygon-z		1	0	0	8
+475	475	gallade		1	0	0	8
+476	476	probopass		1	0	0	8
+477	477	dusknoir		1	0	0	8
+478	478	froslass		1	0	0	8
+479	479	rotom		1	0	0	8
+480	480	uxie		1	0	0	8
+481	481	mesprit		1	0	0	8
+482	482	azelf		1	0	0	8
+483	483	dialga		1	0	0	8
+484	484	palkia		1	0	0	8
+485	485	heatran		1	0	0	8
+486	486	regigigas		1	0	0	8
+487	487	giratina-altered	altered	1	0	0	8
+488	488	cresselia		1	0	0	8
+489	489	phione		1	0	0	8
+490	490	manaphy		1	0	0	8
+491	491	darkrai		1	0	0	8
+492	492	shaymin-land	land	1	0	0	8
+493	493	arceus-normal	normal	1	0	0	8
+494	494	victini		1	0	0	11
+495	495	snivy		1	0	0	11
+496	496	servine		1	0	0	11
+497	497	serperior		1	0	0	11
+498	498	tepig		1	0	0	11
+499	499	pignite		1	0	0	11
+500	500	emboar		1	0	0	11
+501	501	oshawott		1	0	0	11
+502	502	dewott		1	0	0	11
+503	503	samurott		1	0	0	11
+504	504	patrat		1	0	0	11
+505	505	watchog		1	0	0	11
+506	506	lillipup		1	0	0	11
+507	507	herdier		1	0	0	11
+508	508	stoutland		1	0	0	11
+509	509	purrloin		1	0	0	11
+510	510	liepard		1	0	0	11
+511	511	pansage		1	0	0	11
+512	512	simisage		1	0	0	11
+513	513	pansear		1	0	0	11
+514	514	simisear		1	0	0	11
+515	515	panpour		1	0	0	11
+516	516	simipour		1	0	0	11
+517	517	munna		1	0	0	11
+518	518	musharna		1	0	0	11
+519	519	pidove		1	0	0	11
+520	520	tranquill		1	0	0	11
+521	521	unfezant		1	0	0	11
+522	522	blitzle		1	0	0	11
+523	523	zebstrika		1	0	0	11
+524	524	roggenrola		1	0	0	11
+525	525	boldore		1	0	0	11
+526	526	gigalith		1	0	0	11
+527	527	woobat		1	0	0	11
+528	528	swoobat		1	0	0	11
+529	529	drilbur		1	0	0	11
+530	530	excadrill		1	0	0	11
+531	531	audino		1	0	0	11
+532	532	timburr		1	0	0	11
+533	533	gurdurr		1	0	0	11
+534	534	conkeldurr		1	0	0	11
+535	535	tympole		1	0	0	11
+536	536	palpitoad		1	0	0	11
+537	537	seismitoad		1	0	0	11
+538	538	throh		1	0	0	11
+539	539	sawk		1	0	0	11
+540	540	sewaddle		1	0	0	11
+541	541	swadloon		1	0	0	11
+542	542	leavanny		1	0	0	11
+543	543	venipede		1	0	0	11
+544	544	whirlipede		1	0	0	11
+545	545	scolipede		1	0	0	11
+546	546	cottonee		1	0	0	11
+547	547	whimsicott		1	0	0	11
+548	548	petilil		1	0	0	11
+549	549	lilligant		1	0	0	11
+550	550	basculin-red-striped	red-striped	1	0	0	11
+551	551	sandile		1	0	0	11
+552	552	krokorok		1	0	0	11
+553	553	krookodile		1	0	0	11
+554	554	darumaka		1	0	0	11
+555	555	darmanitan-standard	standard	1	0	0	11
+556	556	maractus		1	0	0	11
+557	557	dwebble		1	0	0	11
+558	558	crustle		1	0	0	11
+559	559	scraggy		1	0	0	11
+560	560	scrafty		1	0	0	11
+561	561	sigilyph		1	0	0	11
+562	562	yamask		1	0	0	11
+563	563	cofagrigus		1	0	0	11
+564	564	tirtouga		1	0	0	11
+565	565	carracosta		1	0	0	11
+566	566	archen		1	0	0	11
+567	567	archeops		1	0	0	11
+568	568	trubbish		1	0	0	11
+569	569	garbodor		1	0	0	11
+570	570	zorua		1	0	0	11
+571	571	zoroark		1	0	0	11
+572	572	minccino		1	0	0	11
+573	573	cinccino		1	0	0	11
+574	574	gothita		1	0	0	11
+575	575	gothorita		1	0	0	11
+576	576	gothitelle		1	0	0	11
+577	577	solosis		1	0	0	11
+578	578	duosion		1	0	0	11
+579	579	reuniclus		1	0	0	11
+580	580	ducklett		1	0	0	11
+581	581	swanna		1	0	0	11
+582	582	vanillite		1	0	0	11
+583	583	vanillish		1	0	0	11
+584	584	vanilluxe		1	0	0	11
+585	585	deerling-spring	spring	1	0	0	11
+586	586	sawsbuck-spring	spring	1	0	0	11
+587	587	emolga		1	0	0	11
+588	588	karrablast		1	0	0	11
+589	589	escavalier		1	0	0	11
+590	590	foongus		1	0	0	11
+591	591	amoonguss		1	0	0	11
+592	592	frillish-male	male	1	0	0	11
+593	593	jellicent-male	male	1	0	0	11
+594	594	alomomola		1	0	0	11
+595	595	joltik		1	0	0	11
+596	596	galvantula		1	0	0	11
+597	597	ferroseed		1	0	0	11
+598	598	ferrothorn		1	0	0	11
+599	599	klink		1	0	0	11
+600	600	klang		1	0	0	11
+601	601	klinklang		1	0	0	11
+602	602	tynamo		1	0	0	11
+603	603	eelektrik		1	0	0	11
+604	604	eelektross		1	0	0	11
+605	605	elgyem		1	0	0	11
+606	606	beheeyem		1	0	0	11
+607	607	litwick		1	0	0	11
+608	608	lampent		1	0	0	11
+609	609	chandelure		1	0	0	11
+610	610	axew		1	0	0	11
+611	611	fraxure		1	0	0	11
+612	612	haxorus		1	0	0	11
+613	613	cubchoo		1	0	0	11
+614	614	beartic		1	0	0	11
+615	615	cryogonal		1	0	0	11
+616	616	shelmet		1	0	0	11
+617	617	accelgor		1	0	0	11
+618	618	stunfisk		1	0	0	11
+619	619	mienfoo		1	0	0	11
+620	620	mienshao		1	0	0	11
+621	621	druddigon		1	0	0	11
+622	622	golett		1	0	0	11
+623	623	golurk		1	0	0	11
+624	624	pawniard		1	0	0	11
+625	625	bisharp		1	0	0	11
+626	626	bouffalant		1	0	0	11
+627	627	rufflet		1	0	0	11
+628	628	braviary		1	0	0	11
+629	629	vullaby		1	0	0	11
+630	630	mandibuzz		1	0	0	11
+631	631	heatmor		1	0	0	11
+632	632	durant		1	0	0	11
+633	633	deino		1	0	0	11
+634	634	zweilous		1	0	0	11
+635	635	hydreigon		1	0	0	11
+636	636	larvesta		1	0	0	11
+637	637	volcarona		1	0	0	11
+638	638	cobalion		1	0	0	11
+639	639	terrakion		1	0	0	11
+640	640	virizion		1	0	0	11
+641	641	tornadus-incarnate	incarnate	1	0	0	11
+642	642	thundurus-incarnate	incarnate	1	0	0	11
+643	643	reshiram		1	0	0	11
+644	644	zekrom		1	0	0	11
+645	645	landorus-incarnate	incarnate	1	0	0	11
+646	646	kyurem		1	0	0	11
+647	647	keldeo-ordinary	ordinary	1	0	0	11
+648	648	meloetta-aria	aria	1	0	0	11
+649	649	genesect		1	0	0	11
+650	650	chespin		1	0	0	15
+651	651	quilladin		1	0	0	15
+652	652	chesnaught		1	0	0	15
+653	653	fennekin		1	0	0	15
+654	654	braixen		1	0	0	15
+655	655	delphox		1	0	0	15
+656	656	froakie		1	0	0	15
+657	657	frogadier		1	0	0	15
+658	658	greninja		1	0	0	15
+659	659	bunnelby		1	0	0	15
+660	660	diggersby		1	0	0	15
+661	661	fletchling		1	0	0	15
+662	662	fletchinder		1	0	0	15
+663	663	talonflame		1	0	0	15
+664	664	scatterbug-icy-snow	icy-snow	1	0	0	15
+665	665	spewpa-icy-snow	icy-snow	1	0	0	15
+666	666	vivillon-meadow	meadow	1	0	0	15
+667	667	litleo		1	0	0	15
+668	668	pyroar-male	male	1	0	0	15
+669	669	flabebe-red	red	1	0	0	15
+670	670	floette-red	red	1	0	0	15
+671	671	florges-red	red	1	0	0	15
+672	672	skiddo		1	0	0	15
+673	673	gogoat		1	0	0	15
+674	674	pancham		1	0	0	15
+675	675	pangoro		1	0	0	15
+676	676	furfrou-natural	natural	1	0	0	15
+677	677	espurr		1	0	0	15
+678	678	meowstic-male	male	1	0	0	15
+679	679	honedge		1	0	0	15
+680	680	doublade		1	0	0	15
+681	681	aegislash-shield	shield	1	0	0	15
+682	682	spritzee		1	0	0	15
+683	683	aromatisse		1	0	0	15
+684	684	swirlix		1	0	0	15
+685	685	slurpuff		1	0	0	15
+686	686	inkay		1	0	0	15
+687	687	malamar		1	0	0	15
+688	688	binacle		1	0	0	15
+689	689	barbaracle		1	0	0	15
+690	690	skrelp		1	0	0	15
+691	691	dragalge		1	0	0	15
+692	692	clauncher		1	0	0	15
+693	693	clawitzer		1	0	0	15
+694	694	helioptile		1	0	0	15
+695	695	heliolisk		1	0	0	15
+696	696	tyrunt		1	0	0	15
+697	697	tyrantrum		1	0	0	15
+698	698	amaura		1	0	0	15
+699	699	aurorus		1	0	0	15
+700	700	sylveon		1	0	0	15
+701	701	hawlucha		1	0	0	15
+702	702	dedenne		1	0	0	15
+703	703	carbink		1	0	0	15
+704	704	goomy		1	0	0	15
+705	705	sliggoo		1	0	0	15
+706	706	goodra		1	0	0	15
+707	707	klefki		1	0	0	15
+708	708	phantump		1	0	0	15
+709	709	trevenant		1	0	0	15
+710	710	pumpkaboo-average	average	1	0	0	15
+711	711	gourgeist-average	average	1	0	0	15
+712	712	bergmite		1	0	0	15
+713	713	avalugg		1	0	0	15
+714	714	noibat		1	0	0	15
+715	715	noivern		1	0	0	15
+716	716	xerneas-active	active	0	1	0	15
+717	717	yveltal		1	0	0	15
+718	718	zygarde-50	50	1	0	0	15
+719	719	diancie		1	0	0	15
+720	720	hoopa	confined	1	0	0	15
+721	721	volcanion		1	0	0	15
+722	722	rowlet		1	0	0	17
+723	723	dartrix		1	0	0	17
+724	724	decidueye		1	0	0	17
+725	725	litten		1	0	0	17
+726	726	torracat		1	0	0	17
+727	727	incineroar		1	0	0	17
+728	728	popplio		1	0	0	17
+729	729	brionne		1	0	0	17
+730	730	primarina		1	0	0	17
+731	731	pikipek		1	0	0	17
+732	732	trumbeak		1	0	0	17
+733	733	toucannon		1	0	0	17
+734	734	yungoos		1	0	0	17
+735	735	gumshoos		1	0	0	17
+736	736	grubbin		1	0	0	17
+737	737	charjabug		1	0	0	17
+738	738	vikavolt		1	0	0	17
+739	739	crabrawler		1	0	0	17
+740	740	crabominable		1	0	0	17
+741	741	oricorio-baile	baile	1	0	0	17
+742	742	cutiefly		1	0	0	17
+743	743	ribombee		1	0	0	17
+744	744	rockruff		1	0	0	17
+745	745	lycanroc-midday	midday	1	0	0	17
+746	746	wishiwashi-solo	solo	1	0	0	17
+747	747	mareanie		1	0	0	17
+748	748	toxapex		1	0	0	17
+749	749	mudbray		1	0	0	17
+750	750	mudsdale		1	0	0	17
+751	751	dewpider		1	0	0	17
+752	752	araquanid		1	0	0	17
+753	753	fomantis		1	0	0	17
+754	754	lurantis		1	0	0	17
+755	755	morelull		1	0	0	17
+756	756	shiinotic		1	0	0	17
+757	757	salandit		1	0	0	17
+758	758	salazzle		1	0	0	17
+759	759	stufful		1	0	0	17
+760	760	bewear		1	0	0	17
+761	761	bounsweet		1	0	0	17
+762	762	steenee		1	0	0	17
+763	763	tsareena		1	0	0	17
+764	764	comfey		1	0	0	17
+765	765	oranguru		1	0	0	17
+766	766	passimian		1	0	0	17
+767	767	wimpod		1	0	0	17
+768	768	golisopod		1	0	0	17
+769	769	sandygast		1	0	0	17
+770	770	palossand		1	0	0	17
+771	771	pyukumuku		1	0	0	17
+772	772	type-null		1	0	0	17
+773	773	silvally-normal	normal	1	0	0	17
+774	774	minior-red-meteor	red-meteor	1	0	0	17
+775	775	komala		1	0	0	17
+776	776	turtonator		1	0	0	17
+777	777	togedemaru		1	0	0	17
+778	778	mimikyu-disguised	disguised	1	0	0	17
+779	779	bruxish		1	0	0	17
+780	780	drampa		1	0	0	17
+781	781	dhelmise		1	0	0	17
+782	782	jangmo-o		1	0	0	17
+783	783	hakamo-o		1	0	0	17
+784	784	kommo-o		1	0	0	17
+785	785	tapu-koko		1	0	0	17
+786	786	tapu-lele		1	0	0	17
+787	787	tapu-bulu		1	0	0	17
+788	788	tapu-fini		1	0	0	17
+789	789	cosmog		1	0	0	17
+790	790	cosmoem		1	0	0	17
+791	791	solgaleo		1	0	0	17
+792	792	lunala		1	0	0	17
+793	793	nihilego		1	0	0	17
+794	794	buzzwole		1	0	0	17
+795	795	pheromosa		1	0	0	17
+796	796	xurkitree		1	0	0	17
+797	797	celesteela		1	0	0	17
+798	798	kartana		1	0	0	17
+799	799	guzzlord		1	0	0	17
+800	800	necrozma		1	0	0	17
+801	801	magearna		1	0	0	17
+802	802	marshadow		1	0	0	17
+803	803	poipole		1	0	0	18
+804	804	naganadel		1	0	0	18
+805	805	stakataka		1	0	0	18
+806	806	blacephalon		1	0	0	18
+807	807	zeraora		1	0	0	18
+808	808	meltan		1	0	0	19
+809	809	melmetal		1	0	0	19
+810	810	grookey		1	0	0	20
+811	811	thwackey		1	0	0	20
+812	812	rillaboom		1	0	0	20
+813	813	scorbunny		1	0	0	20
+814	814	raboot		1	0	0	20
+815	815	cinderace		1	0	0	20
+816	816	sobble		1	0	0	20
+817	817	drizzile		1	0	0	20
+818	818	inteleon		1	0	0	20
+819	819	skwovet		1	0	0	20
+820	820	greedent		1	0	0	20
+821	821	rookidee		1	0	0	20
+822	822	corvisquire		1	0	0	20
+823	823	corviknight		1	0	0	20
+824	824	blipbug		1	0	0	20
+825	825	dottler		1	0	0	20
+826	826	orbeetle		1	0	0	20
+827	827	nickit		1	0	0	20
+828	828	thievul		1	0	0	20
+829	829	gossifleur		1	0	0	20
+830	830	eldegoss		1	0	0	20
+831	831	wooloo		1	0	0	20
+832	832	dubwool		1	0	0	20
+833	833	chewtle		1	0	0	20
+834	834	drednaw		1	0	0	20
+835	835	yamper		1	0	0	20
+836	836	boltund		1	0	0	20
+837	837	rolycoly		1	0	0	20
+838	838	carkol		1	0	0	20
+839	839	coalossal		1	0	0	20
+840	840	applin		1	0	0	20
+841	841	flapple		1	0	0	20
+842	842	appletun		1	0	0	20
+843	843	silicobra		1	0	0	20
+844	844	sandaconda		1	0	0	20
+845	845	cramorant		1	0	0	20
+846	846	arrokuda		1	0	0	20
+847	847	barraskewda		1	0	0	20
+848	848	toxel		1	0	0	20
+849	849	toxtricity-amped	amped	1	0	0	20
+850	850	sizzlipede		1	0	0	20
+851	851	centiskorch		1	0	0	20
+852	852	clobbopus		1	0	0	20
+853	853	grapploct		1	0	0	20
+854	854	sinistea-phony	phony	1	0	0	20
+855	855	polteageist-phony	phony	1	0	0	20
+856	856	hatenna		1	0	0	20
+857	857	hattrem		1	0	0	20
+858	858	hatterene		1	0	0	20
+859	859	impidimp		1	0	0	20
+860	860	morgrem		1	0	0	20
+861	861	grimmsnarl		1	0	0	20
+862	862	obstagoon		1	0	0	20
+863	863	perrserker		1	0	0	20
+864	864	cursola		1	0	0	20
+865	865	sirfetchd		1	0	0	20
+866	866	mr-rime		1	0	0	20
+867	867	runerigus		1	0	0	20
+868	868	milcery		1	0	0	20
+869	869	alcremie-vanilla-cream-strawberry-sweet	vanilla-cream-strawberry-sweet	1	0	0	20
+870	870	falinks		1	0	0	20
+871	871	pincurchin		1	0	0	20
+872	872	snom		1	0	0	20
+873	873	frosmoth		1	0	0	20
+874	874	stonjourner		1	0	0	20
+875	875	eiscue-ice	ice	1	0	0	20
+876	876	indeedee-male	male	1	0	0	20
+877	877	morpeko-full-belly	full-belly	1	0	0	20
+878	878	cufant		1	0	0	20
+879	879	copperajah		1	0	0	20
+880	880	dracozolt		1	0	0	20
+881	881	arctozolt		1	0	0	20
+882	882	dracovish		1	0	0	20
+883	883	arctovish		1	0	0	20
+884	884	duraludon		1	0	0	20
+885	885	dreepy		1	0	0	20
+886	886	drakloak		1	0	0	20
+887	887	dragapult		1	0	0	20
+888	888	zacian		1	0	0	20
+889	889	zamazenta		1	0	0	20
+890	890	eternatus		1	0	0	20
+891	891	kubfu		1	0	0	20
+892	892	urshifu-single-strike	single-strike	1	0	0	20
+893	893	zarude		1	0	0	20
+894	894	regieleki		1	0	0	20
+895	895	regidrago		1	0	0	20
+896	896	glastrier		1	0	0	20
+897	897	spectrier		1	0	0	20
+898	898	calyrex		1	0	0	20
+899	899	wyrdeer		1	0	0	24
+900	900	kleavor		1	0	0	24
+901	901	ursaluna		1	0	0	24
+902	902	basculegion-male	male	1	0	0	24
+903	903	sneasler		1	0	0	24
+904	904	overqwil		1	0	0	24
+905	905	enamorus-incarnate	incarnate	1	0	0	24
+906	906	sprigatito		1	0	0	25
+907	907	floragato		1	0	0	25
+908	908	meowscarada		1	0	0	25
+909	909	fuecoco		1	0	0	25
+910	910	crocalor		1	0	0	25
+911	911	skeledirge		1	0	0	25
+912	912	quaxly		1	0	0	25
+913	913	quaxwell		1	0	0	25
+914	914	quaquaval		1	0	0	25
+915	915	lechonk		1	0	0	25
+916	916	oinkologne-male	male	1	0	0	25
+917	917	tarountula		1	0	0	25
+918	918	spidops		1	0	0	25
+919	919	nymble		1	0	0	25
+920	920	lokix		1	0	0	25
+921	921	pawmi		1	0	0	25
+922	922	pawmo		1	0	0	25
+923	923	pawmot		1	0	0	25
+924	924	tandemaus		1	0	0	25
+925	925	maushold-family-of-four	family-of-four	1	0	0	25
+926	926	fidough		1	0	0	25
+927	927	dachsbun		1	0	0	25
+928	928	smoliv		1	0	0	25
+929	929	dolliv		1	0	0	25
+930	930	arboliva		1	0	0	25
+931	931	squawkabilly-green-plumage	green-plumage	1	0	0	25
+932	932	nacli		1	0	0	25
+933	933	naclstack		1	0	0	25
+934	934	garganacl		1	0	0	25
+935	935	charcadet		1	0	0	25
+936	936	armarouge		1	0	0	25
+937	937	ceruledge		1	0	0	25
+938	938	tadbulb		1	0	0	25
+939	939	bellibolt		1	0	0	25
+940	940	wattrel		1	0	0	25
+941	941	kilowattrel		1	0	0	25
+942	942	maschiff		1	0	0	25
+943	943	mabosstiff		1	0	0	25
+944	944	shroodle		1	0	0	25
+945	945	grafaiai		1	0	0	25
+946	946	bramblin		1	0	0	25
+947	947	brambleghast		1	0	0	25
+948	948	toedscool		1	0	0	25
+949	949	toedscruel		1	0	0	25
+950	950	klawf		1	0	0	25
+951	951	capsakid		1	0	0	25
+952	952	scovillain		1	0	0	25
+953	953	rellor		1	0	0	25
+954	954	rabsca		1	0	0	25
+955	955	flittle		1	0	0	25
+956	956	espathra		1	0	0	25
+957	957	tinkatink		1	0	0	25
+958	958	tinkatuff		1	0	0	25
+959	959	tinkaton		1	0	0	25
+960	960	wiglett		1	0	0	25
+961	961	wugtrio		1	0	0	25
+962	962	bombirdier		1	0	0	25
+963	963	finizen		1	0	0	25
+964	964	palafin-zero	zero	1	0	0	25
+965	965	varoom		1	0	0	25
+966	966	revavroom		1	0	0	25
+967	967	cyclizar		1	0	0	25
+968	968	orthworm		1	0	0	25
+969	969	glimmet		1	0	0	25
+970	970	glimmora		1	0	0	25
+971	971	greavard		1	0	0	25
+972	972	houndstone		1	0	0	25
+973	973	flamigo		1	0	0	25
+974	974	cetoddle		1	0	0	25
+975	975	cetitan		1	0	0	25
+976	976	veluza		1	0	0	25
+977	977	dondozo		1	0	0	25
+978	978	tatsugiri-curly	curly	1	0	0	25
+979	979	annihilape		1	0	0	25
+980	980	clodsire		1	0	0	25
+981	981	farigiraf		1	0	0	25
+982	982	dudunsparce-two-segment	two-segment	1	0	0	25
+983	983	kingambit		1	0	0	25
+984	984	great-tusk		1	0	0	25
+985	985	scream-tail		1	0	0	25
+986	986	brute-bonnet		1	0	0	25
+987	987	flutter-mane		1	0	0	25
+988	988	slither-wing		1	0	0	25
+989	989	sandy-shocks		1	0	0	25
+990	990	iron-treads		1	0	0	25
+991	991	iron-bundle		1	0	0	25
+992	992	iron-hands		1	0	0	25
+993	993	iron-jugulis		1	0	0	25
+994	994	iron-moth		1	0	0	25
+995	995	iron-thorns		1	0	0	25
+996	996	frigibax		1	0	0	25
+997	997	arctibax		1	0	0	25
+998	998	baxcalibur		1	0	0	25
+999	999	gimmighoul-chest	chest	1	0	0	25
+1000	1000	gholdengo		1	0	0	25
+1001	1001	wo-chien		1	0	0	25
+1002	1002	chien-pao		1	0	0	25
+1003	1003	ting-lu		1	0	0	25
+1004	1004	chi-yu		1	0	0	25
+1005	1005	roaring-moon		1	0	0	25
+1006	1006	iron-valiant		1	0	0	25
+1007	1007	koraidon-apex-build	apex-build	1	0	0	25
+1008	1008	miraidon-ultimate-mode	ultimate-mode	1	0	0	25
+1009	1009	walking-wake		1	0	0	25
+1010	1010	iron-leaves		1	0	0	25
+1011	1011	dipplin		1	0	0	26
+1012	1012	poltchageist-counterfeit	counterfeit	1	0	0	26
+1013	1013	sinistcha-unremarkable	unremarkable	1	0	0	26
+1014	1014	okidogi		1	0	0	26
+1015	1015	munkidori		1	0	0	26
+1016	1016	fezandipiti		1	0	0	26
+1017	1017	ogerpon		1	0	0	26
+1018	1018	archaludon		1	0	0	27
+1019	1019	hydrapple		1	0	0	27
+1020	1020	gouging-fire		1	0	0	27
+1021	1021	raging-bolt		1	0	0	27
+1022	1022	iron-boulder		1	0	0	27
+1023	1023	iron-crown		1	0	0	27
+1024	1024	terapagos		1	0	0	27
+1025	1025	pecharunt		1	0	0	27
+10001	201	unown-b	b	0	0	0	3
+10002	201	unown-c	c	0	0	0	3
+10003	201	unown-d	d	0	0	0	3
+10004	201	unown-e	e	0	0	0	3
+10005	201	unown-f	f	0	0	0	3
+10006	201	unown-g	g	0	0	0	3
+10007	201	unown-h	h	0	0	0	3
+10008	201	unown-i	i	0	0	0	3
+10009	201	unown-j	j	0	0	0	3
+10010	201	unown-k	k	0	0	0	3
+10011	201	unown-l	l	0	0	0	3
+10012	201	unown-m	m	0	0	0	3
+10013	201	unown-n	n	0	0	0	3
+10014	201	unown-o	o	0	0	0	3
+10015	201	unown-p	p	0	0	0	3
+10016	201	unown-q	q	0	0	0	3
+10017	201	unown-r	r	0	0	0	3
+10018	201	unown-s	s	0	0	0	3
+10019	201	unown-t	t	0	0	0	3
+10020	201	unown-u	u	0	0	0	3
+10021	201	unown-v	v	0	0	0	3
+10022	201	unown-w	w	0	0	0	3
+10023	201	unown-x	x	0	0	0	3
+10024	201	unown-y	y	0	0	0	3
+10025	201	unown-z	z	0	0	0	3
+10026	201	unown-exclamation	exclamation	0	0	0	5
+10027	201	unown-question	question	0	0	0	5
+10028	10013	castform-sunny	sunny	1	1	0	5
+10029	10014	castform-rainy	rainy	1	1	0	5
+10030	10015	castform-snowy	snowy	1	1	0	5
+10031	10001	deoxys-attack	attack	1	0	0	7
+10032	10002	deoxys-defense	defense	1	0	0	7
+10033	10003	deoxys-speed	speed	1	0	0	6
+10034	412	burmy-sandy	sandy	0	0	0	8
+10035	412	burmy-trash	trash	0	0	0	8
+10036	10004	wormadam-sandy	sandy	1	0	0	8
+10037	10005	wormadam-trash	trash	1	0	0	8
+10038	421	cherrim-sunshine	sunshine	0	1	0	8
+10039	422	shellos-east	east	0	0	0	8
+10040	423	gastrodon-east	east	0	0	0	8
+10041	493	arceus-bug	bug	0	0	0	8
+10042	493	arceus-dark	dark	0	0	0	8
+10043	493	arceus-dragon	dragon	0	0	0	8
+10044	493	arceus-electric	electric	0	0	0	8
+10045	493	arceus-fighting	fighting	0	0	0	8
+10046	493	arceus-fire	fire	0	0	0	8
+10047	493	arceus-flying	flying	0	0	0	8
+10048	493	arceus-ghost	ghost	0	0	0	8
+10049	493	arceus-grass	grass	0	0	0	8
+10050	493	arceus-ground	ground	0	0	0	8
+10051	493	arceus-ice	ice	0	0	0	8
+10052	493	arceus-poison	poison	0	0	0	8
+10053	493	arceus-psychic	psychic	0	0	0	8
+10054	493	arceus-rock	rock	0	0	0	8
+10055	493	arceus-steel	steel	0	0	0	8
+10056	493	arceus-water	water	0	0	0	8
+10057	493	arceus-unknown	unknown	0	0	0	8
+10058	10008	rotom-heat	heat	1	0	0	9
+10059	10009	rotom-wash	wash	1	0	0	9
+10060	10010	rotom-frost	frost	1	0	0	9
+10061	10011	rotom-fan	fan	1	0	0	9
+10062	10012	rotom-mow	mow	1	0	0	9
+10063	10007	giratina-origin	origin	1	0	0	9
+10064	10006	shaymin-sky	sky	1	0	0	9
+10065	172	pichu-spiky-eared	spiky-eared	0	0	0	10
+10066	10016	basculin-blue-striped	blue-striped	1	0	0	11
+10067	10017	darmanitan-zen	zen	1	1	0	11
+10068	585	deerling-summer	summer	0	0	0	11
+10069	585	deerling-autumn	autumn	0	0	0	11
+10070	585	deerling-winter	winter	0	0	0	11
+10071	586	sawsbuck-summer	summer	0	0	0	11
+10072	586	sawsbuck-autumn	autumn	0	0	0	11
+10073	586	sawsbuck-winter	winter	0	0	0	11
+10074	10018	meloetta-pirouette	pirouette	1	1	0	11
+10075	649	genesect-douse	douse	0	0	0	11
+10076	649	genesect-shock	shock	0	0	0	11
+10077	649	genesect-burn	burn	0	0	0	11
+10078	649	genesect-chill	chill	0	0	0	11
+10079	10019	tornadus-therian	therian	1	0	0	14
+10080	10020	thundurus-therian	therian	1	0	0	14
+10081	10021	landorus-therian	therian	1	0	0	14
+10082	10022	kyurem-black	black	1	0	0	14
+10083	10023	kyurem-white	white	1	0	0	14
+10084	10024	keldeo-resolute	resolute	1	0	0	14
+10085	493	arceus-fairy	fairy	0	0	0	15
+10086	666	vivillon-icy-snow	icy-snow	0	0	0	15
+10087	666	vivillon-polar	polar	0	0	0	15
+10088	666	vivillon-tundra	tundra	0	0	0	15
+10089	666	vivillon-continental	continental	0	0	0	15
+10090	666	vivillon-garden	garden	0	0	0	15
+10091	666	vivillon-elegant	elegant	0	0	0	15
+10092	666	vivillon-modern	modern	0	0	0	15
+10093	666	vivillon-marine	marine	0	0	0	15
+10094	666	vivillon-archipelago	archipelago	0	0	0	15
+10095	666	vivillon-high-plains	high-plains	0	0	0	15
+10096	666	vivillon-sandstorm	sandstorm	0	0	0	15
+10097	666	vivillon-river	river	0	0	0	15
+10098	666	vivillon-monsoon	monsoon	0	0	0	15
+10099	666	vivillon-savanna	savanna	0	0	0	15
+10100	666	vivillon-sun	sun	0	0	0	15
+10101	666	vivillon-ocean	ocean	0	0	0	15
+10102	666	vivillon-jungle	jungle	0	0	0	15
+10103	669	flabebe-yellow	yellow	0	0	0	15
+10104	669	flabebe-orange	orange	0	0	0	15
+10105	669	flabebe-blue	blue	0	0	0	15
+10106	669	flabebe-white	white	0	0	0	15
+10107	670	floette-yellow	yellow	0	0	0	15
+10108	670	floette-orange	orange	0	0	0	15
+10109	670	floette-blue	blue	0	0	0	15
+10110	670	floette-white	white	0	0	0	15
+10111	671	florges-yellow	yellow	0	0	0	15
+10112	671	florges-orange	orange	0	0	0	15
+10113	671	florges-blue	blue	0	0	0	15
+10114	671	florges-white	white	0	0	0	15
+10115	676	furfrou-heart	heart	0	0	0	15
+10116	676	furfrou-star	star	0	0	0	15
+10117	676	furfrou-diamond	diamond	0	0	0	15
+10118	676	furfrou-debutante	debutante	0	0	0	15
+10119	676	furfrou-matron	matron	0	0	0	15
+10120	676	furfrou-dandy	dandy	0	0	0	15
+10121	676	furfrou-la-reine	la-reine	0	0	0	15
+10122	676	furfrou-kabuki	kabuki	0	0	0	15
+10123	676	furfrou-pharaoh	pharaoh	0	0	0	15
+10124	10025	meowstic-female	female	1	0	0	15
+10125	10026	aegislash-blade	blade	1	1	0	15
+10126	10027	pumpkaboo-small	small	1	0	0	15
+10127	10028	pumpkaboo-large	large	1	0	0	15
+10128	10029	pumpkaboo-super	super	1	0	0	15
+10129	10030	gourgeist-small	small	1	0	0	15
+10130	10031	gourgeist-large	large	1	0	0	15
+10131	10032	gourgeist-super	super	1	0	0	15
+10132	716	xerneas-neutral	neutral	1	0	0	15
+10133	10033	venusaur-mega	mega	1	1	1	15
+10134	10034	charizard-mega-x	mega-x	1	1	1	15
+10135	10035	charizard-mega-y	mega-y	1	1	1	15
+10136	10036	blastoise-mega	mega	1	1	1	15
+10137	10037	alakazam-mega	mega	1	1	1	15
+10138	10038	gengar-mega	mega	1	1	1	15
+10139	10039	kangaskhan-mega	mega	1	1	1	15
+10140	10040	pinsir-mega	mega	1	1	1	15
+10141	10041	gyarados-mega	mega	1	1	1	15
+10142	10042	aerodactyl-mega	mega	1	1	1	15
+10143	10043	mewtwo-mega-x	mega-x	1	1	1	15
+10144	10044	mewtwo-mega-y	mega-y	1	1	1	15
+10145	10045	ampharos-mega	mega	1	1	1	15
+10146	10046	scizor-mega	mega	1	1	1	15
+10147	10047	heracross-mega	mega	1	1	1	15
+10148	10048	houndoom-mega	mega	1	1	1	15
+10149	10049	tyranitar-mega	mega	1	1	1	15
+10150	10050	blaziken-mega	mega	1	1	1	15
+10151	10051	gardevoir-mega	mega	1	1	1	15
+10152	10052	mawile-mega	mega	1	1	1	15
+10153	10053	aggron-mega	mega	1	1	1	15
+10154	10054	medicham-mega	mega	1	1	1	15
+10155	10055	manectric-mega	mega	1	1	1	15
+10156	10056	banette-mega	mega	1	1	1	15
+10157	10057	absol-mega	mega	1	1	1	15
+10158	10058	garchomp-mega	mega	1	1	1	15
+10159	10059	lucario-mega	mega	1	1	1	15
+10160	10060	abomasnow-mega	mega	1	1	1	15
+10161	666	vivillon-fancy	fancy	0	0	0	15
+10162	666	vivillon-poke-ball	poke-ball	0	0	0	15
+10163	10061	floette-eternal	eternal	1	0	0	15
+10164	10062	latias-mega	mega	1	1	1	15
+10165	10063	latios-mega	mega	1	1	1	15
+10166	10064	swampert-mega	mega	1	1	1	16
+10167	10065	sceptile-mega	mega	1	1	1	16
+10168	10066	sableye-mega	mega	1	1	1	16
+10169	10067	altaria-mega	mega	1	1	1	16
+10170	10068	gallade-mega	mega	1	1	1	16
+10171	10069	audino-mega	mega	1	1	1	16
+10172	10070	sharpedo-mega	mega	1	1	1	16
+10173	10071	slowbro-mega	mega	1	1	1	16
+10174	10072	steelix-mega	mega	1	1	1	16
+10175	10073	pidgeot-mega	mega	1	1	1	16
+10176	10074	glalie-mega	mega	1	1	1	16
+10177	10075	diancie-mega	mega	1	1	1	16
+10178	10076	metagross-mega	mega	1	1	1	16
+10179	10077	kyogre-primal	primal	1	1	0	16
+10180	10078	groudon-primal	primal	1	1	0	16
+10181	10079	rayquaza-mega	mega	1	1	1	16
+10182	10080	pikachu-rock-star	rock-star	1	0	0	16
+10183	10081	pikachu-belle	belle	1	0	0	16
+10184	10082	pikachu-pop-star	pop-star	1	0	0	16
+10185	10083	pikachu-phd	phd	1	0	0	16
+10186	10084	pikachu-libre	libre	1	0	0	16
+10187	10085	pikachu-cosplay	cosplay	1	0	0	16
+10188	10086	hoopa-unbound	unbound	1	0	0	16
+10189	10087	camerupt-mega	mega	1	1	1	16
+10190	10088	lopunny-mega	mega	1	1	1	16
+10191	10089	salamence-mega	mega	1	1	1	16
+10192	10090	beedrill-mega	mega	1	1	1	16
+10193	10091	rattata-alola	alola	1	0	0	17
+10194	10092	raticate-alola	alola	1	0	0	17
+10195	10093	raticate-totem-alola	totem-alola	1	0	0	17
+10196	10094	pikachu-original-cap	original-cap	1	0	0	17
+10197	10095	pikachu-hoenn-cap	hoenn-cap	1	0	0	17
+10198	10096	pikachu-sinnoh-cap	sinnoh-cap	1	0	0	17
+10199	10097	pikachu-unova-cap	unova-cap	1	0	0	17
+10200	10098	pikachu-kalos-cap	kalos-cap	1	0	0	17
+10201	10099	pikachu-alola-cap	alola-cap	1	0	0	17
+10202	10100	raichu-alola	alola	1	0	0	17
+10203	10101	sandshrew-alola	alola	1	0	0	17
+10204	10102	sandslash-alola	alola	1	0	0	17
+10205	10103	vulpix-alola	alola	1	0	0	17
+10206	10104	ninetales-alola	alola	1	0	0	17
+10207	10105	diglett-alola	alola	1	0	0	17
+10208	10106	dugtrio-alola	alola	1	0	0	17
+10209	10107	meowth-alola	alola	1	0	0	17
+10210	10108	persian-alola	alola	1	0	0	17
+10211	10109	geodude-alola	alola	1	0	0	17
+10212	10110	graveler-alola	alola	1	0	0	17
+10213	10111	golem-alola	alola	1	0	0	17
+10214	10112	grimer-alola	alola	1	0	0	17
+10215	10113	muk-alola	alola	1	0	0	17
+10216	10114	exeggutor-alola	alola	1	0	0	17
+10217	10115	marowak-alola	alola	1	0	0	17
+10218	10116	greninja-battle-bond	battle-bond	1	0	0	17
+10219	10117	greninja-ash	ash	1	1	0	17
+10220	10118	zygarde-10-power-construct	10-power-construct	1	0	0	17
+10221	10119	zygarde-50-power-construct	50-power-construct	1	0	0	17
+10222	10120	zygarde-complete	complete	1	1	0	17
+10223	10121	gumshoos-totem	totem	1	0	0	17
+10224	10122	vikavolt-totem	totem	1	0	0	17
+10225	10123	oricorio-pom-pom	pom-pom	1	0	0	17
+10226	10124	oricorio-pau	pau	1	0	0	17
+10227	10125	oricorio-sensu	sensu	1	0	0	17
+10228	10126	lycanroc-midnight	midnight	1	0	0	17
+10229	10127	wishiwashi-school	school	1	1	0	17
+10230	10128	lurantis-totem	totem	1	0	0	17
+10231	10129	salazzle-totem	totem	1	0	0	17
+10232	773	silvally-fighting	fighting	0	0	0	17
+10233	773	silvally-flying	flying	0	0	0	17
+10234	773	silvally-poison	poison	0	0	0	17
+10235	773	silvally-ground	ground	0	0	0	17
+10236	773	silvally-rock	rock	0	0	0	17
+10237	773	silvally-bug	bug	0	0	0	17
+10238	773	silvally-ghost	ghost	0	0	0	17
+10239	773	silvally-steel	steel	0	0	0	17
+10240	773	silvally-fire	fire	0	0	0	17
+10241	773	silvally-water	water	0	0	0	17
+10242	773	silvally-grass	grass	0	0	0	17
+10243	773	silvally-electric	electric	0	0	0	17
+10244	773	silvally-psychic	psychic	0	0	0	17
+10245	773	silvally-ice	ice	0	0	0	17
+10246	773	silvally-dragon	dragon	0	0	0	17
+10247	773	silvally-dark	dark	0	0	0	17
+10248	773	silvally-fairy	fairy	0	0	0	17
+10249	10130	minior-orange-meteor	orange-meteor	1	0	0	17
+10250	10131	minior-yellow-meteor	yellow-meteor	1	0	0	17
+10251	10132	minior-green-meteor	green-meteor	1	0	0	17
+10252	10133	minior-blue-meteor	blue-meteor	1	0	0	17
+10253	10134	minior-indigo-meteor	indigo-meteor	1	0	0	17
+10254	10135	minior-violet-meteor	violet-meteor	1	0	0	17
+10255	10136	minior-red	red	1	0	0	17
+10256	10137	minior-orange	orange	1	0	0	17
+10257	10138	minior-yellow	yellow	1	0	0	17
+10258	10139	minior-green	green	1	0	0	17
+10259	10140	minior-blue	blue	1	0	0	17
+10260	10141	minior-indigo	indigo	1	0	0	17
+10261	10142	minior-violet	violet	1	0	0	17
+10262	10143	mimikyu-busted	busted	1	1	0	17
+10263	10144	mimikyu-totem-disguised	totem-disguised	1	0	0	17
+10264	10145	mimikyu-totem-busted	totem-busted	1	1	0	17
+10265	10146	kommo-o-totem	totem	1	0	0	17
+10266	10147	magearna-original	original	1	0	0	17
+10267	10148	pikachu-partner-cap	partner-cap	1	0	0	18
+10268	10149	marowak-totem	totem	1	0	0	18
+10269	414	mothim-sandy	sandy	0	0	0	18
+10270	414	mothim-trash	trash	0	0	0	18
+10271	664	scatterbug-polar	polar	0	0	0	18
+10272	664	scatterbug-tundra	tundra	0	0	0	18
+10273	664	scatterbug-continental	continental	0	0	0	18
+10274	664	scatterbug-garden	garden	0	0	0	18
+10275	664	scatterbug-elegant	elegant	0	0	0	18
+10276	664	scatterbug-meadow	meadow	0	0	0	18
+10277	664	scatterbug-modern	modern	0	0	0	18
+10278	664	scatterbug-marine	marine	0	0	0	18
+10279	664	scatterbug-archipelago	archipelago	0	0	0	18
+10280	664	scatterbug-high-plains	high-plains	0	0	0	18
+10281	664	scatterbug-sandstorm	sandstorm	0	0	0	18
+10282	664	scatterbug-river	river	0	0	0	18
+10283	664	scatterbug-monsoon	monsoon	0	0	0	18
+10284	664	scatterbug-savanna	savanna	0	0	0	18
+10285	664	scatterbug-sun	sun	0	0	0	18
+10286	664	scatterbug-ocean	ocean	0	0	0	18
+10287	664	scatterbug-jungle	jungle	0	0	0	18
+10288	664	scatterbug-fancy	fancy	0	0	0	18
+10289	664	scatterbug-poke-ball	poke-ball	0	0	0	18
+10290	665	spewpa-polar	polar	0	0	0	18
+10291	665	spewpa-tundra	tundra	0	0	0	18
+10292	665	spewpa-continental	continental	0	0	0	18
+10293	665	spewpa-garden	garden	0	0	0	18
+10294	665	spewpa-elegant	elegant	0	0	0	18
+10295	665	spewpa-meadow	meadow	0	0	0	18
+10296	665	spewpa-modern	modern	0	0	0	18
+10297	665	spewpa-marine	marine	0	0	0	18
+10298	665	spewpa-archipelago	archipelago	0	0	0	18
+10299	665	spewpa-high-plains	high-plains	0	0	0	18
+10300	665	spewpa-sandstorm	sandstorm	0	0	0	18
+10301	665	spewpa-river	river	0	0	0	18
+10302	665	spewpa-monsoon	monsoon	0	0	0	18
+10303	665	spewpa-savanna	savanna	0	0	0	18
+10304	665	spewpa-sun	sun	0	0	0	18
+10305	665	spewpa-ocean	ocean	0	0	0	18
+10306	665	spewpa-jungle	jungle	0	0	0	18
+10307	665	spewpa-fancy	fancy	0	0	0	18
+10308	665	spewpa-poke-ball	poke-ball	0	0	0	18
+10309	10150	ribombee-totem	totem	1	0	0	18
+10310	10151	rockruff-own-tempo	own-tempo	1	0	0	18
+10311	10152	lycanroc-dusk	dusk	1	0	0	18
+10312	10153	araquanid-totem	totem	1	0	0	18
+10313	10154	togedemaru-totem	totem	1	0	0	18
+10314	10155	necrozma-dusk	dusk	1	0	0	18
+10315	10156	necrozma-dawn	dawn	1	0	0	18
+10316	10157	necrozma-ultra	ultra	1	1	0	18
+10317	10158	pikachu-starter	starter	1	0	0	19
+10318	10159	eevee-starter	starter	1	0	0	19
+10319	10160	pikachu-world-cap	world-cap	1	0	0	20
+10320	10161	meowth-galar	galar	1	0	0	20
+10321	10162	ponyta-galar	galar	1	0	0	20
+10322	10163	rapidash-galar	galar	1	0	0	20
+10323	10164	slowpoke-galar	galar	1	0	0	20
+10324	10165	slowbro-galar	galar	1	0	0	20
+10325	10166	farfetchd-galar	galar	1	0	0	20
+10326	10167	weezing-galar	galar	1	0	0	20
+10327	10168	mr-mime-galar	galar	1	0	0	20
+10328	10169	articuno-galar	galar	1	0	0	20
+10329	10170	zapdos-galar	galar	1	0	0	20
+10330	10171	moltres-galar	galar	1	0	0	20
+10331	10172	slowking-galar	galar	1	0	0	20
+10332	10173	corsola-galar	galar	1	0	0	20
+10333	10174	zigzagoon-galar	galar	1	0	0	20
+10334	10175	linoone-galar	galar	1	0	0	20
+10335	10176	darumaka-galar	galar	1	0	0	20
+10336	10177	darmanitan-galar-standard	galar-standard	1	0	0	20
+10337	10178	darmanitan-galar-zen	galar-zen	1	1	0	20
+10338	10179	yamask-galar	galar	1	0	0	20
+10339	10180	stunfisk-galar	galar	1	0	0	20
+10340	10181	zygarde-10	10	1	0	0	17
+10341	10182	cramorant-gulping	gulping	1	1	0	20
+10342	10183	cramorant-gorging	gorging	1	1	0	20
+10343	10184	toxtricity-low-key	low-key	1	0	0	20
+10344	854	sinistea-antique	antique	0	0	0	20
+10345	855	polteageist-antique	antique	0	0	0	20
+10346	869	alcremie-ruby-cream-strawberry-sweet	ruby-cream-strawberry-sweet	0	0	0	20
+10347	869	alcremie-matcha-cream-strawberry-sweet	matcha-cream-strawberry-sweet	0	0	0	20
+10348	869	alcremie-mint-cream-strawberry-sweet	mint-cream-strawberry-sweet	0	0	0	20
+10349	869	alcremie-lemon-cream-strawberry-sweet	lemon-cream-strawberry-sweet	0	0	0	20
+10350	869	alcremie-salted-cream-strawberry-sweet	salted-cream-strawberry-sweet	0	0	0	20
+10351	869	alcremie-ruby-swirl-strawberry-sweet	ruby-swirl-strawberry-sweet	0	0	0	20
+10352	869	alcremie-caramel-swirl-strawberry-sweet	caramel-swirl-strawberry-sweet	0	0	0	20
+10353	869	alcremie-rainbow-swirl-strawberry-sweet	rainbow-swirl-strawberry-sweet	0	0	0	20
+10354	10185	eiscue-noice	noice	1	1	0	20
+10355	10186	indeedee-female	female	1	0	0	20
+10356	10187	morpeko-hangry	hangry	1	1	0	20
+10357	10188	zacian-crowned	crowned	1	1	0	20
+10358	10189	zamazenta-crowned	crowned	1	1	0	20
+10359	10190	eternatus-eternamax	eternamax	1	0	0	20
+10360	10191	urshifu-rapid-strike	rapid-strike	1	0	0	20
+10361	10192	zarude-dada	dada	1	0	0	20
+10362	10193	calyrex-ice	ice	1	0	0	20
+10363	10194	calyrex-shadow	shadow	1	0	0	20
+10364	10195	venusaur-gmax	gmax	1	1	0	20
+10365	10196	charizard-gmax	gmax	1	1	0	20
+10366	10197	blastoise-gmax	gmax	1	1	0	20
+10367	10198	butterfree-gmax	gmax	1	1	0	20
+10368	10199	pikachu-gmax	gmax	1	1	0	20
+10369	10200	meowth-gmax	gmax	1	1	0	20
+10370	10201	machamp-gmax	gmax	1	1	0	20
+10371	10202	gengar-gmax	gmax	1	1	0	20
+10372	10203	kingler-gmax	gmax	1	1	0	20
+10373	10204	lapras-gmax	gmax	1	1	0	20
+10374	10205	eevee-gmax	gmax	1	1	0	20
+10375	10206	snorlax-gmax	gmax	1	1	0	20
+10376	10207	garbodor-gmax	gmax	1	1	0	20
+10377	10208	melmetal-gmax	gmax	1	1	0	20
+10378	10209	rillaboom-gmax	gmax	1	1	0	20
+10379	10210	cinderace-gmax	gmax	1	1	0	20
+10380	10211	inteleon-gmax	gmax	1	1	0	20
+10381	10212	corviknight-gmax	gmax	1	1	0	20
+10382	10213	orbeetle-gmax	gmax	1	1	0	20
+10383	10214	drednaw-gmax	gmax	1	1	0	20
+10384	10215	coalossal-gmax	gmax	1	1	0	20
+10385	10216	flapple-gmax	gmax	1	1	0	20
+10386	10217	appletun-gmax	gmax	1	1	0	20
+10387	10218	sandaconda-gmax	gmax	1	1	0	20
+10388	10219	toxtricity-amped-gmax	gmax	1	1	0	20
+10389	10220	centiskorch-gmax	gmax	1	1	0	20
+10390	10221	hatterene-gmax	gmax	1	1	0	20
+10391	10222	grimmsnarl-gmax	gmax	1	1	0	20
+10392	10223	alcremie-gmax	gmax	1	1	0	20
+10393	10224	copperajah-gmax	gmax	1	1	0	20
+10394	10225	duraludon-gmax	gmax	1	1	0	20
+10395	10226	urshifu-single-strike-gmax	gmax	1	1	0	20
+10396	10227	urshifu-rapid-strike-gmax	gmax	1	1	0	20
+10397	10228	toxtricity-low-key-gmax	gmax	1	1	0	20
+10398	10229	growlithe-hisui	hisui	1	0	0	24
+10399	10230	arcanine-hisui	hisui	1	0	0	24
+10400	10231	voltorb-hisui	hisui	1	0	0	24
+10401	10232	electrode-hisui	hisui	1	0	0	24
+10402	10233	typhlosion-hisui	hisui	1	0	0	24
+10403	10234	qwilfish-hisui	hisui	1	0	0	24
+10404	10235	sneasel-hisui	hisui	1	0	0	24
+10405	10236	samurott-hisui	hisui	1	0	0	24
+10406	10237	lilligant-hisui	hisui	1	0	0	24
+10407	10238	zorua-hisui	hisui	1	0	0	24
+10408	10239	zoroark-hisui	hisui	1	0	0	24
+10409	10240	braviary-hisui	hisui	1	0	0	24
+10410	10241	sliggoo-hisui	hisui	1	0	0	24
+10411	10242	goodra-hisui	hisui	1	0	0	24
+10412	10243	avalugg-hisui	hisui	1	0	0	24
+10413	10244	decidueye-hisui	hisui	1	0	0	24
+10414	10245	dialga-origin	origin	1	0	0	24
+10415	10246	palkia-origin	origin	1	0	0	24
+10416	10247	basculin-white-striped	white-striped	1	0	0	24
+10417	10248	basculegion-female	female	1	0	0	24
+10418	10249	enamorus-therian	therian	1	0	0	24
+10419	10250	tauros-paldea-combat-breed	paldea-combat-breed	1	0	0	25
+10420	10251	tauros-paldea-blaze-breed	paldea-blaze-breed	1	0	0	25
+10421	10252	tauros-paldea-aqua-breed	paldea-aqua-breed	1	0	0	25
+10422	10253	wooper-paldea	paldea	1	0	0	25
+10423	10254	oinkologne-female	female	1	0	0	25
+10424	10255	dudunsparce-three-segment	three-segment	1	0	0	25
+10425	10256	palafin-hero	hero	1	1	0	25
+10426	10257	maushold-family-of-three	family-of-three	1	0	0	25
+10427	10258	tatsugiri-droopy	droopy	1	0	0	25
+10428	10259	tatsugiri-stretchy	stretchy	1	0	0	25
+10429	10260	squawkabilly-blue-plumage	blue-plumage	1	0	0	25
+10430	10261	squawkabilly-yellow-plumage	yellow-plumage	1	0	0	25
+10431	10262	squawkabilly-white-plumage	white-plumage	1	0	0	25
+10432	10263	gimmighoul-roaming	roaming	1	0	0	25
+10433	10264	koraidon-limited-build	limited-build	0	0	0	25
+10434	10265	koraidon-sprinting-build	sprinting-build	0	0	0	25
+10435	10266	koraidon-swimming-build	swimming-build	0	0	0	25
+10436	10267	koraidon-gliding-build	gliding-build	0	0	0	25
+10437	10268	miraidon-low-power-mode	low-power-mode	0	0	0	25
+10438	10269	miraidon-drive-mode	drive-mode	0	0	0	25
+10439	10270	miraidon-aquatic-mode	aquatic-mode	0	0	0	25
+10440	10271	miraidon-glide-mode	glide-mode	0	0	0	25
+10441	10272	ursaluna-bloodmoon	bloodmoon	1	0	0	26
+10442	10273	ogerpon-wellspring-mask	wellspring-mask	1	0	0	26
+10443	10274	ogerpon-hearthflame-mask	hearthflame-mask	1	0	0	26
+10444	10275	ogerpon-cornerstone-mask	cornerstone-mask	1	0	0	26
+10445	10276	terapagos-terastal	terastal	1	1	0	27
+10446	10277	terapagos-stellar	stellar	1	1	0	27
+10447	1012	poltchageist-artisan	artisan	0	0	0	26
+10448	1013	sinistcha-masterpiece	masterpiece	0	0	0	26
+10449	869	alcremie-vanilla-cream-berry-sweet	vanilla-cream-berry-sweet	0	0	0	20
+10450	869	alcremie-ruby-cream-berry-sweet	ruby-cream-berry-sweet	0	0	0	20
+10451	869	alcremie-matcha-cream-berry-sweet	matcha-cream-berry-sweet	0	0	0	20
+10452	869	alcremie-mint-cream-berry-sweet	mint-cream-berry-sweet	0	0	0	20
+10453	869	alcremie-lemon-cream-berry-sweet	lemon-cream-berry-sweet	0	0	0	20
+10454	869	alcremie-salted-cream-berry-sweet	salted-cream-berry-sweet	0	0	0	20
+10455	869	alcremie-ruby-swirl-berry-sweet	ruby-swirl-berry-sweet	0	0	0	20
+10456	869	alcremie-caramel-swirl-berry-sweet	caramel-swirl-berry-sweet	0	0	0	20
+10457	869	alcremie-rainbow-swirl-berry-sweet	rainbow-swirl-berry-sweet	0	0	0	20
+10458	869	alcremie-vanilla-cream-love-sweet	vanilla-cream-love-sweet	0	0	0	20
+10459	869	alcremie-ruby-cream-love-sweet	ruby-cream-love-sweet	0	0	0	20
+10460	869	alcremie-matcha-cream-love-sweet	matcha-cream-love-sweet	0	0	0	20
+10461	869	alcremie-mint-cream-love-sweet	mint-cream-love-sweet	0	0	0	20
+10462	869	alcremie-lemon-cream-love-sweet	lemon-cream-love-sweet	0	0	0	20
+10463	869	alcremie-salted-cream-love-sweet	salted-cream-love-sweet	0	0	0	20
+10464	869	alcremie-ruby-swirl-love-sweet	ruby-swirl-love-sweet	0	0	0	20
+10465	869	alcremie-caramel-swirl-love-sweet	caramel-swirl-love-sweet	0	0	0	20
+10466	869	alcremie-rainbow-swirl-love-sweet	rainbow-swirl-love-sweet	0	0	0	20
+10467	869	alcremie-vanilla-cream-star-sweet	vanilla-cream-star-sweet	0	0	0	20
+10468	869	alcremie-ruby-cream-star-sweet	ruby-cream-star-sweet	0	0	0	20
+10469	869	alcremie-matcha-cream-star-sweet	matcha-cream-star-sweet	0	0	0	20
+10470	869	alcremie-mint-cream-star-sweet	mint-cream-star-sweet	0	0	0	20
+10471	869	alcremie-lemon-cream-star-sweet	lemon-cream-star-sweet	0	0	0	20
+10472	869	alcremie-salted-cream-star-sweet	salted-cream-star-sweet	0	0	0	20
+10473	869	alcremie-ruby-swirl-star-sweet	ruby-swirl-star-sweet	0	0	0	20
+10474	869	alcremie-caramel-swirl-star-sweet	caramel-swirl-star-sweet	0	0	0	20
+10475	869	alcremie-rainbow-swirl-star-sweet	rainbow-swirl-star-sweet	0	0	0	20
+10476	869	alcremie-vanilla-cream-clover-sweet	vanilla-cream-clover-sweet	0	0	0	20
+10477	869	alcremie-ruby-cream-clover-sweet	ruby-cream-clover-sweet	0	0	0	20
+10478	869	alcremie-matcha-cream-clover-sweet	matcha-cream-clover-sweet	0	0	0	20
+10479	869	alcremie-mint-cream-clover-sweet	mint-cream-clover-sweet	0	0	0	20
+10480	869	alcremie-lemon-cream-clover-sweet	lemon-cream-clover-sweet	0	0	0	20
+10481	869	alcremie-salted-cream-clover-sweet	salted-cream-clover-sweet	0	0	0	20
+10482	869	alcremie-ruby-swirl-clover-sweet	ruby-swirl-clover-sweet	0	0	0	20
+10483	869	alcremie-caramel-swirl-clover-sweet	caramel-swirl-clover-sweet	0	0	0	20
+10484	869	alcremie-rainbow-swirl-clover-sweet	rainbow-swirl-clover-sweet	0	0	0	20
+10485	869	alcremie-vanilla-cream-flower-sweet	vanilla-cream-flower-sweet	0	0	0	20
+10486	869	alcremie-ruby-cream-flower-sweet	ruby-cream-flower-sweet	0	0	0	20
+10487	869	alcremie-matcha-cream-flower-sweet	matcha-cream-flower-sweet	0	0	0	20
+10488	869	alcremie-mint-cream-flower-sweet	mint-cream-flower-sweet	0	0	0	20
+10489	869	alcremie-lemon-cream-flower-sweet	lemon-cream-flower-sweet	0	0	0	20
+10490	869	alcremie-salted-cream-flower-sweet	salted-cream-flower-sweet	0	0	0	20
+10491	869	alcremie-ruby-swirl-flower-sweet	ruby-swirl-flower-sweet	0	0	0	20
+10492	869	alcremie-caramel-swirl-flower-sweet	caramel-swirl-flower-sweet	0	0	0	20
+10493	869	alcremie-rainbow-swirl-flower-sweet	rainbow-swirl-flower-sweet	0	0	0	20
+10494	869	alcremie-vanilla-cream-ribbon-sweet	vanilla-cream-ribbon-sweet	0	0	0	20
+10495	869	alcremie-ruby-cream-ribbon-sweet	ruby-cream-ribbon-sweet	0	0	0	20
+10496	869	alcremie-matcha-cream-ribbon-sweet	matcha-cream-ribbon-sweet	0	0	0	20
+10497	869	alcremie-mint-cream-ribbon-sweet	mint-cream-ribbon-sweet	0	0	0	20
+10498	869	alcremie-lemon-cream-ribbon-sweet	lemon-cream-ribbon-sweet	0	0	0	20
+10499	869	alcremie-salted-cream-ribbon-sweet	salted-cream-ribbon-sweet	0	0	0	20
+10500	869	alcremie-ruby-swirl-ribbon-sweet	ruby-swirl-ribbon-sweet	0	0	0	20
+10501	869	alcremie-caramel-swirl-ribbon-sweet	caramel-swirl-ribbon-sweet	0	0	0	20
+10502	869	alcremie-rainbow-swirl-ribbon-sweet	rainbow-swirl-ribbon-sweet	0	0	0	20
+10503	10278	clefable-mega	mega	1	1	1	31
+10504	10279	victreebel-mega	mega	1	1	1	31
+10505	10280	starmie-mega	mega	1	1	1	31
+10506	10281	dragonite-mega	mega	1	1	1	31
+10507	10282	meganium-mega	mega	1	1	1	31
+10508	10283	feraligatr-mega	mega	1	1	1	31
+10509	10284	skarmory-mega	mega	1	1	1	31
+10510	10285	froslass-mega	mega	1	1	1	31
+10511	10286	emboar-mega	mega	1	1	1	31
+10512	10287	excadrill-mega	mega	1	1	1	31
+10513	10288	scolipede-mega	mega	1	1	1	31
+10514	10289	scrafty-mega	mega	1	1	1	31
+10515	10290	eelektross-mega	mega	1	1	1	31
+10516	10291	chandelure-mega	mega	1	1	1	31
+10517	10292	chesnaught-mega	mega	1	1	1	31
+10518	10293	delphox-mega	mega	1	1	1	31
+10519	10294	greninja-mega	mega	1	1	1	31
+10520	10295	pyroar-mega	mega	1	1	1	31
+10521	10296	floette-mega	mega	1	1	1	31
+10522	10297	malamar-mega	mega	1	1	1	31
+10523	10298	barbaracle-mega	mega	1	1	1	31
+10524	10299	dragalge-mega	mega	1	1	1	31
+10525	10300	hawlucha-mega	mega	1	1	1	31
+10526	10301	zygarde-mega	mega	1	1	1	31
+10527	10302	drampa-mega	mega	1	1	1	31
+10528	10303	falinks-mega	mega	1	1	1	31
+10529	10304	raichu-mega-x	mega-x	1	1	1	31
+10530	10305	raichu-mega-y	mega-y	1	1	1	31
+10531	10306	chimecho-mega	mega	1	1	1	31
+10532	10307	absol-mega-z	mega-z	1	1	1	31
+10533	10308	staraptor-mega	mega	1	1	1	31
+10534	10309	garchomp-mega-z	mega-z	1	1	1	31
+10535	10310	lucario-mega-z	mega-z	1	1	1	31
+10536	10311	heatran-mega	mega	1	1	1	31
+10537	10312	darkrai-mega	mega	1	1	1	31
+10538	10313	golurk-mega	mega	1	1	1	31
+10539	10314	meowstic-male-mega	mega-male	1	1	1	31
+10540	10315	crabominable-mega	mega	1	1	1	31
+10541	10316	golisopod-mega	mega	1	1	1	31
+10542	10317	magearna-mega	mega	1	1	1	31
+10543	10318	magearna-original-mega	mega	1	1	1	31
+10544	10319	zeraora-mega	mega	1	1	1	31
+10545	10320	scovillain-mega	mega	1	1	1	31
+10546	10321	glimmora-mega	mega	1	1	1	31
+10547	10322	tatsugiri-curly-mega	mega	1	1	1	31
+10548	10323	tatsugiri-droopy-mega	mega	1	1	1	31
+10549	10324	tatsugiri-stretchy-mega	mega	1	1	1	31
+10550	10325	baxcalibur-mega	mega	1	1	1	31
+10551	668	pyroar-female	female	0	0	0	15
+10552	592	frillish-female	female	0	0	0	11
+10553	593	jellicent-female	female	0	0	0	11
+10554	10326	meowstic-female-mega	mega-female	1	1	1	31
