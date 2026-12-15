@@ -7,7 +7,7 @@ public final class Dex {
   public String toString(){return name;}
  }
  public static final class Move {
-  public final String id,name,type,category,effect;public final int power,accuracy,priority,pp;
+  public final String id,name,type,category,effect;public final int power,accuracy,priority,pp;public MoveRule rule;
   public Move(String id,String name,String type,String category,int power,int accuracy,int priority,int pp,String effect){this.id=id;this.name=name;this.type=type;this.category=category;this.power=power;this.accuracy=accuracy;this.priority=priority;this.pp=pp;this.effect=effect;}
  }
  public final Map<String,Species> species=new LinkedHashMap<>();public final Map<String,Move> moves=new LinkedHashMap<>();
@@ -17,6 +17,14 @@ public final class Dex {
  }
  static List<String[]> rows(InputStream in)throws IOException{List<String[]> out=new ArrayList<>();try(BufferedReader r=new BufferedReader(new InputStreamReader(in,StandardCharsets.UTF_8))){String line;while((line=r.readLine())!=null)if(!line.trim().isEmpty()&&!line.startsWith("#"))out.add(line.split("\t",-1));}return out;}
  public final Map<String,Set<String>> learnsets=new HashMap<>();
+ public final Map<String,String> baseSpecies=new HashMap<>();
+ public final Map<String,List<String>> megaForms=new HashMap<>();
+ public final Map<String,String> abilities=new LinkedHashMap<>(),items=new LinkedHashMap<>();
+ public void loadRules(InputStream in)throws IOException{for(String[] r:rows(in)){Move m=moves.get(r[0]);if(m==null)throw new IOException("기술 효과 연결 실패 "+r[0]);m.rule=new MoveRule(r);}}
+ public void loadForms(InputStream in)throws IOException{for(String[] r:rows(in)){if(r.length<12)throw new IOException("형태 연결 오류");baseSpecies.put(r[0],r[1]);if(r[11].equals("champions-mega-candidate"))megaForms.computeIfAbsent(r[1],k->new ArrayList<>()).add(r[0]);}}
+ public List<Species> megaOptions(Species s){List<Species> out=new ArrayList<>();for(String id:megaForms.getOrDefault(baseSpecies.getOrDefault(s.id,s.id),Collections.emptyList())){Species m=species.get(id);if(m!=null&&!m.id.equals(s.id))out.add(m);}return out;}
+ public void loadNames(InputStream in,Map<String,String> dest)throws IOException{for(String[] r:rows(in))if(r.length==3)dest.put(r[1],r[2]);}
+ public String baseId(Species s){return baseSpecies.getOrDefault(s.id,s.id);}
  public final Set<String> championsMoves=new HashSet<>();
  public void loadChampionMoves(InputStream in)throws IOException{for(String[] r:rows(in)){if(r.length==1)championsMoves.add(r[0]);}}
  public void loadLearnsets(InputStream in)throws IOException{for(String[] r:rows(in)){if(r.length!=2)throw new IOException("기술습득 형식 오류");learnsets.put(r[0],new HashSet<>(Arrays.asList(r[1].split(","))));}}
@@ -26,5 +34,6 @@ public final class Dex {
  public List<Species> list(){return new ArrayList<>(species.values());}
  public List<Move> knownMoves(Species s){List<Move> out=new ArrayList<>();for(String id:s.moveIds){Move m=moves.get(id);if(m!=null)out.add(m);}return out;}
  public Species exact(String text){String n=normalize(text);for(Species s:species.values())if(normalize(s.name).equals(n)||normalize(s.en).equals(n))return s;return null;}
+ public Move move(String text){String n=normalize(text);for(Move m:moves.values())if(normalize(m.name).equals(n)||normalize(m.id).equals(n))return m;return null;}
  public static String normalize(String s){return s.toLowerCase(Locale.ROOT).replaceAll("[\\s\\p{Punct}]","");}
 }

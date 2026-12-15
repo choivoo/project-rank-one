@@ -7,3 +7,6 @@
 - 포켓몬 이미지/스프라이트/3D 모델은 재배포하지 않습니다.
 - 라이선스: app/src/main/assets/generated/THIRD_PARTY_POKEAPI_LICENSE.txt 및 THIRD_PARTY_SHOWDOWN_LICENSE.txt.
 - 생성 데이터 버전, 개수 및 매칭 누락: app/src/main/assets/generated/manifest.json.
+
+## 1.0 RC1 효과 메타데이터
+동일 PokéAPI 고정 커밋의 move_meta.csv, move_meta_stat_changes.csv, move_meta_ailments.csv, move_meta_categories.csv를 분석했습니다. tools/data에 재현용 자료를 포함하며, tools/build_move_rules.py가 보수적 모델/추정/미지원 분류를 생성합니다. 실제 Champions 효과의 공식 확인 자료는 아닙니다.

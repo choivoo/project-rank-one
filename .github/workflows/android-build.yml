@@ -28,18 +28,20 @@ jobs:
         run: |
           sh build_core.sh
           java -cp build/core tests/FullCatalogTest.java
+          java -cp build/core tests/AdvancedTest.java
           python3 tests/test_import.py
       - name: Build smoke APK
         run: |
           gradle :app:assembleDebug --no-daemon
           mkdir -p dist
-          cp app/build/outputs/apk/debug/app-debug.apk dist/RANK_ONE_RC_SMOKE_ONLY.apk
+          cp app/build/outputs/apk/debug/app-debug.apk dist/PROJECT_RANK_ONE_1.0_RC1_TEST.apk
           cp app/src/main/assets/generated/manifest.json dist/catalog-manifest.json
           cp app/src/main/assets/generated/THIRD_PARTY_POKEAPI_LICENSE.txt dist/
           cp app/src/main/assets/generated/THIRD_PARTY_SHOWDOWN_LICENSE.txt dist/
-          sha256sum dist/RANK_ONE_RC_SMOKE_ONLY.apk > dist/SHA256SUMS.txt
+          "${ANDROID_HOME}/build-tools/35.0.0/apksigner" verify --verbose --print-certs dist/PROJECT_RANK_ONE_1.0_RC1_TEST.apk > dist/signing-certificate.txt
+          sha256sum dist/PROJECT_RANK_ONE_1.0_RC1_TEST.apk > dist/SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: rankone-rc-smoke-not-updatable
+          name: rankone-1.0-rc1-test-not-updatable
           path: dist/
           retention-days: 14
