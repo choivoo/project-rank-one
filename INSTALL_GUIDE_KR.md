@@ -1,5 +1,5 @@
 # 설치 및 빌드
-이 압축 파일은 APK가 아니라 Android 프로젝트 소스입니다. Android 앱으로 직접 설치할 수 없습니다.
+이 저장소는 Android 프로젝트 소스입니다. APK 빌드 성공 후에만 설치하세요.
 
 ## Windows PC 또는 노트북
 1. Android Studio와 Android SDK Platform 35, JDK 17을 준비합니다.
@@ -12,7 +12,7 @@
 7. 기기에서 첫 실행 후 도감, 대면 분석, 연습 배틀, 회전, 화면 공유 권한의 승인/거절 및 중단을 각각 확인합니다.
 
 ## 선택: CI 빌드
-포함된 .github/workflows/android-build.yml은 사용자가 관리하는 GitHub 저장소에 추가할 수 있는 빌드 예시입니다. 저장소를 생성하거나 해당 파일을 푸시하는 작업은 아직 수행되지 않았습니다. CI 역시 실제 Android 빌드 및 설치 테스트를 대신하지 않습니다.
+공개 저장소 https://github.com/choivoo/project-rank-one 의 Actions에서 Android RC build and catalog를 실행합니다. 성공 시 테스트용 APK가 artifact로 생성됩니다. 기존 데이터 보존이 필요한 업데이트형 배포는 SIGNING_GUIDE_KR.md를 따르세요. CI 성공도 실제 기기 설치 테스트를 대신하지 않습니다.
 
 ## 참고 문서
 - https://developer.android.com/media/grow/media-projection

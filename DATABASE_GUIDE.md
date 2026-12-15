@@ -1,7 +1,7 @@
 # 데이터베이스 구조
 assets/species.tsv: id, 한국어 이름, 영문 식별자, 타입, 6종족값, 특성 후보, 연습 기술 ID, availability.
 assets/moves.tsv: id, 이름, 타입, P/S/X, 위력, 명중률, 우선도, PP, 간이 효과.
-초기 데이터는 19종, 48개 기술을 수동 작성한 개발용 시드입니다. 최신 공식 챔피언스 데이터와 대조하지 않았습니다. 모든 availability는 unknown이며 실제 게임에서 사용 가능한지 확인되지 않았습니다.
+기본 19종/48기술 시드와 별도로 assets/generated 폴더에 전국도감 1025종, 1351 종/배틀 형태, 1579 시각 형태, 기술 메타데이터 920행 및 Champions 기술 후보 520개를 번들합니다. 실제 시즌 공식 합법성은 검증되지 않았습니다. 자세한 수치와 출처는 generated/manifest.json 및 DATA_SOURCE.md 참조.
 
 ## 전체 데이터 가져오기
 사용자가 적법하게 확보한 PokeAPI CSV 스냅샷의 data/v2/csv 폴더를 사용할 수 있습니다. 출처/라이선스 확인 후 실행하세요.

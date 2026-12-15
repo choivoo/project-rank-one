@@ -1,47 +1,11 @@
-# 테스트 보고서 — PROJECT RANK ONE 0.1-alpha
-
-실행 환경: Linux / OpenJDK 21 API compiler (Java 17 소스/타깃). Android SDK / Gradle 없음.
-
-## JVM 코어 실제 실행 결과
-~~~
-PASS 19 seed species
-PASS 48 seed moves
-PASS 324 base matchups valid
-PASS 4x
-PASS immunity
-PASS quarter
-PASS alias
-PASS ambiguous alias
-PASS OCR observation
-PASS visual reference
-PASS ambiguous visual
-PASS damage range
-PASS damage immunity
-PASS strategy ranks legal actions
-PASS search no mutation
-PASS simulation progressed
-PASS bounded simulation
-INFO outcome=승리 steps=5 turns=4
-PASS selection
-PASS TOTAL 18
-~~~
-
-## Java 파싱 (문법 확인만, Android 컴파일 아님)
-Java syntax parsed: 7 files, 0 errors
-
-## 데이터 가져오기 (합성 CSV 1종 fixture)
-~~~
-{
-  "species_and_forms": 1,
-  "moves": 1,
-  "supported_training_effects": 1,
-  "learnset_entries": 1,
-  "version_group": 25,
-  "skipped_ids": [],
-  "champions_legal": false,
-  "source": "user provided PokeAPI CSV snapshot"
-}
-PASS importer fixture (synthetic, not a full data import)
-~~~
-
-Manifest 및 styles XML 파싱 성공. 미실행: Gradle Android 빌드, APK 설치, 실제 장치 및 게임 화면 테스트, 전수 데이터 검증.
+# 프로젝트 랭크 원 0.2-rc1 검증 결과
+## 로컬 JVM 검증 (실제 실행)
+- 23개 기본 코어 테스트 모두 통과 (18개 기본 배틀·인식·선출 검증 + 5개 화면 프로필 검증).
+- 전국도감 1~1025 모든 ID 존재, 종/배틀 형태 1351행, 기술 메타데이터 920행.
+- 커뮤니티 Champions 선출 후보 291개; 기술 연결 레코드 385개; 누락된 기술 참조 없음.
+- 합성 CSV 데이터 가져오기 fixture 통과.
+- Java 소스 문법 검사 9개 파일 오류 0건. Android 컴파일 결과와 별개입니다.
+## CI 및 실제 기기
+- GitHub Actions에서 Android SDK/Gradle을 설치하고 동일 코어 테스트와 APK 조립을 시도합니다.
+- 실행 결과는 저장소 Actions의 최신 완료 작업을 확인하세요.
+- 실제 갤럭시/폴더블 기기 설치, 화면 공유, OCR 인식률, 실전 룰 일치, 배터리 및 장시간 실행은 미검증입니다.
