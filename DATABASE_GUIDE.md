@@ -1,0 +1,13 @@
+# 데이터베이스 구조
+assets/species.tsv: id, 한국어 이름, 영문 식별자, 타입, 6종족값, 특성 후보, 연습 기술 ID, availability.
+assets/moves.tsv: id, 이름, 타입, P/S/X, 위력, 명중률, 우선도, PP, 간이 효과.
+초기 데이터는 19종, 48개 기술을 수동 작성한 개발용 시드입니다. 최신 공식 챔피언스 데이터와 대조하지 않았습니다. 모든 availability는 unknown이며 실제 게임에서 사용 가능한지 확인되지 않았습니다.
+
+## 전체 데이터 가져오기
+사용자가 적법하게 확보한 PokeAPI CSV 스냅샷의 data/v2/csv 폴더를 사용할 수 있습니다. 출처/라이선스 확인 후 실행하세요.
+  python tools/import_pokeapi_csv.py PATH_TO_CSV imported --version-group VERSION_GROUP_ID
+VERSION_GROUP_ID는 데이터셋의 version_groups.csv를 확인하여 지정해야 합니다. Champions 레귤레이션 ID와 동일하다고 가정하지 않습니다.
+species.tsv, moves.tsv, learnsets.tsv, manifest.json을 새로운 폴더에 생성합니다. 원본 assets는 변경하지 않습니다. manifest에는 원본 CSV의 SHA256, 집계, 누락 ID, 미검증 레귤레이션 등의 정보가 담깁니다.
+가져온 데이터는 데이터 검증 후에만 APK assets에 수동 교체할 수 있습니다. 미구현 기술을 지원된 것으로 표시하지 않습니다. 기존 시드와 일치하고 효과 구현이 있는 기술만 일부 연습 효과로 연결합니다. 모든 데이터의 실제 게임 유효성 검증과 번역, 형태 ID 및 전체 이미지 데이터 연결은 후속 개발 필요.
+
+공식 이미지, 스프라이트, 모델은 이 패키지에 포함하지 않았습니다. 사용자가 이용 허가를 받은 이미지 크롭으로 참조 특징을 등록하며 원본 자체는 저장하지 않습니다.

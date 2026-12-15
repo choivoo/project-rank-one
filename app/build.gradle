@@ -1,0 +1,28 @@
+plugins { id 'com.android.application' }
+def keyPath = System.getenv('RANKONE_KEYSTORE')
+def signingPassword = System.getenv('RANKONE_KEY_PASSWORD')
+android {
+    namespace 'com.rankone.mobile'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.rankone.mobile'
+        minSdk 26
+        targetSdk 35
+        versionCode Integer.parseInt(System.getenv('RANKONE_VERSION_CODE') ?: '2')
+        versionName System.getenv('RANKONE_VERSION_NAME') ?: '0.2-rc1'
+    }
+    signingConfigs {
+        if (keyPath && signingPassword) {
+            release {
+                storeFile file(keyPath)
+                storePassword signingPassword
+                keyAlias 'rankone'
+                keyPassword signingPassword
+                storeType 'PKCS12'
+            }
+        }
+    }
+    buildTypes { release { if (keyPath && signingPassword) signingConfig signingConfigs.release; minifyEnabled false } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies { implementation 'com.google.mlkit:text-recognition-korean:16.0.1' }

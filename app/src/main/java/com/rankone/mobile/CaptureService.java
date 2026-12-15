@@ -1,0 +1,60 @@
+package com.rankone.mobile;
+
+import android.app.*;
+import android.content.*;
+import android.content.res.Configuration;
+import android.graphics.*;
+import android.hardware.display.*;
+import android.media.*;
+import android.media.projection.*;
+import android.os.*;
+import android.provider.Settings;
+import android.view.*;
+import android.widget.*;
+import com.google.mlkit.vision.common.InputImage;
+import com.google.mlkit.vision.text.*;
+import com.google.mlkit.vision.text.korean.KoreanTextRecognizerOptions;
+import com.rankone.core.*;
+import java.util.*;
+
+public class CaptureService extends Service {
+ public static volatile String status="화면 인식 정지";
+ private HandlerThread worker;private Handler handler;private MediaProjection projection;private VirtualDisplay display;private ImageReader reader;private TextRecognizer recognizer;private Dex dex;private Identity identity;private volatile boolean busy;private volatile boolean stopped;private long lastAt;private long lastHash=Long.MIN_VALUE;
+ private WindowManager wm;private View overlay;private TextView overlayText;
+ private int density,width,height;
+ @Override public IBinder onBind(Intent i){return null;}
+ @Override public int onStartCommand(Intent intent,int flags,int id){
+  if(intent==null||"stop".equals(intent.getAction())){stopSelf();return START_NOT_STICKY;}
+  if(projection!=null)return START_NOT_STICKY;
+  NotificationManager manager=getSystemService(NotificationManager.class);
+  manager.createNotificationChannel(new NotificationChannel("capture","화면 인식",NotificationManager.IMPORTANCE_LOW));
+  PendingIntent stop=PendingIntent.getService(this,3,new Intent(this,CaptureService.class).setAction("stop"),PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
+  Notification notification=new Notification.Builder(this,"capture").setContentTitle("RANK ONE 화면 인식").setContentText("사용자 승인 세션 · 외부 앱 자동 입력 없음").setSmallIcon(android.R.drawable.ic_menu_camera).addAction(new Notification.Action.Builder(null,"정지",stop).build()).setOngoing(true).build();
+  startForeground(100,notification);
+  try{
+   dex=CatalogLoader.load(getAssets());identity=new Identity(dex);MainActivity.loadAliases(getSharedPreferences("rankone",0),identity);
+   recognizer=TextRecognition.getClient(new KoreanTextRecognizerOptions.Builder().build());
+   worker=new HandlerThread("capture-worker");worker.start();handler=new Handler(worker.getLooper());
+   Intent token=Build.VERSION.SDK_INT>=33?intent.getParcelableExtra("token",Intent.class):intent.getParcelableExtra("token");
+   if(token==null)throw new IllegalArgumentException("권한 토큰 없음");
+   projection=getSystemService(MediaProjectionManager.class).getMediaProjection(intent.getIntExtra("code",Activity.RESULT_CANCELED),token);
+   if(projection==null)throw new IllegalStateException("사용자 승인 없음");
+   projection.registerCallback(new MediaProjection.Callback(){
+    @Override public void onStop(){stopSelf();}
+    @Override public void onCapturedContentResize(int w,int h){ if(!stopped&&w>0&&h>0&&display!=null)resize(w,h);}
+   },handler);
+   var metrics=getResources().getDisplayMetrics();density=metrics.densityDpi;
+   setReader(metrics.widthPixels,metrics.heightPixels);
+   display=projection.createVirtualDisplay("rankone",width,height,density,DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,reader.getSurface(),null,handler);
+   setStatus("화면 인식 준비 · 이름 후보만 표시");showOverlay();
+  }catch(Exception e){setStatus("화면 인식 실패: "+e.getClass().getSimpleName());stopSelf();}
+  return START_NOT_STICKY;
+ }
+ private void setReader(int w,int h){float scale=Math.min(1f,1280f/Math.max(w,h));width=Math.max(2,Math.round(w*scale));height=Math.max(2,Math.round(h*scale));reader=ImageReader.newInstance(width,height,PixelFormat.RGBA_8888,2);reader.setOnImageAvailableListener(this::frame,handler);}
+ private void resize(int w,int h){try{ImageReader old=reader;setReader(w,h);display.resize(width,height,density);display.setSurface(reader.getSurface());if(old!=null)old.close();lastHash=Long.MIN_VALUE;}catch(Exception e){setStatus("크기 변경 실패 · 다시 시작 필요");stopSelf();}}
+ @Override public void onConfigurationChanged(Configuration c){super.onConfigurationChanged(c);if(Build.VERSION.SDK_INT<34&&handler!=null){var dm=getResources().getDisplayMetrics();handler.post(()->{if(!stopped&&display!=null)resize(dm.widthPixels,dm.heightPixels);});}}
+ private void frame(ImageReader source){try(Image img=source.acquireLatestImage()){if(img==null||stopped||busy)return;long now=SystemClock.elapsedRealtime();if(now-lastAt<950)return;lastAt=now;var p=img.getPlanes()[0];int padded=p.getRowStride()/p.getPixelStride();Bitmap row=Bitmap.createBitmap(padded,img.getHeight(),Bitmap.Config.ARGB_8888);row.copyPixelsFromBuffer(p.getBuffer());Bitmap bmp=Bitmap.createBitmap(row,0,0,img.getWidth(),img.getHeight());if(bmp!=row)row.recycle();Bitmap small=Bitmap.createScaledBitmap(bmp,16,16,true);long hash=1;for(int y=0;y<16;y++)for(int x=0;x<16;x++)hash=31*hash+small.getPixel(x,y);if(small!=bmp)small.recycle();if(hash==lastHash){bmp.recycle();return;}lastHash=hash;busy=true;recognizer.process(InputImage.fromBitmap(bmp,0)).addOnSuccessListener(result->{if(!stopped){Set<String> matches=identity.observations(result.getText());List<String> names=new ArrayList<>();for(String id:matches)names.add(dex.species.get(id).name);setStatus(names.isEmpty()?"이름 후보 없음 · 배틀 화면 확인":"OCR 후보: "+String.join(" / ",names)+" (소속 미확정)");}}).addOnFailureListener(e->{if(!stopped)setStatus("OCR 오류 · 다음 화면 대기");}).addOnCompleteListener(task->{bmp.recycle();busy=false;});}catch(Exception e){if(!stopped)setStatus("프레임 처리 오류 · 재시도");}}
+ private void setStatus(String text){status=text;new Handler(Looper.getMainLooper()).post(()->{if(overlayText!=null)overlayText.setText(text);});}
+ private void showOverlay(){if(!Settings.canDrawOverlays(this))return;try{wm=getSystemService(WindowManager.class);LinearLayout panel=new LinearLayout(this);panel.setOrientation(LinearLayout.VERTICAL);panel.setPadding(18,12,18,12);panel.setBackgroundColor(Color.argb(230,16,24,39));overlayText=new TextView(this);overlayText.setTextColor(Color.WHITE);overlayText.setTextSize(13);overlayText.setText(status);panel.addView(overlayText);Button end=new Button(this);end.setText("화면 인식 정지");end.setOnClickListener(v->stopSelf());panel.addView(end);WindowManager.LayoutParams params=new WindowManager.LayoutParams(Math.min(getResources().getDisplayMetrics().widthPixels,480),-2,WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE|WindowManager.LayoutParams.FLAG_SECURE,PixelFormat.TRANSLUCENT);params.gravity=Gravity.TOP|Gravity.END;params.y=120;wm.addView(panel,params);overlay=panel;}catch(Exception e){setStatus("HUD 표시 실패 · 앱 화면에서 확인");}}
+ @Override public void onDestroy(){stopped=true;if(overlay!=null&&wm!=null)try{wm.removeView(overlay);}catch(Exception ignored){}overlay=null;overlayText=null;if(display!=null)display.release();if(reader!=null)reader.close();if(projection!=null)projection.stop();projection=null;if(recognizer!=null)recognizer.close();if(worker!=null)worker.quitSafely();status="화면 인식 정지";stopForeground(STOP_FOREGROUND_REMOVE);super.onDestroy();}
+}

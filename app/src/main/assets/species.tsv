@@ -1,0 +1,20 @@
+# id	name	en	types	HP,ATK,DEF,SPA,SPD,SPE	ability candidates	training moves	availability
+25	피카츄	Pikachu	전기	35,55,40,50,50,90	정전기,피뢰침	thunderbolt,thunder,volt-switch,thunder-wave	unknown
+6	리자몽	Charizard	불꽃,비행	78,84,78,109,85,100	맹화,선파워	flamethrower,air-slash,dragon-claw,roost	unknown
+9	거북왕	Blastoise	물	79,83,100,85,105,78	급류,젖은접시	surf,ice-beam,hydro-pump,flash-cannon	unknown
+3	이상해꽃	Venusaur	풀,독	80,82,83,100,100,80	심록,엽록소	energy-ball,sludge-bomb,earthquake,tackle	unknown
+94	팬텀	Gengar	고스트,독	60,65,60,130,75,110	저주받은바디	shadow-ball,sludge-bomb,thunderbolt,psychic	unknown
+130	갸라도스	Gyarados	물,비행	95,125,79,60,100,81	위협,자기과신	waterfall,crunch,earthquake,dragon-dance	unknown
+149	망나뇽	Dragonite	드래곤,비행	91,134,95,100,100,80	정신력,멀티스케일	dragon-claw,earthquake,extreme-speed,dragon-dance	unknown
+184	마릴리	Azumarill	물,페어리	100,50,80,60,80,50	두꺼운지방,천하장사,초식	play-rough,liquidation,aqua-jet,ice-beam	unknown
+373	보만다	Salamence	드래곤,비행	95,135,80,110,80,100	위협,자기과신	dragon-claw,earthquake,flamethrower,dragon-dance	unknown
+445	한카리아스	Garchomp	드래곤,땅	108,130,95,80,85,102	모래숨기,까칠한피부	earthquake,dragon-claw,stone-edge,swords-dance	unknown
+448	루카리오	Lucario	격투,강철	70,110,70,115,70,90	불굴의마음,정신력,정의의마음	close-combat,flash-cannon,extreme-speed,nasty-plot	unknown
+479	로토무	Rotom	전기,고스트	50,50,77,95,77,91	부유	thunderbolt,shadow-ball,will-o-wisp,thunder-wave	unknown
+635	삼삼드래	Hydreigon	악,드래곤	92,105,90,125,90,98	부유	dark-pulse,draco-meteor,flamethrower,flash-cannon	unknown
+658	개굴닌자	Greninja	물,악	72,95,67,103,71,122	급류,변환자재	surf,dark-pulse,ice-beam,hydro-pump	unknown
+730	누리레느	Primarina	물,페어리	80,74,74,126,116,60	급류,촉촉보이스	moonblast,sparkling-aria,ice-beam,energy-ball	unknown
+778	따라큐	Mimikyu	고스트,페어리	55,90,80,50,105,96	탈	play-rough,shadow-sneak,swords-dance,shadow-ball	unknown
+887	드래펄트	Dragapult	드래곤,고스트	88,120,75,100,75,142	클리어바디,틈새포착,저주받은바디	dragon-claw,shadow-ball,draco-meteor,flamethrower	unknown
+983	대도각참	Kingambit	악,강철	100,135,120,60,85,50	오기,총대장,프레셔	kowtow-cleave,iron-head,sucker-punch,swords-dance	unknown
+1000	타부자고	Gholdengo	강철,고스트	87,60,95,133,91,84	황금몸	make-it-rain,shadow-ball,nasty-plot,recover	unknown

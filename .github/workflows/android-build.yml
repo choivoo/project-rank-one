@@ -1,0 +1,55 @@
+name: Android RC build and catalog
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ['signing/**']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Install Android SDK
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Verify core
+        run: |
+          sh build_core.sh
+          python3 tests/test_import.py
+      - name: Fetch pinned catalog
+        uses: actions/checkout@v4
+        with:
+          repository: PokeAPI/pokeapi
+          ref: 8ad646541e6b13fd4a51734ea7444bfd4da224be
+          path: upstream-pokeapi
+          persist-credentials: false
+          sparse-checkout: |
+            data/v2/csv
+            LICENSE.md
+          sparse-checkout-cone-mode: false
+      - name: Build catalog
+        run: |
+          python3 tools/build_champions_catalog.py upstream-pokeapi/data/v2/csv app/src/main/assets/generated --snapshot 8ad646541e6b13fd4a51734ea7444bfd4da224be
+          cp upstream-pokeapi/LICENSE.md app/src/main/assets/generated/THIRD_PARTY_POKEAPI_LICENSE.txt
+      - name: Build smoke APK
+        run: |
+          gradle :app:assembleDebug --no-daemon
+          mkdir -p dist
+          cp app/build/outputs/apk/debug/app-debug.apk dist/RANK_ONE_RC_SMOKE_ONLY.apk
+          cp app/src/main/assets/generated/manifest.json dist/catalog-manifest.json
+          cp app/src/main/assets/generated/THIRD_PARTY_POKEAPI_LICENSE.txt dist/
+          sha256sum dist/RANK_ONE_RC_SMOKE_ONLY.apk > dist/SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rankone-rc-smoke-not-updatable
+          path: dist/
+          retention-days: 14

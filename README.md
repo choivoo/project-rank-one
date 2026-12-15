@@ -1,2 +1,9 @@
-# project-rank-one
-Android battle analysis and offline training assistant
+# PROJECT RANK ONE
+독립 Android 배틀 분석 및 오프라인 연습 앱. RC 개발판, 정식 1.0 아님.
+
+- 전체 도감 및 Champions 버전 그룹 기술 데이터는 CI에서 고정 PokéAPI 스냅샷으로 생성합니다.
+- 18 타입 상성 및 일부 배틀 효과; 실제 시즌의 정확한 효과·레귤레이션/장치 검증 전.
+- 폴더블, Flip, 일반 스마트폰 레이아웃 자동/수동 설정.
+- [빌드 현황](../../actions), [데이터 출처](DATA_SOURCE.md), [서명 및 업데이트](SIGNING_GUIDE_KR.md).
+
+온라인 외부 게임 자동 터치나 보호 기능 우회는 제공하지 않습니다.

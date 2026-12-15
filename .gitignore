@@ -1,0 +1,10 @@
+.gradle/
+build/
+app/build/
+local.properties
+**/__pycache__/
+*.apk
+/upstream-pokeapi/
+/app/src/main/assets/generated/
+*.p12
+*.jks

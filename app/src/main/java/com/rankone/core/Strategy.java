@@ -1,0 +1,11 @@
+package com.rankone.core;
+import java.util.*;
+public final class Strategy {
+ public static final class Choice {public final Battle.Action action;public final double score,worst;Choice(Battle.Action a,double s,double w){action=a;score=s;worst=w;}}
+ // Each legal friendly action is evaluated against every legal enemy action.
+ // The score is a heuristic, not an empirical win probability.
+ public static List<Choice> rank(Battle.State state,int side,int samples,long timeBudgetMs){long deadline=System.nanoTime()+Math.max(1,timeBudgetMs)*1000000L;List<Choice> result=new ArrayList<>();List<Battle.Action> own=Battle.legal(state.sides[side]),opp=Battle.legal(state.sides[1-side]);for(Battle.Action a:own){double sum=0,worst=Double.POSITIVE_INFINITY;int count=0;for(Battle.Action b:opp){for(int i=0;i<Math.max(1,samples);i++){Battle.State s=state.copy();try{Battle.step(s,side==0?a:b,side==0?b:a,new Random(9103L+997*i));double v=Battle.value(s,side);if(a.kind==Battle.Action.Kind.SWITCH)v-=2;sum+=v;worst=Math.min(worst,v);count++;}catch(IllegalArgumentException ignored){} } }if(count>0){double avg=sum/count;double base=Battle.value(state,side);double weight=base>30?.55:base< -30?.15:.35;result.add(new Choice(a,avg*(1-weight)+worst*weight,worst));} if(System.nanoTime()>deadline&&!result.isEmpty())break;}
+  if(result.isEmpty())result.add(new Choice(own.get(0),0,0));result.sort(Comparator.comparingDouble((Choice x)->x.score).reversed());return result;}
+ public static List<Dex.Species> select(Dex dex,List<Dex.Species> mine,List<Dex.Species> enemy,int n){if(enemy.isEmpty())throw new IllegalArgumentException("상대 파티 필요");List<Dex.Species> out=new ArrayList<>(mine);out.sort(Comparator.comparingDouble((Dex.Species s)->match(dex,s,enemy)).reversed());return new ArrayList<>(out.subList(0,Math.min(n,out.size())));}
+ private static double match(Dex d,Dex.Species s,List<Dex.Species> enemy){double total=0;for(Dex.Species e:enemy){double offense=0,defense=0;Battle.Mon from=Battle.Mon.sample(d,s),target=Battle.Mon.sample(d,e);for(Dex.Move m:from.moves)offense=Math.max(offense,Battle.damage(from,target,m).max/(double)target.hp*m.accuracy/100);for(Dex.Move m:target.moves)defense=Math.max(defense,Battle.damage(target,from,m).max/(double)from.hp*m.accuracy/100);total+=offense-defense+(s.stats[5]>e.stats[5]?0.05:0); }return total/enemy.size();}
+}
