@@ -1,0 +1,51 @@
+"""Exercise the project's own UI in an Android emulator. Never drive an external game."""
+import subprocess, time, xml.etree.ElementTree as ET, re, pathlib
+def adb(*a):
+ return subprocess.check_output(['adb',*a],text=True,stderr=subprocess.STDOUT)
+def ui():
+ adb('shell','uiautomator','dump','/sdcard/rankone-smoke.xml')
+ return ET.fromstring(adb('shell','cat','/sdcard/rankone-smoke.xml'))
+def wait_text(needle,timeout=30):
+ end=time.monotonic()+timeout
+ while time.monotonic()<end:
+  try:
+   root=ui()
+   matches=[n for n in root.iter('node') if needle in n.get('text','')]
+   if matches:return matches[0]
+  except (subprocess.CalledProcessError,ET.ParseError):pass
+  time.sleep(1)
+ raise AssertionError('missing UI text: '+needle)
+def tap(needle):
+ n=None
+ for _ in range(7):
+  try:n=wait_text(needle,4);break
+  except AssertionError:adb('shell','input','swipe','400','1150','400','400','400')
+ if n is None:raise AssertionError('control missing '+needle)
+ b=list(map(int,re.findall(r'\d+',n.get('bounds',''))))
+ assert len(b)==4 and b[2]>b[0] and b[3]>b[1],needle
+ adb('shell','input','tap',str((b[0]+b[2])//2),str((b[1]+b[3])//2))
+apk=pathlib.Path('dist/PROJECT_RANK_ONE_1.0_RC1_TEST.apk')
+adb('install','-r',str(apk))
+adb('shell','am','start','-W','-n','com.rankone.mobile/.MainActivity')
+wait_text('RANK ONE')
+wait_text('도감 레코드')
+print('PASS Android install + startup + full catalog load')
+try:
+ adb('shell','wm','density','240')
+ for width,label in [(540,'Flip'),(720,'일반 스마트폰'),(1050,'Fold'),(1600,'Fold Wide')]:
+  adb('shell','wm','size',f'{width}x1600' if width!=720 else '720x1280')
+  wait_text(label)
+  print('PASS emulated screen width profile',width,label)
+finally:
+ adb('shell','wm','size','reset');adb('shell','wm','density','reset')
+# Home has direct entry even when tab bar horizontally scrolls.
+tap('오프라인 자동 연습')
+wait_text('오프라인 전술 연습')
+tap('사용자 vs AI 선출')
+wait_text('인스턴스',45)
+wait_text('내 선출',45)
+print('PASS own-app offline instance starts with auto selection')
+tap('긴급 정지')
+wait_text('STOPPED')
+print('PASS offline emergency stop')
+print('Physical Fold device and official game OCR remain untested.')

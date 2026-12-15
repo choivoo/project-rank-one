@@ -1,0 +1,8 @@
+package com.rankone.mobile;
+import android.content.SharedPreferences;import android.graphics.Bitmap;import com.rankone.core.VisualIdentity;import java.util.*;
+final class VisualStore {
+ static Map<String,List<VisualIdentity.Fingerprint>> load(SharedPreferences prefs){Map<String,List<VisualIdentity.Fingerprint>> refs=new LinkedHashMap<>();for(var e:prefs.getAll().entrySet())if(e.getKey().startsWith("visual|")&&e.getValue() instanceof String){String[] k=e.getKey().split("\\|");if(k.length==3)try{refs.computeIfAbsent(k[1],x->new ArrayList<>()).add(VisualIdentity.Fingerprint.decode((String)e.getValue()));}catch(Exception ignored){}}return refs;}
+ static VisualIdentity.Fingerprint fingerprint(Bitmap bmp){Bitmap tiny=Bitmap.createScaledBitmap(bmp,16,16,true);int[] px=new int[256];tiny.getPixels(px,0,16,0,0,16,16);if(tiny!=bmp)tiny.recycle();return VisualIdentity.fromArgb(px);}
+ static VisualIdentity.Fingerprint crop(Bitmap bmp,VisualIdentity.Region r){int x=Math.min(bmp.getWidth()-1,Math.round(r.x*bmp.getWidth())),y=Math.min(bmp.getHeight()-1,Math.round(r.y*bmp.getHeight()));int w=Math.max(1,Math.min(bmp.getWidth()-x,Math.round(r.w*bmp.getWidth()))),h=Math.max(1,Math.min(bmp.getHeight()-y,Math.round(r.h*bmp.getHeight())));Bitmap b=Bitmap.createBitmap(bmp,x,y,w,h);try{return fingerprint(b);}finally{if(b!=bmp)b.recycle();}}
+ static void remember(SharedPreferences prefs,String id,VisualIdentity.Fingerprint f){var keys=new ArrayList<String>();for(String k:prefs.getAll().keySet())if(k.startsWith("visual|"+id+"|"))keys.add(k);keys.sort(String::compareTo);var e=prefs.edit();while(keys.size()>=8)e.remove(keys.remove(0));e.putString("visual|"+id+"|"+System.currentTimeMillis(),f.encode()).apply();}
+}
