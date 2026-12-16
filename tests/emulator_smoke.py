@@ -6,6 +6,8 @@ def diagnostic_hook(exc_type,value,tb):
         print('=== Android crash / process diagnostics ===', flush=True)
         print(subprocess.check_output(['adb','logcat','-d','-t','600','AndroidRuntime:E','ActivityTaskManager:W','* :S'.replace(' ','')],text=True,stderr=subprocess.STDOUT),flush=True)
         print(subprocess.check_output(['adb','shell','dumpsys','activity','activities'],text=True,stderr=subprocess.STDOUT)[-12000:],flush=True)
+        subprocess.run(['adb','shell','uiautomator','dump','/sdcard/rankone-failure.xml'],check=False)
+        print(subprocess.check_output(['adb','shell','cat','/sdcard/rankone-failure.xml'],text=True,stderr=subprocess.STDOUT)[:18000],flush=True)
     except Exception as e: print('diagnostic error:',e,flush=True)
     sys.__excepthook__(exc_type,value,tb)
 sys.excepthook=diagnostic_hook
@@ -72,7 +74,8 @@ finally:
 # One-tap start must handle the missing game without requesting screen capture.
 tap('AI 화면 인식 시작 · 게임 자동 실행')
 wait_text('포켓몬 챔피언스 앱을 찾을 수 없음',30)
-tap('확인')
+# Dismiss the system-style dialog with Back; substring matching '확인' also matches body text.
+adb('shell','input','keyevent','4')
 wait_text('게임 + 분석 시작',45)
 print('PASS one-tap entry and missing-game safe fallback')
 adb('shell','input','keyevent','4')
