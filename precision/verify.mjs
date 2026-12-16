@@ -24,6 +24,19 @@ assert.deepEqual(validate(six),[]);
 const roster=selectRoster(six,six);assert.equal(roster.length,3);assert.equal(new Set(roster).size,3);
 const strict=createBattle(six,six.slice().reverse(),{strict:true});assert.deepEqual(strict.sides.map(x=>x.pokemon.length),[3,3]);step(strict,legal(strict,0)[0],legal(strict,1)[0]);assert.equal(strict.turn,2);strict.destroy?.();
 console.log('PASS strict M-D fixture, 6→3 selection, one turn');
-let result={engine:VERSION,total:ids.length,mapped:c.length-missing.length,past:past.map(x=>x.id),executedWithoutException:ids.length-failures.length,strictSixToThreeFixturePassed:true,conditionalNoMoveLog:conditional,failures,notes:'Technical fixture runs in custom singles; natural condition failures are not mechanics accuracy certification.'};
+const selfplay=[];
+for(let n=1;n<=3;n++){
+ const game=createBattle(six,six.slice().reverse(),{strict:true,seed:[n,2,3,4]});let steps=0;
+ while(!game.ended&&steps<30){
+  const before=JSON.stringify(game.toJSON());
+  const a=rank(game,0,130)[0]?.action??legal(game,0)[0],b=rank(game,1,130)[0]?.action??legal(game,1)[0];
+  assert.equal(JSON.stringify(game.toJSON()),before,'branch must not mutate live state');
+  step(game,a,b);steps++;
+  for(const side of game.sides)for(const p of side.pokemon)assert(p.hp>=0&&p.hp<=p.maxhp);
+ }
+ assert(steps>=1);selfplay.push({steps,turn:game.turn,ended:game.ended});game.destroy?.();
+}
+console.log('PASS multi-turn selfplay and live-state isolation',selfplay);
+let result={engine:VERSION,total:ids.length,mapped:c.length-missing.length,past:past.map(x=>x.id),executedWithoutException:ids.length-failures.length,strictSixToThreeFixturePassed:true,selfplay,conditionalNoMoveLog:conditional,failures,notes:'Technical fixture runs in custom singles; natural condition failures are not mechanics accuracy certification.'};
 fs.writeFileSync('coverage.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result,null,2));
 assert.equal(missing.length,0,'all candidate identifiers must map');assert.equal(failures.length,0,'all candidate actions must be callable in the fixture');

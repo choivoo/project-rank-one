@@ -39,6 +39,7 @@ export function createBattle(a,b,{seed=[1,2,3,4],strict=false}={}){
  const t1=normalizeTeam(order(a,b)),t2=normalizeTeam(order(b,a));
  const battle=new Battle({formatid:strict?REG:CUSTOM,seed,strictChoices:true,p1:{name:'내 팀',team:t1},p2:{name:'상대 팀',team:t2},send:()=>{}},dex);
  if(battle.p1?.activeRequest?.teamPreview||battle.p2?.activeRequest?.teamPreview){const first=t=>Array.from({length:Math.min(3,t.length)},(_,i)=>i+1).join('');battle.makeChoices('team '+first(t1),'team '+first(t2));}
+ battle.sendUpdates();
  return battle;
 }
 export function legal(battle,i){
@@ -58,6 +59,7 @@ export function step(battle,a,b){
  if(battle.ended)return;
  if(!legal(battle,0).includes(a)||!legal(battle,1).includes(b))throw Error('현재 요청에 없는 행동');
  battle.makeChoices(a,b);
+ battle.sendUpdates();
 }
 const value=(b,i)=>{
  if(b.ended)return b.winner===b.sides[i].name?1000:b.winner===b.sides[1-i].name?-1000:0;
@@ -66,11 +68,12 @@ const value=(b,i)=>{
 };
 export function rank(battle,i=0,budgetMs=250){
  const aa=legal(battle,i),bb=legal(battle,1-i);if(!aa.length)return [];
- const state=battle.toJSON(),deadline=Date.now()+budgetMs,rows=aa.map(a=>({action:a,count:0,mean:0,worst:10000}));
+ const state=JSON.stringify(battle.toJSON()),deadline=Date.now()+budgetMs,rows=aa.map(a=>({action:a,count:0,mean:0,worst:10000}));
  for(let trial=0;trial<2;trial++){
   if(trial&&Date.now()>deadline)break;
   for(const row of rows)for(const b of bb){
    const copy=Battle.fromJSON(state);
+   copy.send=()=>{};
    if(trial)copy.prng=new PRNG([321,432,543,654]);
    try{step(copy,i===0?row.action:b,i===0?b:row.action);const v=value(copy,i);row.count++;row.mean+=v;row.worst=Math.min(row.worst,v);}catch(e){row.count++;row.mean-=500;row.worst=Math.min(row.worst,-500);}
    copy.destroy?.();
