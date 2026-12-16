@@ -4,8 +4,9 @@ import java.util.stream.Collectors;
 /** Read-only Korean decision support. Never produces coordinates or performs input. */
 public final class LiveAdvisor {
  public static final class OwnSet {
-  public final int[] stats;public final String ability,item;
-  public OwnSet(int[] stats,String ability,String item){this.stats=stats==null?null:stats.clone();this.ability=ability;this.item=item;}
+  public final int[] stats;public final String ability,item,mega;public final List<String> moves;
+  public OwnSet(int[] stats,String ability,String item){this(stats,ability,item,List.of(),"");}
+  public OwnSet(int[] stats,String ability,String item,List<String> moves,String mega){this.stats=stats==null?null:stats.clone();this.ability=ability==null?"":ability;this.item=item==null?"":item;this.moves=List.copyOf(moves);this.mega=mega==null?"":mega;}
  }
  public static final class Advice {
   public final String headline,body;public final long elapsedMs;public final boolean actionable;
@@ -31,7 +32,7 @@ public final class LiveAdvisor {
  private Advice preview(BattleTracker t,long start){
   List<Dex.Species> a=species(t.own.party),b=species(t.opp.party);
   if(a.size()<3||b.size()<3)return waitFor("파티 식별 내 "+a.size()+"/6 · 상대 "+b.size()+"/6\n양쪽 포켓몬을 추가로 확인할 필요가 있습니다.",start);
-  List<Dex.Species> pick=Strategy.select(dex,a,b,3);
+  List<Dex.Species> pick=Strategy.selectConfigured(dex,a,b,3,ownSets);
   return new Advice("추천 선봉 · "+pick.get(0).name,"후속 "+names(pick.subList(1,3))+"\n내 "+a.size()+"/6 · 상대 "+b.size()+"/6 식별\n상대: "+names(b)+"\n"+(a.size()==6&&b.size()==6?"대면·커버리지 기준 조합 평가":"일부 파티만 확인 · 잠정 추천")+"\n선출 순서대로 직접 선택",true,start);
  }
  private boolean available(BattleTracker.Line l){String s=l.text.replaceAll("\\s+","");return !s.matches(".*(?<![0-9])0/[0-9]+.*")&&!s.contains("사용불가")&&!s.contains("사용할수없");}
@@ -50,17 +51,19 @@ public final class LiveAdvisor {
   if(t.own.hpMax>0){me.stats[0]=t.own.hpMax;me.hp=Math.max(1,t.own.hpCurrent);}
   else if(t.own.hpPercent>=0)me.hp=Math.max(1,me.stats[0]*t.own.hpPercent/100);
   List<Dex.Move> revealed=new ArrayList<>();for(String id:t.opp.confirmedMoves.getOrDefault(dex.baseId(foe),Collections.emptySet())){Dex.Move m=dex.moves.get(id);if(m!=null&&Battle.supported(m))revealed.add(m);}
-  List<Battle.Mon> hypotheses=OpponentInference.hypotheses(dex,foe,t.opp.hpPercent<0?100:t.opp.hpPercent,revealed);
+  OpponentModel.Profile profile=OpponentModel.profile(dex,foe,t.opp.hpPercent<0?100:t.opp.hpPercent,OpponentModel.Evidence.from(t.opp,dex.baseId(foe)),ownSets);
+  List<Battle.Mon> hypotheses=profile.scenarios.stream().map(x->x.mon).collect(Collectors.toList());
   if(hypotheses.isEmpty())return waitFor("상대 기술·육성 후보 부족",start);
   List<Battle.Mon> team=new ArrayList<>();team.add(me);
-  for(String id:t.own.eligibleBench){Dex.Species sp=dex.species.get(id);if(sp==null||dex.baseId(own).equals(id)||t.own.fainted.contains(id)||team.size()>=3)continue;Battle.Mon m=Battle.Mon.sample(dex,sp);if(m.moves.isEmpty())continue;Integer pct=t.own.lastHp.get(id);if(pct!=null)m.hp=Math.max(1,m.stats[0]*pct/100);team.add(m);}
-  if(!t.own.megaUsed&&t.controls.containsKey("메가진화")){List<Dex.Species> options=dex.megaOptions(own);if(options.size()==1)me.mega=options.get(0);}
+  Set<String> confirmedBench=new LinkedHashSet<>(t.own.eligibleBench);confirmedBench.addAll(t.own.entered);
+  for(String id:confirmedBench){Dex.Species sp=dex.species.get(id);if(sp==null||dex.baseId(own).equals(id)||t.own.fainted.contains(id)||team.size()>=3)continue;Battle.Mon m=OpponentModel.configured(dex,sp,ownSets.get(id),t.own.lastHp.getOrDefault(id,100));if(m.moves.isEmpty())continue;team.add(m);}
+  if(!t.own.megaUsed&&t.controls.containsKey("메가진화")){List<Dex.Species> options=dex.megaOptions(own);if(saved!=null&&!saved.mega.isEmpty())me.mega=options.stream().filter(x->x.id.equals(saved.mega)).findFirst().orElse(null);else if(options.size()==1)me.mega=options.get(0);}
   Battle.Side side=new Battle.Side(team);side.megaUsed=t.own.megaUsed;
-  OpponentInference.Result result=OpponentInference.assess(side,hypotheses,budget);
+  TacticalRead.Result result=TacticalRead.assess(dex,t,side,profile,ownSets,budget);
   List<Strategy.Choice> ranked=result.choices.stream().filter(c->c.action.kind==Battle.Action.Kind.SWITCH||((c.action.kind==Battle.Action.Kind.MOVE||c.action.kind==Battle.Action.Kind.MEGA_MOVE)&&c.action.index<moves.size())).collect(Collectors.toList());
   if(ranked.isEmpty())return waitFor("사용 가능한 기술 계산 불가",start);
   Battle.Action action=ranked.get(0).action;
-  if(action.kind==Battle.Action.Kind.SWITCH)return new Advice("추천 교체 · "+team.get(action.index).species.name,"교체 메뉴에서 생존 및 교체 가능 여부 확인 후 직접 선택\n상대 "+foe.name+" · "+result.scenarios+"개 시나리오 평가 (승률 아님)",true,start);
+  if(action.kind==Battle.Action.Kind.SWITCH)return new Advice("추천 교체 · "+team.get(action.index).species.name,"교체 가능 여부 확인 후 직접 선택\n상대 "+foe.name+" · "+profile.role+" (추정)\n"+profile.item+"\n상대 예상 행동 · 모델: "+result.summary()+"\n"+result.scenarios+"개 시나리오 평가 (승률 아님)"+recommendations(ranked,side),true,start);
   Dex.Move best=moves.get(action.index);
   int lo=Integer.MAX_VALUE,hi=0;for(Battle.Mon h:hypotheses){Battle.Range r=Battle.damage(me,h,best);lo=Math.min(lo,(int)Math.floor(100.0*r.min/h.stats[0]));hi=Math.max(hi,(int)Math.ceil(100.0*r.max/h.stats[0]));}
   String speed=me.stats[5]>result.maxSpeed?"선공 유력 (추정)":me.stats[5]<result.minSpeed?"후공 유력 (추정)":"동속/선공 불확실";
@@ -68,9 +71,10 @@ public final class LiveAdvisor {
   String alternative=ranked.size()>1?"\n대안 · "+ranked.get(1).action.label(side):"";
   String dmg=best.category.equals("X")?"변화 기술 · 효과/위험 평가":"예상 피해 "+lo+"~"+hi+"% (상대 최대 HP 기준·근사)";
   String seen=revealed.isEmpty()?"아직 확인된 상대 기술 없음":"확인 기술: "+revealed.stream().map(x->x.name).collect(Collectors.joining(" · "));
-  String info=foe.name+" ["+String.join("/",foe.types)+"] · "+hp+"\n"+dmg+"\n"+speed+" · 스피드 후보 "+result.minSpeed+"~"+result.maxSpeed+alternative+"\n"+seen+"\n특성 후보 "+String.join("/",foe.abilities)+"\n도구·육성 미확인 · "+result.scenarios+"개 시나리오 평가 (승률 아님)";
+  String info=foe.name+" ["+String.join("/",foe.types)+"] · "+hp+"\n"+dmg+"\n"+speed+" · 스피드 후보 "+result.minSpeed+"~"+result.maxSpeed+alternative+"\n"+seen+"\n"+profile.role+" (추정) · "+profile.ability+"\n"+profile.item+"\n예상 능력치 범위 (가정): "+profile.stats+"\n상대 예상 행동 · 모델: "+result.summary()+recommendations(ranked,side)+"\n"+result.scenarios+"개 시나리오 평가 (승률 아님)";
   return new Advice((action.kind==Battle.Action.Kind.MEGA_MOVE?"추천 · 메가진화 + ":"추천 기술 · ")+best.name,info,true,start);
  }
+ private String recommendations(List<Strategy.Choice> choices,Battle.Side side){StringBuilder b=new StringBuilder("\n상대 행동 대비 추천도 · 상대평가");double best=choices.get(0).score;for(var c:choices.subList(0,Math.min(4,choices.size()))){int score=(int)Math.round(100*Math.exp(Math.min(0,(c.score-best)/100.0)));b.append("\n").append(c.action.label(side)).append(" ").append(score).append("/100");}return b.toString();}
  private Advice replacement(BattleTracker t,long start){
   Dex.Species foe=dex.species.get(t.opp.active);
   if(foe==null)return waitFor("상대 포켓몬 확인 필요",start);
@@ -78,7 +82,7 @@ public final class LiveAdvisor {
   Set<String> seen=new HashSet<>();
   for(String label:t.buttons.keySet()){Dex.Species s=dex.exact(label);if(s!=null&&t.own.party.contains(dex.baseId(s))&&!t.own.fainted.contains(dex.baseId(s))&&(t.own.active==null||!dex.baseId(s).equals(dex.baseSpecies.getOrDefault(t.own.active,t.own.active)))&&seen.add(s.id))options.add(s);}
   if(options.isEmpty())return waitFor("교체 가능한 내 포켓몬 확인 필요",start);
-  List<Dex.Species> best=Strategy.select(dex,options,List.of(foe),1);
+  List<Dex.Species> best=Strategy.selectConfigured(dex,options,List.of(foe),1,ownSets);
   return new Advice("추천 교체 · "+best.get(0).name,"상대 "+foe.name+" ["+String.join("/",foe.types)+"]\n교체 후보 "+names(options)+"\n대면 평가 기준 · 설치기/미확인 효과는 별도 확인",true,start);
  }
 }
