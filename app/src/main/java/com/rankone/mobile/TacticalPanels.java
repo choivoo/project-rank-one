@@ -37,6 +37,15 @@ final class TacticalPanels {
    LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,-2);p.bottomMargin=dp(c,3);target.addView(tile,p);
   }
  }
+ /** Compact overlay: current simulation outlook and two most likely opponent choices.
+  * Values are from the live forecast, not prefilled. */
+ static void miniForecast(LinearLayout target,HudSnapshot snap){
+  Context c=target.getContext();target.removeAllViews();BattleForecast.Result f=snap.forecast;
+  LinearLayout summary=row(c);weighted(summary,txt(c,"모의 예상 승률",11,BLUE,true));summary.addView(txt(c,f.winText(),19,f.hasWinEstimate()&&f.win()>=50?GREEN:AMBER,true));target.addView(summary);
+  if(f.samples()>0)target.addView(txt(c,"완료 "+f.resolved()+" / "+f.samples()+"회 · 상대 정보 추정",10,MUTED,false));
+  if(!f.recommendation.isEmpty()){LinearLayout pick=row(c);pick.addView(txt(c,"내 선출",10,BLUE,true));for(String id:f.recommendation)AtlasIcons.addImage(pick,AtlasIcons.pokemon(c.getAssets(),id),names(snap,List.of(id))+" 스프라이트",20);weighted(pick,txt(c,names(snap,f.recommendation),10,TEXT,true));target.addView(pick);}
+  if(!f.opposition.isEmpty()){LinearLayout opp=row(c);opp.addView(txt(c,"상대 추정",10,BLUE,true));for(int i=0;i<Math.min(2,f.opposition.size());i++){BattleForecast.Combo combo=f.opposition.get(i);LinearLayout cbox=row(c);for(String id:combo.order)AtlasIcons.addImage(cbox,AtlasIcons.pokemon(c.getAssets(),id),names(snap,List.of(id))+" 스프라이트",17);cbox.addView(txt(c,percent(combo.probability),10,AMBER,true));weighted(opp,cbox);}target.addView(opp);}
+ }
  static void forecast(LinearLayout target,HudSnapshot snap){
   Context c=target.getContext();target.removeAllViews();BattleForecast.Result f=snap.forecast;
   target.addView(txt(c,"예상 승률 · 모의 배틀",13,BLUE,true));
