@@ -1,8 +1,8 @@
-name: Android 1.0 FINAL fast private template
+name: Android 1.0 FINAL one-tap private template
 on:
   workflow_dispatch:
   push:
-    branches: [final-fast-personal-build]
+    branches: [final-onetap-personal-build]
 permissions:
   contents: read
 jobs:
@@ -13,7 +13,7 @@ jobs:
       RANKONE_PRIVATE_IMAGES: '1'
       RANKONE_APPLICATION_ID: 'com.rankone.mobile.tactical.personal'
       RANKONE_APP_LABEL: 'RANK ONE FINAL 개인용'
-      RANKONE_VERSION_CODE: '14'
+      RANKONE_VERSION_CODE: '15'
       RANKONE_VERSION_NAME: '1.0'
     steps:
       - uses: actions/checkout@v4
@@ -44,7 +44,7 @@ jobs:
       - name: Verify core and bundled full catalog
         run: |
           sh build_core.sh
-          for test in FullCatalogTest AdvancedTest MoveEffectsTest LiveAdvisorTest HudSnapshotTest TrackerTest AutoPilotTest SpeciesVisionTest BattleForecastTest TacticalReadTest FastPreviewTest; do
+          for test in FullCatalogTest AdvancedTest MoveEffectsTest LiveAdvisorTest HudSnapshotTest TrackerTest AutoPilotTest SpeciesVisionTest BattleForecastTest TacticalReadTest FastPreviewTest HudPlacementTest; do
             java -cp build/core tests/$test.java
           done
           python3 tests/test_import.py
@@ -85,7 +85,7 @@ jobs:
           rm -f "$RUNNER_TEMP/private-payload.tgz"
       - uses: actions/upload-artifact@v4
         with:
-          name: rankone-final-fast-encrypted
+          name: rankone-final-onetap-encrypted
           path: encrypted/rankone-private.cms
           retention-days: 2
       - name: Remove source images and plaintext build
