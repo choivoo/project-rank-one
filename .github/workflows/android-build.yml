@@ -1,8 +1,8 @@
-name: Android 1.0 Fold Vision Plus private update preparation
+name: Android 1.0 Fold Vision Plus separate personal build
 on:
   workflow_dispatch:
   push:
-    branches: [fold-vision-plus-v19]
+    branches: [fold-vision-plus-v19-separate]
 permissions:
   contents: read
 jobs:
@@ -11,8 +11,8 @@ jobs:
     timeout-minutes: 60
     env:
       RANKONE_PRIVATE_IMAGES: '1'
-      RANKONE_APPLICATION_ID: 'com.rankone.mobile.tactical.personal'
-      RANKONE_APP_LABEL: 'RANK ONE FINAL 개인용'
+      RANKONE_APPLICATION_ID: 'com.rankone.mobile.foldplus.personal'
+      RANKONE_APP_LABEL: 'RANK ONE FOLD PLUS'
       RANKONE_VERSION_CODE: '19'
       RANKONE_VERSION_NAME: '1.0'
     steps:
@@ -77,7 +77,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always() && steps.apk_build.outcome == 'success'
         with:
-          name: rankone-fold-vision-plus-v19-encrypted
+          name: rankone-fold-vision-plus-v19-separate-encrypted
           path: encrypted/rankone-private.cms
           retention-days: 2
       - name: Remove source images and plaintext build
