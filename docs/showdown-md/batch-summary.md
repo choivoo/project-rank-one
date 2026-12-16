@@ -1,6 +1,6 @@
 # Showdown 봇 대량 실행 결과 ([Gen 9 Champions] BSS Reg M-D)
 
-These are tests of the app engine on the Showdown simulator. They are not real ranked results. Decision budget: 300 ms.
+Showdown 시뮬레이터에서 앱 엔진을 시험한 결과이며 실제 랭크전 성적이 아닙니다. 결정당 탐색 시간은 300 ms입니다.
 
 | 대전 | 판수 | 결과 | 평균 턴 | 봇 오류 |
 |---|---|---|---|---|
