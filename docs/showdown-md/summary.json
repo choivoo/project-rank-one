@@ -1,0 +1,20 @@
+[
+  {
+    "n": 1,
+    "win": "RankOne-A",
+    "turns": 11,
+    "names": [
+      "RankOne-A",
+      "RankOne-B"
+    ]
+  },
+  {
+    "n": 2,
+    "win": "RankOne-A",
+    "turns": 3,
+    "names": [
+      "RankOne-A",
+      "RankOne-B"
+    ]
+  }
+]

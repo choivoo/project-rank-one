@@ -1,0 +1,123 @@
+== RankOne-A
+Annihilape (M) @ Leftovers  
+Ability: Defiant  
+Level: 50  
+EVs: 11 HP / 11 Atk / 11 Def / 11 SpA / 11 SpD / 11 Spe  
+Serious Nature  
+- ragefist  
+- drainpunch  
+- bulkup  
+- taunt  
+
+Dragalge (M) @ Choice Specs  
+Ability: Adaptability  
+Level: 50  
+EVs: 11 HP / 11 Atk / 11 Def / 11 SpA / 11 SpD / 11 Spe  
+Serious Nature  
+- sludgebomb  
+- flipturn  
+- dracometeor  
+- focusblast  
+
+Simisage (F) @ Sitrus Berry  
+Ability: Overgrow  
+Level: 50  
+EVs: 11 HP / 11 Def / 11 SpA / 11 SpD / 11 Spe  
+Serious Nature  
+- focusblast  
+- nastyplot  
+- energyball  
+- substitute  
+
+Kleavor (F) @ Life Orb  
+Ability: Sharpness  
+Level: 50  
+EVs: 11 HP / 11 Atk / 11 Def / 11 SpA / 11 SpD / 11 Spe  
+Serious Nature  
+- uturn  
+- defog  
+- xscissor  
+- stoneaxe  
+
+Persian (Persian-Alola) (F) @ Focus Sash  
+Ability: Fur Coat  
+Level: 50  
+EVs: 11 HP / 11 Def / 11 SpA / 11 SpD / 11 Spe  
+Serious Nature  
+- hypnosis  
+- darkpulse  
+- nastyplot  
+- thunderbolt  
+
+Alakazam (F) @ Alakazite  
+Ability: Magic Guard  
+Level: 50  
+EVs: 11 HP / 11 Def / 11 SpA / 11 SpD / 11 Spe  
+Serious Nature  
+- encore  
+- psyshock  
+- focusblast  
+- nastyplot  
+
+
+== RankOne-B
+Diggersby (F) @ Choice Band  
+Ability: Huge Power  
+Level: 50  
+EVs: 11 HP / 11 Atk / 11 Def / 11 SpA / 11 SpD / 11 Spe  
+Serious Nature  
+- foulplay  
+- earthquake  
+- uturn  
+- bodyslam  
+
+Volcarona (M) @ Leftovers  
+Ability: Flame Body  
+Level: 50  
+EVs: 11 HP / 11 Def / 11 SpA / 11 SpD / 11 Spe  
+Serious Nature  
+- quiverdance  
+- bugbuzz  
+- fierydance  
+- morningsun  
+
+Gengar (M) @ Life Orb  
+Ability: Cursed Body  
+Level: 50  
+EVs: 11 HP / 11 Def / 11 SpA / 11 SpD / 11 Spe  
+Serious Nature  
+- focusblast  
+- shadowball  
+- nastyplot  
+- sludgewave  
+
+Liepard (M) @ Sitrus Berry  
+Ability: Prankster  
+Level: 50  
+EVs: 11 HP / 11 Atk / 11 Def / 11 SpA / 11 SpD / 11 Spe  
+Serious Nature  
+- encore  
+- knockoff  
+- uturn  
+- thunderwave  
+
+Cofagrigus (M) @ Focus Sash  
+Ability: Mummy  
+Level: 50  
+EVs: 11 HP / 11 Def / 11 SpA / 11 SpD  
+Serious Nature  
+- trickroom  
+- shadowball  
+- bodypress  
+- irondefense  
+
+Clefable (M) @ Clefablite  
+Ability: Magic Guard  
+Level: 50  
+EVs: 11 HP / 11 Def / 11 SpA / 11 SpD / 11 Spe  
+Serious Nature  
+- moonblast  
+- stealthrock  
+- thunderwave  
+- moonlight  
+

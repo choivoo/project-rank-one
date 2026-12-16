@@ -1,0 +1,149 @@
+|t:|1797382943
+|gametype|singles
+|player|p1|RankOne-A||
+|player|p2|RankOne-B||
+|gen|9
+|tier|[Gen 9 Champions] BSS Reg M-D
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Thievul, L50, M|
+|poke|p1|Clefable, L50, M|
+|poke|p1|Tauros-Paldea-Aqua, L50, M|
+|poke|p1|Mudsdale, L50, M|
+|poke|p1|Cryogonal, L50|
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p2|Simipour, L50, F|
+|poke|p2|Grapploct, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Lycanroc, L50, M|
+|poke|p2|Whimsicott, L50, M|
+|teampreview|3
+|
+|t:|1797382944
+|teamsize|p1|3
+|teamsize|p2|3
+|start
+|switch|p1a: Clefable|Clefable, L50, M|100/100
+|switch|p2a: Annihilape|Annihilape, L50, M|100/100
+|turn|1
+|
+|t:|1797382944
+|detailschange|p1a: Clefable|Clefable-Mega, L50, M
+|-mega|p1a: Clefable|Clefable|Clefablite
+|move|p2a: Annihilape|Rage Fist|p1a: Clefable
+|-damage|p1a: Clefable|81/100
+|move|p1a: Clefable|Moonblast|p2a: Annihilape
+|-supereffective|p2a: Annihilape|1
+|-damage|p2a: Annihilape|22/100
+|
+|upkeep
+|turn|2
+|
+|t:|1797382945
+|switch|p2a: Lycanroc|Lycanroc, L50, M|100/100
+|move|p1a: Clefable|Moonblast|p2a: Lycanroc
+|-damage|p2a: Lycanroc|34/100
+|
+|upkeep
+|turn|3
+|
+|t:|1797382945
+|switch|p1a: Tauros|Tauros-Paldea-Aqua, L50, M|100/100
+|move|p2a: Lycanroc|Stone Edge|p1a: Tauros
+|-resisted|p1a: Tauros|1
+|-damage|p1a: Tauros|75/100
+|-damage|p2a: Lycanroc|24/100|[from] item: Life Orb
+|
+|upkeep
+|turn|4
+|
+|t:|1797382945
+|switch|p2a: Whimsicott|Whimsicott, L50, M|100/100
+|move|p1a: Tauros|Liquidation|p2a: Whimsicott
+|-resisted|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|76/100
+|
+|upkeep
+|turn|5
+|
+|t:|1797382945
+|switch|p1a: Cryogonal|Cryogonal, L50|100/100
+|move|p2a: Whimsicott|Moonblast|p1a: Cryogonal
+|-damage|p1a: Cryogonal|74/100
+|
+|upkeep
+|turn|6
+|
+|t:|1797382945
+|move|p2a: Whimsicott|Moonblast|p1a: Cryogonal
+|-damage|p1a: Cryogonal|51/100
+|move|p1a: Cryogonal|Freeze-Dry|p2a: Whimsicott
+|-supereffective|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|1/100
+|
+|upkeep
+|turn|7
+|
+|t:|1797382945
+|move|p2a: Whimsicott|Moonblast|p1a: Cryogonal
+|-damage|p1a: Cryogonal|27/100
+|move|p1a: Cryogonal|Recover|p1a: Cryogonal
+|-heal|p1a: Cryogonal|77/100
+|
+|upkeep
+|turn|8
+|
+|t:|1797382945
+|move|p2a: Whimsicott|Moonblast|p1a: Cryogonal
+|-damage|p1a: Cryogonal|56/100
+|move|p1a: Cryogonal|Freeze-Dry|p2a: Whimsicott
+|-supereffective|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|0 fnt
+|faint|p2a: Whimsicott
+|
+|upkeep
+|
+|t:|1797382945
+|switch|p2a: Lycanroc|Lycanroc, L50, M|24/100
+|turn|9
+|
+|t:|1797382945
+|move|p2a: Lycanroc|Accelerock|p1a: Cryogonal
+|-supereffective|p1a: Cryogonal|1
+|-damage|p1a: Cryogonal|0 fnt
+|faint|p1a: Cryogonal
+|-damage|p2a: Lycanroc|14/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1797382945
+|switch|p1a: Tauros|Tauros-Paldea-Aqua, L50, M|75/100
+|turn|10
+|
+|t:|1797382945
+|move|p2a: Lycanroc|Close Combat|p1a: Tauros
+|-damage|p1a: Tauros|32/100
+|-unboost|p2a: Lycanroc|def|1
+|-unboost|p2a: Lycanroc|spd|1
+|-enditem|p1a: Tauros|Sitrus Berry|[eat]
+|-heal|p1a: Tauros|57/100|[from] item: Sitrus Berry
+|-damage|p2a: Lycanroc|4/100|[from] item: Life Orb
+|move|p1a: Tauros|Liquidation|p2a: Lycanroc
+|-supereffective|p2a: Lycanroc|1
+|-damage|p2a: Lycanroc|0 fnt
+|faint|p2a: Lycanroc
+|
+|upkeep
+|
+|t:|1797382945
+|switch|p2a: Annihilape|Annihilape, L50, M|22/100
+|turn|11
+|
+|t:|1797382945
+|move|p1a: Tauros|Liquidation|p2a: Annihilape
+|-damage|p2a: Annihilape|0 fnt
+|faint|p2a: Annihilape
+|
+|win|RankOne-A

@@ -1,0 +1,148 @@
+package com.rankone.core;
+
+import java.util.*;
+import java.util.regex.*;
+
+/**
+ * Frame-to-frame battle state tracker built from positioned OCR lines.
+ * Side membership uses message cues first ("상대의 X", "상대는 X를 내보냈다", "가랏! X"),
+ * then screen position (opponent HUD above hudSplitY, own party left of previewSplitX on team preview).
+ * Positions are normalized 0..1. Layout splits are user-adjustable because real Champions
+ * screenshots have not been validated.
+ */
+public final class BattleTracker {
+ public static final class Line {
+  public final String text;public final double x,y,w,h;
+  public Line(String text,double x,double y,double w,double h){this.text=text==null?"":text;this.x=x;this.y=y;this.w=w;this.h=h;}
+  double cx(){return x+w/2;}double cy(){return y+h/2;}
+ }
+ public static final class Layout {
+  public final double hudSplitY,previewSplitX,hpRadius;public final boolean opponentTop,ownLeft;
+  public Layout(double hudSplitY,double previewSplitX,double hpRadius,boolean opponentTop,boolean ownLeft){this.hudSplitY=hudSplitY;this.previewSplitX=previewSplitX;this.hpRadius=hpRadius;this.opponentTop=opponentTop;this.ownLeft=ownLeft;}
+  public static Layout standard(){return new Layout(.5,.5,.22,true,true);}
+ }
+ public static final class SideState {
+  public final Set<String> party=new LinkedHashSet<>(),fainted=new LinkedHashSet<>();
+  public String active;public int hpPercent=-1,hpCurrent=-1,hpMax=-1;public double hpX=-1,hpY=-1;
+  public boolean megaUsed;public String megaSpecies;
+  public final Map<String,Integer> lastHp=new LinkedHashMap<>();
+ }
+ public final Dex dex;private final Identity identity;public Layout layout;
+ public final SideState own=new SideState(),opp=new SideState();
+ public int turn;public Observation.Phase phase=Observation.Phase.UNKNOWN;public String result="";public boolean turnFromScreen;
+ public final List<String> events=new ArrayList<>();
+ private boolean awaitingNextTurn;
+
+ public BattleTracker(Dex dex){this(dex,new Identity(dex),Layout.standard());}
+ public BattleTracker(Dex dex,Identity identity,Layout layout){this.dex=dex;this.identity=identity;this.layout=layout;}
+
+ private static final Pattern TURN=Pattern.compile("(?:턴|turn|TURN|Turn)\\s*([0-9]{1,3})|([0-9]{1,3})\\s*턴");
+ private static final Pattern PCT=Pattern.compile("(?<![0-9])([0-9]{1,3})\\s*%");
+ private static final Pattern FRACTION=Pattern.compile("(?<![0-9])([0-9]{1,3})\\s*/\\s*([0-9]{1,3})(?![0-9])");
+
+ public static String joined(List<Line> lines){StringBuilder b=new StringBuilder();for(Line l:lines)b.append(l.text).append('\n');return b.toString();}
+
+ /** Feed one recognized frame. Returns the frame-level observation. */
+ public Observation update(List<Line> lines){
+  Observation obs=Observation.parse(dex,identity,joined(lines));
+  Observation.Phase previous=phase;phase=obs.phase;
+  if(!obs.result.isEmpty()&&result.isEmpty()){result=obs.result;events.add("결과 "+result);}
+  // 1) turn counter
+  Integer shown=null;for(Line l:lines){Matcher m=TURN.matcher(l.text);if(m.find()){shown=Integer.parseInt(m.group(1)!=null?m.group(1):m.group(2));break;}}
+  if(shown!=null&&shown>0&&shown<1000){if(shown!=turn)events.add("턴 "+shown+" (화면)");turn=shown;turnFromScreen=true;awaitingNextTurn=false;}
+  else if(phase==Observation.Phase.MOVE_MENU&&(turn==0||awaitingNextTurn)){turn++;awaitingNextTurn=false;events.add("턴 "+turn+" (추정)");}
+  // a battle-message frame (resolution text ends with '!') between two move menus closes the turn; blank OCR flicker does not
+  if(turn>0&&(phase==Observation.Phase.RESOLVING||phase==Observation.Phase.SWITCH_MENU||(phase==Observation.Phase.UNKNOWN&&joined(lines).contains("!"))))awaitingNextTurn=true;
+  // 2) species lines with side + position
+  List<Line> hpLines=new ArrayList<>();for(Line l:lines)if(PCT.matcher(l.text).find()||FRACTION.matcher(l.text).find())hpLines.add(l);
+  for(Line l:lines){
+   String text=l.text;String n=Dex.normalize(text);
+   boolean megaMsg=n.contains("메가진화");
+   List<String> species=speciesIn(text);
+   if(species.isEmpty()&&!megaMsg)continue;
+   Boolean opponent=cueSide(n);
+   if(opponent==null&&phase==Observation.Phase.PREVIEW)opponent=layout.ownLeft?l.cx()>=layout.previewSplitX:l.cx()<layout.previewSplitX;
+   if(opponent==null&&isHud(l,species))opponent=layout.opponentTop?l.cy()<layout.hudSplitY:l.cy()>=layout.hudSplitY;
+   // battle messages name the opponent's Pokémon with a "상대" prefix; unprefixed messages are the player's
+   if(opponent==null&&!isHud(l,species)&&phase!=Observation.Phase.PREVIEW&&Dex.normalize(text).length()>6)opponent=false;
+   if(opponent==null)continue;
+   SideState side=opponent?opp:own;
+   for(String id:species){
+    String sp=resolveMega(text,id,side,megaMsg);
+    if(phase==Observation.Phase.PREVIEW){if(side.party.size()<6)side.party.add(dex.baseSpecies.getOrDefault(sp,sp));continue;}
+    if(side.party.size()<6||side.party.contains(base(sp)))side.party.add(base(sp));
+    if(n.contains("기절")){if(side.fainted.add(base(sp)))events.add((opponent?"상대 ":"내 ")+name(sp)+" 기절");if(sp.equals(side.active))side.hpPercent=0;continue;}
+    if(n.contains("돌아와")||n.contains("돌아왔다"))continue;
+    if(side.megaSpecies!=null&&base(side.megaSpecies).equals(base(sp)))sp=side.megaSpecies;
+    if(side.active==null||!base(side.active).equals(base(sp))){side.active=sp;side.hpPercent=side.lastHp.getOrDefault(base(sp),-1);side.hpCurrent=side.hpMax=-1;events.add((opponent?"상대 ":"내 ")+name(sp)+" 등장");}
+    else side.active=sp;
+    if(isHud(l,species))attachHp(side,l,hpLines);
+   }
+   if(megaMsg&&species.isEmpty()&&!side.megaUsed){side.megaUsed=true;events.add((opponent?"상대 ":"내 ")+"메가진화");}
+  }
+  return obs;
+ }
+
+ private boolean isHud(Line l,List<String> species){String n=Dex.normalize(l.text);if(n.length()>24)return false;for(String s:species)if(n.length()<=Dex.normalize(name(s)).length()+8)return true;return false;}
+
+ private static Boolean cueSide(String n){
+  if(n.startsWith("상대의")||n.startsWith("상대")||n.contains("상대는")||n.contains("상대의"))return true;
+  if(n.startsWith("가랏")||n.startsWith("가라")||n.startsWith("부탁해")||n.startsWith("힘내")||n.contains("돌아와"))return false;
+  return null;
+ }
+
+ private void attachHp(SideState side,Line name,List<Line> hpLines){
+  Line best=null;double bd=layout.hpRadius;
+  for(Line h:hpLines){double d=Math.hypot(h.cx()-name.cx(),(h.cy()-name.cy())*1.5);if(d<bd){bd=d;best=h;}}
+  if(best==null)return;
+  Matcher f=FRACTION.matcher(best.text);Matcher p=PCT.matcher(best.text);
+  int pct;
+  if(f.find()){int cur=Integer.parseInt(f.group(1)),max=Integer.parseInt(f.group(2));if(max==0||cur>max)return;side.hpCurrent=cur;side.hpMax=max;pct=(int)Math.round(cur*100.0/max);}
+  else if(p.find()){pct=Integer.parseInt(p.group(1));if(pct>100)return;side.hpCurrent=side.hpMax=-1;}else return;
+  if(pct!=side.hpPercent&&side.active!=null)events.add(name(side.active)+" HP "+pct+"%");
+  side.hpPercent=pct;side.hpX=best.cx();side.hpY=best.cy();if(side.active!=null)side.lastHp.put(base(side.active),pct);
+ }
+
+ private String resolveMega(String text,String id,SideState side,boolean megaMsg){
+  String n=Dex.normalize(text);Dex.Species s=dex.species.get(id);
+  boolean megaName=n.contains("메가"+Dex.normalize(s.name))||s.en.contains("-mega");
+  if(!(megaMsg||megaName))return id;
+  List<Dex.Species> options=dex.megaOptions(s);
+  String chosen=s.en.contains("-mega")?id:null;
+  if(chosen==null&&!options.isEmpty()){
+   chosen=options.get(0).id;
+   for(Dex.Species o:options){if(o.en.endsWith("-x")&&(n.contains("메가"+Dex.normalize(s.name)+"x")))chosen=o.id;if(o.en.endsWith("-y")&&(n.contains("메가"+Dex.normalize(s.name)+"y")))chosen=o.id;}
+  }
+  if(chosen==null)return id;
+  if(!side.megaUsed||side.megaSpecies==null){side.megaUsed=true;side.megaSpecies=chosen;events.add((side==opp?"상대 ":"내 ")+name(id)+" 메가진화 → "+chosen);}
+  return chosen;
+ }
+
+ private List<String> speciesIn(String text){
+  String n=Dex.normalize(text);List<String> out=new ArrayList<>();int bestLen=0;
+  // longest-name match first so "메가니움" beats "메가", "리자몽" form names don't collide
+  List<Dex.Species> hits=new ArrayList<>();
+  for(Dex.Species s:dex.list()){String k=Dex.normalize(s.name);if(k.length()>=2&&n.contains(k)&&!s.name.contains("("))hits.add(s);}
+  hits.sort((a,b)->Dex.normalize(b.name).length()-Dex.normalize(a.name).length());
+  for(Dex.Species s:hits){String k=Dex.normalize(s.name);boolean inside=false;for(String o:out)if(Dex.normalize(dex.species.get(o).name).contains(k))inside=true;
+   // "메가X" where X is a species: the "메가" prefix is not a separate species
+   if(!inside)out.add(s.id);bestLen=Math.max(bestLen,k.length());}
+  return out;
+ }
+ private String base(String id){return dex.baseSpecies.getOrDefault(id,id);}
+ private String name(String id){Dex.Species s=dex.species.get(id);return s==null?id:s.name;}
+
+ public String summary(){
+  StringBuilder b=new StringBuilder();
+  b.append("턴 ").append(turn==0?"-":String.valueOf(turn)).append(turnFromScreen?" (화면)":" (추정)").append(" · 단계 ").append(phase);if(!result.isEmpty())b.append(" · ").append(result);b.append('\n');
+  side(b,"내",own);side(b,"상대",opp);
+  return b.toString();
+ }
+ private void side(StringBuilder b,String label,SideState s){
+  b.append(label).append(": ").append(s.active==null?"미확인":name(s.active));
+  if(s.hpPercent>=0)b.append(" HP ").append(s.hpPercent).append('%').append(s.hpMax>0?" ("+s.hpCurrent+"/"+s.hpMax+")":"");
+  if(s.megaUsed)b.append(" · 메가 사용").append(s.megaSpecies!=null?"("+name(s.megaSpecies)+")":"");
+  List<String> p=new ArrayList<>();for(String id:s.party)p.add(name(id)+(s.fainted.contains(id)?"✕":""));
+  b.append(" · 파티 ").append(p.isEmpty()?"-":String.join("/",p)).append('\n');
+ }
+}

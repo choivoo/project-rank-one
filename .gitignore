@@ -8,3 +8,5 @@ local.properties
 *.p12
 *.jks
 /upstream-data/
+tools/showdown/node_modules/
+tools/showdown/md-src/

@@ -1,0 +1,76 @@
+|t:|1797382945
+|gametype|singles
+|player|p1|RankOne-A||
+|player|p2|RankOne-B||
+|gen|9
+|tier|[Gen 9 Champions] BSS Reg M-D
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Dragalge, L50, M|
+|poke|p1|Simisage, L50, F|
+|poke|p1|Kleavor, L50, F|
+|poke|p1|Persian-Alola, L50, F|
+|poke|p1|Alakazam, L50, F|
+|poke|p2|Diggersby, L50, F|
+|poke|p2|Volcarona, L50, M|
+|poke|p2|Gengar, L50, M|
+|poke|p2|Liepard, L50, M|
+|poke|p2|Cofagrigus, L50, M|
+|poke|p2|Clefable, L50, M|
+|teampreview|3
+|
+|t:|1797382946
+|teamsize|p1|3
+|teamsize|p2|3
+|start
+|switch|p1a: Kleavor|Kleavor, L50, F|100/100
+|switch|p2a: Clefable|Clefable, L50, M|100/100
+|turn|1
+|
+|t:|1797382946
+|detailschange|p2a: Clefable|Clefable-Mega, L50, M
+|-mega|p2a: Clefable|Clefable|Clefablite
+|move|p1a: Kleavor|Stone Axe|p2a: Clefable
+|-supereffective|p2a: Clefable|1
+|-damage|p2a: Clefable|0 fnt
+|-sidestart|p2: RankOne-B|move: Stealth Rock
+|faint|p2a: Clefable
+|-damage|p1a: Kleavor|90/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1797382946
+|switch|p2a: Liepard|Liepard, L50, M|100/100
+|-damage|p2a: Liepard|88/100|[from] Stealth Rock
+|turn|2
+|
+|t:|1797382946
+|move|p2a: Liepard|Knock Off|p1a: Kleavor
+|-damage|p1a: Kleavor|51/100
+|-enditem|p1a: Kleavor|Life Orb|[from] move: Knock Off|[of] p2a: Liepard
+|move|p1a: Kleavor|U-turn|p2a: Liepard
+|-supereffective|p2a: Liepard|1
+|-damage|p2a: Liepard|0 fnt
+|faint|p2a: Liepard
+|
+|t:|1797382946
+|switch|p1a: Annihilape|Annihilape, L50, M|100/100|[from] U-turn
+|
+|upkeep
+|
+|t:|1797382946
+|switch|p2a: Volcarona|Volcarona, L50, M|100/100
+|-damage|p2a: Volcarona|50/100g|[from] Stealth Rock
+|turn|3
+|
+|t:|1797382946
+|move|p2a: Volcarona|Fiery Dance|p1a: Annihilape
+|-damage|p1a: Annihilape|63/100
+|move|p1a: Annihilape|Rage Fist|p2a: Volcarona
+|-damage|p2a: Volcarona|0 fnt
+|-status|p1a: Annihilape|brn|[from] ability: Flame Body|[of] p2a: Volcarona
+|faint|p2a: Volcarona
+|
+|win|RankOne-A
