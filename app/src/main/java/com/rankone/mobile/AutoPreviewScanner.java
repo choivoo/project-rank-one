@@ -10,7 +10,8 @@ final class AutoPreviewScanner {
  private final Set<String> eligible=new HashSet<>();
  private final List<Grid> candidates=new ArrayList<>();
  private final Map<Integer,String> last=new HashMap<>();private final Map<Integer,Integer> streak=new HashMap<>();
- private int cursor,slotCursor;private final int[] misses=new int[6];private final String[] confirmed=new String[6];private final String[] hints=new String[6];private Grid locked;private int anchorCount;private PreviewGeometry.Rows actual;
+ private int cursor,slotCursor;private final int[] misses=new int[6];private final String[] confirmed=new String[6];private final String[] hints=new String[6];private final Map<Integer,List<String>> alternatives=new HashMap<>();
+ record SlotChoices(int index,String confirmed,List<String> ids){}private Grid locked;private int anchorCount;private PreviewGeometry.Rows actual;
  AutoPreviewScanner(SpeciesVision source,Dex d){
   for(Dex.Species p:d.battleList())eligible.add(d.baseId(p));
   List<SpeciesVision.Ref> refs=new ArrayList<>();
@@ -41,11 +42,13 @@ final class AutoPreviewScanner {
   try{
    var r=iconRegion(bmp,rows,slot,opponent);
    var result=icons.search(VisualStore.previewIcon(bmp,r,opponent),allowed);
+   if(opponent)rememberChoices(slot,result);
    if(result.id()==null){
     // Recheck a smaller central crop without the adjacent gender/type badges.
     float w=r.w*.84f,h=r.h*.91f;
     var inner=VisualIdentity.Region.parse((100*(r.x+(r.w-w)/2))+","+(100*(r.y+(r.h-h)/2))+","+(100*w)+","+(100*h));
     var alt=icons.search(VisualStore.previewIcon(bmp,inner,opponent),allowed);
+    if(opponent)rememberChoices(slot,alt);
     if(alt.id()!=null)result=alt;
     else if(!result.candidates.isEmpty()&&!alt.candidates.isEmpty()){
      var top=result.candidates.get(0);var also=alt.candidates.get(0);
@@ -60,6 +63,12 @@ final class AutoPreviewScanner {
    return result.id()==null?null:icons.base(result.id());
   }catch(RuntimeException e){return null;}
  }
+ private void rememberChoices(int slot,SpeciesVision.Result result){
+  if(result.candidates.isEmpty())return;
+  LinkedHashSet<String> ids=new LinkedHashSet<>();for(var c:result.candidates)if(c.distance<.23&&ids.size()<3)ids.add(icons.base(c.id));for(String id:alternatives.getOrDefault(slot,List.of()))if(ids.size()<3)ids.add(id);
+  alternatives.put(slot,List.copyOf(ids));
+ }
+ List<SlotChoices> choices(){List<SlotChoices> out=new ArrayList<>();for(int i=0;i<6;i++)out.add(new SlotChoices(i,confirmed[i],alternatives.getOrDefault(i,List.of())));return List.copyOf(out);}
  private double gap(SpeciesVision.Result r){
   if(r.candidates.isEmpty())return 0;var best=r.candidates.get(0);
   for(var c:r.candidates)if(!icons.base(c.id).equals(icons.base(best.id)))return c.distance-best.distance;
@@ -113,5 +122,5 @@ final class AutoPreviewScanner {
   return "자동 외형 위치 후보 · 상대 "+t.opp.party.size()+"/6 (시각 추정)";
  }
  String candidatesText(Dex dex){StringJoiner j=new StringJoiner(" / ");for(int i=0;i<6;i++)if(confirmed[i]==null&&hints[i]!=null&&dex.species.containsKey(hints[i]))j.add((i+1)+"번 "+dex.species.get(hints[i]).name+"?");return j.toString();}
- void reset(){cursor=0;slotCursor=0;actual=null;locked=null;anchorCount=0;last.clear();streak.clear();Arrays.fill(misses,0);Arrays.fill(confirmed,null);Arrays.fill(hints,null);}
+ void reset(){cursor=0;slotCursor=0;actual=null;locked=null;anchorCount=0;last.clear();streak.clear();Arrays.fill(misses,0);Arrays.fill(confirmed,null);Arrays.fill(hints,null);alternatives.clear();}
 }
