@@ -38,11 +38,13 @@ public final class LiveAdvisor {
   return new Advice((b.size()<6?"임시 추천 선봉 · ":"추천 선봉 · ")+pick.get(0).name,"후속 "+names(pick.subList(1,3))+"\n내 "+a.size()+"/6 · 상대 "+b.size()+"/6 식별\n상대: "+(b.isEmpty()?"아직 미인식":names(b))+"\n"+(a.size()==6&&b.size()==6?"대면·커버리지 기준 조합 평가":"등록 파티 기반 임시 추천 · 상대 추가 인식/보정 시 갱신")+"\n선출 순서대로 직접 선택",true,start);
  }
  private Advice move(BattleTracker t,long start){
+  if(!t.livePairReady())return waitFor(t.liveHudStatus()+"\n현재 양쪽 이름과 HP 직접 확인 중",start);
   Dex.Species own=dex.species.get(t.own.active),foe=dex.species.get(t.opp.active);
   if(own==null||foe==null)return waitFor("현재 내·상대 포켓몬 이름을 확인하세요.",start);
   List<Dex.Move> moves=new ArrayList<>();
   for(var e:t.buttons.entrySet()){Dex.Move m=dex.move(e.getKey());if(m!=null&&Battle.supported(m)&&ActionMenuEvidence.available(t,e.getKey())&&moves.stream().noneMatch(x->x.id.equals(m.id)))moves.add(m);}
   OwnSet saved=ownSets.get(dex.baseId(own));
+  if(t.strictLive()&&saved!=null&&!saved.moves.isEmpty()){Set<String> permitted=new HashSet<>();for(String v:saved.moves){Dex.Move m=dex.moves.get(v);if(m==null)m=dex.move(v);if(m!=null)permitted.add(m.id);}if(!permitted.isEmpty())moves.removeIf(m->!permitted.contains(m.id));}
   boolean provisional=false;
   if(moves.isEmpty()&&saved!=null&&t.phase==Observation.Phase.MOVE_MENU){for(String id:saved.moves){Dex.Move m=dex.moves.get(id);if(m==null)m=dex.move(id);if(m!=null&&Battle.supported(m)&&!moves.contains(m))moves.add(m);}provisional=true;}
   if(moves.isEmpty()||moves.size()>4)return waitFor("현재 사용 가능한 기술 이름 확인 필요",start);
@@ -75,11 +77,12 @@ public final class LiveAdvisor {
   String alternative=ranked.size()>1?"\n대안 · "+ranked.get(1).action.label(side):"";
   String dmg=action.kind==Battle.Action.Kind.MEGA_MOVE?"메가진화 후 위력 · 전술 모델 평가 (상세 위력 별도 확인)":best.category.equals("X")?"변화 기술 · 효과/위험 평가":"예상 피해 "+lo+"~"+hi+"% (상대 최대 HP 기준·근사)";
   String seen=revealed.isEmpty()?"아직 확인된 상대 기술 없음":"확인 기술: "+revealed.stream().map(x->x.name).collect(Collectors.joining(" · "));
-  String info=(provisional?"등록 기술 기준 임시 추천 · 남은 PP/사용 제한 직접 확인\n":"")+(moves.size()<4?"현재 확인된 사용 가능 기술 "+moves.size()+"개 기준 · 일부 버튼 미확인 가능\n":"")+foe.name+" ["+String.join("/",foe.types)+"] · "+hp+"\n"+dmg+"\n"+speed+" · 스피드 후보 "+result.minSpeed+"~"+result.maxSpeed+alternative+"\n"+seen+"\n"+profile.role+" (추정) · "+profile.ability+"\n"+profile.item+"\n예상 능력치 범위 (가정): "+profile.stats+"\n상대 예상 행동 · 모델: "+result.summary()+recommendations(ranked,side)+"\n"+result.scenarios+"개 시나리오 평가 (승률 아님)";
+  String info=(t.strictLive()?t.liveHudStatus()+"\n":"")+(provisional?"등록 기술 기준 임시 추천 · 남은 PP/사용 제한 직접 확인\n":"")+(moves.size()<4?"현재 확인된 사용 가능 기술 "+moves.size()+"개 기준 · 일부 버튼 미확인 가능\n":"")+foe.name+" ["+String.join("/",foe.types)+"] · "+hp+"\n"+dmg+"\n"+speed+" · 스피드 후보 "+result.minSpeed+"~"+result.maxSpeed+alternative+"\n"+seen+"\n"+profile.role+" (추정) · "+profile.ability+"\n"+profile.item+"\n예상 능력치 범위 (가정): "+profile.stats+"\n상대 예상 행동 · 모델: "+result.summary()+recommendations(ranked,side)+"\n"+result.scenarios+"개 시나리오 평가 (승률 아님)";
   return new Advice((provisional?"임시 ":"")+(action.kind==Battle.Action.Kind.MEGA_MOVE?"추천 · 메가진화 + ":"추천 기술 · ")+best.name,info,true,start);
  }
  private String recommendations(List<Strategy.Choice> choices,Battle.Side side){StringBuilder b=new StringBuilder("\n상대 행동 대비 추천도 · 상대평가");double best=choices.get(0).score;for(var c:choices.subList(0,Math.min(4,choices.size()))){int score=(int)Math.round(100*Math.exp(Math.min(0,(c.score-best)/100.0)));b.append("\n").append(c.action.label(side)).append(" ").append(score).append("/100");}return b.toString();}
  private Advice replacement(BattleTracker t,long start){
+  if(t.strictLive()&&!t.currentHud(t.opp))return waitFor("상대 현재 포켓몬 HUD 확인 필요",start);
   Dex.Species foe=dex.species.get(t.opp.active);
   if(foe==null)return waitFor("상대 포켓몬 확인 필요",start);
   List<Dex.Species> options=new ArrayList<>();
