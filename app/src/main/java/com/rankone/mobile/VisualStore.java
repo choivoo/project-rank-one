@@ -22,16 +22,8 @@ final class VisualStore {
  static byte[] previewIcon(Bitmap bmp,VisualIdentity.Region r,boolean opponent){
   int x=Math.min(bmp.getWidth()-1,Math.max(0,Math.round(r.x*bmp.getWidth()))),y=Math.min(bmp.getHeight()-1,Math.max(0,Math.round(r.y*bmp.getHeight())));
   int w=Math.max(1,Math.min(bmp.getWidth()-x,Math.round(r.w*bmp.getWidth()))),h=Math.max(1,Math.min(bmp.getHeight()-y,Math.round(r.h*bmp.getHeight())));
-  int[] px=new int[w*h],q=new int[w*h];boolean[] bg=new boolean[w*h];bmp.getPixels(px,0,w,x,y,w,h);int start=0,end=0;
-  int[] refs={px[0],px[w-1],px[w*(h-1)],px[px.length-1]};
-  for(int i=0;i<px.length;i++)if(i<w||i>=w*(h-1)||i%w==0||i%w==w-1){if(cardColor(px[i],refs,opponent)){bg[i]=true;q[end++]=i;}}
-  while(start<end){int i=q[start++];int[] next={i%w>0?i-1:-1,i%w<w-1?i+1:-1,i>=w?i-w:-1,i+w<px.length?i+w:-1};for(int j:next)if(j>=0&&!bg[j]&&cardColor(px[j],refs,opponent)){bg[j]=true;q[end++]=j;}}
-  if(end<px.length*.12)return null;for(int i=0;i<px.length;i++)if(bg[i])px[i]=0;
-  return SpeciesVision.describe(px,w,h,false);
- }
- private static boolean cardColor(int p,int[] refs,boolean opponent){
-  for(int c:refs){if(!(opponent?com.rankone.core.PreviewGeometry.rightColor(c):com.rankone.core.PreviewGeometry.leftColor(c)))continue;int d=Math.max(Math.abs((p>>16&255)-(c>>16&255)),Math.max(Math.abs((p>>8&255)-(c>>8&255)),Math.abs((p&255)-(c&255))));if(d<35)return true;}
-  return false;
+  int[] px=new int[w*h];bmp.getPixels(px,0,w,x,y,w,h);
+  return com.rankone.core.PreviewSprite.describe(px,w,h,opponent);
  }
  static List<VisualIdentity.Region> grid(String region,String columns){
   if(region==null||region.isBlank())return Collections.emptyList();VisualIdentity.Region r=VisualIdentity.Region.parse(region);
