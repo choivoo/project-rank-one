@@ -52,8 +52,10 @@ public final class DashboardActivity extends Activity {
   }catch(Exception e){handler.post(()->{demoMode=false;Toast.makeText(this,"예시 분석 실패",Toast.LENGTH_SHORT).show();});}});
  }
  @Override protected void onCreate(Bundle b){super.onCreate(b);getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);render();}
- @Override public void onConfigurationChanged(Configuration c){super.onConfigurationChanged(c);render();}
- private void notifyHud(){if(CaptureService.sharing)startService(new Intent(this,CaptureService.class).setAction("hud").putExtra("split",isInMultiWindowMode()).putExtra("preview",!isInMultiWindowMode()));}
+ @Override public void onConfigurationChanged(Configuration c){super.onConfigurationChanged(c);render();notifyHud();}
+ private int gameLeftWidth(){if(!isInMultiWindowMode()||Build.VERSION.SDK_INT<30)return 0;try{var m=getWindowManager();var b=m.getCurrentWindowMetrics().getBounds();var all=m.getMaximumWindowMetrics().getBounds();return b.left-all.left>all.width()/4?b.left-all.left:0;}catch(Exception e){return 0;}}
+ private Intent hudIntent(Intent i){return i.putExtra("split",isInMultiWindowMode()).putExtra("preview",!isInMultiWindowMode()).putExtra("gameLeftWidth",gameLeftWidth());}
+ private void notifyHud(){if(CaptureService.sharing)startService(hudIntent(new Intent(this,CaptureService.class).setAction("hud")));}
  @Override protected void onStart(){super.onStart();CaptureService.dashboardVisible=true;notifyHud();handler.removeCallbacks(refresh);handler.post(refresh);}
  @Override protected void onStop(){CaptureService.dashboardVisible=false;CaptureService.previewFrame=null;shown=null;if(preview!=null)preview.setImageDrawable(null);notifyHud();handler.removeCallbacks(refresh);super.onStop();}
  @Override public void onMultiWindowModeChanged(boolean multi,Configuration config){super.onMultiWindowModeChanged(multi,config);render();notifyHud();}
@@ -90,7 +92,7 @@ public final class DashboardActivity extends Activity {
   HorizontalScrollView actionsScroll=new HorizontalScrollView(this);actionsScroll.setHorizontalScrollBarEnabled(false);LinearLayout controls=row();
   addButton(controls,action("화면 공유",()->{demoMode=false;demoSnapshot=null;if(CaptureService.sharing){Toast.makeText(this,"현재 공유가 진행 중입니다",Toast.LENGTH_SHORT).show();return;}startActivityForResult(getSystemService(MediaProjectionManager.class).createScreenCaptureIntent(),301);}));
   analysisButton=action("분석 시작",()->{if(CaptureService.sharing)startService(new Intent(this,CaptureService.class).setAction("auto"));else Toast.makeText(this,"화면 공유를 먼저 시작하세요",Toast.LENGTH_SHORT).show();});addButton(controls,analysisButton);
-  addButton(controls,action("게임과 분할",this::launchAdjacent));addButton(controls,action("상대 보정",this::correctOpponent));addButton(controls,action("공유 종료",()->stopService(new Intent(this,CaptureService.class))));addButton(controls,action("오프라인 예시",this::example));actionsScroll.addView(controls);root.addView(actionsScroll);
+  addButton(controls,action("게임과 분할",this::launchAdjacent));addButton(controls,action("HUD 권한",()->startActivity(new Intent(android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION,android.net.Uri.parse("package:"+getPackageName())))));addButton(controls,action("상대 보정",this::correctOpponent));addButton(controls,action("공유 종료",()->stopService(new Intent(this,CaptureService.class))));addButton(controls,action("오프라인 예시",this::example));actionsScroll.addView(controls);root.addView(actionsScroll);
   ScrollView scroll=new ScrollView(this);LinearLayout content=col();
   LinearLayout view=card("게임 화면 · 미리보기");preview=new ImageView(this);preview.setBackgroundColor(0xff080f19);preview.setScaleType(ImageView.ScaleType.FIT_CENTER);
   int h=wide?Math.min(310,Math.max(170,getResources().getConfiguration().screenHeightDp/2)):210;
@@ -106,5 +108,5 @@ public final class DashboardActivity extends Activity {
   renderTeams(CaptureService.snapshot);TacticalPanels.forecast(forecastPanel,CaptureService.snapshot);
  }
  @Override protected void onDestroy(){demoWorker.shutdownNow();handler.removeCallbacks(refresh);super.onDestroy();}
- @Override protected void onActivityResult(int req,int result,Intent data){super.onActivityResult(req,result,data);if(req==301&&result==RESULT_OK&&data!=null){startForegroundService(new Intent(this,CaptureService.class).putExtra("code",result).putExtra("token",data));}}
+ @Override protected void onActivityResult(int req,int result,Intent data){super.onActivityResult(req,result,data);if(req==301&&result==RESULT_OK&&data!=null){startForegroundService(hudIntent(new Intent(this,CaptureService.class).putExtra("code",result).putExtra("token",data)));}}
 }
