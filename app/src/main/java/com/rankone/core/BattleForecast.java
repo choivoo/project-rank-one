@@ -16,17 +16,17 @@ public final class BattleForecast {
    Map<String,Set<String>> m=new HashMap<>();side.confirmedMoves.forEach((k,v)->m.put(k,Set.copyOf(v)));observed=Map.copyOf(m);
    this.currentMoves=List.copyOf(currentMoves);megaUsed=side.megaUsed;Map<String,OpponentModel.Evidence> ev=new LinkedHashMap<>();for(String id:party)ev.put(id,OpponentModel.Evidence.from(side,id));evidence=Map.copyOf(ev);
   }
-  String key(){return party+"|"+new TreeMap<>(forms)+"|"+new TreeSet<>(entered)+"|"+new TreeSet<>(fainted)+"|"+active+"|"+new TreeMap<>(hp)+"|"+new TreeMap<>(observed)+"|"+currentMoves+"|"+megaUsed+"|"+new TreeMap<>(evidence);}
+  String key(){return party+"|"+new TreeMap<>(forms)+"|"+new TreeSet<>(entered)+"|"+new TreeSet<>(fainted)+"|"+active+"|"+new TreeMap<>(hp)+"|"+new TreeMap<>(observed)+"|"+megaUsed+"|"+new TreeMap<>(evidence);}
  }
  public static final class Input {
   public final SideInput own,opp;public final Observation.Phase phase;public final Map<String,LiveAdvisor.OwnSet> saved;public final String key;
   public Input(BattleTracker tracker,Map<String,LiveAdvisor.OwnSet> sets){
    List<String> moves=new ArrayList<>();if(tracker.phase==Observation.Phase.MOVE_MENU)for(var entry:tracker.buttons.entrySet()){Dex.Move m=tracker.dex.move(entry.getKey());String label=entry.getValue().text.replaceAll("\\s+","");if(m!=null&&Battle.supported(m)&&!label.matches(".*(?<![0-9])0/[0-9]+.*")&&!label.contains("사용불가")&&!label.contains("사용할수없"))moves.add(m.id);}
-   own=new SideInput(tracker.own,tracker.dex,moves);opp=new SideInput(tracker.opp,tracker.dex,List.of());phase=tracker.phase;saved=Map.copyOf(sets);
+   own=new SideInput(tracker.own,tracker.dex,List.of());opp=new SideInput(tracker.opp,tracker.dex,List.of());phase=tracker.battleStarted()&&tracker.phase!=Observation.Phase.BATTLE_RESULT?Observation.Phase.RESOLVING:tracker.phase;saved=Map.copyOf(sets);
    key=phase+"|"+own.key()+"|"+opp.key()+"|"+tracker.turn;
   }
   public boolean ready(){if(phase==Observation.Phase.PREVIEW)return own.party.size()>=3&&opp.party.size()>=3;
-   return (phase==Observation.Phase.MOVE_MENU||phase==Observation.Phase.SWITCH_MENU||phase==Observation.Phase.RESOLVING)&&own.active!=null&&opp.active!=null&&own.party.size()>=3&&opp.party.size()>=3&&own.hp.getOrDefault(own.active,100)>0&&opp.hp.getOrDefault(opp.active,100)>0;}
+   return (phase==Observation.Phase.MOVE_MENU||phase==Observation.Phase.SWITCH_MENU||phase==Observation.Phase.RESOLVING)&&own.active!=null&&opp.active!=null&&own.party.size()>=3&&opp.party.size()>=3&&!own.fainted.stream().anyMatch(x->own.active.equals(x)||own.active.equals(own.forms.get(x)))&&!opp.fainted.stream().anyMatch(x->opp.active.equals(x)||opp.active.equals(opp.forms.get(x)));}
  }
  public static final class Combo {
   public final List<String> order;public final double probability;
