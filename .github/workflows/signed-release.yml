@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
-      RANKONE_VERSION_NAME: 1.0-rc2
+      RANKONE_VERSION_NAME: 1.0-rc3
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -21,6 +21,15 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify and bundle 520-move precision engine
+        run: |
+          cd precision
+          npm ci --no-audit --no-fund
+          npm test
+          npm run bundle
       - name: Set up Android command-line tools
         uses: android-actions/setup-android@v4
         with:
@@ -57,6 +66,7 @@ jobs:
           cp app/build/outputs/apk/release/app-release.apk dist/PROJECT_RANK_ONE_UPDATE_RC.apk
           "${ANDROID_HOME}/build-tools/35.0.0/apksigner" verify --verbose --print-certs dist/PROJECT_RANK_ONE_UPDATE_RC.apk | tee dist/signing-certificate.txt
           cp app/src/main/assets/generated/manifest.json dist/catalog-manifest.json
+          cp app/src/main/assets/precision/coverage.json dist/precision-coverage.json
           cp app/src/main/assets/generated/*LICENSE.txt dist/
           sha256sum dist/PROJECT_RANK_ONE_UPDATE_RC.apk > dist/SHA256SUMS.txt
       - uses: actions/upload-artifact@v4

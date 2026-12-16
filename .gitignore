@@ -10,3 +10,11 @@ local.properties
 /upstream-data/
 tools/showdown/node_modules/
 tools/showdown/md-src/
+
+/precision/node_modules/
+/precision/coverage.json
+/app/src/main/assets/precision/engine.bundle.js
+/app/src/main/assets/precision/catalog.bundle.js
+/app/src/main/assets/precision/coverage.json
+/app/src/main/assets/precision/LICENSE-*.txt
+*.premerge

@@ -30,7 +30,7 @@ public class CaptureService extends Service {
   NotificationManager manager=getSystemService(NotificationManager.class);
   manager.createNotificationChannel(new NotificationChannel("capture","화면 인식",NotificationManager.IMPORTANCE_LOW));
   PendingIntent stop=PendingIntent.getService(this,3,new Intent(this,CaptureService.class).setAction("stop"),PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
-  Notification notification=new Notification.Builder(this,"capture").setContentTitle("RANK ONE 화면 인식").setContentText("사용자 승인 세션 · 자동 탭은 오프라인 연습 전용").setSmallIcon(android.R.drawable.ic_menu_camera).addAction(new Notification.Action.Builder(null,"자동 플레이 시작/정지",PendingIntent.getService(this,4,new Intent(this,CaptureService.class).setAction("auto"),PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE)).build()).addAction(new Notification.Action.Builder(null,"정지",stop).build()).setOngoing(true).build();
+  Notification notification=new Notification.Builder(this,"capture").setContentTitle("RANK ONE 화면 인식").setContentText("사용자 승인 세션 · 외부 화면 추천 전용").setSmallIcon(android.R.drawable.ic_menu_camera).addAction(new Notification.Action.Builder(null,"자동 플레이 시작/정지",PendingIntent.getService(this,4,new Intent(this,CaptureService.class).setAction("auto"),PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE)).build()).addAction(new Notification.Action.Builder(null,"정지",stop).build()).setOngoing(true).build();
   startForeground(100,notification);
   try{
    dex=CatalogLoader.load(getAssets());identity=new Identity(dex);MainActivity.loadAliases(getSharedPreferences("rankone",0),identity);tracker=new BattleTracker(dex,identity,BattleTracker.Layout.standard());
@@ -62,24 +62,23 @@ public class CaptureService extends Service {
  private String autoStep(int w,int h){
   if(!auto)return "";
   AutoPilot.Tap t=pilot.decide(tracker);
-  if(t==null)return "[자동] 대기\n";
-  if(t.stop){setAuto(false);return "[자동 정지] "+t.label+"\n";}
+  if(t==null)return "[추천] 대기\n";
+  if(t.stop){setAuto(false);return "[추천 정지] "+t.label+"\n";}
   long now=SystemClock.elapsedRealtime();String key=t.label+tracker.turn;
-  if(key.equals(lastTap)&&now-lastTapAt<2500)return "[자동] 반영 대기: "+t.label+"\n";
-  if(!TapService.tap((float)(t.x*w),(float)(t.y*h))){setAuto(false);return "[자동 정지] 접근성 서비스 꺼짐\n";}
-  lastTap=key;lastTapAt=now;lastHash=Long.MIN_VALUE;
-  return "[자동] "+t.label+" ("+Math.round(t.x*w)+","+Math.round(t.y*h)+")\n";
+  if(key.equals(lastTap)&&now-lastTapAt<2500)return "[추천] 반영 대기: "+t.label+"\n";
+  lastTap=key;lastTapAt=now;
+  return "[추천] "+t.label+" · 사용자가 직접 선택\n";
  }
- private void setAuto(boolean on){auto=on;new Handler(Looper.getMainLooper()).post(()->{if(autoButton!=null)autoButton.setText(on?"■ 정지":"▶ 자동");});}
+ private void setAuto(boolean on){auto=on;new Handler(Looper.getMainLooper()).post(()->{if(autoButton!=null)autoButton.setText(on?"■ 정지":"▶ 분석");});}
  private void setStatus(String text){status=text;new Handler(Looper.getMainLooper()).post(()->{if(overlayText!=null)overlayText.setText(text);});}
  private View toggle;
- private void toggleAuto(){if(auto){setAuto(false);setStatus("[자동] 정지");return;}if(!TapService.ready()){setStatus("설정 > 접근성 > 'RANK ONE 오프라인 연습 자동 플레이'를 켜주세요");startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));return;}pilot=new AutoPilot(dex,250);lastTap="";lastHash=Long.MIN_VALUE;setAuto(true);setStatus("[자동] 시작 · 선출 화면 인식 중");}
+ private void toggleAuto(){if(auto){setAuto(false);setStatus("[추천] 정지");return;}pilot=new AutoPilot(dex,250);lastTap="";lastHash=Long.MIN_VALUE;setAuto(true);setStatus("[추천] 시작 · 선출 화면 인식 중");}
  // Info panel: semi-transparent and click-through (FLAG_NOT_TOUCHABLE, alpha below Android's 0.8 obscuring limit) so the game stays visible and tappable.
  // Only a small draggable toggle button receives touches. FLAG_SECURE keeps both out of the screen capture, so OCR never reads the HUD.
  private void showOverlay(){if(!Settings.canDrawOverlays(this))return;try{wm=getSystemService(WindowManager.class);int type=WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY;
   LinearLayout panel=new LinearLayout(this);panel.setOrientation(LinearLayout.VERTICAL);panel.setPadding(14,8,14,8);panel.setBackgroundColor(Color.argb(110,16,24,39));overlayText=new TextView(this);overlayText.setTextColor(Color.WHITE);overlayText.setShadowLayer(3,1,1,Color.BLACK);overlayText.setTextSize(11);overlayText.setText(status);panel.addView(overlayText);
   WindowManager.LayoutParams pp=new WindowManager.LayoutParams(Math.min(getResources().getDisplayMetrics().widthPixels,440),-2,type,WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE|WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE|WindowManager.LayoutParams.FLAG_SECURE|WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,PixelFormat.TRANSLUCENT);pp.alpha=0.6f;pp.gravity=Gravity.TOP|Gravity.END;pp.y=60;wm.addView(panel,pp);overlay=panel;
-  Button b=new Button(this);autoButton=b;b.setText("▶ 자동");b.setTextSize(11);b.setAllCaps(false);b.setMinWidth(0);b.setMinimumWidth(0);b.setMinHeight(0);b.setMinimumHeight(0);b.setPadding(16,6,16,6);b.setTextColor(Color.WHITE);b.setBackgroundColor(Color.argb(150,30,90,200));
+  Button b=new Button(this);autoButton=b;b.setText("▶ 분석");b.setTextSize(11);b.setAllCaps(false);b.setMinWidth(0);b.setMinimumWidth(0);b.setMinHeight(0);b.setMinimumHeight(0);b.setPadding(16,6,16,6);b.setTextColor(Color.WHITE);b.setBackgroundColor(Color.argb(150,30,90,200));
   WindowManager.LayoutParams tp=new WindowManager.LayoutParams(-2,-2,type,WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE|WindowManager.LayoutParams.FLAG_SECURE,PixelFormat.TRANSLUCENT);tp.alpha=0.75f;tp.gravity=Gravity.TOP|Gravity.START;tp.x=0;tp.y=getResources().getDisplayMetrics().heightPixels/3;
   float[] down=new float[4];boolean[] moved=new boolean[1];
   b.setOnTouchListener((v,e)->{switch(e.getActionMasked()){case MotionEvent.ACTION_DOWN:down[0]=e.getRawX();down[1]=e.getRawY();down[2]=tp.x;down[3]=tp.y;moved[0]=false;return true;case MotionEvent.ACTION_MOVE:float dx=e.getRawX()-down[0],dy=e.getRawY()-down[1];if(Math.abs(dx)+Math.abs(dy)>12)moved[0]=true;if(moved[0]){tp.x=(int)(down[2]+dx);tp.y=(int)(down[3]+dy);wm.updateViewLayout(v,tp);}return true;case MotionEvent.ACTION_UP:if(!moved[0])toggleAuto();return true;}return false;});

@@ -13,3 +13,6 @@
 
 ## 1.0 RC2 추가 자료
 같은 PokéAPI 고정 커밋의 moves.csv, move_flags.csv, move_flag_map.csv, pokemon.csv(무게), pokemon_species.csv(성비)를 tools/data에 포함해 생성을 재현할 수 있습니다. PokéAPI에 행이 없는 8·9세대 기술의 플래그와 부가효과(예: 발꿈치찍기 혼란 30%, 3연화살 방어 하락 50%·풀죽음 30%)는 Showdown 기술 데이터 기준으로 보정했으며, 공식 Champions 자료로 검증한 값은 아닙니다.
+
+## 정밀 계산 엔진
+- @pkmn/sim@0.11.3 및 @pkmn/mods@0.11.3, MIT 공개 모듈. npm lockfile 고정, 번들에 라이선스 포함. 커뮤니티 Champions 규칙이며 공식 게임의 최신 패치와 항상 같지는 않습니다.

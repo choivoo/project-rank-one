@@ -18,3 +18,6 @@
 - https://developer.android.com/media/grow/media-projection
 - https://developers.google.com/ml-kit/vision/text-recognition/v2/android
 - https://pokeapi.co/docs/v2
+
+## RC3 직접 빌드
+Node.js 22, Java 17, Gradle 8.9, Android SDK 35. Windows에서는 BUILD_WINDOWS.ps1로 정밀 번들 검사 및 APK 빌드. Linux: cd precision && npm ci && npm test && npm run bundle && cd .. && gradle :app:assembleDebug. 테스트 APK 서명은 고정 업데이트 키가 아니므로 나중에 정식 서명으로 처음 설치할 때 앱 데이터가 삭제될 수 있습니다.

@@ -8,8 +8,8 @@ android {
         applicationId 'com.rankone.mobile'
         minSdk 26
         targetSdk 35
-        versionCode Integer.parseInt(System.getenv('RANKONE_VERSION_CODE') ?: '5')
-        versionName System.getenv('RANKONE_VERSION_NAME') ?: '1.0-rc2'
+        versionCode Integer.parseInt(System.getenv('RANKONE_VERSION_CODE') ?: '6')
+        versionName System.getenv('RANKONE_VERSION_NAME') ?: '1.0-rc3'
     }
     signingConfigs {
         if (keyPath && signingPassword) {
@@ -26,3 +26,13 @@ android {
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
 }
 dependencies { implementation 'com.google.mlkit:text-recognition-korean:16.0.1' }
+
+tasks.register("verifyPrecisionAssets") {
+    doLast {
+        ["engine.bundle.js", "catalog.bundle.js", "coverage.json"].each { name ->
+            if (!file("src/main/assets/precision/" + name).isFile())
+                throw new GradleException("Missing precision asset: " + name + ". Run npm ci, npm test, npm run bundle in precision/")
+        }
+    }
+}
+tasks.named("preBuild").configure { dependsOn("verifyPrecisionAssets") }
