@@ -77,6 +77,9 @@ try:
  tap('오프라인 예시')
  wait_text('오프라인 예시 · 실제 게임 아님',30)
  wait_text('선출 추정',45)
+ wait_text('유형 추정',30)
+ wait_text('도구 후보',30)
+ print('PASS six-member opponent role and item candidate HUD')
  wait_text('미해결 ',45)
  def desc_visible(part):
   return any(part in n.get('content-desc','') for n in ui().iter('node'))
