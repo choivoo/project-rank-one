@@ -123,17 +123,18 @@ public final class BattleTracker {
  public static String joined(List<Line> lines){StringBuilder b=new StringBuilder();for(Line l:lines)b.append(l.text).append('\n');return b.toString();}
 
  /** Feed one recognized frame. Returns the frame-level observation. */
- public Observation update(List<Line> lines){
+ public Observation update(List<Line> lines){return update(lines,false);}
+ public Observation update(List<Line> lines,boolean visualPreview){
   String raw=joined(lines);String normalized=Dex.normalize(raw);
   if(normalized.contains("급소")||normalized.contains("반동")||normalized.contains("날씨")||normalized.contains("독데미지")||normalized.contains("화상데미지")||normalized.contains("회복")||normalized.contains("열매")||normalized.contains("스텔스록")||normalized.contains("압정"))cancelImpact();
   Observation obs=Observation.parse(dex,identity,raw);
-  speciesCache.clear();Observation.Phase previous=phase;phase=obs.phase;
+  speciesCache.clear();Observation.Phase previous=phase;phase=visualPreview?Observation.Phase.PREVIEW:obs.phase;
   if(phase==Observation.Phase.UNKNOWN||phase==Observation.Phase.RESOLVING){int k=0;for(Line l:lines)if(fuzzyMove(l.text)!=null)k++;if(k>=2)phase=Observation.Phase.MOVE_MENU;}
   if(phase==Observation.Phase.UNKNOWN&&previous==Observation.Phase.PREVIEW&&beforeActive()&&!raw.contains("!"))phase=Observation.Phase.PREVIEW;
-  if(!obs.result.isEmpty()&&result.isEmpty()){result=obs.result;events.add("결과 "+result);}
+  if(!visualPreview&&!obs.result.isEmpty()&&result.isEmpty()){result=obs.result;events.add("결과 "+result);}
   // 1) turn counter
   Integer shown=null;for(Line l:lines){Matcher m=TURN.matcher(l.text);if(m.find()){shown=Integer.parseInt(m.group(1)!=null?m.group(1):m.group(2));break;}}
-  if(shown!=null&&shown>0&&shown<1000){if(shown!=turn)events.add("턴 "+shown+" (화면)");turn=shown;turnFromScreen=true;awaitingNextTurn=false;}
+  if(!visualPreview&&shown!=null&&shown>0&&shown<1000){if(shown!=turn)events.add("턴 "+shown+" (화면)");turn=shown;turnFromScreen=true;awaitingNextTurn=false;}
   else if(phase==Observation.Phase.MOVE_MENU&&(turn==0||awaitingNextTurn)){turn++;awaitingNextTurn=false;events.add("턴 "+turn+" (추정)");}
   // a battle-message frame (resolution text ends with '!') between two move menus closes the turn; blank OCR flicker does not
   if(turn>0&&(phase==Observation.Phase.RESOLVING||phase==Observation.Phase.SWITCH_MENU||(phase==Observation.Phase.UNKNOWN&&joined(lines).contains("!"))))awaitingNextTurn=true;
@@ -164,7 +165,7 @@ public final class BattleTracker {
    SideState side=opponent?opp:own;
    for(String id:species){
     String sp=resolveMega(text,id,side,megaMsg);
-    if(phase==Observation.Phase.PREVIEW){if(side==own&&!registeredOwn.contains(base(sp))&&own.registeredOnly.size()>0){String replace=own.registeredOnly.iterator().next();own.registeredOnly.remove(replace);own.party.remove(replace);}if(side.party.size()<6)side.party.add(dex.baseSpecies.getOrDefault(sp,sp));side.registeredOnly.remove(base(sp));side.visualIdentities.remove(base(sp));continue;}
+    if(phase==Observation.Phase.PREVIEW){if(visualPreview&&!Dex.normalize(text).equals(Dex.normalize(name(sp)))&&!identity.candidates(text).equals(Set.of(sp)))continue;if(side==own&&!registeredOwn.contains(base(sp))&&own.registeredOnly.size()>0){String replace=own.registeredOnly.iterator().next();own.registeredOnly.remove(replace);own.party.remove(replace);}if(side.party.size()<6)side.party.add(dex.baseSpecies.getOrDefault(sp,sp));side.registeredOnly.remove(base(sp));side.visualIdentities.remove(base(sp));continue;}
     if(side.party.size()<6||side.party.contains(base(sp)))side.party.add(base(sp));
     boolean clearActor=species.size()==1&&(cueSide(n)!=null||side.active!=null&&base(side.active).equals(base(sp))&&n.startsWith(Dex.normalize(name(sp))));
     if(clearActor){evidence(side,sp,n,true);Dex.Move seen=revealedMove(n,sp);if(seen!=null)observeMove(side,sp,seen);}
