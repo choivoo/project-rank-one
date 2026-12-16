@@ -10,3 +10,4 @@ local.properties
 /upstream-data/
 tools/showdown/node_modules/
 tools/showdown/md-src/
+/release/
