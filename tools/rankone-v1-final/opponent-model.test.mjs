@@ -7,7 +7,7 @@ assert.ok(Math.abs(base.probabilitySum - 1) < 1e-12);
 assert.ok(Math.abs(base.marginalSum - 3) < 1e-12);
 for (const x of Object.values(base.marginals)) assert.ok(Math.abs(x - 0.5) < 1e-12);
 const observed = inferOpponentSelection(p, {seen:["a"], fainted:["b"], excluded:["f"]});
-assert.equal(observed.selections.length, 4);
+assert.equal(observed.selections.length, 3);
 assert.ok(observed.selections.every(x => x.pokemon.includes("a") && x.pokemon.includes("b") && !x.pokemon.includes("f")));
 assert.ok(Math.abs(observed.marginals.a - 1) < 1e-12);
 assert.throws(() => inferOpponentSelection(p,{seen:["a"],excluded:["a"]}));
