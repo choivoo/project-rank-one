@@ -30,6 +30,13 @@ public final class PreviewConsensus {
   boolean strong=lead.strong>0&&(lead.support>=2||lead.best<=.070);
   boolean moderate=lead.moderate>=2;
   String confirmed=!competing&&(strong||moderate)?leader:null;
-  return new Decision(confirmed,List.copyOf(ids.subList(0,Math.min(3,ids.size()))));
+  if(confirmed!=null){
+   Map<String,Integer> exact=new HashMap<>();
+   for(var r:results)if(!r.candidates.isEmpty()&&!r.formAmbiguous&&r.confident&&vision.base(r.candidates.get(0).id).equals(leader))exact.merge(r.candidates.get(0).id,1,Integer::sum);
+   var forms=exact.entrySet().stream().sorted(Map.Entry.<String,Integer>comparingByValue().reversed().thenComparing(Map.Entry.comparingByKey())).toList();
+   if(!forms.isEmpty()&&forms.get(0).getValue()>=2&&(forms.size()==1||forms.get(0).getValue()>forms.get(1).getValue()))confirmed=forms.get(0).getKey();
+  }
+  List<String> candidates=new ArrayList<>();if(confirmed!=null)candidates.add(confirmed);for(String id:ids)if(candidates.size()<3&&!candidates.contains(id)&&!(confirmed!=null&&vision.base(confirmed).equals(id)))candidates.add(id);
+  return new Decision(confirmed,List.copyOf(candidates));
  }
 }
