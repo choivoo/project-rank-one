@@ -14,7 +14,14 @@
  const statusKo={brn:'화상',par:'마비',slp:'잠듦',psn:'독',tox:'맹독',frz:'얼음'};
  const phaseKo={move:'기술 선택',switch:'교체 선택',teampreview:'선출',wait:'대기'};
  const fieldKo={raindance:'비',sunnyday:'쾌청',sandstorm:'모래바람',snow:'눈',electricterrain:'일렉트릭필드',grassyterrain:'그래스필드',mistyterrain:'미스트필드',psychicterrain:'사이코필드'};
- const defaultOwn=[{species:'garchomp',moves:['earthquake','dragon-claw','swords-dance','rock-slide'],ability:'rough-skin'},{species:'primarina',moves:['moonblast','surf','ice-beam','energy-ball'],ability:'torrent'},{species:'kingambit',moves:['kowtow-cleave','sucker-punch','iron-head','swords-dance'],ability:'supreme-overlord'}];
+ const defaultOwn=[
+  {species:'mawile',moves:['playrough','knockoff','suckerpunch','swordsdance'],ability:'intimidate',item:'mawilite'},
+  {species:'garchomp',moves:['scaleshot','earthquake','rocktomb','stealthrock'],ability:'roughskin',item:'habanberry'},
+  {species:'primarina',moves:['aquajet','sparklingaria','moonblast','calmmind'],ability:'torrent',item:'sitrusberry'},
+  {species:'meowscarada',moves:['flowertrick','knockoff','tripleaxel','thunderpunch'],ability:'protean',item:'lifeorb'},
+  {species:'charizard',moves:['flamethrower','solarbeam','dragonpulse','roost'],ability:'blaze',item:'charizarditey'},
+  {species:'mimikyu',moves:['playrough','shadowsneak','curse','trickroom'],ability:'disguise',item:'fairyfeather'}
+ ];
  const defaultEnemy=[{species:'gengar',moves:['shadow-ball','sludge-bomb','nasty-plot','focus-blast'],ability:'cursed-body'},{species:'dragonite',moves:['extreme-speed','dragon-dance','earthquake','dragon-claw'],ability:'multiscale'},{species:'azumarill',moves:['play-rough','aqua-jet','liquidation','belly-drum'],ability:'huge-power'}];
  function field(key,label,value,list=''){return '<label>'+esc(label)+'</label><input data-key="'+key+'" '+(list?'list="'+list+'"':'')+' value="'+esc(value??'')+'" autocomplete="off">';}
  function setForm(id,team){$(id).innerHTML=team.map((r,i)=>'<div class="slot"><h3>슬롯 '+(i+1)+'</h3>'+field('species','포켓몬',lookup(r.species,C.species)?.ko||r.species,'species-list')+field('moves','기술 (쉼표로 1~4개)',(r.moves||[]).map(x=>lookup(x,C.moves)?.ko||x).join(', '))+ '<button class="quiet suggest" type="button">습득 가능한 기술 확인</button><p class="suggestions"></p>'+ '<div class="pair">'+field('ability','특성',lookup(r.ability,C.abilities)?.ko||r.ability,'abilities-list')+field('item','도구',lookup(r.item,C.items)?.ko||r.item,'items-list')+'</div>'+field('nature','성격 (한국어 또는 영문)',koNature(r.nature||'Serious'))+field('points','육성 SP: HP/공/방/특공/특방/스피드',[r.evs?.hp||0,r.evs?.atk||0,r.evs?.def||0,r.evs?.spa||0,r.evs?.spd||0,r.evs?.spe||0].join(','))+'</div>').join('');
