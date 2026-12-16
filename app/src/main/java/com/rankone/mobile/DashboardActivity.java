@@ -17,7 +17,7 @@ import java.util.*;
 /** Original responsive Korean companion interface; preview is display-only. */
 public final class DashboardActivity extends Activity {
  private static final int BG=0xff0c1524,CARD=0xff182538,EDGE=0xff2b3c52,TEXT=0xffedf4fc,MUTED=0xff9fb1c5,BLUE=0xff8cbaff,GREEN=0xff77dfb4,AMBER=0xffffc376;
- private final Handler handler=new Handler(Looper.getMainLooper());private TextView state,recommend,reason,help,stage;private LinearLayout team,forecastPanel;private boolean demoMode;private HudSnapshot demoSnapshot;private final java.util.concurrent.ExecutorService demoWorker=java.util.concurrent.Executors.newSingleThreadExecutor();private ImageView preview;private Button analysisButton;private HudSnapshot rendered;private Bitmap shown;private String renderedStatus="";private Intent pendingGame;private boolean integratedPermission;private boolean launchRequested;
+ private final Handler handler=new Handler(Looper.getMainLooper());private TextView state,recommend,reason,help,stage;private LinearLayout team,forecastPanel,candidatePanel;private List<AutoPreviewScanner.SlotChoices> lastChoices=List.of();private Dex candidateDex;private boolean detailExpanded;private boolean demoMode;private HudSnapshot demoSnapshot;private final java.util.concurrent.ExecutorService demoWorker=java.util.concurrent.Executors.newSingleThreadExecutor();private ImageView preview;private Button analysisButton;private HudSnapshot rendered;private Bitmap shown;private String renderedStatus="";private Intent pendingGame;private boolean integratedPermission;private boolean launchRequested;
  private void setText(TextView view,String value){if(view!=null&&!value.contentEquals(view.getText()))view.setText(value);}
  private final Runnable refresh=new Runnable(){public void run(){
   if(state!=null){boolean sharing=CaptureService.sharing,analysing=CaptureService.analysing;
@@ -26,6 +26,8 @@ public final class DashboardActivity extends Activity {
    String status=demoMode?"오프라인 예시\n예시 파티로 실제 모의 계산을 수행합니다.":CaptureService.status==null?"분석 대기":CaptureService.status;
    if(!status.equals(renderedStatus)){renderedStatus=status;int at=status.indexOf('\n');setText(recommend,at<0?status:status.substring(0,at));setText(reason,at<0?"":status.substring(at+1));recommend.setTextColor(status.startsWith("추천")?GREEN:status.startsWith("판단 보류")?AMBER:TEXT);}
    HudSnapshot snap=demoMode&&demoSnapshot!=null?demoSnapshot:CaptureService.snapshot;if(rendered!=snap){rendered=snap;setText(stage,snap.phase);renderTeams(snap);TacticalPanels.forecast(forecastPanel,snap);}
+   List<AutoPreviewScanner.SlotChoices> choices=demoMode?List.of():CaptureService.slotChoices;
+   if(!choices.equals(lastChoices)){lastChoices=choices;renderCandidates(choices);}
    Bitmap frame=CaptureService.previewFrame;if(frame!=shown){shown=frame;if(frame!=null)preview.setImageBitmap(frame);else preview.setImageDrawable(null);}
    long frameAge=CaptureService.previewFrameAt==0?Long.MAX_VALUE:SystemClock.elapsedRealtime()-CaptureService.previewFrameAt;
    String previewInfo=frame==null?CaptureService.previewNotice:frameAge<=1500?"실시간 캡처 · 실제 게임 창에서 직접 조작":"마지막 게임 화면 · "+Math.min(999,frameAge/1000)+"초 전";
@@ -42,6 +44,21 @@ public final class DashboardActivity extends Activity {
  Button action(String title,Runnable r){Button b=new Button(this);b.setText(title);b.setAllCaps(false);b.setMinWidth(0);b.setMinimumWidth(0);b.setTextColor(TEXT);b.setTextSize(12);b.setPadding(dp(12),dp(5),dp(12),dp(5));b.setBackground(shape(0xff244565,9));b.setOnClickListener(v->r.run());return b;}
  void addButton(LinearLayout row,Button b){LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-2,dp(43));p.rightMargin=dp(7);row.addView(b,p);}
  private void renderTeams(HudSnapshot snap){if(team!=null)TacticalPanels.roster(team,snap,getResources().getConfiguration().screenWidthDp<420||isInMultiWindowMode());}
+ private void renderCandidates(List<AutoPreviewScanner.SlotChoices> choices){
+  if(candidatePanel==null)return;candidatePanel.removeAllViews();
+  if(choices.stream().noneMatch(v->v.confirmed()!=null||!v.ids().isEmpty())){candidatePanel.setVisibility(View.GONE);return;}
+  candidatePanel.setVisibility(View.VISIBLE);
+  LinearLayout header=row();header.addView(text("슬롯 외형 후보",12,BLUE,true),new LinearLayout.LayoutParams(0,-2,1));header.addView(action("보정",this::correctOpponent));candidatePanel.addView(header);
+  try{if(candidateDex==null)candidateDex=CatalogLoader.load(getAssets());}catch(Exception ignored){return;}
+  HorizontalScrollView sc=new HorizontalScrollView(this);sc.setHorizontalScrollBarEnabled(false);LinearLayout slots=row();
+  for(var v:choices){LinearLayout tile=col();tile.setPadding(dp(5),dp(4),dp(5),dp(4));tile.setBackground(shape(CARD,7));
+   tile.addView(text((v.index()+1)+"번 · "+(v.confirmed()!=null?"외형 추정":"후보"),10,v.confirmed()!=null?GREEN:AMBER,true));
+   String id=v.confirmed()!=null?v.confirmed():v.ids().isEmpty()?null:v.ids().get(0);Dex.Species sp=id==null?null:candidateDex.species.get(id);
+   if(sp!=null){LinearLayout info=row();AtlasIcons.addImage(info,AtlasIcons.pokemon(getAssets(),id),sp.name,26);info.addView(text(sp.name+(v.confirmed()==null?"?":""),11,TEXT,true));tile.addView(info);}else tile.addView(text("미확인",11,MUTED,false));
+   tile.setOnClickListener(x->correctOpponent());LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-2,-2);lp.rightMargin=dp(4);slots.addView(tile,lp);
+  }
+  sc.addView(slots);candidatePanel.addView(sc);candidatePanel.addView(text("후보는 확정 정보가 아닙니다. 실제 파티를 보고 보정하세요.",10,MUTED,false));
+ }
  private void example(){
   if(demoMode){demoMode=false;demoSnapshot=null;rendered=null;return;}
   if(CaptureService.sharing){Toast.makeText(this,"화면 공유 종료 후 예시를 열 수 있습니다.",Toast.LENGTH_SHORT).show();return;}
@@ -122,7 +139,7 @@ public final class DashboardActivity extends Activity {
   }catch(Exception ex){Toast.makeText(this,"데이터를 불러올 수 없습니다.",Toast.LENGTH_SHORT).show();}
  }
  private void render(){
-  boolean split=isInMultiWindowMode();boolean wide=getResources().getConfiguration().screenWidthDp>=600;rendered=null;shown=null;renderedStatus="";
+  boolean split=isInMultiWindowMode();boolean wide=getResources().getConfiguration().screenWidthDp>=600;boolean sticky=getResources().getConfiguration().screenHeightDp>=420;rendered=null;shown=null;renderedStatus="";
   LinearLayout root=col();root.setBackgroundColor(BG);root.setPadding(dp(12),dp(8),dp(12),dp(8));
   if(Build.VERSION.SDK_INT>=30)root.setOnApplyWindowInsetsListener((v,i)->{android.graphics.Insets bars=i.getInsets(WindowInsets.Type.systemBars()|WindowInsets.Type.displayCutout());root.setPadding(dp(12)+bars.left,dp(8)+bars.top,dp(12)+bars.right,dp(8)+bars.bottom);return i;});
   LinearLayout top=row();LinearLayout heading=col();heading.addView(text("RANK ONE",23,TEXT,true));heading.addView(text("실시간 싱글 전술 대시보드",11,BLUE,false));top.addView(heading,new LinearLayout.LayoutParams(0,-2,1));top.addView(action("홈",this::finish));root.addView(top);
@@ -134,18 +151,21 @@ public final class DashboardActivity extends Activity {
   LinearLayout view=card("게임 화면 · 실시간 캡처");preview=new ImageView(this);preview.setBackgroundColor(0xff080f19);preview.setScaleType(ImageView.ScaleType.FIT_CENTER);
   int h=wide?Math.max(154,Math.min(288,Math.round(getResources().getConfiguration().screenHeightDp*.44f))):210;
   view.addView(preview,new LinearLayout.LayoutParams(-1,dp(h)));help=text("게임 화면 공유를 시작하세요.",11,MUTED,false);view.addView(help);view.addView(action("실제 게임 창 열기",this::launchGameWindow));preview.setOnClickListener(v->launchGameWindow());preview.setContentDescription("게임 캡처 미리보기 · 누르면 실제 게임 창을 엽니다");
-  LinearLayout roster=card("상대 / 내 파티 · 확인 정보");team=col();ScrollView rosterScroll=new ScrollView(this);rosterScroll.addView(team);roster.addView(rosterScroll,new LinearLayout.LayoutParams(-1,wide?dp(h+18):-2));
+  LinearLayout roster=card("상대 / 내 파티 · 확인 정보");candidatePanel=col();roster.addView(candidatePanel);team=col();ScrollView rosterScroll=new ScrollView(this);rosterScroll.addView(team);roster.addView(rosterScroll,new LinearLayout.LayoutParams(-1,wide?dp(h+18):-2));
   forecastPanel=col();LinearLayout forecasts=card("전술 예측");forecasts.addView(forecastPanel);
-  LinearLayout command=card("추천 행동 · 직접 클릭");recommend=text("분석 대기",20,GREEN,true);reason=text("게임 + 분석 시작 → 화면 공유 승인",13,MUTED,false);command.addView(recommend);command.addView(reason);command.addView(action("위력 · 스피드 상세",()->CombatLabDialog.show(this)));
-  if(split){content.addView(command);if(wide){LinearLayout columns=row();columns.setGravity(Gravity.TOP);columns.addView(forecasts,new LinearLayout.LayoutParams(0,-2,1));LinearLayout.LayoutParams rr=new LinearLayout.LayoutParams(0,-2,1.4f);rr.leftMargin=dp(7);columns.addView(roster,rr);content.addView(columns);}else{content.addView(roster);content.addView(forecasts);}rosterScroll.setLayoutParams(new LinearLayout.LayoutParams(-1,-2));content.addView(view);content.addView(text("분할 화면 · 공유 대상은 포켓몬 챔피언스 앱만 선택하세요.",11,MUTED,false));}
+  LinearLayout command=card("추천 행동 · 직접 클릭");recommend=text("분석 대기",20,GREEN,true);reason=text("게임 + 분석 시작 → 화면 공유 승인",13,MUTED,false);command.addView(recommend);command.addView(reason);
+  if(split||!wide){reason.setMaxLines(detailExpanded?Integer.MAX_VALUE:3);reason.setEllipsize(detailExpanded?null:android.text.TextUtils.TruncateAt.END);reason.setOnClickListener(v->{detailExpanded=!detailExpanded;reason.setMaxLines(detailExpanded?Integer.MAX_VALUE:3);reason.setEllipsize(detailExpanded?null:android.text.TextUtils.TruncateAt.END);});}
+  LinearLayout commandActions=row();commandActions.addView(action("위력 · 스피드",()->CombatLabDialog.show(this)),new LinearLayout.LayoutParams(0,dp(40),1));LinearLayout.LayoutParams cp=new LinearLayout.LayoutParams(0,dp(40),1);cp.leftMargin=dp(5);commandActions.addView(action("상대 보정",this::correctOpponent),cp);command.addView(commandActions);
+  if(split){if(sticky)root.addView(command);else content.addView(command);if(wide){LinearLayout columns=row();columns.setGravity(Gravity.TOP);columns.addView(forecasts,new LinearLayout.LayoutParams(0,-2,1));LinearLayout.LayoutParams rr=new LinearLayout.LayoutParams(0,-2,1.4f);rr.leftMargin=dp(7);columns.addView(roster,rr);content.addView(columns);}else{content.addView(roster);content.addView(forecasts);}rosterScroll.setLayoutParams(new LinearLayout.LayoutParams(-1,-2));content.addView(view);content.addView(text("분할 화면 · 공유 대상은 포켓몬 챔피언스 앱만 선택하세요.",11,MUTED,false));}
   else if(wide){LinearLayout upper=row();upper.setGravity(Gravity.TOP);LinearLayout left=col();left.addView(view);LinearLayout bottom=row();bottom.setGravity(Gravity.TOP);bottom.addView(forecasts,new LinearLayout.LayoutParams(0,-2,1.1f));LinearLayout.LayoutParams cmd=new LinearLayout.LayoutParams(0,-2,1);cmd.leftMargin=dp(7);bottom.addView(command,cmd);LinearLayout.LayoutParams bp=new LinearLayout.LayoutParams(-1,-2);bp.topMargin=dp(8);left.addView(bottom,bp);upper.addView(left,new LinearLayout.LayoutParams(0,-2,2.2f));LinearLayout.LayoutParams rp=new LinearLayout.LayoutParams(0,-2,1.2f);rp.leftMargin=dp(8);upper.addView(roster,rp);content.addView(upper);rosterScroll.setLayoutParams(new LinearLayout.LayoutParams(-1,dp(Math.max(250,getResources().getConfiguration().screenHeightDp-115))));}
-  else{content.addView(view);content.addView(command);content.addView(forecasts);LinearLayout.LayoutParams rp=new LinearLayout.LayoutParams(-1,-2);rp.topMargin=dp(8);content.addView(roster,rp);}
+  else{if(sticky)root.addView(command);else content.addView(command);content.addView(view);content.addView(forecasts);LinearLayout.LayoutParams rp=new LinearLayout.LayoutParams(-1,-2);rp.topMargin=dp(8);content.addView(roster,rp);}
   content.addView(text("미리보기는 영상 전용 · 실제 게임 창에서 직접 조작",11,MUTED,false));
   scroll.addView(content);root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));setContentView(root);
-  renderTeams(CaptureService.snapshot);TacticalPanels.forecast(forecastPanel,CaptureService.snapshot);
+  renderTeams(CaptureService.snapshot);TacticalPanels.forecast(forecastPanel,CaptureService.snapshot);lastChoices=demoMode?List.of():CaptureService.slotChoices;renderCandidates(lastChoices);
  }
  @Override protected void onDestroy(){demoWorker.shutdownNow();handler.removeCallbacks(refresh);super.onDestroy();}
  @Override protected void onActivityResult(int req,int result,Intent data){super.onActivityResult(req,result,data);if(req==303){requestIntegratedCapture();return;}
   if(req==302){Intent game=pendingGame;pendingGame=null;integratedPermission=false;if(result!=RESULT_OK||data==null){Toast.makeText(this,"화면 공유 취소 · 분석을 시작하지 않았습니다.",Toast.LENGTH_SHORT).show();return;}if(game==null)return;startForegroundService(hudIntent(new Intent(this,CaptureService.class).putExtra("code",result).putExtra("token",data).putExtra("autoStart",true)));openPlayableGame(game);return;}
   if(req==301&&result==RESULT_OK&&data!=null){startForegroundService(hudIntent(new Intent(this,CaptureService.class).putExtra("code",result).putExtra("token",data)));}}
 }
+
