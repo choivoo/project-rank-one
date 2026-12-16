@@ -108,7 +108,7 @@ public final class DashboardActivity extends Activity {
   addButton(controls,action("게임과 분할",this::launchAdjacent));addButton(controls,action("HUD 권한",()->startActivity(new Intent(android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION,android.net.Uri.parse("package:"+getPackageName())))));addButton(controls,action("상대 보정",this::correctOpponent));addButton(controls,action("공유 종료",()->stopService(new Intent(this,CaptureService.class))));addButton(controls,action("오프라인 예시",this::example));actionsScroll.addView(controls);root.addView(actionsScroll);
   ScrollView scroll=new ScrollView(this);LinearLayout content=col();
   LinearLayout view=card("게임 화면 · 미리보기");preview=new ImageView(this);preview.setBackgroundColor(0xff080f19);preview.setScaleType(ImageView.ScaleType.FIT_CENTER);
-  int h=wide?Math.max(170,Math.round(getResources().getConfiguration().screenHeightDp*.55f)):210;
+  int h=wide?Math.max(154,Math.min(288,Math.round(getResources().getConfiguration().screenHeightDp*.44f))):210;
   view.addView(preview,new LinearLayout.LayoutParams(-1,dp(h)));help=text("게임 화면 공유를 시작하세요.",11,MUTED,false);view.addView(help);
   LinearLayout roster=card("상대 / 내 파티 · 확인 정보");team=col();ScrollView rosterScroll=new ScrollView(this);rosterScroll.addView(team);roster.addView(rosterScroll,new LinearLayout.LayoutParams(-1,wide?dp(h+18):-2));
   forecastPanel=col();LinearLayout forecasts=card("전술 예측");forecasts.addView(forecastPanel);
