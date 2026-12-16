@@ -184,7 +184,7 @@ public class CaptureService extends Service {
   BattleForecast.Input input=new BattleForecast.Input(tracker,savedForecastSets);forecastKey=input.key;
   if(input.key.equals(forecastCachedKey)){if(snapshot.forecast!=forecastCache){snapshot=snapshot.withForecast(forecastCache);refreshForecastOverlay();}return;}
   if(!input.ready()){snapshot=snapshot.withForecast(BattleForecast.Result.waiting("양쪽 3마리 이상 및 현재 대면 확인 필요"));return;}
-  if(forecastBusy)return;
+  if(forecastBusy){if(!input.key.equals(forecastCachedKey))snapshot=snapshot.withForecast(BattleForecast.Result.waiting("새 관측 반영 중 · 계산 갱신 대기"));return;}
   snapshot=snapshot.withForecast(BattleForecast.Result.waiting("가상 배틀 계산 중"));forecastBusy=true;final int token=generation;
   forecastWorker.execute(()->{BattleForecast.Result computed;try{computed=BattleForecast.estimate(dex,input,160,950);}catch(Exception e){computed=BattleForecast.Result.waiting("가상 배틀 계산 오류 · 보류");}final BattleForecast.Result result=computed;
    if(handler!=null)handler.post(()->{forecastBusy=false;if(stopped||!auto)return;if(token!=generation||!input.key.equals(forecastKey)){scheduleForecast();return;}forecastCache=result;forecastCachedKey=input.key;snapshot=snapshot.withForecast(result);refreshForecastOverlay();});
@@ -195,7 +195,7 @@ public class CaptureService extends Service {
  }
  private void publish(String note){
   if(!auto||tracker==null)return;
-  String inputKey=new BattleForecast.Input(tracker,savedForecastSets).key;String key=inputKey+"|"+ActionMenuEvidence.signature(tracker);
+  String inputKey=new BattleForecast.Input(tracker,savedForecastSets).key;String key=inputKey+"|"+tracker.phase+"|"+ActionMenuEvidence.signature(tracker);
   if(!key.equals(lastAdviceKey)||lastAdvice.isEmpty()){lastAdvice=advice();if(!tracker.events.isEmpty()){List<String> recent=tracker.events.subList(Math.max(0,tracker.events.size()-4),tracker.events.size());lastAdvice+="\n최근 관측: "+String.join(" / ",recent);}lastAdviceKey=key;snapshot=HudSnapshot.from(tracker,savedForecastSets);teamInfo=partyInfo();}
   if(snapshot!=null&&inputKey.equals(forecastCachedKey)&&snapshot.forecast!=forecastCache)snapshot=snapshot.withForecast(forecastCache);
   setStatus(lastAdvice+(note==null||note.isBlank()?"":"\n"+note.trim()));
