@@ -86,7 +86,7 @@ class RankOnePlayer {
 		if (cmd === '-weather') this.field.weather = {RainDance: 'RAIN', SunnyDay: 'SUN', Sandstorm: 'SAND', Snowscape: 'SNOW', Snow: 'SNOW', none: 'NONE'}[p[2]] || 'NONE';
 		if (cmd === '-fieldstart' || cmd === '-fieldend') {
 			const on = cmd === '-fieldstart'; const what = p[2].replace('move: ', '');
-			if (what.endsWith('Terrain')) this.field.terrain = on ? what.split(' ')[0].toUpperCase() : 'NONE';
+			if (what.endsWith('Terrain')) this.field.terrain = on ? ({Electric:'ELECTRIC',Grassy:'GRASS',Psychic:'PSYCHIC',Misty:'MISTY'})[what.split(' ')[0]] || 'NONE' : 'NONE';
 			if (what === 'Trick Room') this.field.trickroom = on ? 5 : 0;
 			if (what === 'Gravity') this.field.gravity = on ? 5 : 0;
 		}

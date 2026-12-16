@@ -32,7 +32,7 @@ node driver.js 50 rankone random out 3001
 결과는 `docs/showdown-md/`에 있습니다.
 
 - 쇼케이스 2판(RankOne 대 RankOne, 시드 2026)의 로그와 영상 `rankone_showdown_md_2games.mp4`
-- 대량 실행 결과 요약 `batch-summary.md`
+- 대량 실행 결과 요약 `batch-summary.md`: Random 상대 50판 41승(82%), 자체 대전 20판, 봇 오류 0건
 
 ## 한계
 

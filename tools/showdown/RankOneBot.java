@@ -67,7 +67,7 @@ class RankOneBot{
   Battle.Side a=new Battle.Side(mons.get(0)),b=new Battle.Side(mons.get(1));a.active=Math.max(0,active[0]);b.active=Math.max(0,active[1]);
   Battle.State st=new Battle.State(a,b);
   for(String l:block)if(l.startsWith("SIDE ")){String[] f=l.substring(5).split(" ");Battle.Side sd=st.sides[Integer.parseInt(f[0])];sd.rocks=f[1].equals("1");sd.spikes=Integer.parseInt(f[2]);sd.toxicSpikes=Integer.parseInt(f[3]);sd.web=f[4].equals("1");sd.reflect=Integer.parseInt(f[5]);sd.screen=Integer.parseInt(f[6]);sd.tailwind=Integer.parseInt(f[7]);sd.megaUsed=f[8].equals("1");}
-  String[] field=m.getOrDefault("FIELD","NONE 0 NONE 0").split(" ");st.weather=Battle.Weather.valueOf(field[0]);st.weatherTurns=st.weather==Battle.Weather.NONE?0:5;st.trickRoom=Integer.parseInt(field[1]);st.terrain=Battle.Terrain.valueOf(field[2]);st.terrainTurns=st.terrain==Battle.Terrain.NONE?0:5;st.gravity=Integer.parseInt(field[3]);
+  String[] field=m.getOrDefault("FIELD","NONE 0 NONE 0").split(" ");st.weather=Battle.Weather.valueOf(field[0]);st.weatherTurns=st.weather==Battle.Weather.NONE?0:5;st.trickRoom=Integer.parseInt(field[1]);st.terrain=terrain(field[2]);st.terrainTurns=st.terrain==Battle.Terrain.NONE?0:5;st.gravity=Integer.parseInt(field[3]);
   String[] opt=m.get("OPT").split("\\|",-1);boolean force=opt[0].equals("1"),trapped=opt[1].equals("1"),canMega=opt[4].equals("1");
   List<String> moveIds=new ArrayList<>();List<Boolean> disabled=new ArrayList<>();if(!opt[2].isEmpty())for(String q:opt[2].split(",")){String[] x=q.split(":");moveIds.add(key(x[0]));disabled.add(x[1].equals("1"));}
   Set<Integer> switches=new HashSet<>();if(!opt[3].isEmpty())for(String q:opt[3].split(","))switches.add(Integer.parseInt(q));
@@ -85,5 +85,6 @@ class RankOneBot{
   return "default";
  }
  static int[] parse(String s){if(s.isEmpty()||s.equals("-"))return new int[0];return Arrays.stream(s.split(",")).mapToInt(Integer::parseInt).toArray();}
+ static Battle.Terrain terrain(String s){switch(s){case "GRASSY":case "GRASS":return Battle.Terrain.GRASS;case "ELECTRIC":return Battle.Terrain.ELECTRIC;case "PSYCHIC":return Battle.Terrain.PSYCHIC;case "MISTY":return Battle.Terrain.MISTY;}return Battle.Terrain.NONE;}
  static Battle.Status status(String s){switch(s){case "brn":return Battle.Status.BURN;case "par":return Battle.Status.PARALYSIS;case "psn":return Battle.Status.POISON;case "tox":return Battle.Status.TOXIC;case "slp":return Battle.Status.SLEEP;case "frz":return Battle.Status.FREEZE;}return Battle.Status.NONE;}
 }

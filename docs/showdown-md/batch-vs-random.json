@@ -1,0 +1,452 @@
+[
+  {
+    "n": 1,
+    "win": "RankOne-A",
+    "turns": 11,
+    "names": [
+      "RankOne-A",
+      "Random-B"
+    ]
+  },
+  {
+    "n": 2,
+    "win": "Random-B",
+    "turns": 16,
+    "names": [
+      "RankOne-A",
+      "Random-B"
+    ]
+  },
+  {
+    "n": 3,
+    "win": "RankOne-A",
+    "turns": 4,
+    "names": [
+      "RankOne-A",
+      "Random-B"
+    ]
+  },
+  {
+    "n": 4,
+    "win": "RankOne-A",
+    "turns": 14,
+    "names": [
+      "RankOne-A",
+      "Random-B"
+    ]
+  },
+  {
+    "n": 5,
+    "win": "RankOne-A",
+    "turns": 15,
+    "names": [
+      "RankOne-A",
+      "Random-B"
+    ]
+  },
+  {
+    "n": 6,
+    "win": "RankOne-A",
+    "turns": 7,
+    "names": [
+      "RankOne-A",
+      "Random-B"
+    ]
+  },
+  {
+    "n": 7,
+    "win": "RankOne-A",
+    "turns": 9,
+    "names": [
+      "RankOne-A",
+      "Random-B"
+    ]
+  },
+  {
+    "n": 8,
+    "win": "RankOne-A",
+    "turns": 15,
+    "names": [
+      "RankOne-A",
+      "Random-B"
+    ]
+  },
+  {
+    "n": 9,
+    "win": "RankOne-A",
+    "turns": 6,
+    "names": [
+      "RankOne-A",
+      "Random-B"
+    ]
+  },
+  {
+    "n": 10,
+    "win": "RankOne-A",
+    "turns": 7,
+    "names": [
+      "RankOne-A",
+      "Random-B"
+    ]
+  },
+  {
+    "n": 11,
+    "win": "RankOne-A",
+    "turns": 18,
+    "names": [
+      "RankOne-A",
+      "Random-B"
+    ]
+  },
+  {
+    "n": 12,
+    "win": "Random-B",
+    "turns": 8,
+    "names": [
+      "RankOne-A",
+      "Random-B"
+    ]
+  },
+  {
+    "n": 13,
+    "win": "Random-B",
+    "turns": 14,
+    "names": [
+      "RankOne-A",
+      "Random-B"
+    ]
+  },
+  {
+    "n": 14,
+    "win": "RankOne-A",
+    "turns": 11,
+    "names": [
+      "RankOne-A",
+      "Random-B"
+    ]
+  },
+  {
+    "n": 15,
+    "win": "RankOne-A",
+    "turns": 13,
+    "names": [
+      "RankOne-A",
+      "Random-B"
+    ]
+  },
+  {
+    "n": 16,
+    "win": "RankOne-A",
+    "turns": 8,
+    "names": [
+      "RankOne-A",
+      "Random-B"
+    ]
+  },
+  {
+    "n": 17,
+    "win": "RankOne-A",
+    "turns": 8,
+    "names": [
+      "RankOne-A",
+      "Random-B"
+    ]
+  },
+  {
+    "n": 18,
+    "win": "RankOne-A",
+    "turns": 12,
+    "names": [
+      "RankOne-A",
+      "Random-B"
+    ]
+  },
+  {
+    "n": 19,
+    "win": "RankOne-A",
+    "turns": 11,
+    "names": [
+      "RankOne-A",
+      "Random-B"
+    ]
+  },
+  {
+    "n": 20,
+    "win": "RankOne-A",
+    "turns": 11,
+    "names": [
+      "RankOne-A",
+      "Random-B"
+    ]
+  },
+  {
+    "n": 21,
+    "win": "RankOne-A",
+    "turns": 8,
+    "names": [
+      "RankOne-A",
+      "Random-B"
+    ]
+  },
+  {
+    "n": 22,
+    "win": "RankOne-A",
+    "turns": 11,
+    "names": [
+      "RankOne-A",
+      "Random-B"
+    ]
+  },
+  {
+    "n": 23,
+    "win": "RankOne-A",
+    "turns": 7,
+    "names": [
+      "RankOne-A",
+      "Random-B"
+    ]
+  },
+  {
+    "n": 24,
+    "win": "RankOne-A",
+    "turns": 22,
+    "names": [
+      "RankOne-A",
+      "Random-B"
+    ]
+  },
+  {
+    "n": 25,
+    "win": "Random-B",
+    "turns": 7,
+    "names": [
+      "RankOne-A",
+      "Random-B"
+    ]
+  },
+  {
+    "n": 26,
+    "win": "RankOne-A",
+    "turns": 7,
+    "names": [
+      "RankOne-A",
+      "Random-B"
+    ]
+  },
+  {
+    "n": 27,
+    "win": "RankOne-A",
+    "turns": 7,
+    "names": [
+      "RankOne-A",
+      "Random-B"
+    ]
+  },
+  {
+    "n": 28,
+    "win": "RankOne-A",
+    "turns": 7,
+    "names": [
+      "RankOne-A",
+      "Random-B"
+    ]
+  },
+  {
+    "n": 29,
+    "win": "RankOne-A",
+    "turns": 7,
+    "names": [
+      "RankOne-A",
+      "Random-B"
+    ]
+  },
+  {
+    "n": 30,
+    "win": "Random-B",
+    "turns": 9,
+    "names": [
+      "RankOne-A",
+      "Random-B"
+    ]
+  },
+  {
+    "n": 31,
+    "win": "RankOne-A",
+    "turns": 9,
+    "names": [
+      "RankOne-A",
+      "Random-B"
+    ]
+  },
+  {
+    "n": 32,
+    "win": "RankOne-A",
+    "turns": 7,
+    "names": [
+      "RankOne-A",
+      "Random-B"
+    ]
+  },
+  {
+    "n": 33,
+    "win": "RankOne-A",
+    "turns": 5,
+    "names": [
+      "RankOne-A",
+      "Random-B"
+    ]
+  },
+  {
+    "n": 34,
+    "win": "RankOne-A",
+    "turns": 11,
+    "names": [
+      "RankOne-A",
+      "Random-B"
+    ]
+  },
+  {
+    "n": 35,
+    "win": "RankOne-A",
+    "turns": 4,
+    "names": [
+      "RankOne-A",
+      "Random-B"
+    ]
+  },
+  {
+    "n": 36,
+    "win": "RankOne-A",
+    "turns": 10,
+    "names": [
+      "RankOne-A",
+      "Random-B"
+    ]
+  },
+  {
+    "n": 37,
+    "win": "RankOne-A",
+    "turns": 5,
+    "names": [
+      "RankOne-A",
+      "Random-B"
+    ]
+  },
+  {
+    "n": 38,
+    "win": "Random-B",
+    "turns": 11,
+    "names": [
+      "RankOne-A",
+      "Random-B"
+    ]
+  },
+  {
+    "n": 39,
+    "win": "Random-B",
+    "turns": 8,
+    "names": [
+      "RankOne-A",
+      "Random-B"
+    ]
+  },
+  {
+    "n": 40,
+    "win": "RankOne-A",
+    "turns": 5,
+    "names": [
+      "RankOne-A",
+      "Random-B"
+    ]
+  },
+  {
+    "n": 41,
+    "win": "Random-B",
+    "turns": 13,
+    "names": [
+      "RankOne-A",
+      "Random-B"
+    ]
+  },
+  {
+    "n": 42,
+    "win": "RankOne-A",
+    "turns": 7,
+    "names": [
+      "RankOne-A",
+      "Random-B"
+    ]
+  },
+  {
+    "n": 43,
+    "win": "RankOne-A",
+    "turns": 8,
+    "names": [
+      "RankOne-A",
+      "Random-B"
+    ]
+  },
+  {
+    "n": 44,
+    "win": "RankOne-A",
+    "turns": 11,
+    "names": [
+      "RankOne-A",
+      "Random-B"
+    ]
+  },
+  {
+    "n": 45,
+    "win": "RankOne-A",
+    "turns": 9,
+    "names": [
+      "RankOne-A",
+      "Random-B"
+    ]
+  },
+  {
+    "n": 46,
+    "win": "RankOne-A",
+    "turns": 14,
+    "names": [
+      "RankOne-A",
+      "Random-B"
+    ]
+  },
+  {
+    "n": 47,
+    "win": "RankOne-A",
+    "turns": 17,
+    "names": [
+      "RankOne-A",
+      "Random-B"
+    ]
+  },
+  {
+    "n": 48,
+    "win": "RankOne-A",
+    "turns": 10,
+    "names": [
+      "RankOne-A",
+      "Random-B"
+    ]
+  },
+  {
+    "n": 49,
+    "win": "Random-B",
+    "turns": 46,
+    "names": [
+      "RankOne-A",
+      "Random-B"
+    ]
+  },
+  {
+    "n": 50,
+    "win": "RankOne-A",
+    "turns": 5,
+    "names": [
+      "RankOne-A",
+      "Random-B"
+    ]
+  }
+]

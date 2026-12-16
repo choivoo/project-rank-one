@@ -1,0 +1,182 @@
+[
+  {
+    "n": 1,
+    "win": "RankOne-B",
+    "turns": 13,
+    "names": [
+      "RankOne-A",
+      "RankOne-B"
+    ]
+  },
+  {
+    "n": 2,
+    "win": "RankOne-B",
+    "turns": 9,
+    "names": [
+      "RankOne-A",
+      "RankOne-B"
+    ]
+  },
+  {
+    "n": 3,
+    "win": "RankOne-B",
+    "turns": 5,
+    "names": [
+      "RankOne-A",
+      "RankOne-B"
+    ]
+  },
+  {
+    "n": 4,
+    "win": "RankOne-A",
+    "turns": 7,
+    "names": [
+      "RankOne-A",
+      "RankOne-B"
+    ]
+  },
+  {
+    "n": 5,
+    "win": "RankOne-A",
+    "turns": 7,
+    "names": [
+      "RankOne-A",
+      "RankOne-B"
+    ]
+  },
+  {
+    "n": 6,
+    "win": "RankOne-B",
+    "turns": 10,
+    "names": [
+      "RankOne-A",
+      "RankOne-B"
+    ]
+  },
+  {
+    "n": 7,
+    "win": "RankOne-A",
+    "turns": 12,
+    "names": [
+      "RankOne-A",
+      "RankOne-B"
+    ]
+  },
+  {
+    "n": 8,
+    "win": "RankOne-A",
+    "turns": 19,
+    "names": [
+      "RankOne-A",
+      "RankOne-B"
+    ]
+  },
+  {
+    "n": 9,
+    "win": "RankOne-B",
+    "turns": 9,
+    "names": [
+      "RankOne-A",
+      "RankOne-B"
+    ]
+  },
+  {
+    "n": 10,
+    "win": "RankOne-A",
+    "turns": 14,
+    "names": [
+      "RankOne-A",
+      "RankOne-B"
+    ]
+  },
+  {
+    "n": 11,
+    "win": "RankOne-B",
+    "turns": 6,
+    "names": [
+      "RankOne-A",
+      "RankOne-B"
+    ]
+  },
+  {
+    "n": 12,
+    "win": "RankOne-A",
+    "turns": 20,
+    "names": [
+      "RankOne-A",
+      "RankOne-B"
+    ]
+  },
+  {
+    "n": 13,
+    "win": "RankOne-A",
+    "turns": 12,
+    "names": [
+      "RankOne-A",
+      "RankOne-B"
+    ]
+  },
+  {
+    "n": 14,
+    "win": "RankOne-A",
+    "turns": 5,
+    "names": [
+      "RankOne-A",
+      "RankOne-B"
+    ]
+  },
+  {
+    "n": 15,
+    "win": "RankOne-A",
+    "turns": 9,
+    "names": [
+      "RankOne-A",
+      "RankOne-B"
+    ]
+  },
+  {
+    "n": 16,
+    "win": "RankOne-A",
+    "turns": 8,
+    "names": [
+      "RankOne-A",
+      "RankOne-B"
+    ]
+  },
+  {
+    "n": 17,
+    "win": "RankOne-A",
+    "turns": 28,
+    "names": [
+      "RankOne-A",
+      "RankOne-B"
+    ]
+  },
+  {
+    "n": 18,
+    "win": "RankOne-B",
+    "turns": 16,
+    "names": [
+      "RankOne-A",
+      "RankOne-B"
+    ]
+  },
+  {
+    "n": 19,
+    "win": "RankOne-A",
+    "turns": 8,
+    "names": [
+      "RankOne-A",
+      "RankOne-B"
+    ]
+  },
+  {
+    "n": 20,
+    "win": "RankOne-B",
+    "turns": 9,
+    "names": [
+      "RankOne-A",
+      "RankOne-B"
+    ]
+  }
+]
