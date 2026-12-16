@@ -20,15 +20,17 @@ import java.util.*;
 public class CaptureService extends Service {
  public static volatile String status="화면 인식 정지";
  public static volatile String teamInfo="파티 인식 대기";
+ public static volatile HudSnapshot snapshot=HudSnapshot.empty();
  public static volatile Bitmap previewFrame;
  public static volatile boolean sharing,analysing;
  public static volatile boolean dashboardVisible;
  private HandlerThread worker;private Handler handler;private MediaProjection projection;private VirtualDisplay display;private ImageReader reader;private TextRecognizer recognizer;private Dex dex;private Identity identity;private volatile boolean busy;private volatile boolean stopped;private long lastAt;private long lastHash=Long.MIN_VALUE;
  private WindowManager wm;private View overlay,teamOverlay;private TextView overlayTitle,overlayText,teamText;
- private int density,width,height;private Map<String,List<VisualIdentity.Fingerprint>> visualRefs=Collections.emptyMap();private VisualIdentity.Region ownRegion,enemyRegion;private BattleTracker tracker;private LiveAdvisor advisor;private volatile boolean auto;private Button autoButton;private long lastOcrAt;
+ private int density,width,height;private Map<String,List<VisualIdentity.Fingerprint>> visualRefs=Collections.emptyMap();private VisualIdentity.Region ownRegion,enemyRegion;private BattleTracker tracker;private LiveAdvisor advisor;private volatile boolean auto;private Button autoButton;private long lastOcrAt;private int generation;private long lastPreviewAt;
  @Override public IBinder onBind(Intent i){return null;}
  @Override public int onStartCommand(Intent intent,int flags,int id){
   if(intent==null||"stop".equals(intent.getAction())){stopSelf();return START_NOT_STICKY;}
+  if("hud".equals(intent.getAction())){refreshOverlayVisibility();return START_NOT_STICKY;}
   if("auto".equals(intent.getAction())){if(projection!=null&&handler!=null)handler.post(this::toggleAuto);return START_NOT_STICKY;}
   if(projection!=null)return START_NOT_STICKY;
   NotificationManager manager=getSystemService(NotificationManager.class);
@@ -62,11 +64,39 @@ public class CaptureService extends Service {
  private boolean wideHud(){return getResources().getConfiguration().screenWidthDp>=600||getResources().getDisplayMetrics().widthPixels>getResources().getDisplayMetrics().heightPixels;}
  private int teamWidth(){var dm=getResources().getDisplayMetrics();return Math.max(Math.round(145*dm.density),Math.min(Math.round(dm.widthPixels*.30f),Math.round(275*dm.density)));}
  private int hudWidth(){var dm=getResources().getDisplayMetrics();return Math.max(Math.round(180*dm.density),Math.min(Math.round(dm.widthPixels*(wideHud()?.68f:.92f)),Math.round(520*dm.density)));}
- private void reflowHud(){new Handler(Looper.getMainLooper()).post(()->{if(overlay!=null&&wm!=null){try{WindowManager.LayoutParams p=(WindowManager.LayoutParams)overlay.getLayoutParams();p.width=hudWidth();wm.updateViewLayout(overlay,p);if(teamOverlay!=null){teamOverlay.setVisibility(wideHud()?View.VISIBLE:View.GONE);WindowManager.LayoutParams r=(WindowManager.LayoutParams)teamOverlay.getLayoutParams();r.width=teamWidth();wm.updateViewLayout(teamOverlay,r);}}catch(Exception ignored){}}});}
+ private void refreshOverlayVisibility(){new Handler(Looper.getMainLooper()).post(()->{if(overlay!=null)overlay.setVisibility(dashboardVisible?View.GONE:View.VISIBLE);if(teamOverlay!=null)teamOverlay.setVisibility(!dashboardVisible&&wideHud()?View.VISIBLE:View.GONE);if(toggle!=null)toggle.setVisibility(dashboardVisible?View.GONE:View.VISIBLE);});}
+ private void reflowHud(){new Handler(Looper.getMainLooper()).post(()->{if(overlay!=null&&wm!=null){try{WindowManager.LayoutParams p=(WindowManager.LayoutParams)overlay.getLayoutParams();p.width=hudWidth();wm.updateViewLayout(overlay,p);if(teamOverlay!=null){teamOverlay.setVisibility(!dashboardVisible&&wideHud()?View.VISIBLE:View.GONE);WindowManager.LayoutParams r=(WindowManager.LayoutParams)teamOverlay.getLayoutParams();r.width=teamWidth();wm.updateViewLayout(teamOverlay,r);}}catch(Exception ignored){}}});}
  private void resize(int w,int h){try{reflowHud();ImageReader old=reader;setReader(w,h);display.resize(width,height,density);display.setSurface(reader.getSurface());if(old!=null)old.close();lastHash=Long.MIN_VALUE;}catch(Exception e){setStatus("크기 변경 실패 · 다시 시작 필요");stopSelf();}}
  @Override public void onConfigurationChanged(Configuration c){super.onConfigurationChanged(c);reflowHud();if(Build.VERSION.SDK_INT<34&&handler!=null){var dm=getResources().getDisplayMetrics();handler.post(()->{if(!stopped&&display!=null)resize(dm.widthPixels,dm.heightPixels);});}}
- private void frame(ImageReader source){try(Image img=source.acquireLatestImage()){if(img==null||stopped||busy)return;long now=SystemClock.elapsedRealtime();if(now-lastAt<650)return;lastAt=now;var p=img.getPlanes()[0];int padded=p.getRowStride()/p.getPixelStride();Bitmap row=Bitmap.createBitmap(padded,img.getHeight(),Bitmap.Config.ARGB_8888);row.copyPixelsFromBuffer(p.getBuffer());Bitmap bmp=Bitmap.createBitmap(row,0,0,img.getWidth(),img.getHeight());if(bmp!=row)row.recycle();Bitmap small=Bitmap.createScaledBitmap(bmp,40,40,true);long hash=1;for(int y=0;y<40;y++)for(int x=0;x<40;x++)hash=31*hash+small.getPixel(x,y);if(small!=bmp)small.recycle();if(hash==lastHash&&now-lastOcrAt<2200){bmp.recycle();return;}lastHash=hash;lastOcrAt=now;busy=true;recognizer.process(InputImage.fromBitmap(bmp,0)).addOnSuccessListener(handler::post,result->{if(!stopped){List<BattleTracker.Line> lines=new ArrayList<>();float bw=bmp.getWidth(),bh=bmp.getHeight();for(Text.TextBlock block:result.getTextBlocks())for(Text.Line line:block.getLines()){Rect r=line.getBoundingBox();if(r==null)continue;lines.add(new BattleTracker.Line(line.getText(),r.left/bw,r.top/bh,r.width()/bw,r.height()/bh));}var dm=getResources().getDisplayMetrics();tracker.screenW=dm.widthPixels;tracker.screenH=dm.heightPixels;tracker.update(lines);teamInfo=partyInfo();if(dashboardVisible){int ww=Math.min(720,bmp.getWidth()),hh=Math.max(1,Math.round(bmp.getHeight()*ww/(float)bmp.getWidth()));Bitmap smallFrame=Bitmap.createScaledBitmap(bmp,ww,hh,true);previewFrame=smallFrame==bmp?bmp.copy(Bitmap.Config.ARGB_8888,false):smallFrame;}
- String visual=visualCandidates(bmp);String act=advice();setStatus(act+visual);}}).addOnFailureListener(handler::post,e->{if(!stopped)setStatus("OCR 오류 · 다음 화면 대기");}).addOnCompleteListener(handler::post,task->{bmp.recycle();busy=false;});}catch(Exception e){if(!stopped)setStatus("프레임 처리 오류 · 재시도");}}
+ private void frame(ImageReader source){
+  Bitmap bmp=null;boolean submitted=false,startedOcr=false;
+  try(Image img=source.acquireLatestImage()){
+   if(img==null||stopped)return;
+   long now=SystemClock.elapsedRealtime();boolean wantPreview=dashboardVisible&&now-lastPreviewAt>=200;
+   boolean wantOcr=!busy&&now-lastAt>=650;
+   if(!wantPreview&&!wantOcr)return;
+   var p=img.getPlanes()[0];int padded=p.getRowStride()/p.getPixelStride();
+   Bitmap row=Bitmap.createBitmap(padded,img.getHeight(),Bitmap.Config.ARGB_8888);row.copyPixelsFromBuffer(p.getBuffer());
+   bmp=Bitmap.createBitmap(row,0,0,img.getWidth(),img.getHeight());if(bmp!=row)row.recycle();
+   if(wantPreview){lastPreviewAt=now;int ww=Math.min(720,bmp.getWidth()),hh=Math.max(1,Math.round(bmp.getHeight()*ww/(float)bmp.getWidth()));
+    Bitmap frame=Bitmap.createScaledBitmap(bmp,ww,hh,true);if(dashboardVisible)previewFrame=frame==bmp?bmp.copy(Bitmap.Config.ARGB_8888,false):frame;else if(frame!=bmp)frame.recycle();
+   }
+   if(!wantOcr)return;lastAt=now;
+   Bitmap small=Bitmap.createScaledBitmap(bmp,40,40,true);long hash=1;for(int y=0;y<40;y++)for(int x=0;x<40;x++)hash=31*hash+small.getPixel(x,y);if(small!=bmp)small.recycle();
+   if(hash==lastHash&&now-lastOcrAt<2200)return;lastHash=hash;lastOcrAt=now;
+   final Bitmap ocrBitmap=bmp;final int frameGeneration=generation;busy=true;startedOcr=true;
+   recognizer.process(InputImage.fromBitmap(ocrBitmap,0)).addOnSuccessListener(handler::post,result->{
+    if(stopped||frameGeneration!=generation)return;
+    try{List<BattleTracker.Line> lines=new ArrayList<>();float bw=ocrBitmap.getWidth(),bh=ocrBitmap.getHeight();
+     for(Text.TextBlock block:result.getTextBlocks())for(Text.Line line:block.getLines()){Rect r=line.getBoundingBox();if(r!=null)lines.add(new BattleTracker.Line(line.getText(),r.left/bw,r.top/bh,r.width()/bw,r.height()/bh));}
+     var dm=getResources().getDisplayMetrics();tracker.screenW=dm.widthPixels;tracker.screenH=dm.heightPixels;tracker.update(lines);
+     snapshot=HudSnapshot.from(tracker);teamInfo=partyInfo();String visual=visualCandidates(ocrBitmap);setStatus(advice()+visual);
+    }catch(Exception e){setStatus("판단 보류\n화면 정보가 불완전합니다. 다음 화면을 기다리세요.");}
+   }).addOnFailureListener(handler::post,e->{if(!stopped&&frameGeneration==generation)setStatus("OCR 오류 · 다음 화면 대기");})
+   .addOnCompleteListener(handler::post,task->{ocrBitmap.recycle();busy=false;});submitted=true;
+  }catch(Exception e){if(!stopped)setStatus("프레임 처리 오류 · 재시도");if(startedOcr&&!submitted)busy=false;}
+  finally{if(!submitted&&bmp!=null&&!bmp.isRecycled())bmp.recycle();}
+ }
  private String visualCandidates(Bitmap bmp){if(visualRefs.isEmpty())return "";StringBuilder b=new StringBuilder();VisualIdentity.Region[] regions={ownRegion,enemyRegion};String[] labels={"내 설정 영역","상대 설정 영역"};for(int i=0;i<2;i++)if(regions[i]!=null){try{VisualIdentity.Match m=VisualIdentity.match(VisualStore.crop(bmp,regions[i]),visualRefs,Collections.emptySet());b.append("\n").append(labels[i]).append(": ").append(m==null?"판별 보류":dex.species.get(m.species).name+" 후보");}catch(Exception ignored){}}return b.toString();}
  private String partyInfo(){
   StringBuilder b=new StringBuilder();for(BattleTracker.SideState side:List.of(tracker.opp,tracker.own)){
@@ -95,7 +125,7 @@ public class CaptureService extends Service {
  private void setAuto(boolean on){auto=on;analysing=on;new Handler(Looper.getMainLooper()).post(()->{if(autoButton!=null)autoButton.setText(on?"■ 정지":"▶ 분석 시작");});}
  private void setStatus(String text){status=text;new Handler(Looper.getMainLooper()).post(()->{if(teamText!=null)teamText.setText(teamInfo);if(overlayText!=null){int at=text.indexOf('\n');if(overlayTitle!=null)overlayTitle.setText(at<0?text:text.substring(0,at));overlayText.setText(at<0?"":text.substring(at+1));}});}
  private View toggle;
- private void toggleAuto(){if(auto){setAuto(false);setStatus("추천 분석 정지\n다시 시작하려면 분석 시작을 누르세요.");return;}tracker=new BattleTracker(dex,identity,BattleTracker.Layout.standard());advisor=new LiveAdvisor(dex,userSets(),180);lastHash=Long.MIN_VALUE;setAuto(true);setStatus("전술 분석 시작\n선출 화면 인식 중 · 직접 선택");}
+ private void toggleAuto(){generation++;if(auto){setAuto(false);setStatus("추천 분석 정지\n다시 시작하려면 분석 시작을 누르세요.");return;}tracker=new BattleTracker(dex,identity,BattleTracker.Layout.standard());snapshot=HudSnapshot.empty();teamInfo="파티 인식 대기";advisor=new LiveAdvisor(dex,userSets(),180);lastHash=Long.MIN_VALUE;setAuto(true);setStatus("전술 분석 시작\n선출 화면 인식 중 · 직접 선택");}
  // Info panel: semi-transparent and click-through (FLAG_NOT_TOUCHABLE, alpha below Android's 0.8 obscuring limit) so the game stays visible and tappable.
  // Only a small draggable toggle button receives touches. FLAG_SECURE keeps both out of the screen capture, so OCR never reads the HUD.
  private void showOverlay(){if(!Settings.canDrawOverlays(this))return;try{wm=getSystemService(WindowManager.class);int type=WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY;
@@ -108,8 +138,8 @@ public class CaptureService extends Service {
   Button b=new Button(this);autoButton=b;b.setText("▶ 분석 시작");b.setTextSize(11);b.setAllCaps(false);b.setMinWidth(0);b.setMinimumWidth(0);b.setMinHeight(0);b.setMinimumHeight(0);b.setPadding(16,6,16,6);b.setTextColor(Color.WHITE);b.setBackgroundColor(Color.argb(150,30,90,200));
   WindowManager.LayoutParams tp=new WindowManager.LayoutParams(-2,-2,type,WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE|WindowManager.LayoutParams.FLAG_SECURE,PixelFormat.TRANSLUCENT);tp.alpha=0.75f;tp.gravity=Gravity.TOP|Gravity.START;tp.x=0;tp.y=getResources().getDisplayMetrics().heightPixels/3;
   float[] down=new float[4];boolean[] moved=new boolean[1];
-  b.setOnTouchListener((v,e)->{switch(e.getActionMasked()){case MotionEvent.ACTION_DOWN:down[0]=e.getRawX();down[1]=e.getRawY();down[2]=tp.x;down[3]=tp.y;moved[0]=false;return true;case MotionEvent.ACTION_MOVE:float dx=e.getRawX()-down[0],dy=e.getRawY()-down[1];if(Math.abs(dx)+Math.abs(dy)>12)moved[0]=true;if(moved[0]){tp.x=(int)(down[2]+dx);tp.y=(int)(down[3]+dy);wm.updateViewLayout(v,tp);}return true;case MotionEvent.ACTION_UP:if(!moved[0])toggleAuto();return true;}return false;});
-  wm.addView(b,tp);toggle=b;
+  b.setOnTouchListener((v,e)->{switch(e.getActionMasked()){case MotionEvent.ACTION_DOWN:down[0]=e.getRawX();down[1]=e.getRawY();down[2]=tp.x;down[3]=tp.y;moved[0]=false;return true;case MotionEvent.ACTION_MOVE:float dx=e.getRawX()-down[0],dy=e.getRawY()-down[1];if(Math.abs(dx)+Math.abs(dy)>12)moved[0]=true;if(moved[0]){tp.x=(int)(down[2]+dx);tp.y=(int)(down[3]+dy);wm.updateViewLayout(v,tp);}return true;case MotionEvent.ACTION_UP:if(!moved[0]&&handler!=null)handler.post(this::toggleAuto);return true;}return false;});
+  wm.addView(b,tp);toggle=b;refreshOverlayVisibility();
  }catch(Exception e){setStatus("HUD 표시 실패 · 앱 화면에서 확인");}}
- @Override public void onDestroy(){sharing=false;analysing=false;previewFrame=null;teamInfo="파티 인식 대기";if(teamOverlay!=null&&wm!=null){try{wm.removeView(teamOverlay);}catch(Exception ignored){}teamOverlay=null;teamText=null;}stopped=true;if(overlay!=null&&wm!=null)try{wm.removeView(overlay);}catch(Exception ignored){}if(toggle!=null&&wm!=null)try{wm.removeView(toggle);}catch(Exception ignored){}toggle=null;overlay=null;overlayText=null;if(display!=null)display.release();if(reader!=null)reader.close();if(projection!=null)projection.stop();projection=null;if(recognizer!=null)recognizer.close();if(worker!=null)worker.quitSafely();status="화면 인식 정지";stopForeground(STOP_FOREGROUND_REMOVE);super.onDestroy();}
+ @Override public void onDestroy(){sharing=false;analysing=false;previewFrame=null;snapshot=HudSnapshot.empty();teamInfo="파티 인식 대기";if(teamOverlay!=null&&wm!=null){try{wm.removeView(teamOverlay);}catch(Exception ignored){}teamOverlay=null;teamText=null;}stopped=true;if(overlay!=null&&wm!=null)try{wm.removeView(overlay);}catch(Exception ignored){}if(toggle!=null&&wm!=null)try{wm.removeView(toggle);}catch(Exception ignored){}toggle=null;overlay=null;overlayText=null;if(display!=null)display.release();if(reader!=null)reader.close();if(projection!=null)projection.stop();projection=null;if(recognizer!=null)recognizer.close();if(worker!=null)worker.quitSafely();status="화면 인식 정지";stopForeground(STOP_FOREGROUND_REMOVE);super.onDestroy();}
 }
