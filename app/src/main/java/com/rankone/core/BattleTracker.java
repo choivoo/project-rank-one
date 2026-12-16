@@ -162,6 +162,7 @@ public final class BattleTracker {
  public Observation update(List<Line> lines){return update(lines,false);}
  public Observation update(List<Line> lines,boolean visualPreview){
   String raw=joined(lines);String normalized=Dex.normalize(raw);
+  if(turn>0||own.active!=null||opp.active!=null)battleStarted=true;
   if(normalized.contains("급소")||normalized.contains("반동")||normalized.contains("날씨")||normalized.contains("독데미지")||normalized.contains("화상데미지")||normalized.contains("회복")||normalized.contains("열매")||normalized.contains("스텔스록")||normalized.contains("압정"))cancelImpact();
   Observation obs=Observation.parse(dex,identity,raw);
   speciesCache.clear();Observation.Phase previous=phase;Observation.Phase detected=obs.phase;
