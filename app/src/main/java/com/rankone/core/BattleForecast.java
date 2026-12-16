@@ -19,14 +19,14 @@ public final class BattleForecast {
   String key(){return party+"|"+new TreeMap<>(forms)+"|"+new TreeSet<>(entered)+"|"+new TreeSet<>(fainted)+"|"+active+"|"+new TreeMap<>(hp)+"|"+new TreeMap<>(observed)+"|"+megaUsed+"|"+new TreeMap<>(evidence);}
  }
  public static final class Input {
-  public final SideInput own,opp;public final Observation.Phase phase;public final Map<String,LiveAdvisor.OwnSet> saved;public final String key;
+  public final SideInput own,opp;public final Observation.Phase phase;public final Map<String,LiveAdvisor.OwnSet> saved;public final String key;public final boolean freshHud;public final int visualOpponent;
   public Input(BattleTracker tracker,Map<String,LiveAdvisor.OwnSet> sets){
    List<String> moves=new ArrayList<>();if(tracker.phase==Observation.Phase.MOVE_MENU)for(var entry:tracker.buttons.entrySet()){Dex.Move m=tracker.dex.move(entry.getKey());String label=entry.getValue().text.replaceAll("\\s+","");if(m!=null&&Battle.supported(m)&&!label.matches(".*(?<![0-9])0/[0-9]+.*")&&!label.contains("사용불가")&&!label.contains("사용할수없"))moves.add(m.id);}
-   own=new SideInput(tracker.own,tracker.dex,List.of());opp=new SideInput(tracker.opp,tracker.dex,List.of());phase=tracker.battleStarted()&&tracker.phase!=Observation.Phase.BATTLE_RESULT?Observation.Phase.RESOLVING:tracker.phase;saved=Map.copyOf(sets);
-   key=phase+"|"+own.key()+"|"+opp.key()+"|"+tracker.turn;
+   own=new SideInput(tracker.own,tracker.dex,List.of());opp=new SideInput(tracker.opp,tracker.dex,List.of());phase=tracker.battleStarted()&&tracker.phase!=Observation.Phase.BATTLE_RESULT?Observation.Phase.RESOLVING:tracker.phase;saved=Map.copyOf(sets);freshHud=tracker.livePairReady();visualOpponent=tracker.opp.visualIdentities.size();
+   key=phase+"|"+freshHud+"|"+visualOpponent+"|"+own.key()+"|"+opp.key()+"|"+tracker.turn;
   }
   public boolean ready(){if(phase==Observation.Phase.PREVIEW)return own.party.size()>=3&&opp.party.size()>=3;
-   return (phase==Observation.Phase.MOVE_MENU||phase==Observation.Phase.SWITCH_MENU||phase==Observation.Phase.RESOLVING)&&own.active!=null&&opp.active!=null&&own.party.size()>=3&&opp.party.size()>=3&&!own.fainted.stream().anyMatch(x->own.active.equals(x)||own.active.equals(own.forms.get(x)))&&!opp.fainted.stream().anyMatch(x->opp.active.equals(x)||opp.active.equals(opp.forms.get(x)));}
+   return freshHud&&(phase==Observation.Phase.MOVE_MENU||phase==Observation.Phase.SWITCH_MENU||phase==Observation.Phase.RESOLVING)&&own.active!=null&&opp.active!=null&&own.party.size()>=3&&opp.party.size()>=3&&!own.fainted.stream().anyMatch(x->own.active.equals(x)||own.active.equals(own.forms.get(x)))&&!opp.fainted.stream().anyMatch(x->opp.active.equals(x)||opp.active.equals(opp.forms.get(x)));}
  }
  public static final class Combo {
   public final List<String> order;public final double probability;
@@ -134,7 +134,7 @@ public final class BattleForecast {
    }catch(RuntimeException e){unknown++;}
   }
   if(partial){selection.keySet().retainAll(input.opp.party);lead.keySet().retainAll(input.opp.party);grouped=grouped.stream().filter(c->input.opp.party.containsAll(c.order)).toList();}
-  return new Result(recommended,grouped,selection,preview?lead:Map.of(),wins,losses,draws,unknown,(partial?"상대 "+knownOpp+"/6 · 미확인 슬롯은 대표 가정 / 해당 조합 확률만 표시 · ":"")+"가정 기반 모의 배틀 · 확인 기술·HP·도구 반영 / 공식 승률 아님",(System.nanoTime()-start)/1000000);
+  return new Result(recommended,grouped,selection,preview?lead:Map.of(),wins,losses,draws,unknown,(partial?"상대 "+knownOpp+"/6 · 미확인 슬롯은 대표 가정 / 해당 조합 확률만 표시 · ":"")+(input.visualOpponent>0?"외형 추정 "+input.visualOpponent+"마리 포함 · ":"")+"가정 기반 모의 배틀 · 확인 기술·HP·도구 반영 / 공식 승률 아님",(System.nanoTime()-start)/1000000);
  }
 }
 
