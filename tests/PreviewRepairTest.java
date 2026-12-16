@@ -22,6 +22,18 @@ class PreviewRepairTest {
    check(g!=null&&Math.abs(g.pitch()-.073*scale)<.006,"scaled paired card geometry "+scale);
    check(Math.abs(g.rightIcon()-((1-scale)/2+.8756*scale))<.012,"opponent icon coordinate follows card "+scale);
   }
+  // User's Fold split: six narrow vertical cards occupy only ~20% of the
+  // portrait pane. At 420px analysis resolution gaps are as small as 1px.
+  int fw=209,fh=420;int[] fold=new int[fw*fh];Arrays.fill(fold,0xff231921);
+  for(int i=0;i<6;i++)for(int y=164+14*i;y<177+14*i;y++){for(int x=12;x<70;x++)fold[y*fw+x]=0xff5752c8;for(int x=170;x<202;x++)fold[y*fw+x]=0xffb01650;}
+  var foldRows=PreviewGeometry.fromBands(fold,fw,fh);
+  check(foldRows!=null&&Math.abs(foldRows.pitch()-14.0/fh)<.003,"Fold portrait narrow party cards with one-pixel gaps");
+  check(Math.abs(foldRows.rightIcon()-(170+.41*32)/fw)<.012,"Fold portrait opponent icon within red card");
+  int[] frame=new int[48*48];Arrays.fill(frame,0xff0c1524);
+  check(!PreviewFrameSafety.blockedReason(frame).isEmpty(),"own dashboard cannot enter live preview");
+  Arrays.fill(frame,0xff000000);check(!PreviewFrameSafety.blockedReason(frame).isEmpty(),"black capture is not passed as a game frame");
+  Arrays.fill(frame,0xff231921);for(int i=0;i<600;i++)frame[i]=0xffae174e;
+  check(PreviewFrameSafety.blockedReason(frame).isEmpty(),"game-like palette allowed");
   String a="app/src/main/assets/generated/";Dex d=new Dex(new FileInputStream(a+"species.tsv"),new FileInputStream(a+"moves.tsv"));d.loadForms(new FileInputStream(a+"catalog.tsv"));
   BattleTracker t=new BattleTracker(d);t.seedOwn(List.of("303","445","730","908","6","778"));
   t.update(List.of(new BattleTracker.Line("입치트",.09,.29,.1,.03),new BattleTracker.Line("한카리아스",.09,.38,.1,.03)),true);
