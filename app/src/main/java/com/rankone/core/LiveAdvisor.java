@@ -50,6 +50,7 @@ public final class LiveAdvisor {
   if(!own.id.equals(dex.baseId(own)))stats=Battle.Mon.sample(dex,own).stats;
   Battle.Mon me=new Battle.Mon(own,moves,stats);
   if(saved!=null)me.configure(saved.ability,saved.item);
+  BattleTracker.applyCondition(me,t.own,dex.baseId(own));
   if(t.own.hpMax>0){me.stats[0]=t.own.hpMax;me.hp=Math.max(1,t.own.hpCurrent);}
   else if(t.own.hpPercent>=0)me.hp=Math.max(1,me.stats[0]*t.own.hpPercent/100);
   List<Dex.Move> revealed=new ArrayList<>();for(String id:t.opp.confirmedMoves.getOrDefault(dex.baseId(foe),Collections.emptySet())){Dex.Move m=dex.moves.get(id);if(m!=null&&Battle.supported(m))revealed.add(m);}
@@ -58,7 +59,7 @@ public final class LiveAdvisor {
   if(hypotheses.isEmpty())return waitFor("상대 기술·육성 후보 부족",start);
   List<Battle.Mon> team=new ArrayList<>();team.add(me);
   Set<String> confirmedBench=new LinkedHashSet<>(t.own.eligibleBench);confirmedBench.addAll(t.own.entered);
-  for(String id:confirmedBench){Dex.Species sp=dex.species.get(id);if(sp==null||dex.baseId(own).equals(id)||t.own.fainted.contains(id)||team.size()>=3)continue;Battle.Mon m=OpponentModel.configured(dex,sp,ownSets.get(id),t.own.lastHp.getOrDefault(id,100));if(m.moves.isEmpty())continue;team.add(m);}
+  for(String id:confirmedBench){Dex.Species sp=dex.species.get(id);if(sp==null||dex.baseId(own).equals(id)||t.own.fainted.contains(id)||team.size()>=3)continue;Battle.Mon m=OpponentModel.configured(dex,sp,ownSets.get(id),t.own.lastHp.getOrDefault(id,100));if(m.moves.isEmpty())continue;BattleTracker.applyCondition(m,t.own,id);team.add(m);}
   if(!t.own.megaUsed&&t.controls.containsKey("메가진화")){List<Dex.Species> options=dex.megaOptions(own);if(saved!=null&&!saved.mega.isEmpty())me.mega=options.stream().filter(x->x.id.equals(saved.mega)).findFirst().orElse(null);else if(options.size()==1)me.mega=options.get(0);}
   Battle.Side side=new Battle.Side(team);side.megaUsed=t.own.megaUsed;
   TacticalRead.Result result=TacticalRead.assess(dex,t,side,profile,ownSets,budget);
