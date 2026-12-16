@@ -43,7 +43,7 @@ final class TacticalPanels {
  static void miniForecast(LinearLayout target,HudSnapshot snap){
   Context c=target.getContext();target.removeAllViews();BattleForecast.Result f=snap.forecast;
   LinearLayout summary=row(c);weighted(summary,txt(c,"모의 예상 승률",11,BLUE,true));summary.addView(txt(c,f.winText(),19,f.hasWinEstimate()&&f.win()>=50?GREEN:AMBER,true));target.addView(summary);
-  if(f.samples()>0)target.addView(txt(c,"완료 "+f.resolved()+" / "+f.samples()+"회 · 상대 정보 추정",10,MUTED,false));
+  if(f.samples()>0)target.addView(txt(c,"완료 "+f.resolved()+" / "+f.samples()+"회 · 상대 정보 추정",10,MUTED,false));else target.addView(txt(c,f.notice,10,MUTED,false));
   if(!f.recommendation.isEmpty()){LinearLayout pick=row(c);pick.addView(txt(c,"내 선출",10,BLUE,true));for(String id:f.recommendation)AtlasIcons.addImage(pick,AtlasIcons.pokemon(c.getAssets(),id),names(snap,List.of(id))+" 스프라이트",20);weighted(pick,txt(c,names(snap,f.recommendation),10,TEXT,true));target.addView(pick);}
   if(!f.opposition.isEmpty()){LinearLayout opp=row(c);opp.addView(txt(c,"상대 추정",10,BLUE,true));for(int i=0;i<Math.min(2,f.opposition.size());i++){BattleForecast.Combo combo=f.opposition.get(i);LinearLayout cbox=row(c);for(String id:combo.order)AtlasIcons.addImage(cbox,AtlasIcons.pokemon(c.getAssets(),id),names(snap,List.of(id))+" 스프라이트",17);cbox.addView(txt(c,percent(combo.probability),10,AMBER,true));weighted(opp,cbox);}target.addView(opp);}
  }
@@ -53,7 +53,7 @@ final class TacticalPanels {
   LinearLayout outcome=row(c);weighted(outcome,txt(c,f.winText(),30,f.hasWinEstimate()&&f.win()>=50?GREEN:AMBER,true));
   if(f.samples()>0)outcome.addView(txt(c,f.wins+"승 "+f.losses+"패 "+f.draws+"무\n미해결 "+f.unresolved+" / "+f.samples()+"회",11,MUTED,false));target.addView(outcome);
   if(f.samples()>0)target.addView(txt(c,String.format(Locale.ROOT,"미해결 포함 범위 %.0f~%.0f%% · 완료 결과 기준",f.minWin(),f.maxWin()),10,MUTED,false));
-  else target.addView(txt(c,"양쪽 파티 및 전투 정보 인식 대기",11,MUTED,false));
+  else target.addView(txt(c,f.notice,11,MUTED,false));
   if(!f.recommendation.isEmpty()){target.addView(txt(c,"내 추천 선출",12,BLUE,true));LinearLayout pick=row(c);for(String id:f.recommendation)AtlasIcons.addImage(pick,AtlasIcons.pokemon(c.getAssets(),id),names(snap,List.of(id))+" 스프라이트",29);weighted(pick,txt(c,names(snap,f.recommendation),11,TEXT,true));target.addView(pick);}
   target.addView(txt(c,"상대 선출 조합 · 모델 추정",12,BLUE,true));
   if(f.opposition.isEmpty())target.addView(txt(c,"조합 추정 대기",11,MUTED,false));else {
@@ -63,3 +63,4 @@ final class TacticalPanels {
   target.addView(txt(c,f.notice,10,MUTED,false));
  }
 }
+
