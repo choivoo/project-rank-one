@@ -6,7 +6,7 @@ import java.util.*;
  * It never treats a weak match or the fallback geometry as a real opponent. */
 final class AutoPreviewScanner {
  private static final class Grid {final List<VisualIdentity.Region> own,opp;final boolean leftCrop;Grid(List<VisualIdentity.Region>a,List<VisualIdentity.Region>b,boolean c){own=a;opp=b;leftCrop=c;}}
- private final SpeciesVision icons;
+ private final SpeciesVision icons;private final SpeciesVision broadIcons;
  private final Set<String> eligible=new HashSet<>();
  private final List<Grid> candidates=new ArrayList<>();
  private final Map<Integer,String> last=new HashMap<>();private final Map<Integer,Integer> streak=new HashMap<>();
@@ -16,8 +16,11 @@ final class AutoPreviewScanner {
   for(Dex.Species p:d.battleList())eligible.add(d.baseId(p));
   List<SpeciesVision.Ref> refs=new ArrayList<>();
   for(var r:source.refs)if(r.view.startsWith("champions-icon")){refs.add(r);eligible.add(source.base(r.id));}
-  if(refs.isEmpty())for(var r:source.refs)if(r.view.startsWith("sv-icon")&&eligible.contains(source.base(r.id)))refs.add(r);
+  Set<String> have=new HashSet<>();for(var r:refs)have.add(r.id);
+  for(var r:source.refs){Dex.Species sp=d.species.get(r.id);if(r.view.startsWith("sv-icon")&&sp!=null&&eligible.contains(source.base(r.id))&&(!have.contains(r.id)||sp.en.contains("-alola")||sp.en.contains("-galar")||sp.en.contains("-hisui")||sp.en.contains("-paldea")))refs.add(r);}
   icons=new SpeciesVision(refs,d.baseSpecies);
+  List<SpeciesVision.Ref> broad=new ArrayList<>(refs);for(var r:source.refs)if((r.view.equals("front")||r.view.equals("home"))&&eligible.contains(source.base(r.id))&&!have.contains(r.id))broad.add(r);
+  broadIcons=new SpeciesVision(broad,d.baseSpecies);
   addPair("4,12,40,76","56,12,40,76",2);addPair("4,12,40,76","56,12,40,76",3);
   addPair("2,18,28,72","70,18,28,72",1);addPair("6,20,38,65","56,20,38,65",1);
   addPair("8,17,38,65","54,17,38,65",2);addPair("2,10,46,78","52,10,46,78",3);
@@ -48,6 +51,11 @@ final class AutoPreviewScanner {
    variants.add(icons.search(VisualStore.previewIcon(bmp,iconRegion(bmp,rows,slot,opponent,1,0),opponent),allowed));
    for(int j=0;j<2&&System.nanoTime()<deadline;j++){double[] v=crops[1+(phase+j)%3];variants.add(icons.search(VisualStore.previewIcon(bmp,iconRegion(bmp,rows,slot,opponent,v[0],v[1]),opponent),allowed));}
    var decision=PreviewConsensus.decide(icons,variants);
+   if(opponent&&decision.id()==null&&System.nanoTime()<deadline){
+    // Retry unresolved slots against the alternate sprite family, without relaxing confidence.
+    for(double shift:new double[]{-.20,.20}){if(System.nanoTime()>=deadline)break;variants.add(broadIcons.search(VisualStore.previewIcon(bmp,iconRegion(bmp,rows,slot,true,.98,shift),true),allowed));}
+    decision=PreviewConsensus.decide(icons,variants);
+   }
    if(opponent){alternatives.put(slot,decision.candidates());hints[slot]=decision.candidates().isEmpty()?null:decision.candidates().get(0);}
    return decision.id();
   }catch(RuntimeException e){if(opponent){alternatives.remove(slot);hints[slot]=null;}return null;}
@@ -59,10 +67,8 @@ final class AutoPreviewScanner {
   misses[slot]=0;
   int n=id.equals(last.get(slot))?streak.getOrDefault(slot,0)+1:1;last.put(slot,id);streak.put(slot,n);
   if(n>=2){
-   for(int i=0;i<6;i++)if(i!=slot&&id.equals(confirmed[i]))return;
-   String old=confirmed[slot];if(old!=null&&!old.equals(id)&&t.opp.visualIdentities.contains(old)){
-    t.opp.party.remove(old);t.opp.visualIdentities.remove(old);
-   }
+   for(int i=0;i<6;i++)if(i!=slot&&confirmed[i]!=null&&icons.base(id).equals(icons.base(confirmed[i])))return;
+   String old=confirmed[slot];if(old!=null&&!icons.base(old).equals(icons.base(id)))t.removeVisualPreview(old);
    if(t.applyVisual(id,true,true,false))confirmed[slot]=id;
   }
  }
@@ -73,7 +79,7 @@ final class AutoPreviewScanner {
   try{int w=small.getWidth(),h=small.getHeight();int[] px=new int[w*h];small.getPixels(px,0,w,0,0,w,h);return PreviewGeometry.fromBands(px,w,h);}finally{if(small!=bmp)small.recycle();}
  }
  String scanEarly(Bitmap bmp,BattleTracker t,PreviewGeometry.Rows rows,long budgetMs){
-  if(t.manualOpponentIds().size()>=6||icons.refs.isEmpty()||t.opp.party.size()==6)return "";
+  if(!t.previewAllowed()||t.manualOpponentIds().size()>=6||icons.refs.isEmpty())return "";
   if(rows==null)return "선출 카드 탐색 · 상대 "+t.opp.party.size()+"/6";
   actual=rows;t.phase=Observation.Phase.PREVIEW;
   return scanActual(bmp,t,System.nanoTime()+Math.max(10,budgetMs)*1000000L);
@@ -87,7 +93,7 @@ final class AutoPreviewScanner {
   return "선출 카드 6슬롯 발견 · 상대 "+t.opp.party.size()+"/6 · 미확정 슬롯 재검증";
  }
  String scan(Bitmap bmp,BattleTracker t,long budgetMs){
-  if(icons.refs.isEmpty()||t.ownRegistered().size()<3||t.manualOpponentIds().size()>=6)return "자동 외형 위치 탐색: 등록 파티/참조 필요";
+  if(!t.previewAllowed()||icons.refs.isEmpty()||t.ownRegistered().size()<3||t.manualOpponentIds().size()>=6)return "자동 외형 위치 탐색: 등록 파티/참조 필요";
   long deadline=System.nanoTime()+Math.max(10,budgetMs)*1000000L;
   actual=coloredRows(bmp);
   if(actual!=null)return scanActual(bmp,t,deadline);
