@@ -35,14 +35,13 @@ public final class LiveAdvisor {
   List<Dex.Species> targets=new ArrayList<>(b);
   if(b.size()<3){Set<String> types=new HashSet<>();for(Dex.Species sp:b)types.add(sp.types[0]);for(Dex.Species sp:dex.battleList()){if(targets.size()>=12)break;if(types.add(sp.types[0]))targets.add(sp);}}
   List<Dex.Species> pick=Strategy.selectConfigured(dex,a,targets,3,ownSets);
-  return new Advice((b.size()<3?"임시 추천 선봉 · ":"추천 선봉 · ")+pick.get(0).name,"후속 "+names(pick.subList(1,3))+"\n내 "+a.size()+"/6 · 상대 "+b.size()+"/6 식별\n상대: "+(b.isEmpty()?"아직 미인식":names(b))+"\n"+(a.size()==6&&b.size()==6?"대면·커버리지 기준 조합 평가":"등록 파티 기반 임시 추천 · 상대 추가 인식/보정 시 갱신")+"\n선출 순서대로 직접 선택",true,start);
+  return new Advice((b.size()<6?"임시 추천 선봉 · ":"추천 선봉 · ")+pick.get(0).name,"후속 "+names(pick.subList(1,3))+"\n내 "+a.size()+"/6 · 상대 "+b.size()+"/6 식별\n상대: "+(b.isEmpty()?"아직 미인식":names(b))+"\n"+(a.size()==6&&b.size()==6?"대면·커버리지 기준 조합 평가":"등록 파티 기반 임시 추천 · 상대 추가 인식/보정 시 갱신")+"\n선출 순서대로 직접 선택",true,start);
  }
- private boolean available(BattleTracker.Line l){String s=l.text.replaceAll("\\s+","");return !s.matches(".*(?<![0-9])0/[0-9]+.*")&&!s.contains("사용불가")&&!s.contains("사용할수없");}
  private Advice move(BattleTracker t,long start){
   Dex.Species own=dex.species.get(t.own.active),foe=dex.species.get(t.opp.active);
   if(own==null||foe==null)return waitFor("현재 내·상대 포켓몬 이름을 확인하세요.",start);
   List<Dex.Move> moves=new ArrayList<>();
-  for(var e:t.buttons.entrySet()){Dex.Move m=dex.move(e.getKey());if(m!=null&&Battle.supported(m)&&available(e.getValue())&&dex.moveKnownFor(own,m)&&moves.stream().noneMatch(x->x.id.equals(m.id)))moves.add(m);}
+  for(var e:t.buttons.entrySet()){Dex.Move m=dex.move(e.getKey());if(m!=null&&Battle.supported(m)&&ActionMenuEvidence.available(t,e.getKey())&&dex.moveKnownFor(own,m)&&moves.stream().noneMatch(x->x.id.equals(m.id)))moves.add(m);}
   if(moves.isEmpty()||moves.size()>4)return waitFor("현재 사용 가능한 기술 이름 확인 필요",start);
   OwnSet saved=ownSets.get(dex.baseId(own));
   int[] stats=saved!=null&&saved.stats!=null&&saved.stats.length==6&&Arrays.stream(saved.stats).allMatch(x->x>0)?saved.stats:Battle.Mon.sample(dex,own).stats;
@@ -72,9 +71,9 @@ public final class LiveAdvisor {
   String speed=me.stats[5]>result.maxSpeed?"선공 유력 (추정)":me.stats[5]<result.minSpeed?"후공 유력 (추정)":"동속/선공 불확실";
   String hp="내 "+(t.own.hpPercent<0?"HP 미확인":t.own.hpPercent+"%")+" · 상대 "+(t.opp.hpPercent<0?"HP 미확인":t.opp.hpPercent+"%");
   String alternative=ranked.size()>1?"\n대안 · "+ranked.get(1).action.label(side):"";
-  String dmg=best.category.equals("X")?"변화 기술 · 효과/위험 평가":"예상 피해 "+lo+"~"+hi+"% (상대 최대 HP 기준·근사)";
+  String dmg=action.kind==Battle.Action.Kind.MEGA_MOVE?"메가진화 후 위력 · 전술 모델 평가 (상세 위력 별도 확인)":best.category.equals("X")?"변화 기술 · 효과/위험 평가":"예상 피해 "+lo+"~"+hi+"% (상대 최대 HP 기준·근사)";
   String seen=revealed.isEmpty()?"아직 확인된 상대 기술 없음":"확인 기술: "+revealed.stream().map(x->x.name).collect(Collectors.joining(" · "));
-  String info=foe.name+" ["+String.join("/",foe.types)+"] · "+hp+"\n"+dmg+"\n"+speed+" · 스피드 후보 "+result.minSpeed+"~"+result.maxSpeed+alternative+"\n"+seen+"\n"+profile.role+" (추정) · "+profile.ability+"\n"+profile.item+"\n예상 능력치 범위 (가정): "+profile.stats+"\n상대 예상 행동 · 모델: "+result.summary()+recommendations(ranked,side)+"\n"+result.scenarios+"개 시나리오 평가 (승률 아님)";
+  String info=(moves.size()<4?"현재 확인된 사용 가능 기술 "+moves.size()+"개 기준 · 일부 버튼 미확인 가능\n":"")+foe.name+" ["+String.join("/",foe.types)+"] · "+hp+"\n"+dmg+"\n"+speed+" · 스피드 후보 "+result.minSpeed+"~"+result.maxSpeed+alternative+"\n"+seen+"\n"+profile.role+" (추정) · "+profile.ability+"\n"+profile.item+"\n예상 능력치 범위 (가정): "+profile.stats+"\n상대 예상 행동 · 모델: "+result.summary()+recommendations(ranked,side)+"\n"+result.scenarios+"개 시나리오 평가 (승률 아님)";
   return new Advice((action.kind==Battle.Action.Kind.MEGA_MOVE?"추천 · 메가진화 + ":"추천 기술 · ")+best.name,info,true,start);
  }
  private String recommendations(List<Strategy.Choice> choices,Battle.Side side){StringBuilder b=new StringBuilder("\n상대 행동 대비 추천도 · 상대평가");double best=choices.get(0).score;for(var c:choices.subList(0,Math.min(4,choices.size()))){int score=(int)Math.round(100*Math.exp(Math.min(0,(c.score-best)/100.0)));b.append("\n").append(c.action.label(side)).append(" ").append(score).append("/100");}return b.toString();}
@@ -89,3 +88,4 @@ public final class LiveAdvisor {
   return new Advice("추천 교체 · "+best.get(0).name,"상대 "+foe.name+" ["+String.join("/",foe.types)+"]\n교체 후보 "+names(options)+"\n대면 평가 기준 · 설치기/미확인 효과는 별도 확인",true,start);
  }
 }
+
