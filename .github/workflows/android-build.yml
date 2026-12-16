@@ -1,8 +1,8 @@
-name: Android 1.0 optional private party template
+name: Android 1.1 tactical private party template
 on:
   workflow_dispatch:
   push:
-    branches: [personal-preset-build]
+    branches: [tactical-personal-build]
 permissions:
   contents: read
 jobs:
@@ -11,9 +11,10 @@ jobs:
     timeout-minutes: 60
     env:
       RANKONE_PRIVATE_IMAGES: '1'
-      RANKONE_APPLICATION_ID: 'com.rankone.mobile.personal'
-      RANKONE_APP_LABEL: 'RANK ONE 개인용'
-      RANKONE_VERSION_CODE: '12'
+      RANKONE_APPLICATION_ID: 'com.rankone.mobile.tactical.personal'
+      RANKONE_APP_LABEL: 'RANK ONE 전술 개인용'
+      RANKONE_VERSION_CODE: '13'
+      RANKONE_VERSION_NAME: '1.1'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -43,7 +44,7 @@ jobs:
       - name: Verify core and bundled full catalog
         run: |
           sh build_core.sh
-          for test in FullCatalogTest AdvancedTest MoveEffectsTest LiveAdvisorTest HudSnapshotTest TrackerTest AutoPilotTest SpeciesVisionTest BattleForecastTest; do
+          for test in FullCatalogTest AdvancedTest MoveEffectsTest LiveAdvisorTest HudSnapshotTest TrackerTest AutoPilotTest SpeciesVisionTest BattleForecastTest TacticalReadTest; do
             java -cp build/core tests/$test.java
           done
           python3 tests/test_import.py
@@ -84,7 +85,7 @@ jobs:
           rm -f "$RUNNER_TEMP/private-payload.tgz"
       - uses: actions/upload-artifact@v4
         with:
-          name: rankone-personal-template-encrypted
+          name: rankone-tactical-template-encrypted
           path: encrypted/rankone-private.cms
           retention-days: 2
       - name: Remove source images and plaintext build
