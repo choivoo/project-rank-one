@@ -14,7 +14,7 @@ public final class HudSnapshot {
  public HudSnapshot withForecast(BattleForecast.Result f){return new HudSnapshot(own,opponent,phase,result,f);}
  private static List<Member> members(Dex d,BattleTracker.SideState s,boolean opponent,Map<String,LiveAdvisor.OwnSet> saved){
   List<Member> out=new ArrayList<>();Set<String> ids=new LinkedHashSet<>(s.party);if(s.active!=null&&d.species.containsKey(s.active))ids.add(d.baseSpecies.getOrDefault(s.active,s.active));
-  for(String id:ids){Dex.Species base=d.species.get(id);if(base==null)continue;boolean active=s.active!=null&&d.baseSpecies.getOrDefault(s.active,s.active).equals(id);Dex.Species sp=active?d.species.getOrDefault(s.active,base):base;
+  for(String id:ids){Dex.Species base=d.species.get(id);if(base==null)continue;boolean active=s.active!=null&&d.baseSpecies.getOrDefault(s.active,s.active).equals(id);Dex.Species sp=active?d.species.getOrDefault(s.active,base):d.species.getOrDefault(s.forms.get(id),base);
    boolean fainted=s.fainted.contains(id);int hp=fainted?0:active&&s.hpPercent>=0?s.hpPercent:s.lastHp.getOrDefault(id,-1);if(hp<0||hp>100)hp=-1;
    List<String> moves=new ArrayList<>(),moveTypes=new ArrayList<>();for(String m:s.confirmedMoves.getOrDefault(id,Collections.emptySet())){Dex.Move move=d.moves.get(m);if(move!=null){moves.add(move.name);moveTypes.add(move.type);}}
    List<String> abilities=new ArrayList<>();for(String ab:sp.abilities)if(ab!=null&&!ab.isBlank())abilities.add(ab);
@@ -24,3 +24,4 @@ public final class HudSnapshot {
   }return out;
  }
 }
+
