@@ -23,6 +23,9 @@ public class CaptureService extends Service {
  public static volatile String teamInfo="파티 인식 대기";
  public static volatile HudSnapshot snapshot=HudSnapshot.empty();
  public static volatile Bitmap previewFrame;
+ public static volatile long previewFrameAt;
+ public static volatile boolean capturedVisible=true;
+ public static volatile String previewNotice="챔피언스 앱 화면을 공유하세요.";
  public static volatile boolean sharing,analysing;
  public static volatile boolean dashboardVisible;
  private HandlerThread worker;private Handler handler;private MediaProjection projection;private VirtualDisplay display;private ImageReader reader;private TextRecognizer recognizer;private Dex dex;private Identity identity;private volatile boolean busy;private volatile boolean stopped;private long lastAt;private long lastHash=Long.MIN_VALUE;
@@ -58,12 +61,13 @@ public class CaptureService extends Service {
    if(projection==null)throw new IllegalStateException("사용자 승인 없음");
    projection.registerCallback(new MediaProjection.Callback(){
     @Override public void onStop(){stopSelf();}
+    @Override public void onCapturedContentVisibilityChanged(boolean visible){capturedVisible=visible;if(!visible)previewNotice="게임 창이 가려졌습니다 · 실제 게임 창을 유지하세요."; }
     @Override public void onCapturedContentResize(int w,int h){ if(!stopped&&w>0&&h>0&&display!=null)resize(w,h);}
    },handler);
    var metrics=getResources().getDisplayMetrics();density=metrics.densityDpi;
    setReader(metrics.widthPixels,metrics.heightPixels);
    display=projection.createVirtualDisplay("rankone",width,height,density,DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,reader.getSurface(),null,handler);
-   sharing=true;setStatus("화면 인식 준비\n매칭 화면을 열면 인식합니다.");showOverlay();if(intent.getBooleanExtra("autoStart",false))handler.post(()->{if(!auto)toggleAuto();});handler.postDelayed(watchdog,1200);
+   sharing=true;capturedVisible=true;previewFrameAt=0;previewNotice="게임 창 캡처 대기";setStatus("화면 인식 준비\n매칭 화면을 열면 인식합니다.");showOverlay();if(intent.getBooleanExtra("autoStart",false))handler.post(()->{if(!auto)toggleAuto();});handler.postDelayed(watchdog,1200);
   }catch(Exception e){setStatus("화면 인식 실패: "+e.getClass().getSimpleName());stopSelf();}
   return START_NOT_STICKY;
  }
@@ -74,7 +78,7 @@ public class CaptureService extends Service {
  private boolean adjacentHud(){return dashboardVisible&&splitPanel&&gamePaneSide!=HudPlacement.NONE&&gamePaneWidth>0;}
  private int hudWidth(){var dm=getResources().getDisplayMetrics();if(adjacentHud())return Math.max(1,Math.min(gamePaneWidth-Math.round(8*dm.density),Math.round(650*dm.density)));return Math.max(Math.round(180*dm.density),Math.min(Math.round(dm.widthPixels*(wideHud()?.68f:.92f)),Math.round(520*dm.density)));}
  private void applyHudPosition(WindowManager.LayoutParams p){var dm=getResources().getDisplayMetrics();p.width=hudWidth();p.gravity=(auto&&tracker!=null&&tracker.phase==Observation.Phase.PREVIEW&&!adjacentHud()?Gravity.TOP:Gravity.BOTTOM)|(adjacentHud()&&gamePaneSide==HudPlacement.RIGHT?Gravity.END:Gravity.START);p.y=Math.round(8*dm.density)+(adjacentHud()?gamePaneBottom:0);p.x=Math.round(4*dm.density);}
- private void refreshOverlayVisibility(){new Handler(Looper.getMainLooper()).post(()->{if(overlay!=null)overlay.setVisibility(!dashboardVisible||adjacentHud()?View.VISIBLE:View.GONE);if(overlayForecast!=null)overlayForecast.setVisibility(auto&&tracker!=null&&tracker.phase==Observation.Phase.PREVIEW&&!adjacentHud()?View.GONE:View.VISIBLE);if(teamOverlay!=null)teamOverlay.setVisibility(!dashboardVisible&&wideHud()&&!auto?View.VISIBLE:View.GONE);if(toggle!=null)toggle.setVisibility(dashboardVisible?View.GONE:View.VISIBLE);});}
+ private void refreshOverlayVisibility(){new Handler(Looper.getMainLooper()).post(()->{if(overlay!=null)overlay.setVisibility(!dashboardVisible?View.VISIBLE:View.GONE);if(overlayForecast!=null)overlayForecast.setVisibility(auto&&tracker!=null&&tracker.phase==Observation.Phase.PREVIEW&&!adjacentHud()?View.GONE:View.VISIBLE);if(teamOverlay!=null)teamOverlay.setVisibility(!dashboardVisible&&wideHud()&&!auto?View.VISIBLE:View.GONE);if(toggle!=null)toggle.setVisibility(dashboardVisible?View.GONE:View.VISIBLE);});}
  private void reflowHud(){new Handler(Looper.getMainLooper()).post(()->{if(overlay!=null&&wm!=null){try{WindowManager.LayoutParams p=(WindowManager.LayoutParams)overlay.getLayoutParams();applyHudPosition(p);wm.updateViewLayout(overlay,p);if(teamOverlay!=null){teamOverlay.setVisibility(!dashboardVisible&&wideHud()&&!auto?View.VISIBLE:View.GONE);WindowManager.LayoutParams r=(WindowManager.LayoutParams)teamOverlay.getLayoutParams();r.width=teamWidth();wm.updateViewLayout(teamOverlay,r);}}catch(Exception ignored){}}});}
  private void resize(int w,int h){try{reflowHud();ImageReader old=reader;setReader(w,h);display.resize(width,height,density);display.setSurface(reader.getSurface());if(old!=null)old.close();lastHash=Long.MIN_VALUE;viewport.reset();previewCards=false;visualLast.clear();visualStreak.clear();if(autoScanner!=null)autoScanner.reset();}catch(Exception e){setStatus("크기 변경 실패 · 다시 시작 필요");stopSelf();}}
  @Override public void onConfigurationChanged(Configuration c){super.onConfigurationChanged(c);reflowHud();if(Build.VERSION.SDK_INT<34&&handler!=null){var dm=getResources().getDisplayMetrics();handler.post(()->{if(!stopped&&display!=null)resize(dm.widthPixels,dm.heightPixels);});}}
@@ -82,7 +86,7 @@ public class CaptureService extends Service {
   Bitmap bmp=null;boolean submitted=false,startedOcr=false;
   try(Image img=source.acquireLatestImage()){
    if(img==null||stopped)return;framesReceived++;
-   long now=SystemClock.elapsedRealtime();boolean wantPreview=dashboardVisible&&previewWanted&&now-lastPreviewAt>=350;
+   long now=SystemClock.elapsedRealtime();boolean wantPreview=now-lastPreviewAt>=(dashboardVisible?250:500);
    boolean wantOcr=auto&&!busy&&now-lastAt>=(tracker!=null&&tracker.beforeActive()?300:550);
    boolean wantEarly=auto&&tracker!=null&&autoScanner!=null&&(tracker.opp.party.size()<6||previewCards)&&now-lastScanAt>=400;
    if(!wantPreview&&!wantOcr&&!wantEarly)return;
@@ -94,6 +98,13 @@ public class CaptureService extends Service {
    PreviewViewport.Found found=viewport.locate(bmp,screenW,screenH,new HudPlacement.Pane(gamePaneSide,gamePaneWidth,gamePaneHeight,gamePaneBottom),wantEarly);
    if(found.bitmap()!=bmp){bmp.recycle();bmp=found.bitmap();}
    boolean visibleCards=found.rows()!=null;
+   // Prevent a full-screen capture from recursively showing the assistant itself.
+   if(!visibleCards){
+    Bitmap check=Bitmap.createScaledBitmap(bmp,48,48,true);int[] sample=new int[48*48];check.getPixels(sample,0,48,0,0,48,48);if(check!=bmp)check.recycle();
+    String blocked=PreviewFrameSafety.blockedReason(sample);
+    if(!blocked.isEmpty()){previewNotice=blocked;diagnostic=blocked+" · 수신 "+framesReceived+"프레임";lastPreviewAt=now;if(auto)publish(diagnostic);return;}
+   }
+   
    if(wantEarly){previewCards=visibleCards;lastScanAt=now;
     if(visibleCards&&tracker.phase!=Observation.Phase.PREVIEW){
      // Six paired selection cards trump a noisy OCR guess. Recover from a
@@ -107,7 +118,7 @@ public class CaptureService extends Service {
    }
    diagnostic="수신 "+framesReceived+"프레임 · "+img.getWidth()+"×"+img.getHeight()+" · "+found.mode()+" · "+(previewCards?"선출 카드 발견":"카드 탐색")+" · 상대 "+(tracker==null?0:tracker.opp.party.size())+"/6 · OCR "+lastLineCount;
    if(wantPreview){lastPreviewAt=now;int ww=Math.min(720,bmp.getWidth()),hh=Math.max(1,Math.round(bmp.getHeight()*ww/(float)bmp.getWidth()));
-    Bitmap frame=Bitmap.createScaledBitmap(bmp,ww,hh,true);if(dashboardVisible)previewFrame=frame==bmp?bmp.copy(Bitmap.Config.ARGB_8888,false):frame;else if(frame!=bmp)frame.recycle();
+    Bitmap frame=Bitmap.createScaledBitmap(bmp,ww,hh,true);previewFrame=frame==bmp?bmp.copy(Bitmap.Config.ARGB_8888,false):frame;previewFrameAt=now;previewNotice=capturedVisible?"게임 캡처 수신 · 미리보기":"가려진 게임 창의 캡처 · 조작은 실제 창에서";
    }
    final boolean verifiedPreview=previewCards;
    final String early=wantEarly&&visibleCards?autoScanner.scanEarly(bmp,tracker,found.rows(),160):"";
@@ -226,5 +237,5 @@ public class CaptureService extends Service {
   b.setOnTouchListener((v,e)->{switch(e.getActionMasked()){case MotionEvent.ACTION_DOWN:down[0]=e.getRawX();down[1]=e.getRawY();down[2]=tp.x;down[3]=tp.y;moved[0]=false;return true;case MotionEvent.ACTION_MOVE:float dx=e.getRawX()-down[0],dy=e.getRawY()-down[1];if(Math.abs(dx)+Math.abs(dy)>12)moved[0]=true;if(moved[0]){tp.x=(int)(down[2]+dx);tp.y=(int)(down[3]+dy);wm.updateViewLayout(v,tp);}return true;case MotionEvent.ACTION_UP:if(!moved[0]&&handler!=null)handler.post(this::toggleAuto);return true;}return false;});
   wm.addView(b,tp);toggle=b;refreshOverlayVisibility();
  }catch(Exception e){setStatus("HUD 표시 실패 · 앱 화면에서 확인");}}
- @Override public void onDestroy(){sharing=false;analysing=false;previewFrame=null;snapshot=HudSnapshot.empty();teamInfo="파티 인식 대기";if(teamOverlay!=null&&wm!=null){try{wm.removeView(teamOverlay);}catch(Exception ignored){}teamOverlay=null;teamText=null;overlayRoster=null;}stopped=true;forecastWorker.shutdownNow();if(overlay!=null&&wm!=null)try{wm.removeView(overlay);}catch(Exception ignored){}if(toggle!=null&&wm!=null)try{wm.removeView(toggle);}catch(Exception ignored){}toggle=null;overlay=null;overlayText=null;overlayForecast=null;if(display!=null)display.release();if(reader!=null)reader.close();if(projection!=null)projection.stop();projection=null;if(recognizer!=null)recognizer.close();if(worker!=null)worker.quitSafely();status="화면 인식 정지";stopForeground(STOP_FOREGROUND_REMOVE);super.onDestroy();}
+ @Override public void onDestroy(){sharing=false;analysing=false;previewFrame=null;previewFrameAt=0;previewNotice="화면 공유 종료";snapshot=HudSnapshot.empty();teamInfo="파티 인식 대기";if(teamOverlay!=null&&wm!=null){try{wm.removeView(teamOverlay);}catch(Exception ignored){}teamOverlay=null;teamText=null;overlayRoster=null;}stopped=true;forecastWorker.shutdownNow();if(overlay!=null&&wm!=null)try{wm.removeView(overlay);}catch(Exception ignored){}if(toggle!=null&&wm!=null)try{wm.removeView(toggle);}catch(Exception ignored){}toggle=null;overlay=null;overlayText=null;overlayForecast=null;if(display!=null)display.release();if(reader!=null)reader.close();if(projection!=null)projection.stop();projection=null;if(recognizer!=null)recognizer.close();if(worker!=null)worker.quitSafely();status="화면 인식 정지";stopForeground(STOP_FOREGROUND_REMOVE);super.onDestroy();}
 }
