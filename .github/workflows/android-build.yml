@@ -31,6 +31,7 @@ jobs:
           java -cp build/core tests/AdvancedTest.java
           java -cp build/core tests/MoveEffectsTest.java
           java -cp build/core tests/TrackerTest.java
+          java -cp build/core tests/AutoPilotTest.java
           python3 tests/test_import.py
       - name: Build smoke APK
         run: |

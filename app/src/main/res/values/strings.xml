@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="tap_service_desc">RANK ONE 오프라인 연습 자동 플레이: 화면 인식 결과에 따라 게임 내 CPU 상대 연습 배틀의 선출·기술·교체 버튼을 누릅니다. 랭크/온라인 화면이 보이면 즉시 멈춥니다.</string>
+</resources>

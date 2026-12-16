@@ -36,6 +36,9 @@ public final class BattleTracker {
  public int screenW,screenH;
  /** Buttons found on the current screen: label -> normalized box. Move buttons on the move menu, Pokémon on the switch menu. */
  public final Map<String,Line> buttons=new LinkedHashMap<>();
+ /** Control buttons (결정/확인/메가진화 …) and the raw lines of the latest frame. */
+ public final Map<String,Line> controls=new LinkedHashMap<>();public List<Line> lastLines=Collections.emptyList();
+ private static final Set<String> CONTROL_WORDS=new HashSet<>(Arrays.asList("결정","확인","완료","선택완료","배틀시작","시작","메가진화","다음"));
  /** Learned HUD centers (no fixed coordinates): updated whenever a side is identified without position. */
  private double ownHudY=-1,oppHudY=-1;
  private boolean previewOwnLeft=true;
@@ -61,7 +64,8 @@ public final class BattleTracker {
   // a battle-message frame (resolution text ends with '!') between two move menus closes the turn; blank OCR flicker does not
   if(turn>0&&(phase==Observation.Phase.RESOLVING||phase==Observation.Phase.SWITCH_MENU||(phase==Observation.Phase.UNKNOWN&&joined(lines).contains("!"))))awaitingNextTurn=true;
   // 2) buttons: OCR boxes whose text is exactly a move (move menu) or a Pokémon (switch menu)
-  buttons.clear();
+  buttons.clear();controls.clear();lastLines=lines;
+  for(Line l:lines){String n=Dex.normalize(l.text);if(CONTROL_WORDS.contains(n))controls.put(n,l);}
   for(Line l:lines){String n=Dex.normalize(l.text);if(n.isEmpty())continue;
    if(phase==Observation.Phase.MOVE_MENU){Dex.Move m=dex.move(l.text.trim());if(m!=null&&Dex.normalize(m.name).equals(n))buttons.put(m.name,l);}
    if(phase==Observation.Phase.SWITCH_MENU||phase==Observation.Phase.PREVIEW)for(String id:speciesIn(l.text))if(Dex.normalize(name(id)).equals(n))buttons.put(name(id),l);}
