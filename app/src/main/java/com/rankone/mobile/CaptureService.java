@@ -87,9 +87,9 @@ public class CaptureService extends Service {
   Bitmap bmp=null;boolean submitted=false,startedOcr=false;
   try(Image img=source.acquireLatestImage()){
    if(img==null||stopped)return;framesReceived++;
-   long now=SystemClock.elapsedRealtime();boolean wantPreview=now-lastPreviewAt>=(dashboardVisible?250:500);
-   boolean wantOcr=auto&&!busy&&now-lastAt>=(tracker!=null&&tracker.beforeActive()?300:550);
-   boolean wantEarly=auto&&tracker!=null&&autoScanner!=null&&(tracker.beforeActive()||previewCards)&&now-lastScanAt>=400;
+   long now=SystemClock.elapsedRealtime();boolean wantPreview=now-lastPreviewAt>=(dashboardVisible?100:250);
+   boolean wantOcr=auto&&!busy&&now-lastAt>=100;
+   boolean wantEarly=auto&&tracker!=null&&autoScanner!=null&&tracker.previewAllowed()&&now-lastScanAt>=180;
    if(!wantPreview&&!wantOcr&&!wantEarly)return;
    var p=img.getPlanes()[0];int padded=p.getRowStride()/p.getPixelStride();
    Bitmap row=Bitmap.createBitmap(padded,img.getHeight(),Bitmap.Config.ARGB_8888);row.copyPixelsFromBuffer(p.getBuffer());
@@ -106,25 +106,16 @@ public class CaptureService extends Service {
     if(!blocked.isEmpty()){previewNotice=blocked;diagnostic=blocked+" · 수신 "+framesReceived+"프레임";lastPreviewAt=now;if(auto)publish(diagnostic);return;}
    }
    
-   if(wantEarly){previewCards=visibleCards;lastScanAt=now;
-    if(visibleCards&&tracker.phase!=Observation.Phase.PREVIEW){
-     // Six paired selection cards trump a noisy OCR guess. Recover from a
-     // mistaken prebattle active/turn interpretation without retaining it.
-     if(!tracker.beforeActive()&&tracker.manualOpponentIds().isEmpty()){
-      tracker=new BattleTracker(dex,identity,BattleTracker.Layout.standard());tracker.seedOwn(savedForecastSets.keySet());autoScanner.reset();lastAdviceKey="";
-     }
-     tracker.phase=Observation.Phase.PREVIEW;
-    }
-    refreshOverlayVisibility();
-   }
+   if(wantEarly){previewCards=visibleCards;lastScanAt=now;refreshOverlayVisibility();}
+   if(tracker!=null&&!tracker.previewAllowed())previewCards=false;
    diagnostic="수신 "+framesReceived+"프레임 · "+img.getWidth()+"×"+img.getHeight()+" · "+found.mode()+" · "+(previewCards?"선출 카드 발견":"카드 탐색")+" · 상대 "+(tracker==null?0:tracker.opp.party.size())+"/6 · OCR "+lastLineCount;
    if(wantPreview){lastPreviewAt=now;int ww=Math.min(720,bmp.getWidth()),hh=Math.max(1,Math.round(bmp.getHeight()*ww/(float)bmp.getWidth()));
     Bitmap frame=Bitmap.createScaledBitmap(bmp,ww,hh,true);previewFrame=frame==bmp?bmp.copy(Bitmap.Config.ARGB_8888,false):frame;previewFrameAt=now;previewNotice=capturedVisible?"게임 캡처 수신 · 미리보기":"가려진 게임 창의 캡처 · 조작은 실제 창에서";
    }
-   final boolean verifiedPreview=previewCards;
-   final String early=wantEarly&&tracker.opp.party.size()<6&&tracker.manualOpponentIds().size()<6?
-      (visibleCards?autoScanner.scanEarly(bmp,tracker,found.rows(),160):
-       tracker.beforeActive()&&tracker.phase==Observation.Phase.PREVIEW?autoScanner.scan(bmp,tracker,120):""):"";
+   final boolean verifiedPreview=visibleCards&&tracker!=null&&tracker.previewAllowed();
+   final String early=wantEarly&&tracker.manualOpponentIds().size()<6?
+      (visibleCards?autoScanner.scanEarly(bmp,tracker,found.rows(),90):
+       tracker.beforeActive()&&tracker.phase==Observation.Phase.PREVIEW?autoScanner.scan(bmp,tracker,70):""):"";
    if(!early.isEmpty()){slotChoices=autoScanner.choices();String hints=autoScanner.candidatesText(dex);diagnostic+=" · 현재 "+tracker.opp.party.size()+"/6"+(hints.isEmpty()?"":" · 미확정 "+hints);publish(early);scheduleForecast();}
    if(!wantOcr)return;lastAt=now;
    Bitmap small=Bitmap.createScaledBitmap(bmp,40,40,true);long hash=1;for(int y=0;y<40;y++)for(int x=0;x<40;x++)hash=31*hash+small.getPixel(x,y);if(small!=bmp)small.recycle();
@@ -135,7 +126,7 @@ public class CaptureService extends Service {
     try{List<BattleTracker.Line> lines=new ArrayList<>();float bw=ocrBitmap.getWidth(),bh=ocrBitmap.getHeight();
      for(Text.TextBlock block:result.getTextBlocks())for(Text.Line line:block.getLines()){Rect r=line.getBoundingBox();if(r!=null)lines.add(new BattleTracker.Line(line.getText(),r.left/bw,r.top/bh,r.width()/bw,r.height()/bh));}
      lastLineCount=lines.size();if(!lines.isEmpty())lastTextAt=SystemClock.elapsedRealtime();
-     tracker.screenW=ocrBitmap.getWidth();tracker.screenH=ocrBitmap.getHeight();tracker.update(lines,verifiedPreview);
+     tracker.screenW=ocrBitmap.getWidth();tracker.screenH=ocrBitmap.getHeight();tracker.update(lines,verifiedPreview);if(!tracker.previewAllowed())previewCards=false;
      // Publish first; expensive image search and asynchronous win forecast are never gates.
      publish(diagnostic);
      String visual=early.isEmpty()?visualCandidates(ocrBitmap):early;publish(visual.isBlank()?diagnostic:visual);scheduleForecast();
@@ -172,7 +163,7 @@ public class CaptureService extends Service {
  private String partyInfo(){
   StringBuilder b=new StringBuilder();for(BattleTracker.SideState side:List.of(tracker.opp,tracker.own)){
    b.append(side==tracker.opp?"상대 파티 ":"내 파티 ").append(side.party.size()).append("/6\n");
-   for(String id:side.party){Dex.Species sp=dex.species.get(id);if(sp==null)continue;
+   for(String id:side.party){Dex.Species sp=dex.species.get(tracker.form(side,id));if(sp==null)continue;
     boolean active=side.active!=null&&dex.baseSpecies.getOrDefault(side.active,side.active).equals(id);
     b.append(active?"▶ ":"· ").append(sp.name);
     if(side.fainted.contains(id))b.append(" · 기절");else if(side.lastHp.containsKey(id))b.append(" · HP ").append(side.lastHp.get(id)).append("%");
@@ -192,10 +183,10 @@ public class CaptureService extends Service {
   if(!auto||stopped)return;
   BattleForecast.Input input=new BattleForecast.Input(tracker,savedForecastSets);forecastKey=input.key;
   if(input.key.equals(forecastCachedKey)){if(snapshot.forecast!=forecastCache){snapshot=snapshot.withForecast(forecastCache);refreshForecastOverlay();}return;}
-  if(!input.ready()){snapshot=snapshot.withForecast(BattleForecast.Result.waiting("양쪽 파티 전체 또는 실제 3마리 확인 필요"));return;}
+  if(!input.ready()){snapshot=snapshot.withForecast(BattleForecast.Result.waiting("양쪽 3마리 이상 및 현재 대면 확인 필요"));return;}
   if(forecastBusy)return;
   snapshot=snapshot.withForecast(BattleForecast.Result.waiting("가상 배틀 계산 중"));forecastBusy=true;final int token=generation;
-  forecastWorker.execute(()->{BattleForecast.Result computed;try{computed=BattleForecast.estimate(dex,input,96,1500);}catch(Exception e){computed=BattleForecast.Result.waiting("가상 배틀 계산 오류 · 보류");}final BattleForecast.Result result=computed;
+  forecastWorker.execute(()->{BattleForecast.Result computed;try{computed=BattleForecast.estimate(dex,input,160,950);}catch(Exception e){computed=BattleForecast.Result.waiting("가상 배틀 계산 오류 · 보류");}final BattleForecast.Result result=computed;
    if(handler!=null)handler.post(()->{forecastBusy=false;if(stopped||!auto)return;if(token!=generation||!input.key.equals(forecastKey)){scheduleForecast();return;}forecastCache=result;forecastCachedKey=input.key;snapshot=snapshot.withForecast(result);refreshForecastOverlay();});
   });
  }
@@ -205,7 +196,7 @@ public class CaptureService extends Service {
  private void publish(String note){
   if(!auto||tracker==null)return;
   String inputKey=new BattleForecast.Input(tracker,savedForecastSets).key;String key=inputKey+"|"+ActionMenuEvidence.signature(tracker);
-  if(!key.equals(lastAdviceKey)||lastAdvice.isEmpty()){lastAdvice=advice();lastAdviceKey=key;snapshot=HudSnapshot.from(tracker,savedForecastSets);teamInfo=partyInfo();}
+  if(!key.equals(lastAdviceKey)||lastAdvice.isEmpty()){lastAdvice=advice();if(!tracker.events.isEmpty()){List<String> recent=tracker.events.subList(Math.max(0,tracker.events.size()-4),tracker.events.size());lastAdvice+="\n최근 관측: "+String.join(" / ",recent);}lastAdviceKey=key;snapshot=HudSnapshot.from(tracker,savedForecastSets);teamInfo=partyInfo();}
   if(snapshot!=null&&inputKey.equals(forecastCachedKey)&&snapshot.forecast!=forecastCache)snapshot=snapshot.withForecast(forecastCache);
   setStatus(lastAdvice+(note==null||note.isBlank()?"":"\n"+note.trim()));
  }
