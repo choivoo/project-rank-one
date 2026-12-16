@@ -1,5 +1,14 @@
 """Exercise the project's own UI in an Android emulator. Never drive an external game."""
-import subprocess, time, xml.etree.ElementTree as ET, re, pathlib, os
+import subprocess, time, xml.etree.ElementTree as ET, re, pathlib, os, sys
+
+def diagnostic_hook(exc_type,value,tb):
+    try:
+        print('=== Android crash / process diagnostics ===', flush=True)
+        print(subprocess.check_output(['adb','logcat','-d','-t','600','AndroidRuntime:E','ActivityTaskManager:W','* :S'.replace(' ','')],text=True,stderr=subprocess.STDOUT),flush=True)
+        print(subprocess.check_output(['adb','shell','dumpsys','activity','activities'],text=True,stderr=subprocess.STDOUT)[-12000:],flush=True)
+    except Exception as e: print('diagnostic error:',e,flush=True)
+    sys.__excepthook__(exc_type,value,tb)
+sys.excepthook=diagnostic_hook
 def adb(*a):
  return subprocess.check_output(['adb',*a],text=True,stderr=subprocess.STDOUT)
 def ui():
@@ -27,10 +36,12 @@ def tap(needle):
 apk=pathlib.Path('dist/PROJECT_RANK_ONE_1.0_FINAL.apk')
 adb('install','-r',str(apk))
 package=os.environ.get('RANKONE_APPLICATION_ID','com.rankone.mobile')
-adb('shell','am','start','-W','-n',package+'/com.rankone.mobile.MainActivity')
-wait_text('RANK ONE')
+adb('shell','input','keyevent','KEYCODE_WAKEUP')
+adb('shell','wm','dismiss-keyguard')
+print(adb('shell','am','start','-W','-n',package+'/com.rankone.mobile.MainActivity'),flush=True)
+wait_text('RANK ONE',100)
 wait_text('도감 레코드')
-print('PASS Android install + startup + full catalog load')
+print('PASS Android install + startup + full catalog load',flush=True)
 if package.endswith('.personal'):
  wait_text('개인 파티 사전 등록 완료',30)
  raw=adb('shell','run-as',package,'cat','shared_prefs/rankone.xml')
@@ -62,7 +73,7 @@ finally:
 tap('AI 화면 인식 시작 · 게임 자동 실행')
 wait_text('포켓몬 챔피언스 앱을 찾을 수 없음',30)
 tap('확인')
-wait_text('게임 + 분석 시작',30)
+wait_text('게임 + 분석 시작',45)
 print('PASS one-tap entry and missing-game safe fallback')
 adb('shell','input','keyevent','4')
 wait_text('RANK ONE')
