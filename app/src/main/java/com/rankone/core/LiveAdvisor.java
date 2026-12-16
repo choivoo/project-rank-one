@@ -30,7 +30,7 @@ public final class LiveAdvisor {
  private List<Dex.Species> species(Collection<String> ids){return ids.stream().map(dex.species::get).filter(Objects::nonNull).collect(Collectors.toList());}
  private String names(Collection<Dex.Species> ss){return ss.stream().map(x->x.name).collect(Collectors.joining(" · "));}
  private Advice preview(BattleTracker t,long start){
-  List<Dex.Species> a=species(t.own.party),b=species(t.opp.party);
+  List<Dex.Species> a=species(t.own.party.stream().map(id->t.form(t.own,id)).toList()),b=species(t.opp.party.stream().map(id->t.form(t.opp,id)).toList());
   if(a.size()<3)return waitFor("등록한 내 파티 3마리 이상 필요 · 홈에서 선출 등록",start);
   List<Dex.Species> targets=new ArrayList<>(b);
   if(b.size()<3){Set<String> types=new HashSet<>();for(Dex.Species sp:b)types.add(sp.types[0]);for(Dex.Species sp:dex.battleList()){if(targets.size()>=12)break;if(types.add(sp.types[0]))targets.add(sp);}}
@@ -41,9 +41,11 @@ public final class LiveAdvisor {
   Dex.Species own=dex.species.get(t.own.active),foe=dex.species.get(t.opp.active);
   if(own==null||foe==null)return waitFor("현재 내·상대 포켓몬 이름을 확인하세요.",start);
   List<Dex.Move> moves=new ArrayList<>();
-  for(var e:t.buttons.entrySet()){Dex.Move m=dex.move(e.getKey());if(m!=null&&Battle.supported(m)&&ActionMenuEvidence.available(t,e.getKey())&&dex.moveKnownFor(own,m)&&moves.stream().noneMatch(x->x.id.equals(m.id)))moves.add(m);}
-  if(moves.isEmpty()||moves.size()>4)return waitFor("현재 사용 가능한 기술 이름 확인 필요",start);
+  for(var e:t.buttons.entrySet()){Dex.Move m=dex.move(e.getKey());if(m!=null&&Battle.supported(m)&&ActionMenuEvidence.available(t,e.getKey())&&moves.stream().noneMatch(x->x.id.equals(m.id)))moves.add(m);}
   OwnSet saved=ownSets.get(dex.baseId(own));
+  boolean provisional=false;
+  if(moves.isEmpty()&&saved!=null&&t.phase==Observation.Phase.MOVE_MENU){for(String id:saved.moves){Dex.Move m=dex.moves.get(id);if(m==null)m=dex.move(id);if(m!=null&&Battle.supported(m)&&!moves.contains(m))moves.add(m);}provisional=true;}
+  if(moves.isEmpty()||moves.size()>4)return waitFor("현재 사용 가능한 기술 이름 확인 필요",start);
   int[] stats=saved!=null&&saved.stats!=null&&saved.stats.length==6&&Arrays.stream(saved.stats).allMatch(x->x>0)?saved.stats:Battle.Mon.sample(dex,own).stats;
   // A changed battle form must not reuse the base form's stat line.
   if(!own.id.equals(dex.baseId(own)))stats=Battle.Mon.sample(dex,own).stats;
@@ -73,8 +75,8 @@ public final class LiveAdvisor {
   String alternative=ranked.size()>1?"\n대안 · "+ranked.get(1).action.label(side):"";
   String dmg=action.kind==Battle.Action.Kind.MEGA_MOVE?"메가진화 후 위력 · 전술 모델 평가 (상세 위력 별도 확인)":best.category.equals("X")?"변화 기술 · 효과/위험 평가":"예상 피해 "+lo+"~"+hi+"% (상대 최대 HP 기준·근사)";
   String seen=revealed.isEmpty()?"아직 확인된 상대 기술 없음":"확인 기술: "+revealed.stream().map(x->x.name).collect(Collectors.joining(" · "));
-  String info=(moves.size()<4?"현재 확인된 사용 가능 기술 "+moves.size()+"개 기준 · 일부 버튼 미확인 가능\n":"")+foe.name+" ["+String.join("/",foe.types)+"] · "+hp+"\n"+dmg+"\n"+speed+" · 스피드 후보 "+result.minSpeed+"~"+result.maxSpeed+alternative+"\n"+seen+"\n"+profile.role+" (추정) · "+profile.ability+"\n"+profile.item+"\n예상 능력치 범위 (가정): "+profile.stats+"\n상대 예상 행동 · 모델: "+result.summary()+recommendations(ranked,side)+"\n"+result.scenarios+"개 시나리오 평가 (승률 아님)";
-  return new Advice((action.kind==Battle.Action.Kind.MEGA_MOVE?"추천 · 메가진화 + ":"추천 기술 · ")+best.name,info,true,start);
+  String info=(provisional?"등록 기술 기준 임시 추천 · 남은 PP/사용 제한 직접 확인\n":"")+(moves.size()<4?"현재 확인된 사용 가능 기술 "+moves.size()+"개 기준 · 일부 버튼 미확인 가능\n":"")+foe.name+" ["+String.join("/",foe.types)+"] · "+hp+"\n"+dmg+"\n"+speed+" · 스피드 후보 "+result.minSpeed+"~"+result.maxSpeed+alternative+"\n"+seen+"\n"+profile.role+" (추정) · "+profile.ability+"\n"+profile.item+"\n예상 능력치 범위 (가정): "+profile.stats+"\n상대 예상 행동 · 모델: "+result.summary()+recommendations(ranked,side)+"\n"+result.scenarios+"개 시나리오 평가 (승률 아님)";
+  return new Advice((provisional?"임시 ":"")+(action.kind==Battle.Action.Kind.MEGA_MOVE?"추천 · 메가진화 + ":"추천 기술 · ")+best.name,info,true,start);
  }
  private String recommendations(List<Strategy.Choice> choices,Battle.Side side){StringBuilder b=new StringBuilder("\n상대 행동 대비 추천도 · 상대평가");double best=choices.get(0).score;for(var c:choices.subList(0,Math.min(4,choices.size()))){int score=(int)Math.round(100*Math.exp(Math.min(0,(c.score-best)/100.0)));b.append("\n").append(c.action.label(side)).append(" ").append(score).append("/100");}return b.toString();}
  private Advice replacement(BattleTracker t,long start){
