@@ -28,7 +28,7 @@ public final class BattleTracker {
   public final Map<String,Integer> lastHp=new LinkedHashMap<>();
   public final Map<String,Set<String>> confirmedMoves=new LinkedHashMap<>();
   public final Map<String,String> confirmedItems=new LinkedHashMap<>(),confirmedAbilities=new LinkedHashMap<>(),lastMove=new LinkedHashMap<>();
-  public final Set<String> itemSpent=new LinkedHashSet<>(),visualOnly=new LinkedHashSet<>(),visualIdentities=new LinkedHashSet<>();
+  public final Set<String> itemSpent=new LinkedHashSet<>(),visualOnly=new LinkedHashSet<>(),visualIdentities=new LinkedHashSet<>(),registeredOnly=new LinkedHashSet<>();
   public final Map<String,Integer> moveCounts=new LinkedHashMap<>();
   public final List<DamageEvidence> damageEvidence=new ArrayList<>();
   public String firstLead;public int attackCount,statusCount,switchCount;
@@ -98,13 +98,23 @@ public final class BattleTracker {
  /** Classify a short on-screen label as a control button by meaning, not exact text. */
  static String control(String n){if(n.isEmpty()||n.length()>10)return null;for(String w:NEGATIVE)if(n.contains(w))return null;if(like(n,"메가진화")||n.equals("메가"))return "메가진화";for(String w:CONFIRM)if(like(n,w))return w;return null;}
  /** Move label with OCR noise: strips PP counters, then exact name or one-character misread. */
- Dex.Move fuzzyMove(String text){String t=text.replaceAll("(?i)pp","").replaceAll("[0-9]+\\s*/\\s*[0-9]+","").trim();if(t.isEmpty())return null;Dex.Move m=dex.move(t);String n=Dex.normalize(t);if(m!=null&&Dex.normalize(m.name).equals(n))return m;if(n.length()<3||n.length()>12)return null;Dex.Move found=null;for(Dex.Move c:dex.moves.values()){String k=Dex.normalize(c.name);if(Math.abs(k.length()-n.length())<=1&&edits(k,n)<=1){if(found!=null&&!found.id.equals(c.id))return null;found=c;}}return found;}
+ Dex.Move fuzzyMove(String text){String t=text.replaceAll("(?i)pp","").replaceAll("[0-9]+\\s*/\\s*[0-9]+","").trim();if(t.isEmpty())return null;Dex.Move m=dex.move(t);String n=Dex.normalize(t);if(m!=null&&Dex.normalize(m.name).equals(n))return m;if(n.length()<3||n.length()>12)return null;Dex.Move found=null;for(var entry:moveKeys.entrySet()){Dex.Move c=entry.getKey();String k=entry.getValue();if(Math.abs(k.length()-n.length())<=1&&edits(k,n)<=1){if(found!=null&&!found.id.equals(c.id))return null;found=c;}}return found;}
  /** Learned HUD centers (no fixed coordinates): updated whenever a side is identified without position. */
  private double ownHudY=-1,oppHudY=-1;
  private boolean previewOwnLeft=true;
+ private final Map<String,List<String>> speciesCache=new HashMap<>();
+ private final List<Map.Entry<String,String>> speciesKeys=new ArrayList<>();
+ private final Map<Dex.Move,String> moveKeys=new LinkedHashMap<>();
+ private final Set<String> registeredOwn=new LinkedHashSet<>(),manualOpp=new LinkedHashSet<>();
+ public Set<String> manualOpponentIds(){return Collections.unmodifiableSet(manualOpp);}
+ public void seedOwn(Collection<String> ids){for(String id:ids)if(dex.species.containsKey(id)&&own.party.size()<6){registeredOwn.add(base(id));if(own.party.add(base(id)))own.registeredOnly.add(base(id));}}
+ public void manualOpponent(Collection<String> ids){Set<String> next=new LinkedHashSet<>();for(String id:ids)if(dex.species.containsKey(id)&&next.size()<6)next.add(base(id));if(!next.containsAll(opp.entered)&&!opp.entered.isEmpty())return;opp.party.clear();opp.party.addAll(next);manualOpp.clear();manualOpp.addAll(next);opp.visualIdentities.clear();if(own.active==null&&opp.active==null)phase=Observation.Phase.PREVIEW;events.add("상대 파티 사용자 확인 "+next.size());}
+ public boolean beforeActive(){return turn==0&&own.active==null&&opp.active==null&&result.isEmpty();}
+ public Set<String> ownRegistered(){return Collections.unmodifiableSet(registeredOwn);}
+
 
  public BattleTracker(Dex dex){this(dex,new Identity(dex),Layout.standard());}
- public BattleTracker(Dex dex,Identity identity,Layout layout){this.dex=dex;this.identity=identity;this.layout=layout;}
+ public BattleTracker(Dex dex,Identity identity,Layout layout){this.dex=dex;this.identity=identity;this.layout=layout;for(Dex.Species sp:dex.species.values()){String k=Dex.normalize(sp.name);if(k.length()>=2&&!sp.name.contains("("))speciesKeys.add(Map.entry(k,sp.id));}speciesKeys.sort((a,b)->Integer.compare(b.getKey().length(),a.getKey().length()));for(Dex.Move m:dex.moves.values())moveKeys.put(m,Dex.normalize(m.name));}
 
  private static final Pattern TURN=Pattern.compile("(?:턴|turn|TURN|Turn)\\s*([0-9]{1,3})|([0-9]{1,3})\\s*턴");
  private static final Pattern PCT=Pattern.compile("(?<![0-9])([0-9]{1,3})\\s*%");
@@ -117,8 +127,9 @@ public final class BattleTracker {
   String raw=joined(lines);String normalized=Dex.normalize(raw);
   if(normalized.contains("급소")||normalized.contains("반동")||normalized.contains("날씨")||normalized.contains("독데미지")||normalized.contains("화상데미지")||normalized.contains("회복")||normalized.contains("열매")||normalized.contains("스텔스록")||normalized.contains("압정"))cancelImpact();
   Observation obs=Observation.parse(dex,identity,raw);
-  Observation.Phase previous=phase;phase=obs.phase;
+  speciesCache.clear();Observation.Phase previous=phase;phase=obs.phase;
   if(phase==Observation.Phase.UNKNOWN||phase==Observation.Phase.RESOLVING){int k=0;for(Line l:lines)if(fuzzyMove(l.text)!=null)k++;if(k>=2)phase=Observation.Phase.MOVE_MENU;}
+  if(phase==Observation.Phase.UNKNOWN&&previous==Observation.Phase.PREVIEW&&beforeActive()&&!raw.contains("!"))phase=Observation.Phase.PREVIEW;
   if(!obs.result.isEmpty()&&result.isEmpty()){result=obs.result;events.add("결과 "+result);}
   // 1) turn counter
   Integer shown=null;for(Line l:lines){Matcher m=TURN.matcher(l.text);if(m.find()){shown=Integer.parseInt(m.group(1)!=null?m.group(1):m.group(2));break;}}
@@ -134,6 +145,8 @@ public final class BattleTracker {
    if(phase==Observation.Phase.SWITCH_MENU||phase==Observation.Phase.PREVIEW)for(String id:speciesIn(l.text))if(Dex.normalize(name(id)).equals(n)||identity.candidates(l.text).equals(Set.of(id)))buttons.put(name(id),l);}
   if(phase==Observation.Phase.SWITCH_MENU){own.eligibleBench.clear();for(String label:buttons.keySet()){Dex.Species sp=dex.exact(label);if(sp!=null&&own.party.contains(base(sp.id))&&!own.fainted.contains(base(sp.id)))own.eligibleBench.add(base(sp.id));}}
   // 3) species lines with side + position
+  double split=phase==Observation.Phase.PREVIEW?previewSplit(lines):.5;
+  if(phase==Observation.Phase.PREVIEW&&!registeredOwn.isEmpty()){int left=0,right=0;for(Line line:lines){var found=speciesIn(line.text);if(found.size()==1&&registeredOwn.contains(base(found.get(0)))){if(line.cx()<split)left++;else right++;}}if(Math.max(left,right)>=2&&left!=right)previewOwnLeft=left>right;}
   List<Line> hpLines=new ArrayList<>();for(Line l:lines)if(PCT.matcher(l.text).find()||FRACTION.matcher(l.text).find())hpLines.add(l);
   for(Line l:lines){
    String text=l.text;String n=Dex.normalize(text);
@@ -143,7 +156,7 @@ public final class BattleTracker {
    Boolean opponent=cueSide(n);
    if(opponent!=null&&!species.isEmpty())learnFromCue(species.get(0),opponent);
    if(opponent==null&&phase==Observation.Phase.SWITCH_MENU&&species.size()==1&&buttons.containsKey(name(species.get(0))))continue;
-   if(opponent==null&&phase==Observation.Phase.PREVIEW){boolean left=l.cx()<previewSplit(lines);opponent=left!=previewOwnLeft;}
+   if(opponent==null&&phase==Observation.Phase.PREVIEW){boolean left=l.cx()<split;opponent=left!=previewOwnLeft;}
    if(opponent==null&&isHud(l,species))opponent=inferHudSide(l,species.get(0),hpLines);
    // battle messages name the opponent's Pokémon with a "상대" prefix; unprefixed messages are the player's
    if(opponent==null&&!isHud(l,species)&&phase!=Observation.Phase.PREVIEW&&Dex.normalize(text).length()>6)opponent=false;
@@ -151,13 +164,13 @@ public final class BattleTracker {
    SideState side=opponent?opp:own;
    for(String id:species){
     String sp=resolveMega(text,id,side,megaMsg);
-    if(phase==Observation.Phase.PREVIEW){if(side.party.size()<6)side.party.add(dex.baseSpecies.getOrDefault(sp,sp));side.visualIdentities.remove(base(sp));continue;}
+    if(phase==Observation.Phase.PREVIEW){if(side==own&&!registeredOwn.contains(base(sp))&&own.registeredOnly.size()>0){String replace=own.registeredOnly.iterator().next();own.registeredOnly.remove(replace);own.party.remove(replace);}if(side.party.size()<6)side.party.add(dex.baseSpecies.getOrDefault(sp,sp));side.registeredOnly.remove(base(sp));side.visualIdentities.remove(base(sp));continue;}
     if(side.party.size()<6||side.party.contains(base(sp)))side.party.add(base(sp));
     boolean clearActor=species.size()==1&&(cueSide(n)!=null||side.active!=null&&base(side.active).equals(base(sp))&&n.startsWith(Dex.normalize(name(sp))));
     if(clearActor){evidence(side,sp,n,true);Dex.Move seen=revealedMove(n,sp);if(seen!=null)observeMove(side,sp,seen);}
     if(n.contains("기절")){side.entered.add(base(sp));if(side.fainted.add(base(sp)))events.add((opponent?"상대 ":"내 ")+name(sp)+" 기절");if(sp.equals(side.active))side.hpPercent=0;continue;}
     if(n.contains("돌아와")||n.contains("돌아왔다"))continue;
-    noteEnter(side,sp);side.visualOnly.remove(base(sp));side.visualIdentities.remove(base(sp));
+    noteEnter(side,sp);side.registeredOnly.remove(base(sp));side.visualOnly.remove(base(sp));side.visualIdentities.remove(base(sp));
     if(side.megaSpecies!=null&&base(side.megaSpecies).equals(base(sp)))sp=side.megaSpecies;
     if(side.active==null||!base(side.active).equals(base(sp))){side.active=sp;side.hpPercent=side.lastHp.getOrDefault(base(sp),-1);side.hpCurrent=side.hpMax=-1;events.add((opponent?"상대 ":"내 ")+name(sp)+" 등장");}
     else side.active=sp;
@@ -173,7 +186,7 @@ public final class BattleTracker {
  public boolean applyVisual(String id,boolean opponent,boolean preview,boolean ocrConflict){
   if(ocrConflict||!dex.species.containsKey(id))return false;
   SideState side=opponent?opp:own;String b=base(id);
-  if(preview){if(phase!=Observation.Phase.PREVIEW||side.party.size()>=6&&!side.party.contains(b))return false;if(side.party.add(b))side.visualIdentities.add(b);return true;}
+  if(preview){if(phase!=Observation.Phase.PREVIEW||side.party.size()>=6&&!side.party.contains(b))return false;if(side.party.add(b))side.visualIdentities.add(b);side.registeredOnly.remove(b);return true;}
   if(phase!=Observation.Phase.MOVE_MENU&&phase!=Observation.Phase.SWITCH_MENU&&phase!=Observation.Phase.RESOLVING)return false;
   if(side.fainted.contains(b)||side.party.size()>=6&&!side.party.contains(b))return false;
   if(side.active!=null&&!base(side.active).equals(b)){
@@ -200,6 +213,7 @@ public final class BattleTracker {
  }
  /** A "상대" message about a Pokémon that preview placed on our side means the preview columns were swapped. */
  private void learnFromCue(String id,boolean opponent){String b=base(id);
+  if(!registeredOwn.isEmpty())return;
   if(opponent&&own.party.contains(b)&&!opp.party.contains(b)||!opponent&&opp.party.contains(b)&&!own.party.contains(b)){
    Set<String> t=new LinkedHashSet<>(own.party);own.party.clear();own.party.addAll(opp.party);opp.party.clear();opp.party.addAll(t);previewOwnLeft=!previewOwnLeft;events.add("선출 화면 좌우 자동 보정");}}
  private Line nearest(Line name,List<Line> hpLines){Line best=null;double bd=layout.hpRadius;for(Line h:hpLines){double d=Math.hypot(h.cx()-name.cx(),(h.cy()-name.cy())*1.5);if(d<bd){bd=d;best=h;}}return best;}
@@ -242,16 +256,10 @@ public final class BattleTracker {
  }
 
  private List<String> speciesIn(String text){
-  String n=Dex.normalize(text);List<String> out=new ArrayList<>();int bestLen=0;
-  Set<String> direct=identity.candidates(text);if(direct.size()==1)return new ArrayList<>(direct);if(direct.size()>1)return out;
-  // longest-name match first so "메가니움" beats "메가", "리자몽" form names don't collide
-  List<Dex.Species> hits=new ArrayList<>();
-  for(Dex.Species s:dex.list()){String k=Dex.normalize(s.name);if(k.length()>=2&&n.contains(k)&&!s.name.contains("("))hits.add(s);}
-  hits.sort((a,b)->Dex.normalize(b.name).length()-Dex.normalize(a.name).length());
-  for(Dex.Species s:hits){String k=Dex.normalize(s.name);boolean inside=false;for(String o:out)if(Dex.normalize(dex.species.get(o).name).contains(k))inside=true;
-   // "메가X" where X is a species: the "메가" prefix is not a separate species
-   if(!inside)out.add(s.id);bestLen=Math.max(bestLen,k.length());}
-  return out;
+  List<String> cached=speciesCache.get(text);if(cached!=null)return cached;
+  String n=Dex.normalize(text);List<String> out=new ArrayList<>();Set<String> direct=identity.candidates(text);
+  if(direct.size()==1)out.addAll(direct);else if(direct.isEmpty())for(var key:speciesKeys){if(!n.contains(key.getKey()))continue;boolean inside=false;for(String id:out)if(Dex.normalize(dex.species.get(id).name).contains(key.getKey()))inside=true;if(!inside)out.add(key.getValue());}
+  if(speciesCache.size()<500)speciesCache.put(text,out);return out;
  }
  private String base(String id){return dex.baseSpecies.getOrDefault(id,id);}
  private String name(String id){Dex.Species s=dex.species.get(id);return s==null?id:s.name;}
