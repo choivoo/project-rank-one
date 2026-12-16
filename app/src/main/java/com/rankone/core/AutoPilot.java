@@ -30,7 +30,7 @@ public final class AutoPilot {
    case PREVIEW:return preview(t);
    case MOVE_MENU:return move(t);
    case SWITCH_MENU:return switchIn(t);
-   default:{BattleTracker.Line next=t.controls.get("다음");return next!=null?Tap.at(next,"다음"):null;}
+   default:{BattleTracker.Line c=confirm(t);return c!=null?Tap.at(c,"진행: "+c.text):null;}
   }
  }
 
@@ -39,7 +39,7 @@ public final class AutoPilot {
   if(mine.isEmpty())return null;
   List<Dex.Species> pick=enemy.isEmpty()?mine.subList(0,Math.min(3,mine.size())):Strategy.select(dex,mine,enemy,Math.min(3,mine.size()));
   for(Dex.Species s:pick){if(picked.contains(s.id))continue;BattleTracker.Line b=t.buttons.get(s.name);if(b==null)continue;picked.add(s.id);return Tap.at(b,"선출 "+(picked.size())+": "+s.name);}
-  if(picked.size()>=Math.min(3,mine.size()))for(String w:new String[]{"결정","선택완료","완료","확인","배틀시작","시작"}){BattleTracker.Line c=t.controls.get(w);if(c!=null)return Tap.at(c,"선출 확정");}
+  if(picked.size()>=Math.min(3,mine.size())){BattleTracker.Line c=confirm(t);if(c!=null)return Tap.at(c,"선출 확정");}
   return null;
  }
 
@@ -74,6 +74,8 @@ public final class AutoPilot {
   return Tap.at(t.buttons.get(best.name),"교체 "+best.name);
  }
 
+ /** Highest-priority confirm button on screen (결정 beats 선택 etc.); never a cancel/back button. */
+ public static BattleTracker.Line confirm(BattleTracker t){for(String w:BattleTracker.CONFIRM){BattleTracker.Line l=t.controls.get(w);if(l!=null)return l;}return null;}
  private Battle.Mon mon(BattleTracker.SideState s,List<Dex.Move> moves){
   Dex.Species sp=dex.species.get(s.active);Battle.Mon m=Battle.Mon.sample(dex,sp);
   if(moves!=null){m.moves=moves;m.pp=new int[moves.size()];for(int i=0;i<moves.size();i++)m.pp[i]=Math.max(1,moves.get(i).pp);}

@@ -38,7 +38,17 @@ public final class BattleTracker {
  public final Map<String,Line> buttons=new LinkedHashMap<>();
  /** Control buttons (결정/확인/메가진화 …) and the raw lines of the latest frame. */
  public final Map<String,Line> controls=new LinkedHashMap<>();public List<Line> lastLines=Collections.emptyList();
- private static final Set<String> CONTROL_WORDS=new HashSet<>(Arrays.asList("결정","확인","완료","선택완료","배틀시작","시작","메가진화","다음"));
+ /** Confirm-type words in priority order: when several are on screen (e.g. 결정 and 선택) the first wins. */
+ public static final String[] CONFIRM={"결정","확정","선택완료","완료","확인","배틀시작","시작","다음","예","ok","선택"};
+ /** Words that must never be pressed by the autopilot. */
+ static final String[] NEGATIVE={"취소","아니오","아니요","돌아가기","뒤로","그만","종료","포기","항복","도망","나가기","삭제"};
+ /** Edit distance for short OCR strings (tolerates one misread character). */
+ static int edits(String a,String b){int[] p=new int[b.length()+1],c=new int[b.length()+1];for(int j=0;j<=b.length();j++)p[j]=j;for(int i=1;i<=a.length();i++){c[0]=i;for(int j=1;j<=b.length();j++)c[j]=Math.min(Math.min(c[j-1],p[j])+1,p[j-1]+(a.charAt(i-1)==b.charAt(j-1)?0:1));int[] t=p;p=c;c=t;}return p[b.length()];}
+ static boolean like(String text,String word){if(text.equals(word)||text.contains(word))return true;return word.length()>=3&&Math.abs(text.length()-word.length())<=1&&edits(text,word)<=1;}
+ /** Classify a short on-screen label as a control button by meaning, not exact text. */
+ static String control(String n){if(n.isEmpty()||n.length()>10)return null;for(String w:NEGATIVE)if(n.contains(w))return null;if(like(n,"메가진화")||n.equals("메가"))return "메가진화";for(String w:CONFIRM)if(like(n,w))return w;return null;}
+ /** Move label with OCR noise: strips PP counters, then exact name or one-character misread. */
+ Dex.Move fuzzyMove(String text){String t=text.replaceAll("(?i)pp","").replaceAll("[0-9]+\\s*/\\s*[0-9]+","").trim();if(t.isEmpty())return null;Dex.Move m=dex.move(t);String n=Dex.normalize(t);if(m!=null&&Dex.normalize(m.name).equals(n))return m;if(n.length()<3||n.length()>12)return null;Dex.Move found=null;for(Dex.Move c:dex.moves.values()){String k=Dex.normalize(c.name);if(Math.abs(k.length()-n.length())<=1&&edits(k,n)<=1){if(found!=null&&!found.id.equals(c.id))return null;found=c;}}return found;}
  /** Learned HUD centers (no fixed coordinates): updated whenever a side is identified without position. */
  private double ownHudY=-1,oppHudY=-1;
  private boolean previewOwnLeft=true;
@@ -56,6 +66,7 @@ public final class BattleTracker {
  public Observation update(List<Line> lines){
   Observation obs=Observation.parse(dex,identity,joined(lines));
   Observation.Phase previous=phase;phase=obs.phase;
+  if(phase==Observation.Phase.UNKNOWN||phase==Observation.Phase.RESOLVING){int k=0;for(Line l:lines)if(fuzzyMove(l.text)!=null)k++;if(k>=2)phase=Observation.Phase.MOVE_MENU;}
   if(!obs.result.isEmpty()&&result.isEmpty()){result=obs.result;events.add("결과 "+result);}
   // 1) turn counter
   Integer shown=null;for(Line l:lines){Matcher m=TURN.matcher(l.text);if(m.find()){shown=Integer.parseInt(m.group(1)!=null?m.group(1):m.group(2));break;}}
@@ -65,9 +76,9 @@ public final class BattleTracker {
   if(turn>0&&(phase==Observation.Phase.RESOLVING||phase==Observation.Phase.SWITCH_MENU||(phase==Observation.Phase.UNKNOWN&&joined(lines).contains("!"))))awaitingNextTurn=true;
   // 2) buttons: OCR boxes whose text is exactly a move (move menu) or a Pokémon (switch menu)
   buttons.clear();controls.clear();lastLines=lines;
-  for(Line l:lines){String n=Dex.normalize(l.text);if(CONTROL_WORDS.contains(n))controls.put(n,l);}
+  for(Line l:lines){String c=control(Dex.normalize(l.text));if(c!=null&&!controls.containsKey(c))controls.put(c,l);}
   for(Line l:lines){String n=Dex.normalize(l.text);if(n.isEmpty())continue;
-   if(phase==Observation.Phase.MOVE_MENU){Dex.Move m=dex.move(l.text.trim());if(m!=null&&Dex.normalize(m.name).equals(n))buttons.put(m.name,l);}
+   if(phase==Observation.Phase.MOVE_MENU){Dex.Move m=fuzzyMove(l.text);if(m!=null)buttons.put(m.name,l);}
    if(phase==Observation.Phase.SWITCH_MENU||phase==Observation.Phase.PREVIEW)for(String id:speciesIn(l.text))if(Dex.normalize(name(id)).equals(n))buttons.put(name(id),l);}
   // 3) species lines with side + position
   List<Line> hpLines=new ArrayList<>();for(Line l:lines)if(PCT.matcher(l.text).find()||FRACTION.matcher(l.text).find())hpLines.add(l);

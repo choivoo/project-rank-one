@@ -20,6 +20,18 @@ class AutoPilotTest{
   t.update(List.of(L("랭크배틀",.4,.05),L("화염방사",.6,.7),L("에어슬래시",.6,.8)));
   check(ap.decide(t).stop,"ranked screen stops autopilot");
   BattleTracker r=new BattleTracker(d);r.update(List.of(L("배틀에서 이겼다!",.3,.4)));check(ap.decide(r).stop,"result stops");
+  // button meaning, not exact text: 결정 wins over 선택, cancel is never pressed, one misread character tolerated
+  BattleTracker c=new BattleTracker(d);c.update(List.of(L("선택",.2,.9),L("결정",.6,.9),L("취소",.8,.9)));
+  check(AutoPilot.confirm(c)!=null&&AutoPilot.confirm(c).text.equals("결정"),"결정 preferred over 선택");
+  c.update(List.of(L("선택",.2,.9),L("취소",.8,.9)));check(AutoPilot.confirm(c).text.equals("선택"),"선택 used when no 결정");
+  c.update(List.of(L("취소",.8,.9),L("돌아가기",.5,.9)));check(AutoPilot.confirm(c)==null,"never presses cancel/back");
+  c.update(List.of(L("선택 완료",.6,.9)));check(AutoPilot.confirm(c)!=null,"spaced label 선택 완료");
+  c.update(List.of(L("배틀 시직",.6,.9)));check(AutoPilot.confirm(c)!=null,"OCR typo 배틀 시직");
+  // OCR-noisy move menu: PP counters and a misread character still give move buttons and the move-menu phase
+  BattleTracker o=new BattleTracker(d);
+  o.update(List.of(L("이상해꽃",.65,.08),L("100%",.78,.12),L("리자몽",.05,.78),L("153/153",.2,.82),L("화엄방사 PP 15/15",.6,.7),L("에어슬래시 20/20",.6,.8)));
+  check(o.phase==Observation.Phase.MOVE_MENU&&o.buttons.size()==2,"noisy move menu recognized "+o.buttons.keySet());
+  AutoPilot.Tap om=new AutoPilot(d,150).decide(o);check(om!=null&&om.label.startsWith("기술"),"noisy move tapped");
   System.out.println("AutoPilotTest "+n+" checks passed");
  }
 }
