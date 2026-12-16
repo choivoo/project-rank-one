@@ -74,10 +74,12 @@ public final class SpeciesVision {
   int local=0,shape=0,global=0;for(int i=0;i<CELLS*BINS;i++)local+=Math.abs((a[i]&255)-(b[i]&255));for(int i=CELLS*BINS;i<CELLS*BINS+16;i++)shape+=Math.abs((a[i]&255)-(b[i]&255));for(int i=CELLS*BINS+16;i<LENGTH;i++)global+=Math.abs((a[i]&255)-(b[i]&255));
   return .58*local/(255.0*16*3)+.22*shape/(255.0*16)+.20*global/510.0;
  }
- public Result search(byte[] vector,Set<String> restricted){
+ public Result search(byte[] vector,Set<String> restricted){return searchInternal(vector,restricted,false);}
+ public Result searchExact(byte[] vector,Set<String> restricted){return searchInternal(vector,restricted,true);}
+ private Result searchInternal(byte[] vector,Set<String> restricted,boolean exact){
   if(vector==null)return new Result(List.of(),false,false);
   Map<String,Candidate> best=new HashMap<>();
-  for(Ref r:refs){if(!restricted.isEmpty()&&!restricted.contains(r.id)&&!restricted.contains(base(r.id)))continue;double d=distance(vector,r.vector);Candidate prev=best.get(r.id);if(prev==null||d<prev.distance)best.put(r.id,new Candidate(r,d));}
+  for(Ref r:refs){if(!restricted.isEmpty()&&!restricted.contains(r.id)&&(exact||!restricted.contains(base(r.id))))continue;double d=distance(vector,r.vector);Candidate prev=best.get(r.id);if(prev==null||d<prev.distance)best.put(r.id,new Candidate(r,d));}
   List<Candidate> ranked=new ArrayList<>(best.values());ranked.sort(Comparator.comparingDouble((Candidate c)->c.distance).thenComparing(c->c.id));if(ranked.isEmpty())return new Result(List.of(),false,false);
   Candidate top=ranked.get(0);double next=1;for(Candidate c:ranked)if(!base(c.id).equals(base(top.id))){next=c.distance;break;}
   boolean form=ranked.size()>1&&base(ranked.get(1).id).equals(base(top.id))&&ranked.get(1).distance-top.distance<.014;
@@ -85,3 +87,4 @@ public final class SpeciesVision {
   return new Result(new ArrayList<>(ranked.subList(0,Math.min(5,ranked.size()))),ok,form);
  }
 }
+
