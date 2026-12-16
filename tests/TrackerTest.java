@@ -39,10 +39,22 @@ class TrackerTest{
   t.update(List.of(L("턴 7",.02,.02),L("누리레느",.65,.08),L("80%",.78,.12),L("리자몽",.05,.78),L("90/153",.2,.82),L("기술 선택",.4,.9)));
   check(t.turn==7&&t.turnFromScreen,"on-screen turn counter wins");
   check(t.opp.hpPercent==80,"new active hp");
-  // layout flip: opponent at bottom
-  BattleTracker f=new BattleTracker(d,new Identity(d),new BattleTracker.Layout(.5,.5,.18,false,false));
-  f.update(List.of(L("누리레느",.05,.78),L("50%",.2,.82),L("리자몽",.65,.08),L("70%",.78,.12),L("기술 선택",.4,.9)));
-  check("730".equals(f.opp.active)&&f.opp.hpPercent==50&&"6".equals(f.own.active)&&f.own.hpPercent==70,"configurable layout");
+  // no coordinates: flipped screen (opponent HUD at bottom) is inferred from HP format (own a/b, opponent %)
+  BattleTracker f=new BattleTracker(d);
+  f.update(List.of(L("누리레느",.05,.78),L("50%",.2,.82),L("리자몽",.65,.08),L("120/153",.78,.12),L("기술 선택",.4,.9)));
+  check("730".equals(f.opp.active)&&f.opp.hpPercent==50&&"6".equals(f.own.active)&&f.own.hpPercent==78,"auto side from HP format");
+  // learned HUD position is reused when HP text is missing
+  f.update(List.of(L("엠페르트",.05,.78),L("리자몽",.65,.08),L("기술 선택",.4,.9)));
+  check("395".equals(f.opp.active),"auto side from learned HUD position");
+  // preview with own team on the RIGHT: a later "상대" message corrects the columns
+  BattleTracker g=new BattleTracker(d);
+  g.update(List.of(L("참가할 포켓몬을 선택",.35,.02),L("누리레느",.05,.2),L("엠페르트",.05,.3),L("리자몽",.7,.2),L("한카리아스",.7,.3)));
+  g.update(List.of(L("상대의 누리레느의 하이드로펌프!",.1,.6)));
+  check(g.opp.party.contains("730")&&g.own.party.contains("6")&&!g.own.party.contains("730"),"preview columns auto-corrected "+g.own.party);
+  // buttons: move names on the move menu become buttons with screen coordinates
+  g.screenW=1000;g.screenH=500;
+  g.update(List.of(L("화염방사",.6,.7),L("에어슬래시",.6,.8),L("용의파동",.8,.7),L("기술 선택",.4,.9)));
+  check(g.buttons.size()==3&&g.buttonSummary().contains("화염방사(690,360)"),"move buttons located "+g.buttonSummary());
   // result
   t.update(List.of(L("배틀에서 이겼다!",.3,.4)));
   check("승리".equals(t.result),"result tracked");

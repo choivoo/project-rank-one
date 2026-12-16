@@ -32,6 +32,13 @@ public final class BattleTracker {
  public int turn;public Observation.Phase phase=Observation.Phase.UNKNOWN;public String result="";public boolean turnFromScreen;
  public final List<String> events=new ArrayList<>();
  private boolean awaitingNextTurn;
+ /** Screen size in pixels (set by the capture service) so button centers can be reported in px. */
+ public int screenW,screenH;
+ /** Buttons found on the current screen: label -> normalized box. Move buttons on the move menu, Pokémon on the switch menu. */
+ public final Map<String,Line> buttons=new LinkedHashMap<>();
+ /** Learned HUD centers (no fixed coordinates): updated whenever a side is identified without position. */
+ private double ownHudY=-1,oppHudY=-1;
+ private boolean previewOwnLeft=true;
 
  public BattleTracker(Dex dex){this(dex,new Identity(dex),Layout.standard());}
  public BattleTracker(Dex dex,Identity identity,Layout layout){this.dex=dex;this.identity=identity;this.layout=layout;}
@@ -53,7 +60,12 @@ public final class BattleTracker {
   else if(phase==Observation.Phase.MOVE_MENU&&(turn==0||awaitingNextTurn)){turn++;awaitingNextTurn=false;events.add("턴 "+turn+" (추정)");}
   // a battle-message frame (resolution text ends with '!') between two move menus closes the turn; blank OCR flicker does not
   if(turn>0&&(phase==Observation.Phase.RESOLVING||phase==Observation.Phase.SWITCH_MENU||(phase==Observation.Phase.UNKNOWN&&joined(lines).contains("!"))))awaitingNextTurn=true;
-  // 2) species lines with side + position
+  // 2) buttons: OCR boxes whose text is exactly a move (move menu) or a Pokémon (switch menu)
+  buttons.clear();
+  for(Line l:lines){String n=Dex.normalize(l.text);if(n.isEmpty())continue;
+   if(phase==Observation.Phase.MOVE_MENU){Dex.Move m=dex.move(l.text.trim());if(m!=null&&Dex.normalize(m.name).equals(n))buttons.put(m.name,l);}
+   if(phase==Observation.Phase.SWITCH_MENU||phase==Observation.Phase.PREVIEW)for(String id:speciesIn(l.text))if(Dex.normalize(name(id)).equals(n))buttons.put(name(id),l);}
+  // 3) species lines with side + position
   List<Line> hpLines=new ArrayList<>();for(Line l:lines)if(PCT.matcher(l.text).find()||FRACTION.matcher(l.text).find())hpLines.add(l);
   for(Line l:lines){
    String text=l.text;String n=Dex.normalize(text);
@@ -61,8 +73,9 @@ public final class BattleTracker {
    List<String> species=speciesIn(text);
    if(species.isEmpty()&&!megaMsg)continue;
    Boolean opponent=cueSide(n);
-   if(opponent==null&&phase==Observation.Phase.PREVIEW)opponent=layout.ownLeft?l.cx()>=layout.previewSplitX:l.cx()<layout.previewSplitX;
-   if(opponent==null&&isHud(l,species))opponent=layout.opponentTop?l.cy()<layout.hudSplitY:l.cy()>=layout.hudSplitY;
+   if(opponent!=null&&!species.isEmpty())learnFromCue(species.get(0),opponent);
+   if(opponent==null&&phase==Observation.Phase.PREVIEW){boolean left=l.cx()<previewSplit(lines);opponent=left!=previewOwnLeft;}
+   if(opponent==null&&isHud(l,species))opponent=inferHudSide(l,species.get(0),hpLines);
    // battle messages name the opponent's Pokémon with a "상대" prefix; unprefixed messages are the player's
    if(opponent==null&&!isHud(l,species)&&phase!=Observation.Phase.PREVIEW&&Dex.normalize(text).length()>6)opponent=false;
    if(opponent==null)continue;
@@ -83,6 +96,23 @@ public final class BattleTracker {
   return obs;
  }
 
+ /** Preview columns: split at the largest horizontal gap between species boxes. */
+ private double previewSplit(List<Line> lines){List<Double> xs=new ArrayList<>();for(Line l:lines)if(!speciesIn(l.text).isEmpty())xs.add(l.cx());Collections.sort(xs);double best=.5,gap=0;for(int i=1;i<xs.size();i++){double g=xs.get(i)-xs.get(i-1);if(g>gap){gap=g;best=(xs.get(i)+xs.get(i-1))/2;}}return gap>.15?best:layout.previewSplitX;}
+ /** HUD side from screen content, in order: known party, HP format (own shows a/b, opponent shows %), learned HUD position, default. */
+ private boolean inferHudSide(Line l,String id,List<Line> hpLines){
+  String b=base(id);boolean inOwn=own.party.contains(b),inOpp=opp.party.contains(b);Boolean side=null;
+  if(inOwn!=inOpp)side=inOpp;
+  if(side==null){Line h=nearest(l,hpLines);if(h!=null){if(FRACTION.matcher(h.text).find())side=false;else if(PCT.matcher(h.text).find())side=true;}}
+  if(side!=null){if(side)oppHudY=l.cy();else ownHudY=l.cy();return side;}
+  if(ownHudY>=0||oppHudY>=0){double dOwn=ownHudY<0?9:Math.abs(l.cy()-ownHudY),dOpp=oppHudY<0?9:Math.abs(l.cy()-oppHudY);if(ownHudY<0)dOwn=Math.abs(l.cy()-(1-oppHudY));if(oppHudY<0)dOpp=Math.abs(l.cy()-(1-ownHudY));return dOpp<dOwn;}
+  return layout.opponentTop?l.cy()<layout.hudSplitY:l.cy()>=layout.hudSplitY;
+ }
+ /** A "상대" message about a Pokémon that preview placed on our side means the preview columns were swapped. */
+ private void learnFromCue(String id,boolean opponent){String b=base(id);
+  if(opponent&&own.party.contains(b)&&!opp.party.contains(b)||!opponent&&opp.party.contains(b)&&!own.party.contains(b)){
+   Set<String> t=new LinkedHashSet<>(own.party);own.party.clear();own.party.addAll(opp.party);opp.party.clear();opp.party.addAll(t);previewOwnLeft=!previewOwnLeft;events.add("선출 화면 좌우 자동 보정");}}
+ private Line nearest(Line name,List<Line> hpLines){Line best=null;double bd=layout.hpRadius;for(Line h:hpLines){double d=Math.hypot(h.cx()-name.cx(),(h.cy()-name.cy())*1.5);if(d<bd){bd=d;best=h;}}return best;}
+ public String buttonSummary(){if(buttons.isEmpty())return "";List<String> out=new ArrayList<>();for(var e:buttons.entrySet()){Line l=e.getValue();out.add(screenW>0?e.getKey()+"("+Math.round(l.cx()*screenW)+","+Math.round(l.cy()*screenH)+")":String.format(Locale.ROOT,"%s(%.0f%%,%.0f%%)",e.getKey(),l.cx()*100,l.cy()*100));}return "버튼 좌표: "+String.join(" ",out)+"\n";}
  private boolean isHud(Line l,List<String> species){String n=Dex.normalize(l.text);if(n.length()>24)return false;for(String s:species)if(n.length()<=Dex.normalize(name(s)).length()+8)return true;return false;}
 
  private static Boolean cueSide(String n){
@@ -92,8 +122,7 @@ public final class BattleTracker {
  }
 
  private void attachHp(SideState side,Line name,List<Line> hpLines){
-  Line best=null;double bd=layout.hpRadius;
-  for(Line h:hpLines){double d=Math.hypot(h.cx()-name.cx(),(h.cy()-name.cy())*1.5);if(d<bd){bd=d;best=h;}}
+  Line best=nearest(name,hpLines);
   if(best==null)return;
   Matcher f=FRACTION.matcher(best.text);Matcher p=PCT.matcher(best.text);
   int pct;
@@ -135,7 +164,7 @@ public final class BattleTracker {
  public String summary(){
   StringBuilder b=new StringBuilder();
   b.append("턴 ").append(turn==0?"-":String.valueOf(turn)).append(turnFromScreen?" (화면)":" (추정)").append(" · 단계 ").append(phase);if(!result.isEmpty())b.append(" · ").append(result);b.append('\n');
-  side(b,"내",own);side(b,"상대",opp);
+  side(b,"내",own);side(b,"상대",opp);b.append(buttonSummary());
   return b.toString();
  }
  private void side(StringBuilder b,String label,SideState s){
