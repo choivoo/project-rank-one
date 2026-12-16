@@ -2,7 +2,7 @@ name: Android 1.0 vision repair private template
 on:
   workflow_dispatch:
   push:
-    branches: [final-vision-repair-personal-build]
+    branches: [final-dashboard-vision-personal-build]
 permissions:
   contents: read
 jobs:
@@ -13,7 +13,7 @@ jobs:
       RANKONE_PRIVATE_IMAGES: '1'
       RANKONE_APPLICATION_ID: 'com.rankone.mobile.tactical.personal'
       RANKONE_APP_LABEL: 'RANK ONE FINAL 개인용'
-      RANKONE_VERSION_CODE: '16'
+      RANKONE_VERSION_CODE: '17'
       RANKONE_VERSION_NAME: '1.0'
     steps:
       - uses: actions/checkout@v4
@@ -77,7 +77,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always() && steps.apk_build.outcome == 'success'
         with:
-          name: rankone-final-vision-repair-encrypted
+          name: rankone-final-dashboard-vision-encrypted
           path: encrypted/rankone-private.cms
           retention-days: 2
       - name: Remove source images and plaintext build
