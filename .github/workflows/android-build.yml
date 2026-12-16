@@ -1,8 +1,8 @@
-name: Android 1.0 final private tactical HUD APK
+name: Android 1.0 optional private party template
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [personal-preset-build]
 permissions:
   contents: read
 jobs:
@@ -11,6 +11,9 @@ jobs:
     timeout-minutes: 60
     env:
       RANKONE_PRIVATE_IMAGES: '1'
+      RANKONE_APPLICATION_ID: 'com.rankone.mobile.personal'
+      RANKONE_APP_LABEL: 'RANK ONE 개인용'
+      RANKONE_VERSION_CODE: '12'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -44,10 +47,14 @@ jobs:
             java -cp build/core tests/$test.java
           done
           python3 tests/test_import.py
+          java -cp build/core tests/PartyPresetTest.java app/src/main/assets/personal-party.tsv
       - name: Build privately distributed APK
         run: |
           gradle :app:assembleDebug --no-daemon
-          mkdir -p dist
+          mkdir -p dist/sdk-tools
+          cp "${ANDROID_HOME}/build-tools/35.0.0/lib/apksigner.jar" dist/sdk-tools/
+          cp "${ANDROID_HOME}/build-tools/35.0.0/zipalign" dist/sdk-tools/
+          if [ -d "${ANDROID_HOME}/build-tools/35.0.0/lib64" ]; then cp -a "${ANDROID_HOME}/build-tools/35.0.0/lib64" dist/sdk-tools/; fi
           cp app/build/outputs/apk/debug/app-debug.apk dist/PROJECT_RANK_ONE_1.0_FINAL.apk
           cp app/src/main/assets/generated/manifest.json dist/catalog-manifest.json
           cp app/src/main/assets/precision/coverage.json dist/precision-coverage.json
@@ -77,7 +84,7 @@ jobs:
           rm -f "$RUNNER_TEMP/private-payload.tgz"
       - uses: actions/upload-artifact@v4
         with:
-          name: rankone-1.0-final-encrypted-private-payload
+          name: rankone-personal-template-encrypted
           path: encrypted/rankone-private.cms
           retention-days: 2
       - name: Remove source images and plaintext build
