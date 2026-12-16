@@ -10,3 +10,6 @@
 
 ## 1.0 RC1 효과 메타데이터
 동일 PokéAPI 고정 커밋의 move_meta.csv, move_meta_stat_changes.csv, move_meta_ailments.csv, move_meta_categories.csv를 분석했습니다. tools/data에 재현용 자료를 포함하며, tools/build_move_rules.py가 보수적 모델/추정/미지원 분류를 생성합니다. 실제 Champions 효과의 공식 확인 자료는 아닙니다.
+
+## 1.0 RC2 추가 자료
+같은 PokéAPI 고정 커밋의 moves.csv, move_flags.csv, move_flag_map.csv, pokemon.csv(무게), pokemon_species.csv(성비)를 tools/data에 포함해 생성을 재현할 수 있습니다. PokéAPI에 행이 없는 8·9세대 기술의 플래그와 부가효과(예: 발꿈치찍기 혼란 30%, 3연화살 방어 하락 50%·풀죽음 30%)는 Showdown 기술 데이터 기준으로 보정했으며, 공식 Champions 자료로 검증한 값은 아닙니다.

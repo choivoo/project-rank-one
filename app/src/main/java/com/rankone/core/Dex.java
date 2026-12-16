@@ -3,6 +3,8 @@ import java.io.*;import java.nio.charset.StandardCharsets;import java.util.*;
 public final class Dex {
  public static final class Species {
   public final String id,name,en,availability; public final String[] types,abilities; public final int[] stats; public final List<String> moveIds;
+  /** kg (0 = unknown) and gender rate in eighths female (-1 genderless, 4 when unknown). */
+  public double weight;public int genderRate=4;
   public Species(String id,String name,String en,String[] types,int[] stats,String[] abilities,List<String> moves,String availability){this.availability=availability;this.id=id;this.name=name;this.en=en;this.types=types.clone();this.stats=stats.clone();this.abilities=abilities.clone();this.moveIds=Collections.unmodifiableList(new ArrayList<>(moves));}
   public String toString(){return name;}
  }
@@ -25,6 +27,7 @@ public final class Dex {
  public List<Species> megaOptions(Species s){List<Species> out=new ArrayList<>();for(String id:megaForms.getOrDefault(baseSpecies.getOrDefault(s.id,s.id),Collections.emptyList())){Species m=species.get(id);if(m!=null&&!m.id.equals(s.id))out.add(m);}return out;}
  public void loadNames(InputStream in,Map<String,String> dest)throws IOException{for(String[] r:rows(in))if(r.length==3)dest.put(r[1],r[2]);}
  public String baseId(Species s){return baseSpecies.getOrDefault(s.id,s.id);}
+ public void loadWeights(InputStream in)throws IOException{for(String[] r:rows(in)){if(r.length!=3)throw new IOException("무게 형식 오류");Species s=species.get(r[0]);if(s!=null){s.weight=Double.parseDouble(r[1]);s.genderRate=Integer.parseInt(r[2]);}}}
  public final Set<String> championsMoves=new HashSet<>();
  public void loadChampionMoves(InputStream in)throws IOException{for(String[] r:rows(in)){if(r.length==1)championsMoves.add(r[0]);}}
  public void loadLearnsets(InputStream in)throws IOException{for(String[] r:rows(in)){if(r.length!=2)throw new IOException("기술습득 형식 오류");learnsets.put(r[0],new HashSet<>(Arrays.asList(r[1].split(","))));}}

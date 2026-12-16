@@ -24,7 +24,7 @@ def tap(needle):
  b=list(map(int,re.findall(r'\d+',n.get('bounds',''))))
  assert len(b)==4 and b[2]>b[0] and b[3]>b[1],needle
  adb('shell','input','tap',str((b[0]+b[2])//2),str((b[1]+b[3])//2))
-apk=pathlib.Path('dist/PROJECT_RANK_ONE_1.0_RC1_TEST.apk')
+apk=pathlib.Path('dist/PROJECT_RANK_ONE_1.0_RC2_TEST.apk')
 adb('install','-r',str(apk))
 adb('shell','am','start','-W','-n','com.rankone.mobile/.MainActivity')
 wait_text('RANK ONE')

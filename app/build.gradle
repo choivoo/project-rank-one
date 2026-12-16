@@ -8,8 +8,8 @@ android {
         applicationId 'com.rankone.mobile'
         minSdk 26
         targetSdk 35
-        versionCode Integer.parseInt(System.getenv('RANKONE_VERSION_CODE') ?: '4')
-        versionName System.getenv('RANKONE_VERSION_NAME') ?: '1.0-rc1'
+        versionCode Integer.parseInt(System.getenv('RANKONE_VERSION_CODE') ?: '5')
+        versionName System.getenv('RANKONE_VERSION_NAME') ?: '1.0-rc2'
     }
     signingConfigs {
         if (keyPath && signingPassword) {

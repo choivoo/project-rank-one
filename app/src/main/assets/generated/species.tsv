@@ -129,7 +129,7 @@
 129	잉어킹	magikarp	물	20,10,55,15,20,80	쓱쓱,주눅		reference
 130	갸라도스	gyarados	물,비행	95,125,79,60,100,81	위협,자기과신	waterfall,crunch,hydro-pump,aqua-tail	champions-m-d-candidate
 131	라프라스	lapras	물,얼음	130,85,80,85,95,60	저수,조가비갑옷,촉촉바디		reference
-132	메타몽	ditto	노말	48,48,48,48,48,48	유연,괴짜		champions-m-d-candidate
+132	메타몽	ditto	노말	48,48,48,48,48,48	유연,괴짜	transform	champions-m-d-candidate
 133	이브이	eevee	노말	55,55,50,45,65,55	도주,적응력,위험예지		reference
 134	샤미드	vaporeon	물	130,65,60,110,95,65	저수,촉촉바디	hydro-pump,liquidation,waterfall,scald	champions-m-d-candidate
 135	쥬피썬더	jolteon	전기	65,65,60,110,95,130	축전,속보	thunderbolt,thunder-wave,play-rough,wild-charge	champions-m-d-candidate

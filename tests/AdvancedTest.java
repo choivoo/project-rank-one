@@ -7,7 +7,7 @@ class AdvancedTest{
  static Battle.Action move(int i){return new Battle.Action(Battle.Action.Kind.MOVE,i);}
  static void turn(Battle.State s,int a,int b){Battle.step(s,move(a),move(b),new Random(8));}
  public static void main(String[] args)throws Exception{
-  d=new Dex(new FileInputStream(P+"species.tsv"),new FileInputStream(P+"moves.tsv"));d.loadRules(new FileInputStream(P+"move_rules.tsv"));d.loadLearnsets(new FileInputStream(P+"learnsets.tsv"));d.loadChampionMoves(new FileInputStream(P+"champions_moves.tsv"));d.loadForms(new FileInputStream(P+"catalog.tsv"));d.loadNames(new FileInputStream(P+"abilities.tsv"),d.abilities);d.loadNames(new FileInputStream(P+"items.tsv"),d.items);
+  d=new Dex(new FileInputStream(P+"species.tsv"),new FileInputStream(P+"moves.tsv"));d.loadRules(new FileInputStream(P+"move_rules.tsv"));d.loadLearnsets(new FileInputStream(P+"learnsets.tsv"));d.loadChampionMoves(new FileInputStream(P+"champions_moves.tsv"));d.loadForms(new FileInputStream(P+"catalog.tsv"));d.loadNames(new FileInputStream(P+"abilities.tsv"),d.abilities);d.loadNames(new FileInputStream(P+"items.tsv"),d.items);d.loadWeights(new FileInputStream(P+"weights.tsv"));
   long count=d.championsMoves.stream().map(d.moves::get).filter(Objects::nonNull).filter(Battle::supported).count();
   check(d.championsMoves.size()==520&&count>=280,"Champions rules loaded "+count+"/520");
   check(d.moves.values().stream().allMatch(m->m.rule!=null),"all engine moves tagged with coverage");
@@ -28,7 +28,7 @@ class AdvancedTest{
   sess.stop();check(!sess.tick(sess.revision,null,30),"emergency stop");
   int[] red=new int[256],blue=new int[256];Arrays.fill(red,0xffff0000);Arrays.fill(blue,0xff0000ff);
   var redFp=VisualIdentity.fromArgb(red);var blueFp=VisualIdentity.fromArgb(blue);check(VisualIdentity.Fingerprint.decode(redFp.encode()).hash==redFp.hash,"visual fingerprint serialization");check(VisualIdentity.match(redFp,Map.of("730",List.of(redFp),"445",List.of(blueFp)),Collections.emptySet()).species.equals("730"),"visual multi-feature match");check(VisualIdentity.match(redFp,Map.of("730",List.of(redFp),"445",List.of(redFp)),Collections.emptySet())==null,"visual ambiguity refuses match");check(VisualIdentity.Region.parse("10,20,30,40").w==.3f,"normalized ROI");
-  int tested=0;for(String mid:d.championsMoves){Dex.Move mv=d.moves.get(mid);if(mv==null||!Battle.supported(mv))continue;Battle.Mon user=mon("445",mid),enemy=mon("730","protect");Battle.State trial=state(user,enemy);try{turn(trial,0,0);}catch(Exception e){throw new AssertionError("move "+mid,e);}for(Battle.Side side:trial.sides)for(Battle.Mon mm:side.mons)if(mm.hp<0||mm.hp>mm.stats[0])throw new AssertionError("HP invariant "+mid);tested++;}
+  int tested=0;for(String mid:d.championsMoves){Dex.Move mv=d.moves.get(mid);if(mv==null||!Battle.supported(mv))continue;Battle.Mon user=mon("445",mid),enemy=mon("730","protect");Battle.State trial=state(user,enemy);try{for(int k=0;k<4&&!trial.finished();k++)Battle.step(trial,Battle.legal(trial,0).get(0),Battle.legal(trial,1).get(0),new Random(8+k));}catch(Exception e){throw new AssertionError("move "+mid,e);}for(Battle.Side side:trial.sides)for(Battle.Mon mm:side.mons)if(mm.hp<0||mm.hp>mm.stats[0])throw new AssertionError("HP invariant "+mid);tested++;}
   check(tested==count,"all "+tested+" modeled Champions moves execute without exception/HP bounds (not fidelity test)");
   System.out.println("PASS ADVANCED "+n);
  }

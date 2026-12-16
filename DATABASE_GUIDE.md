@@ -14,3 +14,7 @@ species.tsv, moves.tsv, learnsets.tsv, manifest.json을 새로운 폴더에 생�
 
 ## 1.0 RC1 규칙 추가
 전국도감 생성 후 python3 tools/build_move_rules.py 를 실행하면 기술 효과 메타데이터, 지원 범위, 훈련 기술 후보가 만들어집니다. 기존 일반 데이터와 공식 시즌 검증 여부는 그대로 구분합니다.
+
+## 1.0 RC2
+generated/move_rules.tsv는 16열입니다: id, 범위(modeled/estimate/unmodeled), 태그(x = Battle.java의 기술별 전용 처리), 상태이상, 확률, 랭크 변화, 자신 대상, 랭크 확률, 흡수/반동, 회복, 급소 랭크, 풀죽음, 최소·최대 타수, 플래그(PokéAPI move_flags: contact, sound, protect, heal, gravity, authentic 등), 대상 ID(PokéAPI move_targets). 14열 행도 계속 읽습니다.
+generated/weights.tsv: 종/형태 id, 무게(kg), 성비(암컷 1/8 단위, -1 = 무성). 무게 기반 기술과 헤롱헤롱에 사용합니다.

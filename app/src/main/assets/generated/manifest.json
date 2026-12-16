@@ -15,7 +15,7 @@
   "champions_data_moves": 520,
   "learnset_entries": 23726,
   "supported_baseline_move_effects": 37,
-  "forms_with_training_moves": 384,
+  "forms_with_training_moves": 385,
   "regulation_verified": false,
   "unmatched_showdown_move_ids": [],
   "unmatched_format_ids": [
@@ -73,14 +73,12 @@
   "legal_note": "community Showdown data candidates, not officially validated; numeric move overrides applied where detected; actual game behavior and form restrictions remain unproven",
   "skipped_rows": [],
   "move_rules_coverage": {
-    "modeled": 443,
-    "estimate": 230,
-    "unmodeled": 247
+    "modeled": 657,
+    "estimate": 133,
+    "unmodeled": 130
   },
   "champions_move_rules_coverage": {
-    "modeled": 306,
-    "unmodeled": 117,
-    "estimate": 97
+    "modeled": 520
   },
   "simulation_note": "Conservative modeled training rules; not full battle fidelity. Estimate/unmodeled rules excluded from action execution."
 }

@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
-      RANKONE_VERSION_NAME: 1.0-rc1
+      RANKONE_VERSION_NAME: 1.0-rc2
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -47,6 +47,7 @@ jobs:
           sh build_core.sh
           java -cp build/core tests/FullCatalogTest.java
           java -cp build/core tests/AdvancedTest.java
+          java -cp build/core tests/MoveEffectsTest.java
       - name: Build and verify signed APK
         env:
           RANKONE_KEY_PASSWORD: ${{ secrets.RANKONE_KEY_PASSWORD }}

@@ -1,920 +1,920 @@
-pound	modeled	plain	none	0		0	0	0	0	0	0	1	1
-karate-chop	modeled	plain	none	0		0	0	0	0	1	0	1	1
-double-slap	modeled	plain	none	0		0	0	0	0	0	0	2	5
-comet-punch	modeled	plain	none	0		0	0	0	0	0	0	2	5
-mega-punch	modeled	plain	none	0		0	0	0	0	0	0	1	1
-pay-day	estimate	plain	none	0		0	0	0	0	0	0	1	1
-fire-punch	modeled	plain	burn	10		0	0	0	0	0	0	1	1
-ice-punch	modeled	plain	freeze	10		0	0	0	0	0	0	1	1
-thunder-punch	modeled	plain	paralysis	10		0	0	0	0	0	0	1	1
-scratch	modeled	plain	none	0		0	0	0	0	0	0	1	1
-vice-grip	modeled	plain	none	0		0	0	0	0	0	0	1	1
-guillotine	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-razor-wind	estimate	plain	none	0		0	0	0	0	1	0	1	1
-swords-dance	modeled	plain	none	0	1:2	1	100	0	0	0	0	1	1
-cut	modeled	plain	none	0		0	0	0	0	0	0	1	1
-gust	estimate	plain	none	0		0	0	0	0	0	0	1	1
-wing-attack	modeled	plain	none	0		0	0	0	0	0	0	1	1
-whirlwind	modeled	force-switch	none	0		0	0	0	0	0	0	1	1
-fly	estimate	plain	none	0		0	0	0	0	0	0	1	1
-bind	estimate	plain	trap	100		0	0	0	0	0	0	1	1
-slam	modeled	plain	none	0		0	0	0	0	0	0	1	1
-vine-whip	modeled	plain	none	0		0	0	0	0	0	0	1	1
-stomp	estimate	plain	none	0		0	0	0	0	0	30	1	1
-double-kick	modeled	plain	none	0		0	0	0	0	0	0	2	2
-mega-kick	modeled	plain	none	0		0	0	0	0	0	0	1	1
-jump-kick	estimate	plain	none	0		0	0	0	0	0	0	1	1
-rolling-kick	modeled	plain	none	0		0	0	0	0	0	30	1	1
-sand-attack	unmodeled	plain	none	0	6:-1	0	100	0	0	0	0	1	1
-headbutt	modeled	plain	none	0		0	0	0	0	0	30	1	1
-horn-attack	modeled	plain	none	0		0	0	0	0	0	0	1	1
-fury-attack	modeled	plain	none	0		0	0	0	0	0	0	2	5
-horn-drill	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-tackle	modeled	plain	none	0		0	0	0	0	0	0	1	1
-body-slam	modeled	plain	paralysis	30		0	0	0	0	0	0	1	1
-wrap	estimate	plain	trap	100		0	0	0	0	0	0	1	1
-take-down	modeled	plain	none	0		0	0	-25	0	0	0	1	1
-thrash	estimate	plain	none	0		0	0	0	0	0	0	1	1
-double-edge	modeled	plain	none	0		0	0	-33	0	0	0	1	1
-tail-whip	unmodeled	plain	none	0	2:-1	0	100	0	0	0	0	1	1
-poison-sting	modeled	plain	poison	30		0	0	0	0	0	0	1	1
-twineedle	estimate	plain	poison	20		0	0	0	0	0	0	2	2
-pin-missile	modeled	plain	none	0		0	0	0	0	0	0	2	5
-leer	unmodeled	plain	none	0	2:-1	0	100	0	0	0	0	1	1
-bite	modeled	plain	none	0		0	0	0	0	0	30	1	1
-growl	unmodeled	plain	none	0	1:-1	0	100	0	0	0	0	1	1
-roar	modeled	force-switch	none	0		0	0	0	0	0	0	1	1
-sing	modeled	plain	sleep	100		0	0	0	0	0	0	1	1
-supersonic	modeled	plain	confusion	100		0	0	0	0	0	0	1	1
-sonic-boom	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-disable	unmodeled	plain	disable	100		0	0	0	0	0	0	1	1
-acid	modeled	plain	none	0	4:-1	0	10	0	0	0	0	1	1
-ember	modeled	plain	burn	10		0	0	0	0	0	0	1	1
-flamethrower	modeled	plain	burn	10		0	0	0	0	0	0	1	1
-mist	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-water-gun	modeled	plain	none	0		0	0	0	0	0	0	1	1
-hydro-pump	modeled	plain	none	0		0	0	0	0	0	0	1	1
-surf	modeled	plain	none	0		0	0	0	0	0	0	1	1
-ice-beam	modeled	plain	freeze	10		0	0	0	0	0	0	1	1
-blizzard	modeled	plain	freeze	10		0	0	0	0	0	0	1	1
-psybeam	modeled	plain	confusion	10		0	0	0	0	0	0	1	1
-bubble-beam	modeled	plain	none	0	5:-1	0	10	0	0	0	0	1	1
-aurora-beam	modeled	plain	none	0	1:-1	0	10	0	0	0	0	1	1
-hyper-beam	modeled	recharge	none	0		0	0	0	0	0	0	1	1
-peck	modeled	plain	none	0		0	0	0	0	0	0	1	1
-drill-peck	modeled	plain	none	0		0	0	0	0	0	0	1	1
-submission	modeled	plain	none	0		0	0	-25	0	0	0	1	1
-low-kick	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-counter	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-seismic-toss	modeled	fixed-level	none	0		0	0	0	0	0	0	1	1
-strength	modeled	plain	none	0		0	0	0	0	0	0	1	1
-absorb	modeled	plain	none	0		0	0	50	0	0	0	1	1
-mega-drain	modeled	plain	none	0		0	0	50	0	0	0	1	1
-leech-seed	modeled	leech-seed	none	0		0	0	0	0	0	0	1	1
-growth	unmodeled	plain	none	0	1:1,3:1	1	100	0	0	0	0	1	1
-razor-leaf	modeled	plain	none	0		0	0	0	0	1	0	1	1
-solar-beam	estimate	charge-turn	none	0		0	0	0	0	0	0	1	1
-poison-powder	modeled	plain	poison	100		0	0	0	0	0	0	1	1
-stun-spore	modeled	plain	paralysis	100		0	0	0	0	0	0	1	1
-sleep-powder	modeled	plain	sleep	100		0	0	0	0	0	0	1	1
-petal-dance	estimate	plain	none	0		0	0	0	0	0	0	1	1
-string-shot	modeled	plain	none	0	5:-2	0	100	0	0	0	0	1	1
-dragon-rage	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-fire-spin	estimate	plain	trap	100		0	0	0	0	0	0	1	1
-thunder-shock	modeled	plain	paralysis	10		0	0	0	0	0	0	1	1
-thunderbolt	modeled	plain	paralysis	10		0	0	0	0	0	0	1	1
-thunder-wave	modeled	plain	paralysis	100		0	0	0	0	0	0	1	1
-thunder	modeled	plain	paralysis	30		0	0	0	0	0	0	1	1
-rock-throw	modeled	plain	none	0		0	0	0	0	0	0	1	1
-earthquake	modeled	plain	none	0		0	0	0	0	0	0	1	1
-fissure	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-dig	estimate	plain	none	0		0	0	0	0	0	0	1	1
-toxic	modeled	plain	toxic	100		0	0	0	0	0	0	1	1
-confusion	modeled	plain	confusion	10		0	0	0	0	0	0	1	1
-psychic	modeled	plain	none	0	4:-1	0	10	0	0	0	0	1	1
-hypnosis	modeled	plain	sleep	100		0	0	0	0	0	0	1	1
-meditate	modeled	plain	none	0	1:1	1	100	0	0	0	0	1	1
-agility	modeled	plain	none	0	5:2	1	100	0	0	0	0	1	1
-quick-attack	modeled	plain	none	0		0	0	0	0	0	0	1	1
-rage	estimate	plain	none	0		0	0	0	0	0	0	1	1
-teleport	unmodeled	plain	none	0		1	0	0	0	0	0	1	1
-night-shade	modeled	fixed-level	none	0		0	0	0	0	0	0	1	1
-mimic	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-screech	modeled	plain	none	0	2:-2	0	100	0	0	0	0	1	1
-double-team	modeled	plain	none	0	7:1	1	100	0	0	0	0	1	1
-recover	modeled	recover	none	0		1	0	0	50	0	0	1	1
-harden	unmodeled	plain	none	0	2:1	1	100	0	0	0	0	1	1
-minimize	modeled	plain	none	0	7:2	1	100	0	0	0	0	1	1
-smokescreen	unmodeled	plain	none	0	6:-1	0	100	0	0	0	0	1	1
-confuse-ray	modeled	plain	confusion	100		0	0	0	0	0	0	1	1
-withdraw	unmodeled	plain	none	0	2:1	1	100	0	0	0	0	1	1
-defense-curl	unmodeled	plain	none	0	2:1	1	100	0	0	0	0	1	1
-barrier	modeled	plain	none	0	2:2	1	100	0	0	0	0	1	1
-light-screen	modeled	screen	none	0		0	0	0	0	0	0	1	1
-haze	modeled	haze	none	0		0	0	0	0	0	0	1	1
-reflect	modeled	reflect	none	0		0	0	0	0	0	0	1	1
-focus-energy	unmodeled	plain	none	0		1	0	0	0	0	0	1	1
-bide	unmodeled	plain	none	0		1	0	0	0	0	0	1	1
-metronome	unmodeled	plain	none	0		1	0	0	0	0	0	1	1
-mirror-move	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-self-destruct	modeled	self-ko	none	0		0	0	0	0	0	0	1	1
-egg-bomb	modeled	plain	none	0		0	0	0	0	0	0	1	1
-lick	modeled	plain	paralysis	30		0	0	0	0	0	0	1	1
-smog	modeled	plain	poison	40		0	0	0	0	0	0	1	1
-sludge	modeled	plain	poison	30		0	0	0	0	0	0	1	1
-bone-club	modeled	plain	none	0		0	0	0	0	0	10	1	1
-fire-blast	modeled	plain	burn	10		0	0	0	0	0	0	1	1
-waterfall	modeled	plain	none	0		0	0	0	0	0	20	1	1
-clamp	estimate	plain	trap	100		0	0	0	0	0	0	1	1
-swift	modeled	plain	none	0		0	0	0	0	0	0	1	1
-skull-bash	estimate	plain	none	100		0	0	0	0	0	0	1	1
-spike-cannon	modeled	plain	none	0		0	0	0	0	0	0	2	5
-constrict	modeled	plain	none	0	5:-1	0	10	0	0	0	0	1	1
-amnesia	modeled	plain	none	0	4:2	1	100	0	0	0	0	1	1
-kinesis	unmodeled	plain	none	0	6:-1	0	100	0	0	0	0	1	1
-soft-boiled	modeled	plain	none	0		1	0	0	50	0	0	1	1
-high-jump-kick	estimate	plain	none	0		0	0	0	0	0	0	1	1
-glare	unmodeled	plain	paralysis	100		0	0	0	0	0	0	1	1
-dream-eater	estimate	plain	none	0		0	0	50	0	0	0	1	1
-poison-gas	modeled	plain	poison	100		0	0	0	0	0	0	1	1
-barrage	modeled	plain	none	0		0	0	0	0	0	0	2	5
-leech-life	modeled	plain	none	0		0	0	50	0	0	0	1	1
-lovely-kiss	modeled	plain	sleep	100		0	0	0	0	0	0	1	1
-sky-attack	estimate	plain	none	0		0	0	0	0	1	30	1	1
-transform	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-bubble	modeled	plain	none	0	5:-1	0	10	0	0	0	0	1	1
-dizzy-punch	modeled	plain	confusion	20		0	0	0	0	0	0	1	1
-spore	modeled	plain	sleep	100		0	0	0	0	0	0	1	1
-flash	unmodeled	plain	none	0	6:-1	0	100	0	0	0	0	1	1
-psywave	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-splash	unmodeled	plain	none	0		1	0	0	0	0	0	1	1
-acid-armor	modeled	plain	none	0	2:2	1	100	0	0	0	0	1	1
-crabhammer	modeled	plain	none	0		0	0	0	0	1	0	1	1
-explosion	modeled	self-ko	none	0		0	0	0	0	0	0	1	1
-fury-swipes	modeled	plain	none	0		0	0	0	0	0	0	2	5
-bonemerang	modeled	plain	none	0		0	0	0	0	0	0	2	2
-rest	modeled	rest	none	0		1	0	0	0	0	0	1	1
-rock-slide	modeled	plain	none	0		0	0	0	0	0	30	1	1
-hyper-fang	modeled	plain	none	0		0	0	0	0	0	10	1	1
-sharpen	modeled	plain	none	0	1:1	1	100	0	0	0	0	1	1
-conversion	unmodeled	plain	none	0		1	0	0	0	0	0	1	1
-tri-attack	estimate	plain	unknown	20		0	0	0	0	0	0	1	1
-super-fang	modeled	half-hp	none	0		0	0	0	0	0	0	1	1
-slash	modeled	plain	none	0		0	0	0	0	1	0	1	1
-substitute	modeled	substitute	none	0		1	0	0	0	0	0	1	1
-struggle	estimate	plain	none	0		0	0	0	-25	0	0	1	1
-sketch	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-triple-kick	estimate	plain	none	0		0	0	0	0	0	0	3	3
-thief	estimate	plain	none	0		0	0	0	0	0	0	1	1
-spider-web	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-mind-reader	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-nightmare	unmodeled	plain	nightmare	100		0	0	0	0	0	0	1	1
-flame-wheel	estimate	plain	burn	10		0	0	0	0	0	0	1	1
-snore	estimate	plain	none	0		0	0	0	0	0	30	1	1
-curse	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-flail	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-conversion-2	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-aeroblast	modeled	plain	none	0		0	0	0	0	1	0	1	1
-cotton-spore	modeled	plain	none	0	5:-2	0	100	0	0	0	0	1	1
-reversal	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-spite	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-powder-snow	modeled	plain	freeze	10		0	0	0	0	0	0	1	1
-protect	modeled	protect	none	0		1	0	0	0	0	0	1	1
-mach-punch	modeled	plain	none	0		0	0	0	0	0	0	1	1
-scary-face	modeled	plain	none	0	5:-2	0	100	0	0	0	0	1	1
-feint-attack	modeled	plain	none	0		0	0	0	0	0	0	1	1
-sweet-kiss	modeled	plain	confusion	100		0	0	0	0	0	0	1	1
-belly-drum	modeled	belly-drum	none	0		1	0	0	0	0	0	1	1
-sludge-bomb	modeled	plain	poison	30		0	0	0	0	0	0	1	1
-mud-slap	modeled	plain	none	0	6:-1	0	100	0	0	0	0	1	1
-octazooka	modeled	plain	none	0	6:-1	0	50	0	0	0	0	1	1
-spikes	modeled	spikes	none	0		0	0	0	0	0	0	1	1
-zap-cannon	modeled	plain	paralysis	100		0	0	0	0	0	0	1	1
-foresight	unmodeled	plain	no-type-immunity	100		0	0	0	0	0	0	1	1
-destiny-bond	unmodeled	plain	none	0		1	0	0	0	0	0	1	1
-perish-song	unmodeled	plain	perish-song	100		0	0	0	0	0	0	1	1
-icy-wind	modeled	plain	none	0	5:-1	0	100	0	0	0	0	1	1
-detect	modeled	protect	none	0		1	0	0	0	0	0	1	1
-bone-rush	modeled	plain	none	0		0	0	0	0	0	0	2	5
-lock-on	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-outrage	estimate	plain	none	0		0	0	0	0	0	0	1	1
-sandstorm	modeled	weather-sand	none	0		0	0	0	0	0	0	1	1
-giga-drain	modeled	plain	none	0		0	0	50	0	0	0	1	1
-endure	unmodeled	plain	none	0		1	0	0	0	0	0	1	1
-charm	modeled	plain	none	0	1:-2	0	100	0	0	0	0	1	1
-rollout	estimate	plain	none	0		0	0	0	0	0	0	1	1
-false-swipe	estimate	plain	none	0		0	0	0	0	0	0	1	1
-swagger	unmodeled	plain	confusion	100	1:2	0	100	0	0	0	0	1	1
-milk-drink	modeled	recover	none	0		1	0	0	50	0	0	1	1
-spark	modeled	plain	paralysis	30		0	0	0	0	0	0	1	1
-fury-cutter	estimate	plain	none	0		0	0	0	0	0	0	1	1
-steel-wing	modeled	plain	none	0	2:1	1	10	0	0	0	0	1	1
-mean-look	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-attract	unmodeled	plain	infatuation	100		0	0	0	0	0	0	1	1
-sleep-talk	unmodeled	plain	none	0		1	0	0	0	0	0	1	1
-heal-bell	unmodeled	plain	none	0		1	0	0	0	0	0	1	1
-return	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-present	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-frustration	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-safeguard	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-pain-split	modeled	pain-split	none	0		0	0	0	0	0	0	1	1
-sacred-fire	estimate	plain	burn	50		0	0	0	0	0	0	1	1
-magnitude	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-dynamic-punch	modeled	plain	confusion	100		0	0	0	0	0	0	1	1
-megahorn	modeled	plain	none	0		0	0	0	0	0	0	1	1
-dragon-breath	modeled	plain	paralysis	30		0	0	0	0	0	0	1	1
-baton-pass	unmodeled	plain	none	0		1	0	0	0	0	0	1	1
-encore	modeled	encore	none	0		0	0	0	0	0	0	1	1
-pursuit	estimate	plain	none	0		0	0	0	0	0	0	1	1
-rapid-spin	modeled	clear-hazards	none	0	5:1	1	100	0	0	0	0	1	1
-sweet-scent	modeled	plain	none	0	7:-2	0	100	0	0	0	0	1	1
-iron-tail	modeled	plain	none	0	2:-1	0	30	0	0	0	0	1	1
-metal-claw	modeled	plain	none	0	1:1	1	10	0	0	0	0	1	1
-vital-throw	estimate	plain	none	0		0	0	0	0	0	0	1	1
-morning-sun	modeled	weather-heal	none	0		1	0	0	50	0	0	1	1
-synthesis	modeled	weather-heal	none	0		1	0	0	50	0	0	1	1
-moonlight	modeled	weather-heal	none	0		1	0	0	50	0	0	1	1
-hidden-power	estimate	plain	none	0		0	0	0	0	0	0	1	1
-cross-chop	modeled	plain	none	0		0	0	0	0	1	0	1	1
-twister	estimate	plain	none	0		0	0	0	0	0	20	1	1
-rain-dance	modeled	weather-rain	none	0		0	0	0	0	0	0	1	1
-sunny-day	modeled	weather-sun	none	0		0	0	0	0	0	0	1	1
-crunch	modeled	plain	none	0	2:-1	0	20	0	0	0	0	1	1
-mirror-coat	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-psych-up	modeled	psych-up	none	0		0	0	0	0	0	0	1	1
-extreme-speed	modeled	plain	none	0		0	0	0	0	0	0	1	1
-ancient-power	modeled	plain	none	0	1:1,2:1,3:1,4:1,5:1	1	10	0	0	0	0	1	1
-shadow-ball	modeled	plain	none	0	4:-1	0	20	0	0	0	0	1	1
-future-sight	estimate	plain	none	0		0	0	0	0	0	0	1	1
-rock-smash	modeled	plain	none	0	2:-1	0	50	0	0	0	0	1	1
-whirlpool	estimate	plain	trap	100		0	0	0	0	0	0	1	1
-beat-up	unmodeled	plain	none	0		0	0	0	0	0	0	6	6
-fake-out	modeled	fakeout	none	0		0	0	0	0	0	100	1	1
-uproar	estimate	plain	none	0		0	0	0	0	0	0	1	1
-stockpile	unmodeled	plain	none	0	2:1,4:1	1	100	0	0	0	0	1	1
-spit-up	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-swallow	unmodeled	plain	none	0		1	0	0	25	0	0	1	1
-heat-wave	modeled	plain	burn	10		0	0	0	0	0	0	1	1
-hail	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-torment	unmodeled	plain	torment	100		0	0	0	0	0	0	1	1
-flatter	unmodeled	plain	confusion	100	3:1	0	100	0	0	0	0	1	1
-will-o-wisp	modeled	plain	burn	100		0	0	0	0	0	0	1	1
-memento	modeled	memento	none	0	1:-2,3:-2	0	100	0	0	0	0	1	1
-facade	modeled	facade	none	0		0	0	0	0	0	0	1	1
-focus-punch	estimate	plain	none	0		0	0	0	0	0	0	1	1
-smelling-salts	estimate	plain	none	0		0	0	0	0	0	0	1	1
-follow-me	unmodeled	plain	none	0		1	0	0	0	0	0	1	1
-nature-power	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-charge	unmodeled	plain	none	0	4:1	1	100	0	0	0	0	1	1
-taunt	modeled	taunt	none	0		0	0	0	0	0	0	1	1
-helping-hand	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-trick	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-role-play	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-wish	modeled	wish	none	0		1	0	0	0	0	0	1	1
-assist	unmodeled	plain	none	0		1	0	0	0	0	0	1	1
-ingrain	unmodeled	plain	ingrain	100		1	0	0	0	0	0	1	1
-superpower	modeled	plain	none	0	1:-1,2:-1	1	100	0	0	0	0	1	1
-magic-coat	unmodeled	plain	none	0		1	0	0	0	0	0	1	1
-recycle	unmodeled	plain	none	0		1	0	0	0	0	0	1	1
-revenge	estimate	plain	none	0		0	0	0	0	0	0	1	1
-brick-break	modeled	break-screens	none	0		0	0	0	0	0	0	1	1
-yawn	modeled	yawn	none	0		0	0	0	0	0	0	1	1
-knock-off	modeled	knock-off	none	0		0	0	0	0	0	0	1	1
-endeavor	unmodeled	endeavor	none	0		0	0	0	0	0	0	1	1
-eruption	estimate	plain	none	0		0	0	0	0	0	0	1	1
-skill-swap	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-imprison	unmodeled	plain	none	0		1	0	0	0	0	0	1	1
-refresh	unmodeled	plain	none	0		1	0	0	0	0	0	1	1
-grudge	unmodeled	plain	none	0		1	0	0	0	0	0	1	1
-snatch	unmodeled	plain	none	0		1	0	0	0	0	0	1	1
-secret-power	estimate	plain	none	30		0	0	0	0	0	0	1	1
-dive	estimate	plain	none	0		0	0	0	0	0	0	1	1
-arm-thrust	modeled	plain	none	0		0	0	0	0	0	0	2	5
-camouflage	unmodeled	plain	none	0		1	0	0	0	0	0	1	1
-tail-glow	unmodeled	plain	none	0	3:3	1	100	0	0	0	0	1	1
-luster-purge	modeled	plain	none	0	4:-1	0	50	0	0	0	0	1	1
-mist-ball	modeled	plain	none	0	3:-1	0	50	0	0	0	0	1	1
-feather-dance	modeled	plain	none	0	1:-2	0	100	0	0	0	0	1	1
-teeter-dance	unmodeled	plain	confusion	100		0	0	0	0	0	0	1	1
-blaze-kick	modeled	plain	burn	10		0	0	0	0	1	0	1	1
-mud-sport	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-ice-ball	estimate	plain	none	0		0	0	0	0	0	0	1	1
-needle-arm	modeled	plain	none	0		0	0	0	0	0	30	1	1
-slack-off	modeled	recover	none	0		1	0	0	50	0	0	1	1
-hyper-voice	modeled	plain	none	0		0	0	0	0	0	0	1	1
-poison-fang	modeled	plain	poison	50		0	0	0	0	0	0	1	1
-crush-claw	modeled	plain	none	0	2:-1	0	50	0	0	0	0	1	1
-blast-burn	modeled	recharge	none	0		0	0	0	0	0	0	1	1
-hydro-cannon	modeled	recharge	none	0		0	0	0	0	0	0	1	1
-meteor-mash	modeled	plain	none	0	1:1	1	20	0	0	0	0	1	1
-astonish	modeled	plain	none	0		0	0	0	0	0	30	1	1
-weather-ball	modeled	weather-ball	none	0		0	0	0	0	0	0	1	1
-aromatherapy	unmodeled	plain	none	0		1	0	0	0	0	0	1	1
-fake-tears	modeled	plain	none	0	4:-2	0	100	0	0	0	0	1	1
-air-cutter	modeled	plain	none	0		0	0	0	0	1	0	1	1
-overheat	modeled	plain	none	0	3:-2	1	100	0	0	0	0	1	1
-odor-sleuth	unmodeled	plain	no-type-immunity	100		0	0	0	0	0	0	1	1
-rock-tomb	modeled	plain	none	0	5:-1	0	100	0	0	0	0	1	1
-silver-wind	modeled	plain	none	0	1:1,2:1,3:1,4:1,5:1	1	10	0	0	0	0	1	1
-metal-sound	modeled	plain	none	0	4:-2	0	100	0	0	0	0	1	1
-grass-whistle	modeled	plain	sleep	100		0	0	0	0	0	0	1	1
-tickle	modeled	plain	none	0	1:-1,2:-1	0	100	0	0	0	0	1	1
-cosmic-power	modeled	plain	none	0	2:1,4:1	1	100	0	0	0	0	1	1
-water-spout	estimate	plain	none	0		0	0	0	0	0	0	1	1
-signal-beam	modeled	plain	confusion	10		0	0	0	0	0	0	1	1
-shadow-punch	modeled	plain	none	0		0	0	0	0	0	0	1	1
-extrasensory	modeled	plain	none	0		0	0	0	0	0	10	1	1
-sky-uppercut	estimate	plain	none	0		0	0	0	0	0	0	1	1
-sand-tomb	estimate	plain	trap	100		0	0	0	0	0	0	1	1
-sheer-cold	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-muddy-water	modeled	plain	none	0	6:-1	0	30	0	0	0	0	1	1
-bullet-seed	modeled	plain	none	0		0	0	0	0	0	0	2	5
-aerial-ace	modeled	plain	none	0		0	0	0	0	0	0	1	1
-icicle-spear	modeled	plain	none	0		0	0	0	0	0	0	2	5
-iron-defense	modeled	plain	none	0	2:2	1	100	0	0	0	0	1	1
-block	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-howl	modeled	plain	none	0	1:1	1	100	0	0	0	0	1	1
-dragon-claw	modeled	plain	none	0		0	0	0	0	0	0	1	1
-frenzy-plant	modeled	recharge	none	0		0	0	0	0	0	0	1	1
-bulk-up	modeled	plain	none	0	1:1,2:1	1	100	0	0	0	0	1	1
-bounce	estimate	plain	paralysis	30		0	0	0	0	0	0	1	1
-mud-shot	modeled	plain	none	0	5:-1	0	100	0	0	0	0	1	1
-poison-tail	modeled	plain	poison	10		0	0	0	0	1	0	1	1
-covet	estimate	plain	none	0		0	0	0	0	0	0	1	1
-volt-tackle	modeled	plain	paralysis	10		0	0	-33	0	0	0	1	1
-magical-leaf	modeled	plain	none	0		0	0	0	0	0	0	1	1
-water-sport	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-calm-mind	modeled	plain	none	0	3:1,4:1	1	100	0	0	0	0	1	1
-leaf-blade	modeled	plain	none	0		0	0	0	0	1	0	1	1
-dragon-dance	modeled	plain	none	0	1:1,5:1	1	100	0	0	0	0	1	1
-rock-blast	modeled	plain	none	0		0	0	0	0	0	0	2	5
-shock-wave	modeled	plain	none	0		0	0	0	0	0	0	1	1
-water-pulse	modeled	plain	confusion	20		0	0	0	0	0	0	1	1
-doom-desire	estimate	plain	none	0		0	0	0	0	0	0	1	1
-psycho-boost	modeled	plain	none	0	3:-2	1	100	0	0	0	0	1	1
-roost	modeled	roost	none	0		1	0	0	50	0	0	1	1
-gravity	unmodeled	gravity	none	0		0	0	0	0	0	0	1	1
-miracle-eye	unmodeled	plain	no-type-immunity	100		0	0	0	0	0	0	1	1
-wake-up-slap	estimate	plain	none	0		0	0	0	0	0	0	1	1
-hammer-arm	modeled	plain	none	0	5:-1	1	100	0	0	0	0	1	1
-gyro-ball	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-healing-wish	unmodeled	plain	none	0		1	0	0	0	0	0	1	1
-brine	estimate	plain	none	0		0	0	0	0	0	0	1	1
-natural-gift	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-feint	estimate	plain	none	0		0	0	0	0	0	0	1	1
-pluck	estimate	plain	none	0		0	0	0	0	0	0	1	1
-tailwind	modeled	tailwind	none	0		0	0	0	0	0	0	1	1
-acupressure	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-metal-burst	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-u-turn	modeled	pivot	none	0		0	0	0	0	0	0	1	1
-close-combat	modeled	plain	none	0	2:-1,4:-1	1	100	0	0	0	0	1	1
-payback	estimate	plain	none	0		0	0	0	0	0	0	1	1
-assurance	estimate	plain	none	0		0	0	0	0	0	0	1	1
-embargo	unmodeled	plain	embargo	100		0	0	0	0	0	0	1	1
-fling	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-psycho-shift	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-trump-card	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-heal-block	unmodeled	plain	heal-block	100		0	0	0	0	0	0	1	1
-wring-out	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-power-trick	unmodeled	plain	none	0		1	0	0	0	0	0	1	1
-gastro-acid	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-lucky-chant	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-me-first	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-copycat	unmodeled	plain	none	0		1	0	0	0	0	0	1	1
-power-swap	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-guard-swap	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-punishment	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-last-resort	estimate	plain	none	0		0	0	0	0	0	0	1	1
-worry-seed	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-sucker-punch	modeled	sucker	none	0		0	0	0	0	0	0	1	1
-toxic-spikes	modeled	toxic-spikes	none	0		0	0	0	0	0	0	1	1
-heart-swap	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-aqua-ring	modeled	aqua-ring	none	0		1	0	0	0	0	0	1	1
-magnet-rise	unmodeled	magnet-rise	none	0		1	0	0	0	0	0	1	1
-flare-blitz	modeled	plain	burn	10		0	0	-33	0	0	0	1	1
-force-palm	modeled	plain	paralysis	30		0	0	0	0	0	0	1	1
-aura-sphere	modeled	plain	none	0		0	0	0	0	0	0	1	1
-rock-polish	modeled	plain	none	0	5:2	1	100	0	0	0	0	1	1
-poison-jab	modeled	plain	poison	30		0	0	0	0	0	0	1	1
-dark-pulse	modeled	plain	none	0		0	0	0	0	0	20	1	1
-night-slash	modeled	plain	none	0		0	0	0	0	1	0	1	1
-aqua-tail	modeled	plain	none	0		0	0	0	0	0	0	1	1
-seed-bomb	modeled	plain	none	0		0	0	0	0	0	0	1	1
-air-slash	modeled	plain	none	0		0	0	0	0	0	30	1	1
-x-scissor	modeled	plain	none	0		0	0	0	0	0	0	1	1
-bug-buzz	modeled	plain	none	0	4:-1	0	10	0	0	0	0	1	1
-dragon-pulse	modeled	plain	none	0		0	0	0	0	0	0	1	1
-dragon-rush	modeled	plain	none	0		0	0	0	0	0	20	1	1
-power-gem	modeled	plain	none	0		0	0	0	0	0	0	1	1
-drain-punch	modeled	plain	none	0		0	0	50	0	0	0	1	1
-vacuum-wave	modeled	plain	none	0		0	0	0	0	0	0	1	1
-focus-blast	modeled	plain	none	0	4:-1	0	10	0	0	0	0	1	1
-energy-ball	modeled	plain	none	0	4:-1	0	10	0	0	0	0	1	1
-brave-bird	modeled	plain	none	0		0	0	-33	0	0	0	1	1
-earth-power	modeled	plain	none	0	4:-1	0	10	0	0	0	0	1	1
-switcheroo	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-giga-impact	modeled	recharge	none	0		0	0	0	0	0	0	1	1
-nasty-plot	modeled	plain	none	0	3:2	1	100	0	0	0	0	1	1
-bullet-punch	modeled	plain	none	0		0	0	0	0	0	0	1	1
-avalanche	estimate	plain	none	0		0	0	0	0	0	0	1	1
-ice-shard	modeled	plain	none	0		0	0	0	0	0	0	1	1
-shadow-claw	modeled	plain	none	0		0	0	0	0	1	0	1	1
-thunder-fang	modeled	plain	paralysis	10		0	0	0	0	0	10	1	1
-ice-fang	modeled	plain	freeze	10		0	0	0	0	0	10	1	1
-fire-fang	modeled	plain	burn	10		0	0	0	0	0	10	1	1
-shadow-sneak	modeled	plain	none	0		0	0	0	0	0	0	1	1
-mud-bomb	modeled	plain	none	0	6:-1	0	30	0	0	0	0	1	1
-psycho-cut	modeled	plain	none	0		0	0	0	0	1	0	1	1
-zen-headbutt	modeled	plain	none	0		0	0	0	0	0	20	1	1
-mirror-shot	modeled	plain	none	0	6:-1	0	30	0	0	0	0	1	1
-flash-cannon	modeled	plain	none	0	4:-1	0	10	0	0	0	0	1	1
-rock-climb	modeled	plain	confusion	20		0	0	0	0	0	0	1	1
-defog	modeled	defog	none	0	7:-1	0	100	0	0	0	0	1	1
-trick-room	modeled	trick-room	none	0		0	0	0	0	0	0	1	1
-draco-meteor	modeled	plain	none	0	3:-2	1	100	0	0	0	0	1	1
-discharge	modeled	plain	paralysis	30		0	0	0	0	0	0	1	1
-lava-plume	modeled	plain	burn	30		0	0	0	0	0	0	1	1
-leaf-storm	modeled	plain	none	0	3:-2	1	100	0	0	0	0	1	1
-power-whip	modeled	plain	none	0		0	0	0	0	0	0	1	1
-rock-wrecker	modeled	recharge	none	0		0	0	0	0	0	0	1	1
-cross-poison	modeled	plain	poison	10		0	0	0	0	1	0	1	1
-gunk-shot	modeled	plain	poison	30		0	0	0	0	0	0	1	1
-iron-head	modeled	plain	none	0		0	0	0	0	0	30	1	1
-magnet-bomb	modeled	plain	none	0		0	0	0	0	0	0	1	1
-stone-edge	modeled	plain	none	0		0	0	0	0	1	0	1	1
-captivate	unmodeled	plain	none	0	3:-2	0	100	0	0	0	0	1	1
-stealth-rock	modeled	rocks	none	0		0	0	0	0	0	0	1	1
-grass-knot	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-chatter	estimate	plain	confusion	100		0	0	0	0	0	0	1	1
-judgment	modeled	plain	none	0		0	0	0	0	0	0	1	1
-bug-bite	estimate	plain	none	0		0	0	0	0	0	0	1	1
-charge-beam	modeled	plain	none	0	3:1	1	70	0	0	0	0	1	1
-wood-hammer	modeled	plain	none	0		0	0	-33	0	0	0	1	1
-aqua-jet	modeled	plain	none	0		0	0	0	0	0	0	1	1
-attack-order	modeled	plain	none	0		0	0	0	0	1	0	1	1
-defend-order	modeled	plain	none	0	2:1,4:1	1	100	0	0	0	0	1	1
-heal-order	modeled	plain	none	0		1	0	0	50	0	0	1	1
-head-smash	estimate	plain	none	0		0	0	-50	0	0	0	1	1
-double-hit	modeled	plain	none	0		0	0	0	0	0	0	2	2
-roar-of-time	estimate	plain	none	0		0	0	0	0	0	0	1	1
-spacial-rend	modeled	plain	none	0		0	0	0	0	1	0	1	1
-lunar-dance	unmodeled	plain	none	0		1	0	0	0	0	0	1	1
-crush-grip	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-magma-storm	estimate	plain	trap	100		0	0	0	0	0	0	1	1
-dark-void	modeled	plain	sleep	100		0	0	0	0	0	0	1	1
-seed-flare	estimate	plain	none	0	4:-2	0	40	0	0	0	0	1	1
-ominous-wind	modeled	plain	none	10	1:1,2:1,3:1,4:1,5:1	1	10	0	0	0	0	1	1
-shadow-force	estimate	plain	none	0		0	0	0	0	0	0	1	1
-hone-claws	unmodeled	plain	none	0	1:1,6:1	1	100	0	0	0	0	1	1
-wide-guard	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-guard-split	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-power-split	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-wonder-room	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-psyshock	modeled	psyshock	none	0		0	0	0	0	0	0	1	1
-venoshock	modeled	venoshock	none	0		0	0	0	0	0	0	1	1
-autotomize	unmodeled	plain	none	0	5:2	1	100	0	0	0	0	1	1
-rage-powder	unmodeled	plain	none	0		1	0	0	0	0	0	1	1
-telekinesis	unmodeled	plain	unknown	100		0	0	0	0	0	0	1	1
-magic-room	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-smack-down	estimate	plain	unknown	100		0	0	0	0	0	0	1	1
-storm-throw	modeled	plain	none	0		0	0	0	0	6	0	1	1
-flame-burst	estimate	plain	none	0		0	0	0	0	0	0	1	1
-sludge-wave	modeled	plain	poison	10		0	0	0	0	0	0	1	1
-quiver-dance	modeled	plain	none	0	3:1,4:1,5:1	1	100	0	0	0	0	1	1
-heavy-slam	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-synchronoise	estimate	plain	none	0		0	0	0	0	0	0	1	1
-electro-ball	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-soak	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-flame-charge	modeled	plain	none	0	5:1	1	100	0	0	0	0	1	1
-coil	unmodeled	plain	none	0	1:1,2:1,6:1	1	100	0	0	0	0	1	1
-low-sweep	modeled	plain	none	0	5:-1	0	100	0	0	0	0	1	1
-acid-spray	modeled	plain	none	0	4:-2	0	100	0	0	0	0	1	1
-foul-play	modeled	foul-play	none	0		0	0	0	0	0	0	1	1
-simple-beam	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-entrainment	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-after-you	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-round	estimate	plain	none	0		0	0	0	0	0	0	1	1
-echoed-voice	estimate	plain	none	0		0	0	0	0	0	0	1	1
-chip-away	estimate	plain	none	0		0	0	0	0	0	0	1	1
-clear-smog	modeled	clear-smog	none	0		0	0	0	0	0	0	1	1
-stored-power	estimate	plain	none	0		0	0	0	0	0	0	1	1
-quick-guard	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-ally-switch	unmodeled	plain	none	0		1	0	0	0	0	0	1	1
-scald	modeled	plain	burn	30		0	0	0	0	0	0	1	1
-shell-smash	unmodeled	plain	none	0	2:-1,4:-1,1:2,3:2,5:2	1	100	0	0	0	0	1	1
-heal-pulse	unmodeled	plain	none	0		0	0	0	50	0	0	1	1
-hex	modeled	hex	none	0		0	0	0	0	0	0	1	1
-sky-drop	estimate	plain	none	0		0	0	0	0	0	0	1	1
-shift-gear	unmodeled	plain	none	0	1:1,5:2	1	100	0	0	0	0	1	1
-circle-throw	modeled	force-switch	none	0		0	0	0	0	0	0	1	1
-incinerate	estimate	plain	none	0		0	0	0	0	0	0	1	1
-quash	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-acrobatics	modeled	acrobatics	none	0		0	0	0	0	0	0	1	1
-reflect-type	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-retaliate	estimate	plain	none	0		0	0	0	0	0	0	1	1
-final-gambit	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-bestow	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-inferno	modeled	plain	burn	100		0	0	0	0	0	0	1	1
-water-pledge	estimate	plain	none	0		0	0	0	0	0	0	1	1
-fire-pledge	estimate	plain	none	0		0	0	0	0	0	0	1	1
-grass-pledge	estimate	plain	none	0		0	0	0	0	0	0	1	1
-volt-switch	modeled	pivot	none	0		0	0	0	0	0	0	1	1
-struggle-bug	modeled	plain	none	0	3:-1	0	100	0	0	0	0	1	1
-bulldoze	modeled	plain	none	0	5:-1	0	100	0	0	0	0	1	1
-frost-breath	modeled	plain	none	100		0	0	0	0	6	0	1	1
-dragon-tail	modeled	force-switch	none	0		0	0	0	0	0	0	1	1
-work-up	unmodeled	plain	none	0	1:1,3:1	1	100	0	0	0	0	1	1
-electroweb	modeled	plain	none	0	5:-1	0	100	0	0	0	0	1	1
-wild-charge	modeled	plain	none	0		0	0	-25	0	0	0	1	1
-drill-run	modeled	plain	none	0		0	0	0	0	1	0	1	1
-dual-chop	modeled	plain	none	0		0	0	0	0	0	0	2	2
-heart-stamp	modeled	plain	none	0		0	0	0	0	0	30	1	1
-horn-leech	modeled	plain	none	0		0	0	50	0	0	0	1	1
-sacred-sword	estimate	plain	none	0		0	0	0	0	0	0	1	1
-razor-shell	modeled	plain	none	0	2:-1	0	50	0	0	0	0	1	1
-heat-crash	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-leaf-tornado	modeled	plain	none	0	6:-1	0	50	0	0	0	0	1	1
-steamroller	estimate	plain	none	0		0	0	0	0	0	30	1	1
-cotton-guard	modeled	plain	none	0	2:3	1	100	0	0	0	0	1	1
-night-daze	modeled	plain	none	0	6:-1	0	40	0	0	0	0	1	1
-psystrike	estimate	plain	none	0		0	0	0	0	0	0	1	1
-tail-slap	modeled	plain	none	0		0	0	0	0	0	0	2	5
-hurricane	modeled	plain	confusion	30		0	0	0	0	0	0	1	1
-head-charge	modeled	plain	none	0		0	0	-25	0	0	0	1	1
-gear-grind	modeled	plain	none	0		0	0	0	0	0	0	2	2
-searing-shot	modeled	plain	burn	30		0	0	0	0	0	0	1	1
-techno-blast	modeled	plain	none	0		0	0	0	0	0	0	1	1
-relic-song	estimate	plain	sleep	10		0	0	0	0	0	0	1	1
-secret-sword	estimate	plain	none	0		0	0	0	0	0	0	1	1
-glaciate	estimate	plain	none	0	5:-1	0	100	0	0	0	0	1	1
-bolt-strike	modeled	plain	paralysis	20		0	0	0	0	0	0	1	1
-blue-flare	modeled	plain	burn	20		0	0	0	0	0	0	1	1
-fiery-dance	modeled	plain	none	0	3:1	1	50	0	0	0	0	1	1
-freeze-shock	estimate	plain	paralysis	30		0	0	0	0	0	0	1	1
-ice-burn	estimate	plain	burn	30		0	0	0	0	0	0	1	1
-snarl	modeled	plain	none	0	3:-1	0	100	0	0	0	0	1	1
-icicle-crash	modeled	plain	none	0		0	0	0	0	0	30	1	1
-v-create	estimate	plain	none	0	2:-1,4:-1,5:-1	1	100	0	0	0	0	1	1
-fusion-flare	estimate	plain	none	0		0	0	0	0	0	0	1	1
-fusion-bolt	estimate	plain	none	0		0	0	0	0	0	0	1	1
-flying-press	estimate	plain	none	0		0	0	0	0	0	0	1	1
-mat-block	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-belch	estimate	plain	none	0		0	0	0	0	0	0	1	1
-rototiller	unmodeled	plain	none	0	1:1,3:1	0	100	0	0	0	0	1	1
-sticky-web	modeled	web	none	0		0	0	0	0	0	0	1	1
-fell-stinger	estimate	plain	none	0		0	0	0	0	0	0	1	1
-phantom-force	estimate	plain	none	0		0	0	0	0	0	0	1	1
-trick-or-treat	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-noble-roar	unmodeled	plain	none	0	1:-1,3:-1	0	100	0	0	0	0	1	1
-ion-deluge	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-parabolic-charge	estimate	plain	none	0		0	0	50	0	0	0	1	1
-forests-curse	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-petal-blizzard	modeled	plain	none	0		0	0	0	0	0	0	1	1
-freeze-dry	modeled	freeze-dry	freeze	10		0	0	0	0	0	0	1	1
-disarming-voice	estimate	plain	none	0		0	0	0	0	0	0	1	1
-parting-shot	unmodeled	plain	none	0	1:-1,3:-1	0	100	0	0	0	0	1	1
-topsy-turvy	modeled	topsy-turvy	none	0		0	0	0	0	0	0	1	1
-draining-kiss	modeled	plain	none	0		0	0	75	0	0	0	1	1
-crafty-shield	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-flower-shield	unmodeled	plain	none	0	2:1	0	100	0	0	0	0	1	1
-grassy-terrain	modeled	terrain-grass	none	0		0	0	0	0	0	0	1	1
-misty-terrain	modeled	terrain-misty	none	0		0	0	0	0	0	0	1	1
-electrify	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-play-rough	modeled	plain	none	0	1:-1	0	10	0	0	0	0	1	1
-fairy-wind	modeled	plain	none	0		0	0	0	0	0	0	1	1
-moonblast	modeled	plain	none	0	3:-1	0	30	0	0	0	0	1	1
-boomburst	modeled	plain	none	0		0	0	0	0	0	0	1	1
-fairy-lock	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-kings-shield	unmodeled	protect	none	0		1	0	0	0	0	0	1	1
-play-nice	unmodeled	plain	none	0	1:-1	0	100	0	0	0	0	1	1
-confide	modeled	plain	none	0	3:-1	0	100	0	0	0	0	1	1
-diamond-storm	estimate	plain	none	0	2:2	1	50	0	0	0	0	1	1
-steam-eruption	modeled	plain	burn	30		0	0	0	0	0	0	1	1
-hyperspace-hole	estimate	plain	none	0		0	0	0	0	0	0	1	1
-water-shuriken	modeled	plain	none	0		0	0	0	0	0	0	2	5
-mystical-fire	modeled	plain	none	0	3:-1	0	100	0	0	0	0	1	1
-spiky-shield	unmodeled	protect	none	0		1	0	0	0	0	0	1	1
-aromatic-mist	unmodeled	plain	none	0	4:1	0	100	0	0	0	0	1	1
-eerie-impulse	modeled	plain	none	0	3:-2	0	100	0	0	0	0	1	1
-venom-drench	unmodeled	plain	none	0	1:-1,3:-1,5:-1	0	100	0	0	0	0	1	1
-powder	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-geomancy	unmodeled	plain	none	0	3:2,4:2,5:2	1	100	0	0	0	0	1	1
-magnetic-flux	unmodeled	plain	none	0	2:1,4:1	1	100	0	0	0	0	1	1
-happy-hour	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-electric-terrain	modeled	terrain-electric	none	0		0	0	0	0	0	0	1	1
-dazzling-gleam	modeled	plain	none	0		0	0	0	0	0	0	1	1
-celebrate	unmodeled	plain	none	0		1	0	0	0	0	0	1	1
-hold-hands	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-baby-doll-eyes	modeled	plain	none	0	1:-1	0	100	0	0	0	0	1	1
-nuzzle	modeled	plain	paralysis	100		0	0	0	0	0	0	1	1
-hold-back	estimate	plain	none	0		0	0	0	0	0	0	1	1
-infestation	estimate	plain	trap	100		0	0	0	0	0	0	1	1
-power-up-punch	estimate	plain	none	0	1:1	1	100	0	0	0	0	1	1
-oblivion-wing	modeled	plain	none	0		0	0	75	0	0	0	1	1
-thousand-arrows	estimate	plain	unknown	100		0	0	0	0	0	0	1	1
-thousand-waves	estimate	plain	none	0		0	0	0	0	0	0	1	1
-lands-wrath	modeled	plain	none	0		0	0	0	0	0	0	1	1
-light-of-ruin	estimate	plain	none	0		0	0	-50	0	0	0	1	1
-origin-pulse	modeled	plain	none	0		0	0	0	0	0	0	1	1
-precipice-blades	modeled	plain	none	0		0	0	0	0	0	0	1	1
-dragon-ascent	modeled	plain	none	0	2:-1,4:-1	1	100	0	0	0	0	1	1
-hyperspace-fury	estimate	plain	none	0	2:-1	1	100	0	0	0	0	1	1
-breakneck-blitz--physical	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-breakneck-blitz--special	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-all-out-pummeling--physical	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-all-out-pummeling--special	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-supersonic-skystrike--physical	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-supersonic-skystrike--special	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-acid-downpour--physical	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-acid-downpour--special	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-tectonic-rage--physical	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-tectonic-rage--special	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-continental-crush--physical	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-continental-crush--special	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-savage-spin-out--physical	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-savage-spin-out--special	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-never-ending-nightmare--physical	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-never-ending-nightmare--special	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-corkscrew-crash--physical	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-corkscrew-crash--special	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-inferno-overdrive--physical	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-inferno-overdrive--special	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-hydro-vortex--physical	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-hydro-vortex--special	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-bloom-doom--physical	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-bloom-doom--special	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-gigavolt-havoc--physical	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-gigavolt-havoc--special	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-shattered-psyche--physical	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-shattered-psyche--special	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-subzero-slammer--physical	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-subzero-slammer--special	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-devastating-drake--physical	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-devastating-drake--special	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-black-hole-eclipse--physical	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-black-hole-eclipse--special	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-twinkle-tackle--physical	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-twinkle-tackle--special	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-catastropika	modeled	plain	none	0		0	0	0	0	0	0	1	1
-shore-up	unmodeled	plain	none	0		1	0	0	50	0	0	1	1
-first-impression	modeled	first-only	none	0		0	0	0	0	0	0	1	1
-baneful-bunker	unmodeled	protect	none	0		1	0	0	0	0	0	1	1
-spirit-shackle	estimate	plain	none	0		0	0	0	0	0	0	1	1
-darkest-lariat	estimate	plain	none	0		0	0	0	0	0	0	1	1
-sparkling-aria	estimate	plain	none	0		0	0	0	0	0	0	1	1
-ice-hammer	modeled	plain	none	0	5:-1	1	100	0	0	0	0	1	1
-floral-healing	unmodeled	plain	none	0		0	0	0	50	0	0	1	1
-high-horsepower	modeled	plain	none	0		0	0	0	0	0	0	1	1
-strength-sap	modeled	strength-sap	none	0	1:-1	0	100	0	0	0	0	1	1
-solar-blade	estimate	charge-turn	none	0		0	0	0	0	0	0	1	1
-leafage	modeled	plain	none	0		0	0	0	0	0	0	1	1
-spotlight	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-toxic-thread	unmodeled	plain	poison	100	5:-1	0	100	0	0	0	0	1	1
-laser-focus	unmodeled	plain	none	0		1	0	0	0	0	0	1	1
-gear-up	unmodeled	plain	none	0	1:1,3:1	1	100	0	0	0	0	1	1
-throat-chop	estimate	plain	silence	100		0	0	0	0	0	0	1	1
-pollen-puff	modeled	plain	none	0		0	0	0	0	0	0	1	1
-anchor-shot	estimate	plain	none	0		0	0	0	0	0	0	1	1
-psychic-terrain	modeled	terrain-psychic	none	0		0	0	0	0	0	0	1	1
-lunge	modeled	plain	none	0	1:-1	0	100	0	0	0	0	1	1
-fire-lash	modeled	plain	none	0	2:-1	0	100	0	0	0	0	1	1
-power-trip	estimate	plain	none	0		0	0	0	0	0	0	1	1
-burn-up	estimate	plain	none	0		0	0	0	0	0	0	1	1
-speed-swap	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-smart-strike	modeled	plain	none	0		0	0	0	0	0	0	1	1
-purify	unmodeled	plain	none	0		0	0	0	50	0	0	1	1
-revelation-dance	estimate	plain	none	0		0	0	0	0	0	0	1	1
-core-enforcer	estimate	plain	none	0		0	0	0	0	0	0	1	1
-trop-kick	modeled	plain	none	0	1:-1	0	100	0	0	0	0	1	1
-instruct	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-beak-blast	estimate	plain	none	0		0	0	0	0	0	0	1	1
-clanging-scales	modeled	plain	none	0	2:-1	1	100	0	0	0	0	1	1
-dragon-hammer	modeled	plain	none	0		0	0	0	0	0	0	1	1
-brutal-swing	modeled	plain	none	0		0	0	0	0	0	0	1	1
-aurora-veil	modeled	aurora-veil	none	0		0	0	0	0	0	0	1	1
-sinister-arrow-raid	modeled	plain	none	0		0	0	0	0	0	0	1	1
-malicious-moonsault	modeled	plain	none	0		0	0	0	0	0	0	1	1
-oceanic-operetta	modeled	plain	none	0		0	0	0	0	0	0	1	1
-guardian-of-alola	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-soul-stealing-7-star-strike	modeled	plain	none	0		0	0	0	0	0	0	1	1
-stoked-sparksurfer	modeled	plain	paralysis	100		0	0	0	0	0	0	1	1
-pulverizing-pancake	modeled	plain	none	0		0	0	0	0	0	0	1	1
-extreme-evoboost	unmodeled	plain	none	0	1:2,2:2,3:2,4:2,5:2	1	100	0	0	0	0	1	1
-genesis-supernova	estimate	plain	none	0		0	0	0	0	0	0	1	1
-shell-trap	estimate	plain	none	0		0	0	0	0	0	0	1	1
-fleur-cannon	modeled	plain	none	0	3:-2	1	100	0	0	0	0	1	1
-psychic-fangs	modeled	break-screens	none	0		0	0	0	0	0	0	1	1
-stomping-tantrum	estimate	plain	none	0		0	0	0	0	0	0	1	1
-shadow-bone	modeled	plain	none	0	2:-1	0	20	0	0	0	0	1	1
-accelerock	modeled	plain	none	0		0	0	0	0	0	0	1	1
-liquidation	modeled	plain	none	0	2:-1	0	20	0	0	0	0	1	1
-prismatic-laser	estimate	plain	none	0		0	0	0	0	0	0	1	1
-spectral-thief	estimate	plain	none	0		0	0	0	0	0	0	1	1
-sunsteel-strike	estimate	plain	none	0		0	0	0	0	0	0	1	1
-moongeist-beam	estimate	plain	none	0		0	0	0	0	0	0	1	1
-tearful-look	modeled	plain	none	0	1:-1,3:-1	0	100	0	0	0	0	1	1
-zing-zap	modeled	plain	none	0		0	0	0	0	0	30	1	1
-natures-madness	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-multi-attack	modeled	plain	none	0		0	0	0	0	0	0	1	1
-10-000-000-volt-thunderbolt	modeled	plain	none	0		0	0	0	0	2	0	1	1
-mind-blown	estimate	plain	none	0		0	0	0	0	0	0	1	1
-plasma-fists	estimate	plain	none	0		0	0	0	0	0	0	1	1
-photon-geyser	modeled	plain	none	0		0	0	0	0	0	0	1	1
-light-that-burns-the-sky	estimate	plain	none	0		0	0	0	0	0	0	1	1
-searing-sunraze-smash	estimate	plain	none	0		0	0	0	0	0	0	1	1
-menacing-moonraze-maelstrom	estimate	plain	none	0		0	0	0	0	0	0	1	1
-lets-snuggle-forever	modeled	plain	none	0		0	0	0	0	0	0	1	1
-splintered-stormshards	estimate	plain	none	0		0	0	0	0	0	0	1	1
-clangorous-soulblaze	estimate	plain	none	0	1:1,2:1,3:1,4:1,5:1	1	100	0	0	0	0	1	1
-zippy-zap	modeled	plain	none	0	7:1	1	100	0	0	0	0	1	1
-splishy-splash	modeled	plain	paralysis	30		0	0	0	0	0	0	1	1
-floaty-fall	modeled	plain	none	0		0	0	0	0	0	30	1	1
-pika-papow	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-bouncy-bubble	modeled	plain	none	0		0	0	100	0	0	0	1	1
-buzzy-buzz	modeled	plain	paralysis	100		0	0	0	0	0	0	1	1
-sizzly-slide	modeled	plain	burn	100		0	0	0	0	0	0	1	1
-glitzy-glow	modeled	plain	none	0		0	0	0	0	0	0	1	1
-baddy-bad	modeled	plain	none	0		0	0	0	0	0	0	1	1
-sappy-seed	estimate	plain	leech-seed	100		0	0	0	0	0	0	1	1
-freezy-frost	modeled	plain	none	0		0	0	0	0	0	0	1	1
-sparkly-swirl	modeled	plain	none	0		0	0	0	0	0	0	1	1
-veevee-volley	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-double-iron-bash	modeled	plain	none	0		0	0	0	0	0	30	2	2
-max-guard	unmodeled	plain	none	0		1	0	0	0	0	0	1	1
-dynamax-cannon	estimate	plain	none	0		0	0	0	0	0	0	1	1
-snipe-shot	modeled	plain	none	0		0	0	0	0	1	0	1	1
-jaw-lock	estimate	plain	none	0		0	0	0	0	0	0	1	1
-stuff-cheeks	unmodeled	plain	none	0	2:2	1	100	0	0	0	0	1	1
-no-retreat	unmodeled	plain	none	0	1:1,2:1,3:1,4:1,5:1	1	100	0	0	0	0	1	1
-tar-shot	unmodeled	plain	tar-shot	100	5:-1	0	100	0	0	0	0	1	1
-magic-powder	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-dragon-darts	modeled	fixed-two	none	0		0	0	0	0	0	0	2	2
-teatime	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-octolock	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-bolt-beak	estimate	plain	none	0		0	0	0	0	0	0	1	1
-fishious-rend	estimate	plain	none	0		0	0	0	0	0	0	1	1
-court-change	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-max-flare	estimate	plain	none	0		0	0	0	0	0	0	1	1
-max-flutterby	estimate	plain	none	0		0	0	0	0	0	0	1	1
-max-lightning	estimate	plain	none	0		0	0	0	0	0	0	1	1
-max-strike	estimate	plain	none	0		0	0	0	0	0	0	1	1
-max-knuckle	estimate	plain	none	0		0	0	0	0	0	0	1	1
-max-phantasm	estimate	plain	none	0		0	0	0	0	0	0	1	1
-max-hailstorm	estimate	plain	none	0		0	0	0	0	0	0	1	1
-max-ooze	estimate	plain	none	0		0	0	0	0	0	0	1	1
-max-geyser	estimate	plain	none	0		0	0	0	0	0	0	1	1
-max-airstream	estimate	plain	none	0		0	0	0	0	0	0	1	1
-max-starfall	estimate	plain	none	0		0	0	0	0	0	0	1	1
-max-wyrmwind	estimate	plain	none	0		0	0	0	0	0	0	1	1
-max-mindstorm	estimate	plain	none	0		0	0	0	0	0	0	1	1
-max-rockfall	estimate	plain	none	0		0	0	0	0	0	0	1	1
-max-quake	estimate	plain	none	0		0	0	0	0	0	0	1	1
-max-darkness	estimate	plain	none	0		0	0	0	0	0	0	1	1
-max-overgrowth	estimate	plain	none	0		0	0	0	0	0	0	1	1
-max-steelspike	estimate	plain	none	0		0	0	0	0	0	0	1	1
-clangorous-soul	unmodeled	plain	none	0	1:1,2:1,3:1,4:1,5:1	1	100	0	-33	0	0	1	1
-body-press	modeled	body-press	none	0		0	0	0	0	0	0	1	1
-decorate	unmodeled	plain	none	0	1:2,3:2	0	100	0	0	0	0	1	1
-drum-beating	modeled	plain	none	0	5:-1	0	100	0	0	0	0	1	1
-snap-trap	estimate	plain	trap	100		0	0	0	0	0	0	1	1
-pyro-ball	modeled	plain	burn	10		0	0	0	0	0	0	1	1
-behemoth-blade	estimate	plain	none	0		0	0	0	0	0	0	1	1
-behemoth-bash	estimate	plain	none	0		0	0	0	0	0	0	1	1
-aura-wheel	estimate	plain	none	0	5:1	1	100	0	0	0	0	1	1
-breaking-swipe	modeled	plain	none	0	1:-1	0	100	0	0	0	0	1	1
-branch-poke	modeled	plain	none	0		0	0	0	0	0	0	1	1
-overdrive	modeled	plain	none	0		0	0	0	0	0	0	1	1
-apple-acid	modeled	plain	none	0	4:-1	0	100	0	0	0	0	1	1
-grav-apple	modeled	plain	none	0	2:-1	0	100	0	0	0	0	1	1
-spirit-break	modeled	plain	none	0	3:-1	0	100	0	0	0	0	1	1
-strange-steam	modeled	plain	confusion	20		0	0	0	0	0	0	1	1
-life-dew	unmodeled	plain	none	0		1	0	0	25	0	0	1	1
-obstruct	unmodeled	plain	none	0		1	0	0	0	0	0	1	1
-false-surrender	modeled	plain	none	0		0	0	0	0	0	0	1	1
-meteor-assault	modeled	recharge	none	0		0	0	0	0	0	0	1	1
-eternabeam	estimate	plain	none	0		0	0	0	0	0	0	1	1
-steel-beam	modeled	maxhp-recoil	none	0		0	0	0	0	0	0	1	1
-expanding-force	estimate	plain	none	0		0	0	0	0	0	0	1	1
-steel-roller	estimate	plain	none	0		0	0	0	0	0	0	1	1
-scale-shot	estimate	plain	none	0		0	0	0	0	0	0	2	5
-meteor-beam	estimate	plain	none	100		0	0	0	0	0	0	1	1
-shell-side-arm	estimate	plain	poison	20		0	0	0	0	0	0	1	1
-misty-explosion	estimate	plain	none	0		0	0	0	0	0	0	1	1
-grassy-glide	estimate	plain	none	0		0	0	0	0	0	0	1	1
-rising-voltage	estimate	plain	none	0		0	0	0	0	0	0	1	1
-terrain-pulse	estimate	plain	none	0		0	0	0	0	0	0	1	1
-skitter-smack	modeled	plain	none	0	3:-1	0	100	0	0	0	0	1	1
-burning-jealousy	estimate	plain	burn	100		0	0	0	0	0	0	1	1
-lash-out	estimate	plain	none	0		0	0	0	0	0	0	1	1
-poltergeist	estimate	plain	none	0		0	0	0	0	0	0	1	1
-corrosive-gas	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-coaching	unmodeled	plain	none	0	1:1,2:1	1	100	0	0	0	0	1	1
-flip-turn	modeled	pivot	none	0		0	0	0	0	0	0	1	1
-triple-axel	estimate	plain	none	0		0	0	0	0	0	0	3	3
-dual-wingbeat	modeled	plain	none	0		0	0	0	0	0	0	2	2
-scorching-sands	modeled	plain	burn	30		0	0	0	0	0	0	1	1
-jungle-healing	unmodeled	plain	none	0		1	0	0	25	0	0	1	1
-wicked-blow	modeled	plain	none	0		0	0	0	0	6	0	1	1
-surging-strikes	estimate	plain	none	0		0	0	0	0	6	0	3	3
-thunder-cage	estimate	plain	trap	100		0	0	0	0	0	0	1	1
-dragon-energy	estimate	plain	none	0		0	0	0	0	0	0	1	1
-freezing-glare	estimate	plain	freeze	10		0	0	0	0	0	0	1	1
-fiery-wrath	modeled	plain	none	0		0	0	0	0	0	20	1	1
-thunderous-kick	modeled	plain	none	0	2:-1	0	100	0	0	0	0	1	1
-glacial-lance	modeled	plain	none	0		0	0	0	0	0	0	1	1
-astral-barrage	modeled	plain	none	0		0	0	0	0	0	0	1	1
-eerie-spell	estimate	plain	none	0		0	0	0	0	0	0	1	1
-dire-claw	estimate	plain	none	0		0	0	0	0	0	0	1	1
-psyshield-bash	modeled	plain	none	0	2:1	1	100	0	0	0	0	1	1
-power-shift	unmodeled	plain	none	0		1	0	0	0	0	0	1	1
-stone-axe	modeled	rocks	none	0		0	0	0	0	0	0	1	1
-springtide-storm	estimate	plain	none	0		0	0	0	0	0	0	1	1
-mystical-power	estimate	plain	none	0		0	0	0	0	0	0	1	1
-raging-fury	estimate	plain	none	0		0	0	0	0	0	0	1	1
-wave-crash	modeled	plain	none	0		0	0	-33	0	0	0	1	1
-chloroblast	estimate	plain	none	0		0	0	0	0	0	0	1	1
-mountain-gale	estimate	plain	none	0		0	0	0	0	0	0	1	1
-victory-dance	unmodeled	plain	none	0		1	0	0	0	0	0	1	1
-headlong-rush	modeled	plain	none	0	2:-1,4:-1	1	100	0	0	0	0	1	1
-barb-barrage	estimate	plain	none	0		0	0	0	0	0	0	1	1
-esper-wing	estimate	plain	none	0		0	0	0	0	0	0	1	1
-bitter-malice	estimate	plain	none	0		0	0	0	0	0	0	1	1
-shelter	modeled	plain	none	0	2:2	1	100	0	0	0	0	1	1
-triple-arrows	estimate	plain	none	0		0	0	0	0	0	0	1	1
-infernal-parade	estimate	plain	none	0		0	0	0	0	0	0	1	1
-ceaseless-edge	modeled	spikes	none	0		0	0	0	0	0	0	1	1
-bleakwind-storm	estimate	plain	none	0		0	0	0	0	0	0	1	1
-wildbolt-storm	estimate	plain	none	0		0	0	0	0	0	0	1	1
-sandsear-storm	estimate	plain	none	0		0	0	0	0	0	0	1	1
-lunar-blessing	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-take-heart	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-tera-blast	estimate	plain	none	0	1:-1,3:-1	0	100	0	0	0	0	1	1
-silk-trap	unmodeled	plain	none	0	5:-1	1	100	0	0	0	0	1	1
-axe-kick	estimate	plain	none	0		0	0	0	0	0	0	1	1
-last-respects	estimate	plain	none	0		0	0	0	0	0	0	1	1
-lumina-crash	modeled	plain	none	0	4:-2	0	100	0	0	0	0	1	1
-order-up	estimate	plain	none	0		0	0	0	0	0	0	1	1
-jet-punch	modeled	plain	none	0		0	0	0	0	0	0	1	1
-spicy-extract	unmodeled	plain	none	0	1:2,2:-2	0	100	0	0	0	0	1	1
-spin-out	estimate	plain	none	0	5:-2	0	100	0	0	0	0	1	1
-population-bomb	estimate	plain	none	0		0	0	0	0	0	0	1	1
-ice-spinner	modeled	clear-terrain	none	0		0	0	0	0	0	0	1	1
-glaive-rush	estimate	plain	none	0		0	0	0	0	0	0	1	1
-revival-blessing	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-salt-cure	estimate	plain	none	0		0	0	0	0	0	0	1	1
-triple-dive	estimate	plain	none	0		0	0	0	0	0	0	1	1
-mortal-spin	modeled	clear-hazards	poison	100		0	0	0	0	0	0	1	1
-doodle	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-fillet-away	unmodeled	plain	none	0	1:2,3:2,5:2	1	100	0	0	0	0	1	1
-kowtow-cleave	modeled	plain	none	0		0	0	0	0	0	0	1	1
-flower-trick	modeled	always-crit	none	0		0	0	0	0	0	0	1	1
-torch-song	modeled	plain	none	0	3:1	1	100	0	0	0	0	1	1
-aqua-step	modeled	plain	none	0	5:1	1	100	0	0	0	0	1	1
-raging-bull	estimate	plain	none	0		0	0	0	0	0	0	1	1
-make-it-rain	modeled	plain	none	0	3:-1	1	100	0	0	0	0	1	1
-psyblade	estimate	plain	none	0		0	0	0	0	0	0	1	1
-hydro-steam	estimate	plain	none	0		0	0	0	0	0	0	1	1
-ruination	estimate	plain	none	0		0	0	0	0	0	0	1	1
-collision-course	estimate	plain	none	0		0	0	0	0	0	0	1	1
-electro-drift	estimate	plain	none	0		0	0	0	0	0	0	1	1
-shed-tail	unmodeled	plain	none	0		1	0	0	0	0	0	1	1
-chilly-reception	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-tidy-up	modeled	defog	none	0	1:1,5:1	1	100	0	0	0	0	1	1
-snowscape	modeled	weather-snow	none	0		0	0	0	0	0	0	1	1
-pounce	modeled	plain	none	0	5:-1	0	100	0	0	0	0	1	1
-trailblaze	modeled	plain	none	0	5:1	1	100	0	0	0	0	1	1
-chilling-water	modeled	plain	none	0	1:-1	0	100	0	0	0	0	1	1
-hyper-drill	estimate	plain	none	0		0	0	0	0	0	0	1	1
-twin-beam	modeled	fixed-two	none	0		0	0	0	0	0	0	2	2
-rage-fist	estimate	plain	none	0		0	0	0	0	0	0	1	1
-armor-cannon	modeled	plain	none	0	2:-1,4:-1	1	100	0	0	0	0	1	1
-bitter-blade	modeled	plain	none	0		0	0	50	0	0	0	1	1
-double-shock	estimate	plain	none	0		0	0	0	0	0	0	1	1
-gigaton-hammer	estimate	plain	none	0		0	0	0	0	0	0	1	1
-comeuppance	estimate	plain	none	0		0	0	0	0	0	0	1	1
-aqua-cutter	modeled	plain	none	0		0	0	0	0	1	0	1	1
-blazing-torque	estimate	plain	none	0		0	0	0	0	0	0	1	1
-wicked-torque	estimate	plain	none	0		0	0	0	0	0	0	1	1
-noxious-torque	estimate	plain	none	0		0	0	0	0	0	0	1	1
-combat-torque	estimate	plain	none	0		0	0	0	0	0	0	1	1
-magical-torque	estimate	plain	none	0		0	0	0	0	0	0	1	1
-blood-moon	estimate	plain	none	0		0	0	0	0	0	0	1	1
-matcha-gotcha	modeled	plain	burn	20		0	0	50	0	0	0	1	1
-syrup-bomb	estimate	plain	none	0	5:-1	0	100	0	0	0	0	1	1
-ivy-cudgel	estimate	plain	none	0		0	0	0	0	0	0	1	1
-electro-shot	estimate	plain	none	0	3:1	0	100	0	0	0	0	1	1
-tera-starstorm	estimate	plain	none	0		0	0	0	0	0	0	1	1
-fickle-beam	estimate	plain	none	0		0	0	0	0	0	0	1	1
-burning-bulwark	unmodeled	plain	none	0		1	0	0	0	0	0	1	1
-thunderclap	estimate	plain	none	0		0	0	0	0	0	0	1	1
-mighty-cleave	estimate	plain	none	0		0	0	0	0	0	0	1	1
-tachyon-cutter	estimate	plain	none	0		0	0	0	0	0	0	1	1
-hard-press	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-dragon-cheer	unmodeled	plain	none	0		0	0	0	0	0	0	1	1
-alluring-voice	estimate	plain	none	0		0	0	0	0	0	0	1	1
-temper-flare	estimate	plain	none	0		0	0	0	0	0	0	1	1
-supercell-slam	modeled	crash	none	0		0	0	0	0	0	0	1	1
-psychic-noise	estimate	plain	none	0		0	0	0	0	0	0	1	1
-upper-hand	estimate	unsupported	none	0		0	0	0	0	0	0	1	1
-malignant-chain	estimate	plain	none	0		0	0	0	0	0	0	1	1
-nihil-light	estimate	plain	none	0		0	0	0	0	0	0	1	1
+pound	modeled	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+karate-chop	modeled	plain	none	0		0	0	0	0	1	0	1	1	contact,protect,mirror	10
+double-slap	modeled	plain	none	0		0	0	0	0	0	0	2	5	contact,protect,mirror	10
+comet-punch	modeled	plain	none	0		0	0	0	0	0	0	2	5	contact,protect,mirror,punch	10
+mega-punch	modeled	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror,punch	10
+pay-day	estimate	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+fire-punch	modeled	plain	burn	10		0	0	0	0	0	0	1	1	contact,protect,mirror,punch	10
+ice-punch	modeled	plain	freeze	10		0	0	0	0	0	0	1	1	contact,protect,mirror,punch	10
+thunder-punch	modeled	plain	paralysis	10		0	0	0	0	0	0	1	1	contact,protect,mirror,punch	10
+scratch	modeled	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+vice-grip	modeled	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+guillotine	modeled	x	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+razor-wind	estimate	plain	none	0		0	0	0	0	1	0	1	1	charge,protect,mirror	11
+swords-dance	modeled	plain	none	0	1:2	1	100	0	0	0	0	1	1	snatch,dance	7
+cut	modeled	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+gust	estimate	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror,distance	10
+wing-attack	modeled	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror,distance	10
+whirlwind	modeled	force-switch	none	0		0	0	0	0	0	0	1	1	reflectable,mirror,authentic	10
+fly	modeled	x	none	0		0	0	0	0	0	0	1	1	contact,charge,protect,mirror,gravity,distance	10
+bind	modeled	x	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+slam	modeled	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror,non-sky-battle	10
+vine-whip	modeled	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+stomp	estimate	plain	none	0		0	0	0	0	0	30	1	1	contact,protect,mirror,non-sky-battle	10
+double-kick	modeled	plain	none	0		0	0	0	0	0	0	2	2	contact,protect,mirror	10
+mega-kick	modeled	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+jump-kick	estimate	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror,gravity	10
+rolling-kick	modeled	plain	none	0		0	0	0	0	0	30	1	1	contact,protect,mirror	10
+sand-attack	unmodeled	plain	none	0	6:-1	0	100	0	0	0	0	1	1	protect,reflectable,mirror	10
+headbutt	modeled	plain	none	0		0	0	0	0	0	30	1	1	contact,protect,mirror	10
+horn-attack	modeled	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+fury-attack	modeled	plain	none	0		0	0	0	0	0	0	2	5	contact,protect,mirror	10
+horn-drill	modeled	x	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+tackle	modeled	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+body-slam	modeled	plain	paralysis	30		0	0	0	0	0	0	1	1	contact,protect,mirror,non-sky-battle	10
+wrap	modeled	x	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+take-down	modeled	plain	none	0		0	0	-25	0	0	0	1	1	contact,protect,mirror	10
+thrash	modeled	x	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	8
+double-edge	modeled	plain	none	0		0	0	-33	0	0	0	1	1	contact,protect,mirror	10
+tail-whip	unmodeled	plain	none	0	2:-1	0	100	0	0	0	0	1	1	protect,reflectable,mirror	11
+poison-sting	modeled	plain	poison	30		0	0	0	0	0	0	1	1	protect,mirror	10
+twineedle	estimate	plain	poison	20		0	0	0	0	0	0	2	2	protect,mirror	10
+pin-missile	modeled	plain	none	0		0	0	0	0	0	0	2	5	protect,mirror	10
+leer	unmodeled	plain	none	0	2:-1	0	100	0	0	0	0	1	1	protect,reflectable,mirror	11
+bite	modeled	plain	none	0		0	0	0	0	0	30	1	1	contact,protect,mirror,bite	10
+growl	unmodeled	plain	none	0	1:-1	0	100	0	0	0	0	1	1	protect,reflectable,mirror,sound,authentic	11
+roar	modeled	force-switch	none	0		0	0	0	0	0	0	1	1	reflectable,mirror,sound,authentic	10
+sing	modeled	plain	sleep	100		0	0	0	0	0	0	1	1	protect,reflectable,mirror,sound,authentic	10
+supersonic	modeled	plain	confusion	100		0	0	0	0	0	0	1	1	protect,reflectable,mirror,sound,authentic	10
+sonic-boom	unmodeled	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+disable	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,reflectable,mirror,authentic,mental	10
+acid	modeled	plain	none	0	4:-1	0	10	0	0	0	0	1	1	protect,mirror	11
+ember	modeled	plain	burn	10		0	0	0	0	0	0	1	1	protect,mirror	10
+flamethrower	modeled	plain	burn	10		0	0	0	0	0	0	1	1	protect,mirror	10
+mist	unmodeled	plain	none	0		0	0	0	0	0	0	1	1	snatch	4
+water-gun	modeled	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+hydro-pump	modeled	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+surf	modeled	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror,non-sky-battle	9
+ice-beam	modeled	plain	freeze	10		0	0	0	0	0	0	1	1	protect,mirror	10
+blizzard	modeled	plain	freeze	10		0	0	0	0	0	0	1	1	protect,mirror	11
+psybeam	modeled	plain	confusion	10		0	0	0	0	0	0	1	1	protect,mirror	10
+bubble-beam	modeled	plain	none	0	5:-1	0	10	0	0	0	0	1	1	protect,mirror	10
+aurora-beam	modeled	plain	none	0	1:-1	0	10	0	0	0	0	1	1	protect,mirror	10
+hyper-beam	modeled	recharge	none	0		0	0	0	0	0	0	1	1	recharge,protect,mirror	10
+peck	modeled	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror,distance	10
+drill-peck	modeled	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror,distance	10
+submission	modeled	plain	none	0		0	0	-25	0	0	0	1	1	contact,protect,mirror	10
+low-kick	modeled	x	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+counter	modeled	x	none	0		0	0	0	0	0	0	1	1	contact,protect	1
+seismic-toss	modeled	fixed-level	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror,non-sky-battle	10
+strength	modeled	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+absorb	modeled	plain	none	0		0	0	50	0	0	0	1	1	protect,mirror,heal	10
+mega-drain	modeled	plain	none	0		0	0	50	0	0	0	1	1	protect,mirror,heal	10
+leech-seed	modeled	leech-seed	none	0		0	0	0	0	0	0	1	1	protect,reflectable,mirror	10
+growth	modeled	x	none	0		1	0	0	0	0	0	1	1	snatch	7
+razor-leaf	modeled	plain	none	0		0	0	0	0	1	0	1	1	protect,mirror	11
+solar-beam	modeled	x	none	0		0	0	0	0	0	0	1	1	charge,protect,mirror	10
+poison-powder	modeled	plain	poison	100		0	0	0	0	0	0	1	1	protect,reflectable,mirror,powder	10
+stun-spore	modeled	plain	paralysis	100		0	0	0	0	0	0	1	1	protect,reflectable,mirror,powder	10
+sleep-powder	modeled	plain	sleep	100		0	0	0	0	0	0	1	1	protect,reflectable,mirror,powder	10
+petal-dance	modeled	x	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror,dance	8
+string-shot	modeled	plain	none	0	5:-2	0	100	0	0	0	0	1	1	protect,reflectable,mirror	11
+dragon-rage	unmodeled	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+fire-spin	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+thunder-shock	modeled	plain	paralysis	10		0	0	0	0	0	0	1	1	protect,mirror	10
+thunderbolt	modeled	plain	paralysis	10		0	0	0	0	0	0	1	1	protect,mirror	10
+thunder-wave	modeled	plain	paralysis	100		0	0	0	0	0	0	1	1	protect,reflectable,mirror	10
+thunder	modeled	plain	paralysis	30		0	0	0	0	0	0	1	1	protect,mirror	10
+rock-throw	modeled	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+earthquake	modeled	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror,non-sky-battle	9
+fissure	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,mirror,non-sky-battle	10
+dig	modeled	x	none	0		0	0	0	0	0	0	1	1	contact,charge,protect,mirror,non-sky-battle	10
+toxic	modeled	plain	toxic	100		0	0	0	0	0	0	1	1	protect,reflectable,mirror	10
+confusion	modeled	plain	confusion	10		0	0	0	0	0	0	1	1	protect,mirror	10
+psychic	modeled	plain	none	0	4:-1	0	10	0	0	0	0	1	1	protect,mirror	10
+hypnosis	modeled	plain	sleep	100		0	0	0	0	0	0	1	1	protect,reflectable,mirror	10
+meditate	modeled	plain	none	0	1:1	1	100	0	0	0	0	1	1	snatch	7
+agility	modeled	plain	none	0	5:2	1	100	0	0	0	0	1	1	snatch	7
+quick-attack	modeled	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+rage	estimate	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+teleport	unmodeled	plain	none	0		1	0	0	0	0	0	1	1		7
+night-shade	modeled	fixed-level	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+mimic	unmodeled	plain	none	0		0	0	0	0	0	0	1	1	protect,authentic	10
+screech	modeled	plain	none	0	2:-2	0	100	0	0	0	0	1	1	protect,reflectable,mirror,sound,authentic	10
+double-team	modeled	plain	none	0	7:1	1	100	0	0	0	0	1	1	snatch	7
+recover	modeled	recover	none	0		1	0	0	50	0	0	1	1	snatch,heal	7
+harden	unmodeled	plain	none	0	2:1	1	100	0	0	0	0	1	1	snatch	7
+minimize	modeled	plain	none	0	7:2	1	100	0	0	0	0	1	1	snatch	7
+smokescreen	unmodeled	plain	none	0	6:-1	0	100	0	0	0	0	1	1	protect,reflectable,mirror	10
+confuse-ray	modeled	plain	confusion	100		0	0	0	0	0	0	1	1	protect,reflectable,mirror	10
+withdraw	unmodeled	plain	none	0	2:1	1	100	0	0	0	0	1	1	snatch	7
+defense-curl	unmodeled	plain	none	0	2:1	1	100	0	0	0	0	1	1	snatch	7
+barrier	modeled	plain	none	0	2:2	1	100	0	0	0	0	1	1	snatch	7
+light-screen	modeled	screen	none	0		0	0	0	0	0	0	1	1	snatch	4
+haze	modeled	haze	none	0		0	0	0	0	0	0	1	1	authentic	12
+reflect	modeled	reflect	none	0		0	0	0	0	0	0	1	1	snatch	4
+focus-energy	modeled	x	none	0		1	0	0	0	0	0	1	1	snatch	7
+bide	unmodeled	plain	none	0		1	0	0	0	0	0	1	1	contact,protect	7
+metronome	unmodeled	plain	none	0		1	0	0	0	0	0	1	1		7
+mirror-move	unmodeled	plain	none	0		0	0	0	0	0	0	1	1		10
+self-destruct	modeled	self-ko	none	0		0	0	0	0	0	0	1	1	protect,mirror	9
+egg-bomb	modeled	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror,ballistics	10
+lick	modeled	plain	paralysis	30		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+smog	modeled	plain	poison	40		0	0	0	0	0	0	1	1	protect,mirror	10
+sludge	modeled	plain	poison	30		0	0	0	0	0	0	1	1	protect,mirror	10
+bone-club	modeled	plain	none	0		0	0	0	0	0	10	1	1	protect,mirror	10
+fire-blast	modeled	plain	burn	10		0	0	0	0	0	0	1	1	protect,mirror	10
+waterfall	modeled	plain	none	0		0	0	0	0	0	20	1	1	contact,protect,mirror	10
+clamp	estimate	plain	trap	100		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+swift	modeled	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror	11
+skull-bash	estimate	plain	none	100		0	0	0	0	0	0	1	1	contact,charge,protect,mirror	10
+spike-cannon	modeled	plain	none	0		0	0	0	0	0	0	2	5	protect,mirror	10
+constrict	modeled	plain	none	0	5:-1	0	10	0	0	0	0	1	1	contact,protect,mirror	10
+amnesia	modeled	plain	none	0	4:2	1	100	0	0	0	0	1	1	snatch	7
+kinesis	unmodeled	plain	none	0	6:-1	0	100	0	0	0	0	1	1	protect,reflectable,mirror	10
+soft-boiled	modeled	plain	none	0		1	0	0	50	0	0	1	1	snatch,heal	7
+high-jump-kick	modeled	x	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror,gravity	10
+glare	modeled	x	paralysis	100		0	0	0	0	0	0	1	1	protect,reflectable,mirror	10
+dream-eater	estimate	plain	none	0		0	0	50	0	0	0	1	1	protect,mirror,heal	10
+poison-gas	modeled	plain	poison	100		0	0	0	0	0	0	1	1	protect,reflectable,mirror	11
+barrage	modeled	plain	none	0		0	0	0	0	0	0	2	5	protect,mirror,ballistics	10
+leech-life	modeled	plain	none	0		0	0	50	0	0	0	1	1	contact,protect,mirror,heal	10
+lovely-kiss	modeled	plain	sleep	100		0	0	0	0	0	0	1	1	protect,reflectable,mirror	10
+sky-attack	modeled	x	none	0		0	0	0	0	1	30	1	1	charge,protect,mirror,distance	10
+transform	modeled	x	none	0		0	0	0	0	0	0	1	1		10
+bubble	modeled	plain	none	0	5:-1	0	10	0	0	0	0	1	1	protect,mirror	11
+dizzy-punch	modeled	plain	confusion	20		0	0	0	0	0	0	1	1	contact,protect,mirror,punch	10
+spore	modeled	plain	sleep	100		0	0	0	0	0	0	1	1	protect,reflectable,mirror,powder	10
+flash	unmodeled	plain	none	0	6:-1	0	100	0	0	0	0	1	1	protect,reflectable,mirror	10
+psywave	unmodeled	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+splash	unmodeled	plain	none	0		1	0	0	0	0	0	1	1	gravity	7
+acid-armor	modeled	plain	none	0	2:2	1	100	0	0	0	0	1	1	snatch	7
+crabhammer	modeled	plain	none	0		0	0	0	0	1	0	1	1	contact,protect,mirror	10
+explosion	modeled	self-ko	none	0		0	0	0	0	0	0	1	1	protect,mirror	9
+fury-swipes	modeled	plain	none	0		0	0	0	0	0	0	2	5	contact,protect,mirror	10
+bonemerang	modeled	plain	none	0		0	0	0	0	0	0	2	2	protect,mirror	10
+rest	modeled	rest	none	0		1	0	0	0	0	0	1	1	snatch,heal	7
+rock-slide	modeled	plain	none	0		0	0	0	0	0	30	1	1	protect,mirror	11
+hyper-fang	modeled	plain	none	0		0	0	0	0	0	10	1	1	contact,protect,mirror,bite	10
+sharpen	modeled	plain	none	0	1:1	1	100	0	0	0	0	1	1	snatch	7
+conversion	modeled	x	none	0		1	0	0	0	0	0	1	1	snatch	7
+tri-attack	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+super-fang	modeled	half-hp	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+slash	modeled	plain	none	0		0	0	0	0	1	0	1	1	contact,protect,mirror	10
+substitute	modeled	substitute	none	0		1	0	0	0	0	0	1	1	snatch,non-sky-battle	7
+struggle	estimate	plain	none	0		0	0	0	-25	0	0	1	1	contact,protect	8
+sketch	unmodeled	plain	none	0		0	0	0	0	0	0	1	1	authentic	10
+triple-kick	estimate	plain	none	0		0	0	0	0	0	0	3	3	contact,protect,mirror	10
+thief	modeled	x	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+spider-web	unmodeled	plain	none	0		0	0	0	0	0	0	1	1	protect,reflectable,mirror	10
+mind-reader	unmodeled	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+nightmare	unmodeled	plain	nightmare	100		0	0	0	0	0	0	1	1	protect,mirror	10
+flame-wheel	estimate	plain	burn	10		0	0	0	0	0	0	1	1	contact,protect,mirror,defrost	10
+snore	modeled	x	none	0		0	0	0	0	0	30	1	1	protect,mirror,sound,authentic	10
+curse	modeled	x	none	0		0	0	0	0	0	0	1	1	authentic	1
+flail	modeled	x	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+conversion-2	modeled	x	none	0		0	0	0	0	0	0	1	1	authentic	10
+aeroblast	modeled	plain	none	0		0	0	0	0	1	0	1	1	protect,mirror,distance	10
+cotton-spore	modeled	plain	none	0	5:-2	0	100	0	0	0	0	1	1	protect,reflectable,mirror,powder	11
+reversal	modeled	x	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+spite	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,reflectable,mirror,authentic	10
+powder-snow	modeled	plain	freeze	10		0	0	0	0	0	0	1	1	protect,mirror	11
+protect	modeled	protect	none	0		1	0	0	0	0	0	1	1		7
+mach-punch	modeled	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror,punch	10
+scary-face	modeled	plain	none	0	5:-2	0	100	0	0	0	0	1	1	protect,reflectable,mirror	10
+feint-attack	modeled	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+sweet-kiss	modeled	plain	confusion	100		0	0	0	0	0	0	1	1	protect,reflectable,mirror	10
+belly-drum	modeled	belly-drum	none	0		1	0	0	0	0	0	1	1	snatch	7
+sludge-bomb	modeled	plain	poison	30		0	0	0	0	0	0	1	1	protect,mirror,ballistics	10
+mud-slap	modeled	plain	none	0	6:-1	0	100	0	0	0	0	1	1	protect,mirror	10
+octazooka	modeled	plain	none	0	6:-1	0	50	0	0	0	0	1	1	protect,mirror,ballistics	10
+spikes	modeled	spikes	none	0		0	0	0	0	0	0	1	1	reflectable,non-sky-battle	6
+zap-cannon	modeled	plain	paralysis	100		0	0	0	0	0	0	1	1	protect,mirror,ballistics	10
+foresight	unmodeled	plain	no-type-immunity	100		0	0	0	0	0	0	1	1	protect,reflectable,mirror,authentic	10
+destiny-bond	modeled	x	none	0		1	0	0	0	0	0	1	1	authentic	7
+perish-song	modeled	x	none	0		0	0	0	0	0	0	1	1	sound,distance,authentic	14
+icy-wind	modeled	plain	none	0	5:-1	0	100	0	0	0	0	1	1	protect,mirror	11
+detect	modeled	protect	none	0		1	0	0	0	0	0	1	1		7
+bone-rush	modeled	plain	none	0		0	0	0	0	0	0	2	5	protect,mirror	10
+lock-on	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+outrage	modeled	x	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	8
+sandstorm	modeled	weather-sand	none	0		0	0	0	0	0	0	1	1		12
+giga-drain	modeled	plain	none	0		0	0	50	0	0	0	1	1	protect,mirror,heal	10
+endure	modeled	x	none	0		1	0	0	0	0	0	1	1		7
+charm	modeled	plain	none	0	1:-2	0	100	0	0	0	0	1	1	protect,reflectable,mirror	10
+rollout	estimate	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+false-swipe	estimate	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+swagger	modeled	x	confusion	100	1:2	0	100	0	0	0	0	1	1	protect,reflectable,mirror	10
+milk-drink	modeled	recover	none	0		1	0	0	50	0	0	1	1	snatch,heal	7
+spark	modeled	plain	paralysis	30		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+fury-cutter	estimate	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+steel-wing	modeled	plain	none	0	2:1	1	10	0	0	0	0	1	1	contact,protect,mirror	10
+mean-look	modeled	x	none	0		0	0	0	0	0	0	1	1	reflectable,mirror	10
+attract	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,reflectable,mirror,authentic,mental	10
+sleep-talk	modeled	x	none	0		1	0	0	0	0	0	1	1		7
+heal-bell	modeled	x	none	0		1	0	0	0	0	0	1	1	snatch,sound,distance,authentic	13
+return	unmodeled	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+present	unmodeled	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+frustration	unmodeled	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+safeguard	modeled	x	none	0		0	0	0	0	0	0	1	1	snatch	4
+pain-split	modeled	pain-split	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+sacred-fire	estimate	plain	burn	50		0	0	0	0	0	0	1	1	protect,mirror,defrost	10
+magnitude	unmodeled	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror,non-sky-battle	9
+dynamic-punch	modeled	plain	confusion	100		0	0	0	0	0	0	1	1	contact,protect,mirror,punch	10
+megahorn	modeled	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+dragon-breath	modeled	plain	paralysis	30		0	0	0	0	0	0	1	1	protect,mirror	10
+baton-pass	modeled	x	none	0		1	0	0	0	0	0	1	1		7
+encore	modeled	encore	none	0		0	0	0	0	0	0	1	1	protect,reflectable,mirror,authentic,mental	10
+pursuit	estimate	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+rapid-spin	modeled	clear-hazards	none	0	5:1	1	100	0	0	0	0	1	1	contact,protect,mirror	10
+sweet-scent	modeled	plain	none	0	7:-2	0	100	0	0	0	0	1	1	protect,reflectable,mirror	11
+iron-tail	modeled	plain	none	0	2:-1	0	30	0	0	0	0	1	1	contact,protect,mirror	10
+metal-claw	modeled	plain	none	0	1:1	1	10	0	0	0	0	1	1	contact,protect,mirror	10
+vital-throw	estimate	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+morning-sun	modeled	weather-heal	none	0		1	0	0	50	0	0	1	1	snatch,heal	7
+synthesis	modeled	weather-heal	none	0		1	0	0	50	0	0	1	1	snatch,heal	7
+moonlight	modeled	weather-heal	none	0		1	0	0	50	0	0	1	1	snatch,heal	7
+hidden-power	estimate	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+cross-chop	modeled	plain	none	0		0	0	0	0	1	0	1	1	contact,protect,mirror	10
+twister	estimate	plain	none	0		0	0	0	0	0	20	1	1	protect,mirror	11
+rain-dance	modeled	weather-rain	none	0		0	0	0	0	0	0	1	1		12
+sunny-day	modeled	weather-sun	none	0		0	0	0	0	0	0	1	1		12
+crunch	modeled	plain	none	0	2:-1	0	20	0	0	0	0	1	1	contact,protect,mirror,bite	10
+mirror-coat	modeled	x	none	0		0	0	0	0	0	0	1	1	protect	1
+psych-up	modeled	psych-up	none	0		0	0	0	0	0	0	1	1	authentic	10
+extreme-speed	modeled	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+ancient-power	modeled	plain	none	0	1:1,2:1,3:1,4:1,5:1	1	10	0	0	0	0	1	1	protect,mirror	10
+shadow-ball	modeled	plain	none	0	4:-1	0	20	0	0	0	0	1	1	protect,mirror,ballistics	10
+future-sight	modeled	x	none	0		0	0	0	0	0	0	1	1		10
+rock-smash	modeled	plain	none	0	2:-1	0	50	0	0	0	0	1	1	contact,protect,mirror	10
+whirlpool	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+beat-up	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+fake-out	modeled	fakeout	none	0		0	0	0	0	0	100	1	1	contact,protect,mirror	10
+uproar	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,mirror,sound,authentic	8
+stockpile	modeled	x	none	0		1	0	0	0	0	0	1	1	snatch	7
+spit-up	modeled	x	none	0		0	0	0	0	0	0	1	1	protect	10
+swallow	modeled	x	none	0		1	0	0	0	0	0	1	1	snatch,heal	7
+heat-wave	modeled	plain	burn	10		0	0	0	0	0	0	1	1	protect,mirror	11
+hail	unmodeled	plain	none	0		0	0	0	0	0	0	1	1		12
+torment	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,reflectable,mirror,authentic,mental	10
+flatter	modeled	x	confusion	100	3:1	0	100	0	0	0	0	1	1	protect,reflectable,mirror	10
+will-o-wisp	modeled	plain	burn	100		0	0	0	0	0	0	1	1	protect,reflectable,mirror	10
+memento	modeled	memento	none	0	1:-2,3:-2	0	100	0	0	0	0	1	1	protect,mirror	10
+facade	modeled	facade	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+focus-punch	modeled	x	none	0		0	0	0	0	0	0	1	1	contact,protect,punch	10
+smelling-salts	estimate	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+follow-me	modeled	x	none	0		1	0	0	0	0	0	1	1		7
+nature-power	unmodeled	plain	none	0		0	0	0	0	0	0	1	1		10
+charge	modeled	x	none	0	4:1	1	100	0	0	0	0	1	1	snatch	7
+taunt	modeled	taunt	none	0		0	0	0	0	0	0	1	1	protect,reflectable,mirror,authentic,mental	10
+helping-hand	modeled	x	none	0		0	0	0	0	0	0	1	1	authentic	3
+trick	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+role-play	modeled	x	none	0		0	0	0	0	0	0	1	1	authentic	10
+wish	modeled	wish	none	0		1	0	0	0	0	0	1	1	snatch,heal	7
+assist	unmodeled	plain	none	0		1	0	0	0	0	0	1	1		7
+ingrain	modeled	x	none	0		1	0	0	0	0	0	1	1	snatch,non-sky-battle	7
+superpower	modeled	plain	none	0	1:-1,2:-1	1	100	0	0	0	0	1	1	contact,protect,mirror	10
+magic-coat	unmodeled	plain	none	0		1	0	0	0	0	0	1	1		7
+recycle	modeled	x	none	0		1	0	0	0	0	0	1	1	snatch	7
+revenge	estimate	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+brick-break	modeled	break-screens	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+yawn	modeled	yawn	none	0		0	0	0	0	0	0	1	1	protect,reflectable,mirror	10
+knock-off	modeled	knock-off	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+endeavor	modeled	x	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+eruption	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,mirror	11
+skill-swap	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,mirror,authentic	10
+imprison	modeled	x	none	0		1	0	0	0	0	0	1	1	snatch,authentic	7
+refresh	unmodeled	plain	none	0		1	0	0	0	0	0	1	1	snatch	7
+grudge	unmodeled	plain	none	0		1	0	0	0	0	0	1	1	authentic	7
+snatch	unmodeled	plain	none	0		1	0	0	0	0	0	1	1	authentic	7
+secret-power	estimate	plain	none	30		0	0	0	0	0	0	1	1	protect,mirror	10
+dive	modeled	x	none	0		0	0	0	0	0	0	1	1	contact,charge,protect,mirror,non-sky-battle	10
+arm-thrust	modeled	plain	none	0		0	0	0	0	0	0	2	5	contact,protect,mirror	10
+camouflage	unmodeled	plain	none	0		1	0	0	0	0	0	1	1	snatch	7
+tail-glow	unmodeled	plain	none	0	3:3	1	100	0	0	0	0	1	1	snatch	7
+luster-purge	modeled	plain	none	0	4:-1	0	50	0	0	0	0	1	1	protect,mirror	10
+mist-ball	modeled	plain	none	0	3:-1	0	50	0	0	0	0	1	1	protect,mirror,ballistics	10
+feather-dance	modeled	plain	none	0	1:-2	0	100	0	0	0	0	1	1	protect,reflectable,mirror,dance	10
+teeter-dance	modeled	x	confusion	100		0	0	0	0	0	0	1	1	protect,mirror,dance	9
+blaze-kick	modeled	plain	burn	10		0	0	0	0	1	0	1	1	contact,protect,mirror	10
+mud-sport	unmodeled	plain	none	0		0	0	0	0	0	0	1	1	non-sky-battle	12
+ice-ball	estimate	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror,ballistics	10
+needle-arm	modeled	plain	none	0		0	0	0	0	0	30	1	1	contact,protect,mirror	10
+slack-off	modeled	recover	none	0		1	0	0	50	0	0	1	1	snatch,heal	7
+hyper-voice	modeled	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror,sound,authentic	11
+poison-fang	modeled	plain	poison	50		0	0	0	0	0	0	1	1	contact,protect,mirror,bite	10
+crush-claw	modeled	plain	none	0	2:-1	0	50	0	0	0	0	1	1	contact,protect,mirror	10
+blast-burn	modeled	recharge	none	0		0	0	0	0	0	0	1	1	recharge,protect,mirror	10
+hydro-cannon	modeled	recharge	none	0		0	0	0	0	0	0	1	1	recharge,protect,mirror	10
+meteor-mash	modeled	plain	none	0	1:1	1	20	0	0	0	0	1	1	contact,protect,mirror,punch	10
+astonish	modeled	plain	none	0		0	0	0	0	0	30	1	1	contact,protect,mirror	10
+weather-ball	modeled	weather-ball	none	0		0	0	0	0	0	0	1	1	protect,mirror,ballistics	10
+aromatherapy	unmodeled	plain	none	0		1	0	0	0	0	0	1	1	snatch,distance	13
+fake-tears	modeled	plain	none	0	4:-2	0	100	0	0	0	0	1	1	protect,reflectable,mirror	10
+air-cutter	modeled	plain	none	0		0	0	0	0	1	0	1	1	protect,mirror	11
+overheat	modeled	plain	none	0	3:-2	1	100	0	0	0	0	1	1	protect,mirror	10
+odor-sleuth	unmodeled	plain	no-type-immunity	100		0	0	0	0	0	0	1	1	protect,reflectable,mirror,authentic	10
+rock-tomb	modeled	plain	none	0	5:-1	0	100	0	0	0	0	1	1	protect,mirror	10
+silver-wind	modeled	plain	none	0	1:1,2:1,3:1,4:1,5:1	1	10	0	0	0	0	1	1	protect,mirror	10
+metal-sound	modeled	plain	none	0	4:-2	0	100	0	0	0	0	1	1	protect,reflectable,mirror,sound,authentic	10
+grass-whistle	modeled	plain	sleep	100		0	0	0	0	0	0	1	1	protect,reflectable,mirror,sound,authentic	10
+tickle	modeled	plain	none	0	1:-1,2:-1	0	100	0	0	0	0	1	1	protect,reflectable,mirror	10
+cosmic-power	modeled	plain	none	0	2:1,4:1	1	100	0	0	0	0	1	1	snatch	7
+water-spout	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,mirror	11
+signal-beam	modeled	plain	confusion	10		0	0	0	0	0	0	1	1	protect,mirror	10
+shadow-punch	modeled	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror,punch	10
+extrasensory	modeled	plain	none	0		0	0	0	0	0	10	1	1	protect,mirror	10
+sky-uppercut	estimate	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror,punch	10
+sand-tomb	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+sheer-cold	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+muddy-water	modeled	plain	none	0	6:-1	0	30	0	0	0	0	1	1	protect,mirror,non-sky-battle	11
+bullet-seed	modeled	plain	none	0		0	0	0	0	0	0	2	5	protect,mirror,ballistics	10
+aerial-ace	modeled	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror,distance	10
+icicle-spear	modeled	plain	none	0		0	0	0	0	0	0	2	5	protect,mirror	10
+iron-defense	modeled	plain	none	0	2:2	1	100	0	0	0	0	1	1	snatch	7
+block	modeled	x	none	0		0	0	0	0	0	0	1	1	reflectable,mirror	10
+howl	modeled	plain	none	0	1:1	1	100	0	0	0	0	1	1	snatch,sound	13
+dragon-claw	modeled	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+frenzy-plant	modeled	recharge	none	0		0	0	0	0	0	0	1	1	recharge,protect,mirror,non-sky-battle	10
+bulk-up	modeled	plain	none	0	1:1,2:1	1	100	0	0	0	0	1	1	snatch	7
+bounce	modeled	x	paralysis	30		0	0	0	0	0	0	1	1	contact,charge,protect,mirror,gravity,distance	10
+mud-shot	modeled	plain	none	0	5:-1	0	100	0	0	0	0	1	1	protect,mirror	10
+poison-tail	modeled	plain	poison	10		0	0	0	0	1	0	1	1	contact,protect,mirror	10
+covet	modeled	x	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+volt-tackle	modeled	plain	paralysis	10		0	0	-33	0	0	0	1	1	contact,protect,mirror	10
+magical-leaf	modeled	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+water-sport	unmodeled	plain	none	0		0	0	0	0	0	0	1	1	non-sky-battle	12
+calm-mind	modeled	plain	none	0	3:1,4:1	1	100	0	0	0	0	1	1	snatch	7
+leaf-blade	modeled	plain	none	0		0	0	0	0	1	0	1	1	contact,protect,mirror	10
+dragon-dance	modeled	plain	none	0	1:1,5:1	1	100	0	0	0	0	1	1	snatch,dance	7
+rock-blast	modeled	plain	none	0		0	0	0	0	0	0	2	5	protect,mirror,ballistics	10
+shock-wave	modeled	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+water-pulse	modeled	plain	confusion	20		0	0	0	0	0	0	1	1	protect,mirror,distance,pulse	10
+doom-desire	estimate	plain	none	0		0	0	0	0	0	0	1	1		10
+psycho-boost	modeled	plain	none	0	3:-2	1	100	0	0	0	0	1	1	protect,mirror	10
+roost	modeled	roost	none	0		1	0	0	50	0	0	1	1	snatch,heal	7
+gravity	modeled	x	none	0		0	0	0	0	0	0	1	1	non-sky-battle	12
+miracle-eye	unmodeled	plain	no-type-immunity	100		0	0	0	0	0	0	1	1	protect,reflectable,mirror,authentic	10
+wake-up-slap	estimate	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+hammer-arm	modeled	plain	none	0	5:-1	1	100	0	0	0	0	1	1	contact,protect,mirror,punch	10
+gyro-ball	modeled	x	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror,ballistics	10
+healing-wish	modeled	x	none	0		1	0	0	0	0	0	1	1	snatch,heal	7
+brine	estimate	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+natural-gift	unmodeled	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+feint	modeled	x	none	0		0	0	0	0	0	0	1	1	mirror	10
+pluck	modeled	x	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror,distance	10
+tailwind	modeled	tailwind	none	0		0	0	0	0	0	0	1	1	snatch	4
+acupressure	modeled	x	none	0		0	0	0	0	0	0	1	1		5
+metal-burst	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,mirror	1
+u-turn	modeled	pivot	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+close-combat	modeled	plain	none	0	2:-1,4:-1	1	100	0	0	0	0	1	1	contact,protect,mirror	10
+payback	modeled	x	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+assurance	modeled	x	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+embargo	unmodeled	plain	embargo	100		0	0	0	0	0	0	1	1	protect,reflectable,mirror	10
+fling	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+psycho-shift	unmodeled	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+trump-card	unmodeled	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+heal-block	unmodeled	plain	heal-block	100		0	0	0	0	0	0	1	1	protect,reflectable,mirror,mental	11
+wring-out	unmodeled	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+power-trick	modeled	x	none	0		1	0	0	0	0	0	1	1	snatch	7
+gastro-acid	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,reflectable,mirror	10
+lucky-chant	unmodeled	plain	none	0		0	0	0	0	0	0	1	1	snatch	4
+me-first	unmodeled	plain	none	0		0	0	0	0	0	0	1	1	protect,authentic	2
+copycat	modeled	x	none	0		1	0	0	0	0	0	1	1		7
+power-swap	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,mirror,authentic	10
+guard-swap	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,mirror,authentic	10
+punishment	unmodeled	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+last-resort	modeled	x	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+worry-seed	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,reflectable,mirror	10
+sucker-punch	modeled	sucker	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+toxic-spikes	modeled	toxic-spikes	none	0		0	0	0	0	0	0	1	1	reflectable,non-sky-battle	6
+heart-swap	unmodeled	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror,authentic	10
+aqua-ring	modeled	aqua-ring	none	0		1	0	0	0	0	0	1	1	snatch	7
+magnet-rise	modeled	x	none	0		1	0	0	0	0	0	1	1	snatch,gravity	7
+flare-blitz	modeled	plain	burn	10		0	0	-33	0	0	0	1	1	contact,protect,mirror,defrost	10
+force-palm	modeled	plain	paralysis	30		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+aura-sphere	modeled	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror,distance,pulse,ballistics	10
+rock-polish	modeled	plain	none	0	5:2	1	100	0	0	0	0	1	1	snatch	7
+poison-jab	modeled	plain	poison	30		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+dark-pulse	modeled	plain	none	0		0	0	0	0	0	20	1	1	protect,mirror,distance,pulse	10
+night-slash	modeled	plain	none	0		0	0	0	0	1	0	1	1	contact,protect,mirror	10
+aqua-tail	modeled	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+seed-bomb	modeled	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror,ballistics	10
+air-slash	modeled	plain	none	0		0	0	0	0	0	30	1	1	protect,mirror,distance	10
+x-scissor	modeled	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+bug-buzz	modeled	plain	none	0	4:-1	0	10	0	0	0	0	1	1	protect,mirror,sound,authentic	10
+dragon-pulse	modeled	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror,distance,pulse	10
+dragon-rush	modeled	plain	none	0		0	0	0	0	0	20	1	1	contact,protect,mirror	10
+power-gem	modeled	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+drain-punch	modeled	plain	none	0		0	0	50	0	0	0	1	1	contact,protect,mirror,punch,heal	10
+vacuum-wave	modeled	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+focus-blast	modeled	plain	none	0	4:-1	0	10	0	0	0	0	1	1	protect,mirror,ballistics	10
+energy-ball	modeled	plain	none	0	4:-1	0	10	0	0	0	0	1	1	protect,mirror,ballistics	10
+brave-bird	modeled	plain	none	0		0	0	-33	0	0	0	1	1	contact,protect,mirror,distance	10
+earth-power	modeled	plain	none	0	4:-1	0	10	0	0	0	0	1	1	protect,mirror,non-sky-battle	10
+switcheroo	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+giga-impact	modeled	recharge	none	0		0	0	0	0	0	0	1	1	contact,recharge,protect,mirror	10
+nasty-plot	modeled	plain	none	0	3:2	1	100	0	0	0	0	1	1	snatch	7
+bullet-punch	modeled	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror,punch	10
+avalanche	modeled	x	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+ice-shard	modeled	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+shadow-claw	modeled	plain	none	0		0	0	0	0	1	0	1	1	contact,protect,mirror	10
+thunder-fang	modeled	plain	paralysis	10		0	0	0	0	0	10	1	1	contact,protect,mirror,bite	10
+ice-fang	modeled	plain	freeze	10		0	0	0	0	0	10	1	1	contact,protect,mirror,bite	10
+fire-fang	modeled	plain	burn	10		0	0	0	0	0	10	1	1	contact,protect,mirror,bite	10
+shadow-sneak	modeled	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+mud-bomb	modeled	plain	none	0	6:-1	0	30	0	0	0	0	1	1	protect,mirror,ballistics	10
+psycho-cut	modeled	plain	none	0		0	0	0	0	1	0	1	1	protect,mirror	10
+zen-headbutt	modeled	plain	none	0		0	0	0	0	0	20	1	1	contact,protect,mirror	10
+mirror-shot	modeled	plain	none	0	6:-1	0	30	0	0	0	0	1	1	protect,mirror	10
+flash-cannon	modeled	plain	none	0	4:-1	0	10	0	0	0	0	1	1	protect,mirror	10
+rock-climb	modeled	plain	confusion	20		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+defog	modeled	defog	none	0	7:-1	0	100	0	0	0	0	1	1	protect,reflectable,mirror,authentic	10
+trick-room	modeled	trick-room	none	0		0	0	0	0	0	0	1	1	mirror	12
+draco-meteor	modeled	plain	none	0	3:-2	1	100	0	0	0	0	1	1	protect,mirror	10
+discharge	modeled	plain	paralysis	30		0	0	0	0	0	0	1	1	protect,mirror	9
+lava-plume	modeled	plain	burn	30		0	0	0	0	0	0	1	1	protect,mirror	9
+leaf-storm	modeled	plain	none	0	3:-2	1	100	0	0	0	0	1	1	protect,mirror	10
+power-whip	modeled	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+rock-wrecker	modeled	recharge	none	0		0	0	0	0	0	0	1	1	recharge,protect,mirror,ballistics	10
+cross-poison	modeled	plain	poison	10		0	0	0	0	1	0	1	1	contact,protect,mirror	10
+gunk-shot	modeled	plain	poison	30		0	0	0	0	0	0	1	1	protect,mirror	10
+iron-head	modeled	plain	none	0		0	0	0	0	0	30	1	1	contact,protect,mirror	10
+magnet-bomb	modeled	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror,ballistics	10
+stone-edge	modeled	plain	none	0		0	0	0	0	1	0	1	1	protect,mirror	10
+captivate	unmodeled	plain	none	0	3:-2	0	100	0	0	0	0	1	1	protect,reflectable,mirror	11
+stealth-rock	modeled	rocks	none	0		0	0	0	0	0	0	1	1	reflectable	6
+grass-knot	modeled	x	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror,non-sky-battle	10
+chatter	estimate	plain	confusion	100		0	0	0	0	0	0	1	1	protect,mirror,sound,distance,authentic	10
+judgment	modeled	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+bug-bite	modeled	x	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+charge-beam	modeled	plain	none	0	3:1	1	70	0	0	0	0	1	1	protect,mirror	10
+wood-hammer	modeled	plain	none	0		0	0	-33	0	0	0	1	1	contact,protect,mirror	10
+aqua-jet	modeled	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+attack-order	modeled	plain	none	0		0	0	0	0	1	0	1	1	protect,mirror	10
+defend-order	modeled	plain	none	0	2:1,4:1	1	100	0	0	0	0	1	1	snatch	7
+heal-order	modeled	plain	none	0		1	0	0	50	0	0	1	1	snatch,heal	7
+head-smash	modeled	x	none	0		0	0	-50	0	0	0	1	1	contact,protect,mirror	10
+double-hit	modeled	plain	none	0		0	0	0	0	0	0	2	2	contact,protect,mirror	10
+roar-of-time	estimate	plain	none	0		0	0	0	0	0	0	1	1	recharge,protect,mirror	10
+spacial-rend	modeled	plain	none	0		0	0	0	0	1	0	1	1	protect,mirror	10
+lunar-dance	unmodeled	plain	none	0		1	0	0	0	0	0	1	1	snatch,heal,dance	7
+crush-grip	modeled	x	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+magma-storm	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+dark-void	modeled	plain	sleep	100		0	0	0	0	0	0	1	1	protect,reflectable,mirror	11
+seed-flare	estimate	plain	none	0	4:-2	0	40	0	0	0	0	1	1	protect,mirror	10
+ominous-wind	modeled	plain	none	10	1:1,2:1,3:1,4:1,5:1	1	10	0	0	0	0	1	1	protect,mirror	10
+shadow-force	estimate	plain	none	0		0	0	0	0	0	0	1	1	contact,charge,mirror	10
+hone-claws	unmodeled	plain	none	0	1:1,6:1	1	100	0	0	0	0	1	1	snatch	7
+wide-guard	modeled	x	none	0		0	0	0	0	0	0	1	1	snatch	4
+guard-split	modeled	x	none	0		0	0	0	0	0	0	1	1	protect	10
+power-split	modeled	x	none	0		0	0	0	0	0	0	1	1	protect	10
+wonder-room	modeled	x	none	0		0	0	0	0	0	0	1	1	mirror	12
+psyshock	modeled	psyshock	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+venoshock	modeled	venoshock	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+autotomize	unmodeled	plain	none	0	5:2	1	100	0	0	0	0	1	1	snatch	7
+rage-powder	modeled	x	none	0		1	0	0	0	0	0	1	1	powder	7
+telekinesis	unmodeled	plain	unknown	100		0	0	0	0	0	0	1	1	protect,reflectable,mirror,gravity	10
+magic-room	modeled	x	none	0		0	0	0	0	0	0	1	1	mirror	12
+smack-down	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,mirror,non-sky-battle	10
+storm-throw	modeled	plain	none	0		0	0	0	0	6	0	1	1	contact,protect,mirror	10
+flame-burst	estimate	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+sludge-wave	modeled	plain	poison	10		0	0	0	0	0	0	1	1	protect,mirror	9
+quiver-dance	modeled	plain	none	0	3:1,4:1,5:1	1	100	0	0	0	0	1	1	snatch,dance	7
+heavy-slam	modeled	x	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror,non-sky-battle	10
+synchronoise	estimate	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror	9
+electro-ball	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,mirror,ballistics	10
+soak	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,reflectable,mirror	10
+flame-charge	modeled	plain	none	0	5:1	1	100	0	0	0	0	1	1	contact,protect,mirror	10
+coil	modeled	x	none	0	1:1,2:1,6:1	1	100	0	0	0	0	1	1	snatch	7
+low-sweep	modeled	plain	none	0	5:-1	0	100	0	0	0	0	1	1	contact,protect,mirror	10
+acid-spray	modeled	plain	none	0	4:-2	0	100	0	0	0	0	1	1	protect,mirror,ballistics	10
+foul-play	modeled	foul-play	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+simple-beam	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,reflectable,mirror	10
+entrainment	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,reflectable,mirror	10
+after-you	modeled	x	none	0		0	0	0	0	0	0	1	1	authentic	10
+round	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,mirror,sound,authentic	10
+echoed-voice	estimate	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror,sound,authentic	10
+chip-away	estimate	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+clear-smog	modeled	clear-smog	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+stored-power	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+quick-guard	modeled	x	none	0		0	0	0	0	0	0	1	1	snatch	4
+ally-switch	modeled	x	none	0		1	0	0	0	0	0	1	1		7
+scald	modeled	plain	burn	30		0	0	0	0	0	0	1	1	protect,mirror,defrost	10
+shell-smash	modeled	x	none	0	2:-1,4:-1,1:2,3:2,5:2	1	100	0	0	0	0	1	1	snatch	7
+heal-pulse	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,reflectable,distance,heal,pulse	10
+hex	modeled	hex	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+sky-drop	estimate	plain	none	0		0	0	0	0	0	0	1	1	contact,charge,protect,mirror,gravity,distance	10
+shift-gear	modeled	x	none	0	1:1,5:2	1	100	0	0	0	0	1	1	snatch	7
+circle-throw	modeled	force-switch	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+incinerate	estimate	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror	11
+quash	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+acrobatics	modeled	acrobatics	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror,distance	10
+reflect-type	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,authentic	10
+retaliate	estimate	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+final-gambit	modeled	x	none	0		0	0	0	0	0	0	1	1	protect	10
+bestow	unmodeled	plain	none	0		0	0	0	0	0	0	1	1	mirror,authentic	10
+inferno	modeled	plain	burn	100		0	0	0	0	0	0	1	1	protect,mirror	10
+water-pledge	estimate	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror,non-sky-battle	10
+fire-pledge	estimate	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror,non-sky-battle	10
+grass-pledge	estimate	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror,non-sky-battle	10
+volt-switch	modeled	pivot	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+struggle-bug	modeled	plain	none	0	3:-1	0	100	0	0	0	0	1	1	protect,mirror	11
+bulldoze	modeled	plain	none	0	5:-1	0	100	0	0	0	0	1	1	protect,mirror,non-sky-battle	9
+frost-breath	modeled	plain	none	100		0	0	0	0	6	0	1	1	protect,mirror	10
+dragon-tail	modeled	force-switch	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+work-up	unmodeled	plain	none	0	1:1,3:1	1	100	0	0	0	0	1	1	snatch	7
+electroweb	modeled	plain	none	0	5:-1	0	100	0	0	0	0	1	1	protect,mirror	11
+wild-charge	modeled	plain	none	0		0	0	-25	0	0	0	1	1	contact,protect,mirror	10
+drill-run	modeled	plain	none	0		0	0	0	0	1	0	1	1	contact,protect,mirror	10
+dual-chop	modeled	plain	none	0		0	0	0	0	0	0	2	2	contact,protect,mirror	10
+heart-stamp	modeled	plain	none	0		0	0	0	0	0	30	1	1	contact,protect,mirror	10
+horn-leech	modeled	plain	none	0		0	0	50	0	0	0	1	1	contact,protect,mirror,heal	10
+sacred-sword	modeled	x	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+razor-shell	modeled	plain	none	0	2:-1	0	50	0	0	0	0	1	1	contact,protect,mirror	10
+heat-crash	modeled	x	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror,non-sky-battle	10
+leaf-tornado	modeled	plain	none	0	6:-1	0	50	0	0	0	0	1	1	protect,mirror	10
+steamroller	estimate	plain	none	0		0	0	0	0	0	30	1	1	contact,protect,mirror	10
+cotton-guard	modeled	plain	none	0	2:3	1	100	0	0	0	0	1	1	snatch	7
+night-daze	modeled	plain	none	0	6:-1	0	40	0	0	0	0	1	1	protect,mirror	10
+psystrike	estimate	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+tail-slap	modeled	plain	none	0		0	0	0	0	0	0	2	5	contact,protect,mirror	10
+hurricane	modeled	plain	confusion	30		0	0	0	0	0	0	1	1	protect,mirror,distance	10
+head-charge	modeled	plain	none	0		0	0	-25	0	0	0	1	1	contact,protect,mirror	10
+gear-grind	modeled	plain	none	0		0	0	0	0	0	0	2	2	contact,protect,mirror	10
+searing-shot	modeled	plain	burn	30		0	0	0	0	0	0	1	1	protect,mirror,ballistics	9
+techno-blast	modeled	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+relic-song	estimate	plain	sleep	10		0	0	0	0	0	0	1	1	protect,mirror,sound,authentic	11
+secret-sword	estimate	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+glaciate	estimate	plain	none	0	5:-1	0	100	0	0	0	0	1	1	protect,mirror	11
+bolt-strike	modeled	plain	paralysis	20		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+blue-flare	modeled	plain	burn	20		0	0	0	0	0	0	1	1	protect,mirror	10
+fiery-dance	modeled	plain	none	0	3:1	1	50	0	0	0	0	1	1	protect,mirror,dance	10
+freeze-shock	estimate	plain	paralysis	30		0	0	0	0	0	0	1	1	charge,protect,mirror	10
+ice-burn	estimate	plain	burn	30		0	0	0	0	0	0	1	1	charge,protect,mirror	10
+snarl	modeled	plain	none	0	3:-1	0	100	0	0	0	0	1	1	protect,mirror,sound,authentic	11
+icicle-crash	modeled	plain	none	0		0	0	0	0	0	30	1	1	protect,mirror	10
+v-create	estimate	plain	none	0	2:-1,4:-1,5:-1	1	100	0	0	0	0	1	1	contact,protect,mirror	10
+fusion-flare	estimate	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror,defrost	10
+fusion-bolt	estimate	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+flying-press	modeled	x	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror,gravity,distance,non-sky-battle	10
+mat-block	unmodeled	plain	none	0		0	0	0	0	0	0	1	1	snatch,non-sky-battle	4
+belch	modeled	x	none	0		0	0	0	0	0	0	1	1	protect	10
+rototiller	unmodeled	plain	none	0	1:1,3:1	0	100	0	0	0	0	1	1	distance,non-sky-battle	14
+sticky-web	modeled	web	none	0		0	0	0	0	0	0	1	1	reflectable	6
+fell-stinger	modeled	x	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+phantom-force	modeled	x	none	0		0	0	0	0	0	0	1	1	contact,charge,mirror	10
+trick-or-treat	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,reflectable,mirror	10
+noble-roar	modeled	x	none	0	1:-1,3:-1	0	100	0	0	0	0	1	1	protect,reflectable,mirror,sound,authentic	10
+ion-deluge	unmodeled	plain	none	0		0	0	0	0	0	0	1	1		12
+parabolic-charge	modeled	x	none	0		0	0	50	0	0	0	1	1	protect,mirror,heal	9
+forests-curse	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,reflectable,mirror	10
+petal-blizzard	modeled	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror	9
+freeze-dry	modeled	freeze-dry	freeze	10		0	0	0	0	0	0	1	1	protect,mirror	10
+disarming-voice	estimate	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror,sound,authentic	11
+parting-shot	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,reflectable,mirror,sound,authentic	10
+topsy-turvy	modeled	topsy-turvy	none	0		0	0	0	0	0	0	1	1	protect,reflectable,mirror	10
+draining-kiss	modeled	plain	none	0		0	0	75	0	0	0	1	1	contact,protect,mirror,heal	10
+crafty-shield	unmodeled	plain	none	0		0	0	0	0	0	0	1	1		4
+flower-shield	unmodeled	plain	none	0	2:1	0	100	0	0	0	0	1	1	distance	14
+grassy-terrain	modeled	terrain-grass	none	0		0	0	0	0	0	0	1	1	non-sky-battle	12
+misty-terrain	modeled	terrain-misty	none	0		0	0	0	0	0	0	1	1	non-sky-battle	12
+electrify	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+play-rough	modeled	plain	none	0	1:-1	0	10	0	0	0	0	1	1	contact,protect,mirror	10
+fairy-wind	modeled	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+moonblast	modeled	plain	none	0	3:-1	0	30	0	0	0	0	1	1	protect,mirror	10
+boomburst	modeled	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror,sound,authentic	9
+fairy-lock	modeled	x	none	0		0	0	0	0	0	0	1	1	mirror,authentic	12
+kings-shield	modeled	protect	none	0		1	0	0	0	0	0	1	1		7
+play-nice	unmodeled	plain	none	0	1:-1	0	100	0	0	0	0	1	1	reflectable,mirror,authentic	10
+confide	modeled	plain	none	0	3:-1	0	100	0	0	0	0	1	1	reflectable,mirror,sound,authentic	10
+diamond-storm	estimate	plain	none	0	2:2	1	50	0	0	0	0	1	1	protect,mirror	11
+steam-eruption	modeled	plain	burn	30		0	0	0	0	0	0	1	1	protect,mirror,defrost	10
+hyperspace-hole	estimate	plain	none	0		0	0	0	0	0	0	1	1	mirror,authentic	10
+water-shuriken	modeled	plain	none	0		0	0	0	0	0	0	2	5	protect,mirror	10
+mystical-fire	modeled	plain	none	0	3:-1	0	100	0	0	0	0	1	1	protect,mirror	10
+spiky-shield	modeled	protect	none	0		1	0	0	0	0	0	1	1		7
+aromatic-mist	modeled	x	none	0		0	0	0	0	0	0	1	1	authentic	3
+eerie-impulse	modeled	plain	none	0	3:-2	0	100	0	0	0	0	1	1	protect,reflectable,mirror	10
+venom-drench	unmodeled	plain	none	0	1:-1,3:-1,5:-1	0	100	0	0	0	0	1	1	protect,reflectable,mirror	11
+powder	unmodeled	plain	none	0		0	0	0	0	0	0	1	1	protect,reflectable,mirror,authentic,powder	10
+geomancy	unmodeled	plain	none	0	3:2,4:2,5:2	1	100	0	0	0	0	1	1	charge,non-sky-battle	7
+magnetic-flux	modeled	x	none	0		1	0	0	0	0	0	1	1	snatch,distance,authentic	13
+happy-hour	unmodeled	plain	none	0		0	0	0	0	0	0	1	1		4
+electric-terrain	modeled	terrain-electric	none	0		0	0	0	0	0	0	1	1	non-sky-battle	12
+dazzling-gleam	modeled	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror	11
+celebrate	unmodeled	plain	none	0		1	0	0	0	0	0	1	1		7
+hold-hands	unmodeled	plain	none	0		0	0	0	0	0	0	1	1	authentic	3
+baby-doll-eyes	modeled	plain	none	0	1:-1	0	100	0	0	0	0	1	1	protect,reflectable,mirror	10
+nuzzle	modeled	plain	paralysis	100		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+hold-back	estimate	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+infestation	modeled	x	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+power-up-punch	estimate	plain	none	0	1:1	1	100	0	0	0	0	1	1	contact,protect,mirror,punch	10
+oblivion-wing	modeled	plain	none	0		0	0	75	0	0	0	1	1	protect,mirror,distance,heal	10
+thousand-arrows	estimate	plain	unknown	100		0	0	0	0	0	0	1	1	protect,mirror,non-sky-battle	11
+thousand-waves	estimate	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror,non-sky-battle	11
+lands-wrath	modeled	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror,non-sky-battle	11
+light-of-ruin	modeled	x	none	0		0	0	-50	0	0	0	1	1	protect,mirror	10
+origin-pulse	modeled	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror,pulse	11
+precipice-blades	modeled	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror,non-sky-battle	11
+dragon-ascent	modeled	plain	none	0	2:-1,4:-1	1	100	0	0	0	0	1	1	contact,protect,mirror,distance	10
+hyperspace-fury	estimate	plain	none	0	2:-1	1	100	0	0	0	0	1	1	mirror,authentic	10
+breakneck-blitz--physical	unmodeled	plain	none	0		0	0	0	0	0	0	1	1		10
+breakneck-blitz--special	unmodeled	plain	none	0		0	0	0	0	0	0	1	1		10
+all-out-pummeling--physical	unmodeled	plain	none	0		0	0	0	0	0	0	1	1		10
+all-out-pummeling--special	unmodeled	plain	none	0		0	0	0	0	0	0	1	1		10
+supersonic-skystrike--physical	unmodeled	plain	none	0		0	0	0	0	0	0	1	1		10
+supersonic-skystrike--special	unmodeled	plain	none	0		0	0	0	0	0	0	1	1		10
+acid-downpour--physical	unmodeled	plain	none	0		0	0	0	0	0	0	1	1		10
+acid-downpour--special	unmodeled	plain	none	0		0	0	0	0	0	0	1	1		10
+tectonic-rage--physical	unmodeled	plain	none	0		0	0	0	0	0	0	1	1		10
+tectonic-rage--special	unmodeled	plain	none	0		0	0	0	0	0	0	1	1		10
+continental-crush--physical	unmodeled	plain	none	0		0	0	0	0	0	0	1	1		10
+continental-crush--special	unmodeled	plain	none	0		0	0	0	0	0	0	1	1		10
+savage-spin-out--physical	unmodeled	plain	none	0		0	0	0	0	0	0	1	1		10
+savage-spin-out--special	unmodeled	plain	none	0		0	0	0	0	0	0	1	1		10
+never-ending-nightmare--physical	unmodeled	plain	none	0		0	0	0	0	0	0	1	1		10
+never-ending-nightmare--special	unmodeled	plain	none	0		0	0	0	0	0	0	1	1		10
+corkscrew-crash--physical	unmodeled	plain	none	0		0	0	0	0	0	0	1	1		10
+corkscrew-crash--special	unmodeled	plain	none	0		0	0	0	0	0	0	1	1		10
+inferno-overdrive--physical	unmodeled	plain	none	0		0	0	0	0	0	0	1	1		10
+inferno-overdrive--special	unmodeled	plain	none	0		0	0	0	0	0	0	1	1		10
+hydro-vortex--physical	unmodeled	plain	none	0		0	0	0	0	0	0	1	1		10
+hydro-vortex--special	unmodeled	plain	none	0		0	0	0	0	0	0	1	1		10
+bloom-doom--physical	unmodeled	plain	none	0		0	0	0	0	0	0	1	1		10
+bloom-doom--special	unmodeled	plain	none	0		0	0	0	0	0	0	1	1		10
+gigavolt-havoc--physical	unmodeled	plain	none	0		0	0	0	0	0	0	1	1		10
+gigavolt-havoc--special	unmodeled	plain	none	0		0	0	0	0	0	0	1	1		10
+shattered-psyche--physical	unmodeled	plain	none	0		0	0	0	0	0	0	1	1		10
+shattered-psyche--special	unmodeled	plain	none	0		0	0	0	0	0	0	1	1		10
+subzero-slammer--physical	unmodeled	plain	none	0		0	0	0	0	0	0	1	1		10
+subzero-slammer--special	unmodeled	plain	none	0		0	0	0	0	0	0	1	1		10
+devastating-drake--physical	unmodeled	plain	none	0		0	0	0	0	0	0	1	1		10
+devastating-drake--special	unmodeled	plain	none	0		0	0	0	0	0	0	1	1		10
+black-hole-eclipse--physical	unmodeled	plain	none	0		0	0	0	0	0	0	1	1		10
+black-hole-eclipse--special	unmodeled	plain	none	0		0	0	0	0	0	0	1	1		10
+twinkle-tackle--physical	unmodeled	plain	none	0		0	0	0	0	0	0	1	1		10
+twinkle-tackle--special	unmodeled	plain	none	0		0	0	0	0	0	0	1	1		10
+catastropika	modeled	plain	none	0		0	0	0	0	0	0	1	1	contact	10
+shore-up	unmodeled	plain	none	0		1	0	0	50	0	0	1	1	snatch,heal	7
+first-impression	modeled	first-only	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+baneful-bunker	modeled	protect	none	0		1	0	0	0	0	0	1	1		7
+spirit-shackle	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+darkest-lariat	modeled	x	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+sparkling-aria	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,mirror,sound,authentic	9
+ice-hammer	modeled	plain	none	0	5:-1	1	100	0	0	0	0	1	1	contact,protect,mirror,punch	10
+floral-healing	unmodeled	plain	none	0		0	0	0	50	0	0	1	1	protect,reflectable,heal	10
+high-horsepower	modeled	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+strength-sap	modeled	strength-sap	none	0	1:-1	0	100	0	0	0	0	1	1	protect,reflectable,mirror,heal	10
+solar-blade	modeled	x	none	0		0	0	0	0	0	0	1	1	contact,charge,protect,mirror	10
+leafage	modeled	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+spotlight	unmodeled	plain	none	0		0	0	0	0	0	0	1	1	protect,reflectable	10
+toxic-thread	modeled	x	poison	100	5:-1	0	100	0	0	0	0	1	1	protect,reflectable,mirror	10
+laser-focus	unmodeled	plain	none	0		1	0	0	0	0	0	1	1	snatch	7
+gear-up	unmodeled	plain	none	0	1:1,3:1	1	100	0	0	0	0	1	1	snatch,authentic	13
+throat-chop	modeled	x	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+pollen-puff	modeled	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror,ballistics	10
+anchor-shot	estimate	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+psychic-terrain	modeled	terrain-psychic	none	0		0	0	0	0	0	0	1	1	non-sky-battle	12
+lunge	modeled	plain	none	0	1:-1	0	100	0	0	0	0	1	1	contact,protect,mirror	10
+fire-lash	modeled	plain	none	0	2:-1	0	100	0	0	0	0	1	1	contact,protect,mirror	10
+power-trip	modeled	x	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+burn-up	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,mirror,defrost	10
+speed-swap	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,mirror,authentic	10
+smart-strike	modeled	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+purify	unmodeled	plain	none	0		0	0	0	50	0	0	1	1	protect,reflectable,heal	10
+revelation-dance	estimate	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror,dance	10
+core-enforcer	estimate	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror	11
+trop-kick	modeled	plain	none	0	1:-1	0	100	0	0	0	0	1	1	contact,protect,mirror	10
+instruct	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,authentic	10
+beak-blast	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,ballistics	10
+clanging-scales	modeled	plain	none	0	2:-1	1	100	0	0	0	0	1	1	protect,mirror,sound,authentic	11
+dragon-hammer	modeled	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+brutal-swing	modeled	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	9
+aurora-veil	modeled	aurora-veil	none	0		0	0	0	0	0	0	1	1	snatch	4
+sinister-arrow-raid	modeled	plain	none	0		0	0	0	0	0	0	1	1		10
+malicious-moonsault	modeled	plain	none	0		0	0	0	0	0	0	1	1	contact	10
+oceanic-operetta	modeled	plain	none	0		0	0	0	0	0	0	1	1		10
+guardian-of-alola	unmodeled	plain	none	0		0	0	0	0	0	0	1	1		10
+soul-stealing-7-star-strike	modeled	plain	none	0		0	0	0	0	0	0	1	1	contact	10
+stoked-sparksurfer	modeled	plain	paralysis	100		0	0	0	0	0	0	1	1		10
+pulverizing-pancake	modeled	plain	none	0		0	0	0	0	0	0	1	1	contact	10
+extreme-evoboost	unmodeled	plain	none	0	1:2,2:2,3:2,4:2,5:2	1	100	0	0	0	0	1	1		7
+genesis-supernova	estimate	plain	none	0		0	0	0	0	0	0	1	1		10
+shell-trap	estimate	plain	none	0		0	0	0	0	0	0	1	1	protect	11
+fleur-cannon	modeled	plain	none	0	3:-2	1	100	0	0	0	0	1	1	protect,mirror	10
+psychic-fangs	modeled	break-screens	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror,bite	10
+stomping-tantrum	modeled	x	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+shadow-bone	modeled	plain	none	0	2:-1	0	20	0	0	0	0	1	1	protect,mirror	10
+accelerock	modeled	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+liquidation	modeled	plain	none	0	2:-1	0	20	0	0	0	0	1	1	contact,protect,mirror	10
+prismatic-laser	estimate	plain	none	0		0	0	0	0	0	0	1	1	recharge,protect,mirror	10
+spectral-thief	estimate	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror,authentic	10
+sunsteel-strike	estimate	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+moongeist-beam	estimate	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+tearful-look	modeled	plain	none	0	1:-1,3:-1	0	100	0	0	0	0	1	1	reflectable,mirror	10
+zing-zap	modeled	plain	none	0		0	0	0	0	0	30	1	1	contact,protect,mirror	10
+natures-madness	unmodeled	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+multi-attack	modeled	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+10-000-000-volt-thunderbolt	modeled	plain	none	0		0	0	0	0	2	0	1	1		10
+mind-blown	estimate	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror	9
+plasma-fists	estimate	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror,punch	10
+photon-geyser	modeled	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+light-that-burns-the-sky	estimate	plain	none	0		0	0	0	0	0	0	1	1		10
+searing-sunraze-smash	estimate	plain	none	0		0	0	0	0	0	0	1	1	contact	10
+menacing-moonraze-maelstrom	estimate	plain	none	0		0	0	0	0	0	0	1	1		10
+lets-snuggle-forever	modeled	plain	none	0		0	0	0	0	0	0	1	1	contact	10
+splintered-stormshards	estimate	plain	none	0		0	0	0	0	0	0	1	1		10
+clangorous-soulblaze	estimate	plain	none	0	1:1,2:1,3:1,4:1,5:1	1	100	0	0	0	0	1	1	sound,authentic	11
+zippy-zap	modeled	plain	none	0	7:1	1	100	0	0	0	0	1	1	contact,protect,mirror	10
+splishy-splash	modeled	plain	paralysis	30		0	0	0	0	0	0	1	1	protect,mirror	11
+floaty-fall	modeled	plain	none	0		0	0	0	0	0	30	1	1	contact,protect,mirror,gravity	10
+pika-papow	unmodeled	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+bouncy-bubble	modeled	plain	none	0		0	0	100	0	0	0	1	1	protect,mirror,heal	10
+buzzy-buzz	modeled	plain	paralysis	100		0	0	0	0	0	0	1	1	protect,mirror	10
+sizzly-slide	modeled	plain	burn	100		0	0	0	0	0	0	1	1	contact,protect,mirror,defrost	10
+glitzy-glow	modeled	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+baddy-bad	modeled	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+sappy-seed	estimate	plain	leech-seed	100		0	0	0	0	0	0	1	1	protect,reflectable,mirror	10
+freezy-frost	modeled	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+sparkly-swirl	modeled	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+veevee-volley	unmodeled	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+double-iron-bash	modeled	plain	none	0		0	0	0	0	0	30	2	2	contact,protect,mirror,punch	10
+max-guard	unmodeled	plain	none	0		1	0	0	0	0	0	1	1		7
+dynamax-cannon	estimate	plain	none	0		0	0	0	0	0	0	1	1	protect	10
+snipe-shot	modeled	plain	none	0		0	0	0	0	1	0	1	1	protect,mirror	10
+jaw-lock	modeled	x	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror,bite	10
+stuff-cheeks	modeled	x	none	0		1	0	0	0	0	0	1	1	snatch	7
+no-retreat	modeled	x	none	0		1	0	0	0	0	0	1	1	snatch	7
+tar-shot	unmodeled	plain	tar-shot	100	5:-1	0	100	0	0	0	0	1	1	protect,reflectable,mirror	10
+magic-powder	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,reflectable,mirror,powder	10
+dragon-darts	modeled	fixed-two	none	0		0	0	0	0	0	0	2	2	protect,mirror	10
+teatime	modeled	x	none	0		0	0	0	0	0	0	1	1	authentic	14
+octolock	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+bolt-beak	estimate	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+fishious-rend	estimate	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror,bite	10
+court-change	modeled	x	none	0		0	0	0	0	0	0	1	1	mirror	12
+max-flare	estimate	plain	none	0		0	0	0	0	0	0	1	1		2
+max-flutterby	estimate	plain	none	0		0	0	0	0	0	0	1	1		2
+max-lightning	estimate	plain	none	0		0	0	0	0	0	0	1	1		2
+max-strike	estimate	plain	none	0		0	0	0	0	0	0	1	1		2
+max-knuckle	estimate	plain	none	0		0	0	0	0	0	0	1	1		2
+max-phantasm	estimate	plain	none	0		0	0	0	0	0	0	1	1		2
+max-hailstorm	estimate	plain	none	0		0	0	0	0	0	0	1	1		2
+max-ooze	estimate	plain	none	0		0	0	0	0	0	0	1	1		2
+max-geyser	estimate	plain	none	0		0	0	0	0	0	0	1	1		2
+max-airstream	estimate	plain	none	0		0	0	0	0	0	0	1	1		2
+max-starfall	estimate	plain	none	0		0	0	0	0	0	0	1	1		2
+max-wyrmwind	estimate	plain	none	0		0	0	0	0	0	0	1	1		2
+max-mindstorm	estimate	plain	none	0		0	0	0	0	0	0	1	1		2
+max-rockfall	estimate	plain	none	0		0	0	0	0	0	0	1	1		2
+max-quake	estimate	plain	none	0		0	0	0	0	0	0	1	1		2
+max-darkness	estimate	plain	none	0		0	0	0	0	0	0	1	1		2
+max-overgrowth	estimate	plain	none	0		0	0	0	0	0	0	1	1		2
+max-steelspike	estimate	plain	none	0		0	0	0	0	0	0	1	1		2
+clangorous-soul	modeled	x	none	0		1	0	0	0	0	0	1	1	snatch,sound,dance	7
+body-press	modeled	body-press	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+decorate	modeled	x	none	0		0	0	0	0	0	0	1	1	authentic	10
+drum-beating	modeled	plain	none	0	5:-1	0	100	0	0	0	0	1	1	protect,mirror	10
+snap-trap	modeled	x	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+pyro-ball	modeled	plain	burn	10		0	0	0	0	0	0	1	1	protect,mirror,defrost,ballistics	10
+behemoth-blade	estimate	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+behemoth-bash	estimate	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+aura-wheel	modeled	x	none	0	5:1	1	100	0	0	0	0	1	1	protect,mirror	10
+breaking-swipe	modeled	plain	none	0	1:-1	0	100	0	0	0	0	1	1	contact,protect,mirror	11
+branch-poke	modeled	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+overdrive	modeled	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror,sound,authentic	11
+apple-acid	modeled	plain	none	0	4:-1	0	100	0	0	0	0	1	1	protect,mirror	10
+grav-apple	modeled	plain	none	0	2:-1	0	100	0	0	0	0	1	1	protect,mirror	10
+spirit-break	modeled	plain	none	0	3:-1	0	100	0	0	0	0	1	1	contact,protect,mirror	10
+strange-steam	modeled	plain	confusion	20		0	0	0	0	0	0	1	1	protect,mirror	10
+life-dew	modeled	x	none	0		1	0	0	25	0	0	1	1	snatch,heal,authentic	13
+obstruct	unmodeled	plain	none	0		1	0	0	0	0	0	1	1		7
+false-surrender	modeled	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+meteor-assault	modeled	recharge	none	0		0	0	0	0	0	0	1	1	recharge,protect,mirror	10
+eternabeam	estimate	plain	none	0		0	0	0	0	0	0	1	1	recharge,protect,mirror	10
+steel-beam	modeled	maxhp-recoil	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+expanding-force	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+steel-roller	modeled	x	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+scale-shot	modeled	x	none	0		0	0	0	0	0	0	2	5	protect,mirror	10
+meteor-beam	modeled	x	none	0		0	0	0	0	0	0	1	1	charge,protect,mirror	10
+shell-side-arm	modeled	x	poison	20		0	0	0	0	0	0	1	1	protect,mirror	10
+misty-explosion	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,mirror	9
+grassy-glide	modeled	x	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+rising-voltage	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+terrain-pulse	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,mirror,pulse	10
+skitter-smack	modeled	plain	none	0	3:-1	0	100	0	0	0	0	1	1	contact,protect,mirror	10
+burning-jealousy	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,mirror	11
+lash-out	modeled	x	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+poltergeist	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+corrosive-gas	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,reflectable,mirror	9
+coaching	modeled	x	none	0		1	0	0	0	0	0	1	1	authentic	13
+flip-turn	modeled	pivot	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+triple-axel	modeled	x	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+dual-wingbeat	modeled	plain	none	0		0	0	0	0	0	0	2	2	contact,protect,mirror	10
+scorching-sands	modeled	plain	burn	30		0	0	0	0	0	0	1	1	protect,mirror,defrost	10
+jungle-healing	unmodeled	plain	none	0		1	0	0	25	0	0	1	1	heal,authentic	13
+wicked-blow	modeled	plain	none	0		0	0	0	0	6	0	1	1	contact,protect,mirror,punch	10
+surging-strikes	estimate	plain	none	0		0	0	0	0	6	0	3	3	contact,protect,mirror,punch	10
+thunder-cage	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+dragon-energy	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,mirror	11
+freezing-glare	estimate	plain	freeze	10		0	0	0	0	0	0	1	1	protect,mirror	10
+fiery-wrath	modeled	plain	none	0		0	0	0	0	0	20	1	1	protect,mirror	11
+thunderous-kick	modeled	plain	none	0	2:-1	0	100	0	0	0	0	1	1	contact,protect,mirror	10
+glacial-lance	modeled	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror	11
+astral-barrage	modeled	plain	none	0		0	0	0	0	0	0	1	1	protect,mirror	11
+eerie-spell	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,mirror,sound,authentic	10
+dire-claw	modeled	x	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+psyshield-bash	modeled	plain	none	0	2:1	1	100	0	0	0	0	1	1	contact,protect,mirror	10
+power-shift	unmodeled	plain	none	0		1	0	0	0	0	0	1	1		7
+stone-axe	modeled	rocks	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+springtide-storm	estimate	plain	none	0		0	0	0	0	0	0	1	1		11
+mystical-power	estimate	plain	none	0		0	0	0	0	0	0	1	1		10
+raging-fury	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,mirror	8
+wave-crash	modeled	plain	none	0		0	0	-33	0	0	0	1	1	contact,protect,mirror	10
+chloroblast	estimate	plain	none	0		0	0	0	0	0	0	1	1		10
+mountain-gale	modeled	x	none	0		0	0	0	0	0	30	1	1	protect,mirror	10
+victory-dance	unmodeled	plain	none	0		1	0	0	0	0	0	1	1		7
+headlong-rush	modeled	plain	none	0	2:-1,4:-1	1	100	0	0	0	0	1	1	contact,protect,mirror,punch	10
+barb-barrage	modeled	x	poison	50		0	0	0	0	0	0	1	1	protect,mirror	10
+esper-wing	estimate	plain	none	0		0	0	0	0	0	0	1	1		10
+bitter-malice	modeled	x	none	0	1:-1	0	100	0	0	0	0	1	1	protect,mirror	10
+shelter	modeled	plain	none	0	2:2	1	100	0	0	0	0	1	1	snatch	7
+triple-arrows	modeled	x	none	0	2:-1	0	50	0	0	1	30	1	1	protect,mirror	10
+infernal-parade	modeled	x	burn	30		0	0	0	0	0	0	1	1	protect,mirror	10
+ceaseless-edge	modeled	spikes	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+bleakwind-storm	estimate	plain	none	0		0	0	0	0	0	0	1	1		11
+wildbolt-storm	estimate	plain	none	0		0	0	0	0	0	0	1	1		11
+sandsear-storm	estimate	plain	none	0		0	0	0	0	0	0	1	1		11
+lunar-blessing	unmodeled	plain	none	0		0	0	0	0	0	0	1	1		15
+take-heart	unmodeled	plain	none	0		0	0	0	0	0	0	1	1		15
+tera-blast	estimate	plain	none	0	1:-1,3:-1	0	100	0	0	0	0	1	1		10
+silk-trap	unmodeled	plain	none	0	5:-1	1	100	0	0	0	0	1	1		7
+axe-kick	modeled	x	confusion	30		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+last-respects	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+lumina-crash	modeled	plain	none	0	4:-2	0	100	0	0	0	0	1	1	protect,mirror	10
+order-up	modeled	x	none	0		0	0	0	0	0	0	1	1	protect	10
+jet-punch	modeled	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror,punch	10
+spicy-extract	modeled	x	none	0	1:2,2:-2	0	100	0	0	0	0	1	1	protect,mirror,reflectable	10
+spin-out	estimate	plain	none	0	5:-2	0	100	0	0	0	0	1	1		10
+population-bomb	modeled	x	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+ice-spinner	modeled	clear-terrain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+glaive-rush	modeled	x	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+revival-blessing	modeled	x	none	0		0	0	0	0	0	0	1	1	heal	16
+salt-cure	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+triple-dive	estimate	plain	none	0		0	0	0	0	0	0	1	1		10
+mortal-spin	modeled	clear-hazards	poison	100		0	0	0	0	0	0	1	1	contact,protect,mirror	11
+doodle	modeled	x	none	0		0	0	0	0	0	0	1	1		10
+fillet-away	unmodeled	plain	none	0	1:2,3:2,5:2	1	100	0	0	0	0	1	1		7
+kowtow-cleave	modeled	plain	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+flower-trick	modeled	always-crit	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+torch-song	modeled	plain	none	0	3:1	1	100	0	0	0	0	1	1	protect,mirror,sound,authentic	10
+aqua-step	modeled	plain	none	0	5:1	1	100	0	0	0	0	1	1	contact,protect,mirror,dance	10
+raging-bull	modeled	x	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+make-it-rain	modeled	plain	none	0	3:-1	1	100	0	0	0	0	1	1	protect,mirror	11
+psyblade	estimate	plain	none	0		0	0	0	0	0	0	1	1		10
+hydro-steam	estimate	plain	none	0		0	0	0	0	0	0	1	1		10
+ruination	estimate	plain	none	0		0	0	0	0	0	0	1	1		10
+collision-course	estimate	plain	none	0		0	0	0	0	0	0	1	1		10
+electro-drift	estimate	plain	none	0		0	0	0	0	0	0	1	1		10
+shed-tail	modeled	x	none	0		1	0	0	0	0	0	1	1		7
+chilly-reception	modeled	x	none	0		0	0	0	0	0	0	1	1		12
+tidy-up	modeled	defog	none	0	1:1,5:1	1	100	0	0	0	0	1	1	snatch	7
+snowscape	modeled	weather-snow	none	0		0	0	0	0	0	0	1	1		12
+pounce	modeled	plain	none	0	5:-1	0	100	0	0	0	0	1	1	contact,protect,mirror	10
+trailblaze	modeled	plain	none	0	5:1	1	100	0	0	0	0	1	1	contact,protect,mirror	10
+chilling-water	modeled	plain	none	0	1:-1	0	100	0	0	0	0	1	1	protect,mirror	10
+hyper-drill	estimate	plain	none	0		0	0	0	0	0	0	1	1		10
+twin-beam	modeled	fixed-two	none	0		0	0	0	0	0	0	2	2	protect,mirror	10
+rage-fist	modeled	x	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror,punch	10
+armor-cannon	modeled	plain	none	0	2:-1,4:-1	1	100	0	0	0	0	1	1	protect,mirror	10
+bitter-blade	modeled	plain	none	0		0	0	50	0	0	0	1	1	contact,protect,mirror,heal	10
+double-shock	modeled	x	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+gigaton-hammer	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+comeuppance	modeled	x	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	1
+aqua-cutter	modeled	plain	none	0		0	0	0	0	1	0	1	1	protect,mirror	10
+blazing-torque	estimate	plain	none	0		0	0	0	0	0	0	1	1		10
+wicked-torque	estimate	plain	none	0		0	0	0	0	0	0	1	1		10
+noxious-torque	estimate	plain	none	0		0	0	0	0	0	0	1	1		10
+combat-torque	estimate	plain	none	0		0	0	0	0	0	0	1	1		10
+magical-torque	estimate	plain	none	0		0	0	0	0	0	0	1	1		10
+blood-moon	estimate	plain	none	0		0	0	0	0	0	0	1	1		10
+matcha-gotcha	modeled	plain	burn	20		0	0	50	0	0	0	1	1	protect,mirror,defrost,heal	10
+syrup-bomb	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,mirror,ballistics	10
+ivy-cudgel	estimate	plain	none	0		0	0	0	0	0	0	1	1		10
+electro-shot	modeled	x	none	0		0	0	0	0	0	0	1	1	charge,protect,mirror	10
+tera-starstorm	estimate	plain	none	0		0	0	0	0	0	0	1	1		11
+fickle-beam	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,mirror	10
+burning-bulwark	unmodeled	plain	none	0		1	0	0	0	0	0	1	1		7
+thunderclap	estimate	plain	none	0		0	0	0	0	0	0	1	1		10
+mighty-cleave	estimate	plain	none	0		0	0	0	0	0	0	1	1		10
+tachyon-cutter	estimate	plain	none	0		0	0	0	0	0	0	1	1		10
+hard-press	modeled	x	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+dragon-cheer	modeled	x	none	0		0	0	0	0	0	0	1	1	authentic	15
+alluring-voice	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,mirror,sound,authentic	10
+temper-flare	modeled	x	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+supercell-slam	modeled	crash	none	0		0	0	0	0	0	0	1	1	contact,protect,mirror	10
+psychic-noise	modeled	x	none	0		0	0	0	0	0	0	1	1	protect,mirror,sound,authentic	10
+upper-hand	modeled	x	none	0		0	0	0	0	0	100	1	1	contact,protect,mirror	10
+malignant-chain	estimate	plain	none	0		0	0	0	0	0	0	1	1		10
+nihil-light	estimate	plain	none	0		0	0	0	0	0	0	1	1		11
