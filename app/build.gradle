@@ -5,7 +5,8 @@ android {
     namespace 'com.rankone.mobile'
     compileSdk 35
     defaultConfig {
-        applicationId 'com.rankone.mobile'
+        applicationId (System.getenv('RANKONE_APPLICATION_ID') ?: 'com.rankone.mobile')
+        manifestPlaceholders = [rankOneLabel: (System.getenv('RANKONE_APP_LABEL') ?: 'RANK ONE')]
         minSdk 26
         targetSdk 35
         versionCode Integer.parseInt(System.getenv('RANKONE_VERSION_CODE') ?: '11')
