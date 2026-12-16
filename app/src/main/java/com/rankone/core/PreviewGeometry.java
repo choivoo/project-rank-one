@@ -4,6 +4,7 @@ import java.util.*;
  * registered name positions; supports rescaling and letterboxing. */
 public final class PreviewGeometry {
  public record Rows(double first,double pitch,double leftIcon,double rightIcon) {
+  
   public double center(int slot){return first+pitch*slot;}
  }
  private PreviewGeometry(){}
@@ -27,20 +28,48 @@ public final class PreviewGeometry {
  }
  public static boolean leftColor(int p){int r=p>>16&255,g=p>>8&255,b=p&255;return b>95&&b>r*1.16&&b>g*1.16&&g>30;}
  public static boolean rightColor(int p){int r=p>>16&255,g=p>>8&255,b=p&255;return r>76&&r>g*1.7&&b>g*1.15&&b>20&&b<r*1.25;}
+ /** Find the actual six paired cards. Coordinates may be offset by black bars,
+  * split windows or a resized video surface. No fixed opponent x coordinate. */
  public static Rows fromBands(int[] pixels,int w,int h){
-  if(w<40||h<40)return null;boolean[] band=new boolean[h];double leftX=0,rightX=0;int n=0;
-  for(int y=(int)(h*.10);y<(int)(h*.90);y++){
-   int blue=0,red=0;for(int x=(int)(w*.06);x<(int)(w*.30);x++)if(leftColor(pixels[y*w+x]))blue++;
-   for(int x=(int)(w*.81);x<(int)(w*.96);x++)if(rightColor(pixels[y*w+x]))red++;
-   band[y]=blue>w*.075&&red>w*.058;
+  if(w<60||h<50||pixels.length!=w*h)return null;
+  int[] blue=new int[h],red=new int[h];
+  // Each card must be supported by a substantial horizontal coloured region.
+  for(int y=0;y<h;y++){
+   for(int x=0;x<w/2;x++)if(leftColor(pixels[y*w+x]))blue[y]++;
+   for(int x=w/2;x<w;x++)if(rightColor(pixels[y*w+x]))red[y]++;
   }
-  List<double[]> runs=new ArrayList<>();int a=-1;
-  for(int y=0;y<=h;y++){if(y<h&&band[y]){if(a<0)a=y;}else if(a>=0){if(y-a>=h*.022)runs.add(new double[]{a/(double)h,y/(double)h});a=-1;}}
-  if(runs.size()<6)return null;
-  double best=.13;Rows found=null;for(int i=0;i+5<runs.size();i++){
-   double[] c=new double[6];for(int k=0;k<6;k++)c[k]=(runs.get(i+k)[0]+runs.get(i+k)[1])*.5;
-   double p=(c[5]-c[0])/5;if(p<.045||p>.17)continue;double err=0;for(int k=0;k<6;k++)err+=Math.abs(c[k]-c[0]-k*p)/p;
-   if(err/6<best){best=err/6;found=new Rows(c[0],p,.285,.873);}
-  }return found;
+  Rows result=null;double best=Double.POSITIVE_INFINITY;
+  for(double threshold:new double[]{.055,.045,.035,.075}){
+   boolean[] band=new boolean[h];
+   for(int y=1;y<h-1;y++)band[y]=blue[y]>=w*threshold&&red[y]>=w*threshold*.75;
+   // Bridge a single poorly coloured row, never the usual inter-card gap.
+   for(int y=1;y<h-1;y++)if(!band[y]&&band[y-1]&&band[y+1])band[y]=true;
+   List<int[]> runs=new ArrayList<>();int start=-1;
+   for(int y=0;y<=h;y++){if(y<h&&band[y]){if(start<0)start=y;}else if(start>=0){if(y-start>=Math.max(2,h*.012))runs.add(new int[]{start,y});start=-1;}}
+   for(int i=0;i+5<runs.size();i++){
+    double[] c=new double[6];for(int j=0;j<6;j++){int[] a=runs.get(i+j);c[j]=(a[0]+a[1])*.5;}
+    double pitch=(c[5]-c[0])/5;if(pitch<h*.026||pitch>h*.18)continue;
+    double err=0;boolean valid=true;
+    for(int j=0;j<6;j++){int[] a=runs.get(i+j);double duty=(a[1]-a[0])/pitch;if(duty<.32||duty>1.12){valid=false;break;}err+=Math.abs(c[j]-c[0]-j*pitch)/pitch;}
+    if(!valid||err/6>.135)continue;
+    int[] lc=columnSpan(pixels,w,h,runs,i,false),rc=columnSpan(pixels,w,h,runs,i,true);
+    if(lc==null||rc==null)continue;
+    double lx=(lc[0]+.895*(lc[1]-lc[0]))/w,rx=(rc[0]+.41*(rc[1]-rc[0]))/w;
+    double score=err/6+threshold*.16;
+    if(score<best){best=score;result=new Rows(c[0]/h,pitch/h,lx,rx);}
+   }
+  }
+  return result;
+ }
+ private static int[] columnSpan(int[] px,int w,int h,List<int[]> rows,int offset,boolean right){
+  int lo=right?w/2:0,hi=right?w:w/2;int[] votes=new int[w];
+  for(int j=0;j<6;j++){int[] r=rows.get(offset+j);for(int x=lo;x<hi;x++){int n=0;
+   for(int y=r[0];y<r[1];y++)if(right?rightColor(px[y*w+x]):leftColor(px[y*w+x]))n++;
+   if(n>=Math.max(1,(r[1]-r[0])*.25))votes[x]++;
+  }}
+  int a=-1,b=-1;
+  for(int x=lo;x<hi;x++)if(votes[x]>=3){if(a<0)a=x;b=x+1;}
+  if(a<0||b-a<w*.055)return null;
+  return new int[]{a,b};
  }
 }
