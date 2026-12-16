@@ -30,7 +30,7 @@ final class VisualStore {
   return SpeciesVision.describe(px,w,h,false);
  }
  private static boolean cardColor(int p,int[] refs,boolean opponent){
-  for(int c:refs){if(!(opponent?com.rankone.core.PreviewGeometry.rightColor(c):com.rankone.core.PreviewGeometry.leftColor(c)))continue;int d=Math.max(Math.abs((p>>16&255)-(c>>16&255)),Math.max(Math.abs((p>>8&255)-(c>>8&255)),Math.abs((p&255)-(c&255))));if(d<45)return true;}
+  for(int c:refs){if(!(opponent?com.rankone.core.PreviewGeometry.rightColor(c):com.rankone.core.PreviewGeometry.leftColor(c)))continue;int d=Math.max(Math.abs((p>>16&255)-(c>>16&255)),Math.max(Math.abs((p>>8&255)-(c>>8&255)),Math.abs((p&255)-(c&255))));if(d<35)return true;}
   return false;
  }
  static List<VisualIdentity.Region> grid(String region,String columns){
