@@ -103,7 +103,11 @@ try:
  wait_text('유형 추정',30)
  wait_text('도구 후보',30)
  print('PASS six-member opponent role and item candidate HUD')
- wait_text('미해결 ',45)
+ # Lower analytics may be below the fold at smaller landscape heights.
+ try: wait_text('미해결 ',14)
+ except AssertionError:
+  adb('shell','input','swipe','350','875','350','440','450')
+  wait_text('미해결 ',45)
  def desc_visible(part):
   return any(part in n.get('content-desc','') for n in ui().iter('node'))
  assert desc_visible('스프라이트'),'sprite content descriptions absent'
