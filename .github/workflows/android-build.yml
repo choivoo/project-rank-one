@@ -29,6 +29,8 @@ jobs:
           npm ci --no-audit --no-fund
           npm test
           npm run bundle
+      - name: Verify observation-conditioned opponent model
+        run: node --test tools/rankone-v1-final/opponent-model.test.mjs
       - name: Generate and validate complete national visual index
         run: bash tools/build_vision.sh
       - name: Set up Android command-line tools
