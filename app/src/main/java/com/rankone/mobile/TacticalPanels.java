@@ -15,20 +15,24 @@ final class TacticalPanels {
   Context c=target.getContext();target.removeAllViews();side(target,snap.opponent,snap.forecast,true,dense);side(target,snap.own,snap.forecast,false,dense);
  }
  static void side(LinearLayout target,List<HudSnapshot.Member> members,BattleForecast.Result f,boolean opponent,boolean dense){
-  Context c=target.getContext();LinearLayout heading=row(c);weighted(heading,txt(c,opponent?"상대 파티":"내 파티",13,BLUE,true));heading.addView(txt(c,members.size()+"/6",11,MUTED,false));target.addView(heading);
+  Context c=target.getContext();LinearLayout heading=row(c);weighted(heading,txt(c,opponent?"상대 파티":"내 파티",13,BLUE,true));heading.addView(txt(c,members.size()+"/6 · 선출 확인 "+members.stream().filter(x->x.selected&&!x.visual).count()+"/3",11,MUTED,false));target.addView(heading);
   for(int i=0;i<6;i++){
    HudSnapshot.Member m=i<members.size()?members.get(i):null;LinearLayout tile=col(c);tile.setPadding(dp(c,6),dp(c,3),dp(c,6),dp(c,3));tile.setBackground(shape(c,m!=null&&m.active?0xff224763:BG,8));LinearLayout top=row(c);
    if(m!=null){var sprite=AtlasIcons.pokemon(c.getAssets(),m.formId);if(sprite==null)sprite=AtlasIcons.pokemon(c.getAssets(),m.id);AtlasIcons.addImage(top,sprite,m.name+" 스프라이트",dense?27:34);}
    else top.addView(txt(c,String.format(Locale.ROOT,"%02d",i+1),10,MUTED,false));
-   LinearLayout identity=col(c);LinearLayout name=row(c);weighted(name,txt(c,m==null?"미확인":m.name,dense?11:13,m!=null&&m.fainted?MUTED:TEXT,true));if(m!=null&&(m.active||m.fainted))name.addView(txt(c,m.fainted?"기절":"출전",10,m.fainted?AMBER:GREEN,true));identity.addView(name);
+   LinearLayout identity=col(c);LinearLayout name=row(c);weighted(name,txt(c,m==null?"미확인":m.name,dense?11:13,m!=null&&m.fainted?MUTED:TEXT,true));if(m!=null&&(m.active||m.fainted||m.selected))name.addView(txt(c,m.fainted?"기절":m.visual?"외형 추정":m.active?"출전":m.first?"첫 관측":"선출 확인",10,m.fainted?AMBER:GREEN,true));identity.addView(name);
    if(m!=null){LinearLayout kinds=row(c);for(String type:m.types){AtlasIcons.addType(kinds,type,14);kinds.addView(txt(c,type,10,MUTED,false));}
     weighted(top,identity);identity.addView(kinds);
-    if(opponent&&f.selection.containsKey(m.id)){LinearLayout pr=col(c);pr.addView(txt(c,percent(f.selection.get(m.id)),13,AMBER,true));pr.addView(txt(c,"선출 추정",9,MUTED,false));top.addView(pr);}
+    if(opponent&&(m.selected||f.selection.containsKey(m.id))){LinearLayout pr=col(c);pr.addView(txt(c,m.selected&&!m.visual?"확인":percent(f.selection.get(m.id)),13,m.selected&&!m.visual?GREEN:AMBER,true));pr.addView(txt(c,m.selected&&!m.visual?"실제 출전":"선출 추정",9,MUTED,false));top.addView(pr);}
    }else weighted(top,identity);
    tile.addView(top);
    if(m!=null){LinearLayout health=row(c);FrameLayout bar=new FrameLayout(c);bar.setBackgroundColor(0xff334354);LinearLayout.LayoutParams bp=new LinearLayout.LayoutParams(0,dp(c,4),1);bp.rightMargin=dp(c,5);health.addView(bar,bp);health.addView(txt(c,m.hp<0?"HP —":m.hp+"%",10,MUTED,false));tile.addView(health);
     if(m.hp>=0){android.view.View fill=new android.view.View(c);fill.setBackgroundColor(m.hp<25?0xffef7d86:m.hp<50?AMBER:GREEN);bar.addView(fill,new FrameLayout.LayoutParams(0,-1));bar.post(()->{FrameLayout.LayoutParams p=(FrameLayout.LayoutParams)fill.getLayoutParams();p.width=bar.getWidth()*m.hp/100;fill.setLayoutParams(p);});}
-    if(!dense||m.active){if(!m.moves.isEmpty()){for(int j=0;j<m.moves.size();j++){LinearLayout move=row(c);if(j<m.moveTypes.size())AtlasIcons.addType(move,m.moveTypes.get(j),13);move.addView(txt(c,m.moves.get(j)+" · 확인",10,TEXT,false));tile.addView(move);}}else if(m.active)tile.addView(txt(c,"확인 기술 없음",10,MUTED,false));if(m.active&&!m.abilities.isEmpty())tile.addView(txt(c,"특성 후보 "+String.join(" / ",m.abilities),10,MUTED,false));}
+    if(opponent){tile.addView(txt(c,"유형 추정 · "+(dense?m.role.split(" / ")[0]:m.role),10,BLUE,false));TextView item=txt(c,m.itemInfo,10,m.itemInfo.startsWith("도구 확인")?GREEN:AMBER,false);if(dense){item.setMaxLines(1);item.setEllipsize(android.text.TextUtils.TruncateAt.END);}tile.addView(item);
+     if(!dense||m.active){tile.addView(txt(c,m.abilityInfo,10,m.abilityInfo.startsWith("특성 확인")?GREEN:MUTED,false));tile.addView(txt(c,"능력치 가정 · "+m.statRange,10,MUTED,false));if(m.damageEvidence>0)tile.addView(txt(c,"피해 관측 "+m.damageEvidence+"건 (보정 가정)",10,MUTED,false));}}
+    if(!dense||m.active){for(int j=0;j<m.moves.size();j++){LinearLayout move=row(c);if(j<m.moveTypes.size())AtlasIcons.addType(move,m.moveTypes.get(j),13);move.addView(txt(c,m.moves.get(j)+" · 확인",10,GREEN,false));tile.addView(move);}if(m.moves.isEmpty()&&m.active)tile.addView(txt(c,"확인 기술 없음",10,MUTED,false));
+     if(opponent)for(int j=0;j<m.predictedMoves.size();j++){LinearLayout move=row(c);if(j<m.predictedTypes.size())AtlasIcons.addType(move,m.predictedTypes.get(j),13);move.addView(txt(c,m.predictedMoves.get(j)+" · 후보",10,MUTED,false));tile.addView(move);}
+    }
    }
    LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,-2);p.bottomMargin=dp(c,3);target.addView(tile,p);
   }
