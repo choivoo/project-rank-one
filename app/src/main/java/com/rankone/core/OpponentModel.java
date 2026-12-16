@@ -11,11 +11,14 @@ public final class OpponentModel {
   Profile(List<Scenario> s,String r,String i,String a,String st,List<String> moves,List<String> types,int evidence){scenarios=List.copyOf(s);role=r;item=i;ability=a;stats=st;possibleMoves=List.copyOf(moves);possibleMoveTypes=List.copyOf(types);evidenceCount=evidence;}
  }
  public static final class Evidence {
-  public final Set<String> moves;public final String item,ability;public final boolean spent;public final List<BattleTracker.DamageEvidence> damage;
-  public Evidence(Set<String> m,String i,String a,boolean s,List<BattleTracker.DamageEvidence> d){moves=Set.copyOf(m);item=i==null?"":i;ability=a==null?"":a;spent=s;damage=List.copyOf(d);}
+  public final Set<String> moves;public final String item,ability;public final boolean spent;public final List<BattleTracker.DamageEvidence> damage;public final Battle.Status status;private final int[] ranks;
+  public Evidence(Set<String> m,String i,String a,boolean s,List<BattleTracker.DamageEvidence> d){this(m,i,a,s,d,null,null);}
+  public Evidence(Set<String> m,String i,String a,boolean s,List<BattleTracker.DamageEvidence> d,Battle.Status status,int[] ranks){moves=Set.copyOf(m);item=i==null?"":i;ability=a==null?"":a;spent=s;damage=List.copyOf(d);this.status=status;this.ranks=ranks==null?new int[8]:ranks.clone();}
+  public int[] ranks(){return ranks.clone();}
+  public void apply(Battle.Mon m){if(status!=null)m.status=status;m.stages=ranks.clone();m.itemConsumed=spent;}
   public static Evidence empty(){return new Evidence(Set.of(),"","",false,List.of());}
-  public static Evidence from(BattleTracker.SideState s,String id){return new Evidence(s.confirmedMoves.getOrDefault(id,Set.of()),s.confirmedItems.get(id),s.confirmedAbilities.get(id),s.itemSpent.contains(id),s.damageEvidence.stream().filter(x->x.attacker.equals(id)).toList());}
-  public String toString(){return new TreeSet<>(moves)+"|"+item+"|"+ability+"|"+spent+"|"+damage;}
+  public static Evidence from(BattleTracker.SideState s,String id){return new Evidence(s.confirmedMoves.getOrDefault(id,Set.of()),s.confirmedItems.get(id),s.confirmedAbilities.get(id),s.itemSpent.contains(id),s.damageEvidence.stream().filter(x->x.attacker.equals(id)).toList(),s.conditions.get(id),s.ranks.get(id));}
+  public String toString(){return new TreeSet<>(moves)+"|"+item+"|"+ability+"|"+spent+"|"+damage+"|"+status+"|"+Arrays.toString(ranks);}
  }
  private static final String[] ROLES={"물리 속공형","특수 속공형","물리 내구형","특수 내구형","받이·보조형","혼합 견제형"};
  private static final int[][] SP={{2,32,0,0,0,32},{2,0,0,32,0,32},{32,32,2,0,0,0},{32,0,0,32,2,0},{32,0,17,0,17,0},{2,16,0,16,0,32}};
@@ -89,7 +92,7 @@ public final class OpponentModel {
     String item=e.item.isEmpty()?ITEMS[role][(role+v)%ITEMS[role].length]:e.item;if(e.item.isEmpty()&&v==1&&role==5)item=""; // unobserved/no-item baseline
     if(!item.isEmpty()&&!d.items.isEmpty()&&!d.items.containsKey(item))item="";
     String ability=!e.ability.isEmpty()?e.ability:sp.abilities.length==0?"":sp.abilities[(role+v)%sp.abilities.length];
-    m.configure(ability,item);m.itemConsumed=e.spent;m.hp=Math.max(0,Math.min(m.stats[0],(int)Math.ceil(m.stats[0]*Math.max(0,Math.min(100,hp))/100.0)));
+    m.configure(ability,item);e.apply(m);m.hp=Math.max(0,Math.min(m.stats[0],(int)Math.ceil(m.stats[0]*Math.max(0,Math.min(100,hp))/100.0)));
     double w=weight*damageWeight(d,m,e,own);models.add(new Scenario(m,ROLES[role],w));roleScores.merge(ROLES[role],w,Double::sum);
     if(!item.isEmpty())itemScores.merge(display(d.items,item),w,Double::sum);
     for(Dex.Move mv:m.moves)if(!e.moves.contains(mv.id))moveScores.merge(mv.name,w,Double::sum);
