@@ -50,6 +50,7 @@ jobs:
           python3 tests/test_import.py
           java -cp build/core tests/PartyPresetTest.java app/src/main/assets/personal-party.tsv
       - name: Build privately distributed APK
+        id: apk_build
         run: |
           gradle :app:assembleDebug --no-daemon
           mkdir -p dist/sdk-tools
@@ -77,13 +78,15 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           script: python3 tests/emulator_smoke.py
       - name: Encrypt APK and report for intended recipient
+        if: always() && steps.apk_build.outcome == 'success'
         run: |
-          cp -a artifacts dist/screenshots
+          if [ -d artifacts ]; then cp -a artifacts dist/screenshots; fi
           tar -C dist -czf "$RUNNER_TEMP/private-payload.tgz" .
           mkdir -p encrypted
           openssl cms -encrypt -binary -aes-256-cbc -in "$RUNNER_TEMP/private-payload.tgz" -outform DER -out encrypted/rankone-private.cms tools/artifact-recipient.pem
           rm -f "$RUNNER_TEMP/private-payload.tgz"
       - uses: actions/upload-artifact@v4
+        if: always() && steps.apk_build.outcome == 'success'
         with:
           name: rankone-final-onetap-encrypted
           path: encrypted/rankone-private.cms
