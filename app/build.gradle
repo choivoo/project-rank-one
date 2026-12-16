@@ -8,7 +8,7 @@ android {
         applicationId 'com.rankone.mobile'
         minSdk 26
         targetSdk 35
-        versionCode Integer.parseInt(System.getenv('RANKONE_VERSION_CODE') ?: '10')
+        versionCode Integer.parseInt(System.getenv('RANKONE_VERSION_CODE') ?: '11')
         versionName System.getenv('RANKONE_VERSION_NAME') ?: '1.0'
     }
     signingConfigs {
@@ -45,3 +45,16 @@ tasks.register("verifyVisionAssets") {
     }
 }
 tasks.named("preBuild").configure { dependsOn("verifyVisionAssets") }
+
+// Private build must contain exactly the complete 18-type symbol set.
+tasks.register("verifyPrivateHudIcons") {
+    doLast {
+        if (System.getenv("RANKONE_PRIVATE_IMAGES") == "1") {
+            (1..18).each { id ->
+                if (!file("src/main/assets/generated/vision/types/" + id + ".png").isFile())
+                    throw new GradleException("Missing type symbol: " + id)
+            }
+        }
+    }
+}
+tasks.named("preBuild").configure { dependsOn("verifyPrivateHudIcons") }

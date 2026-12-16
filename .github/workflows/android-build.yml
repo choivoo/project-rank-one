@@ -1,4 +1,4 @@
-name: Android 1.0 private functional APK
+name: Android 1.0 final private tactical HUD APK
 on:
   workflow_dispatch:
   push:
@@ -40,7 +40,7 @@ jobs:
       - name: Verify core and bundled full catalog
         run: |
           sh build_core.sh
-          for test in FullCatalogTest AdvancedTest MoveEffectsTest LiveAdvisorTest HudSnapshotTest TrackerTest AutoPilotTest SpeciesVisionTest; do
+          for test in FullCatalogTest AdvancedTest MoveEffectsTest LiveAdvisorTest HudSnapshotTest TrackerTest AutoPilotTest SpeciesVisionTest BattleForecastTest; do
             java -cp build/core tests/$test.java
           done
           python3 tests/test_import.py
@@ -48,13 +48,13 @@ jobs:
         run: |
           gradle :app:assembleDebug --no-daemon
           mkdir -p dist
-          cp app/build/outputs/apk/debug/app-debug.apk dist/PROJECT_RANK_ONE_1.0.apk
+          cp app/build/outputs/apk/debug/app-debug.apk dist/PROJECT_RANK_ONE_1.0_FINAL.apk
           cp app/src/main/assets/generated/manifest.json dist/catalog-manifest.json
           cp app/src/main/assets/precision/coverage.json dist/precision-coverage.json
           cp app/src/main/assets/generated/vision/coverage.json dist/vision-coverage.json
           cp app/src/main/assets/generated/vision/source-commit.txt dist/vision-source-commit.txt
-          "${ANDROID_HOME}/build-tools/35.0.0/apksigner" verify --verbose --print-certs dist/PROJECT_RANK_ONE_1.0.apk > dist/signing-certificate.txt
-          (cd dist && sha256sum PROJECT_RANK_ONE_1.0.apk > SHA256SUMS.txt)
+          "${ANDROID_HOME}/build-tools/35.0.0/apksigner" verify --verbose --print-certs dist/PROJECT_RANK_ONE_1.0_FINAL.apk > dist/signing-certificate.txt
+          (cd dist && sha256sum PROJECT_RANK_ONE_1.0_FINAL.apk > SHA256SUMS.txt)
       - name: Enable KVM if available
         run: |
           if [ -e /dev/kvm ]; then sudo chmod a+rw /dev/kvm; else exit 1; fi
@@ -70,13 +70,14 @@ jobs:
           script: python3 tests/emulator_smoke.py
       - name: Encrypt APK and report for intended recipient
         run: |
+          cp -a artifacts dist/screenshots
           tar -C dist -czf "$RUNNER_TEMP/private-payload.tgz" .
           mkdir -p encrypted
           openssl cms -encrypt -binary -aes-256-cbc -in "$RUNNER_TEMP/private-payload.tgz" -outform DER -out encrypted/rankone-private.cms tools/artifact-recipient.pem
           rm -f "$RUNNER_TEMP/private-payload.tgz"
       - uses: actions/upload-artifact@v4
         with:
-          name: rankone-1.0-encrypted-private-payload
+          name: rankone-1.0-final-encrypted-private-payload
           path: encrypted/rankone-private.cms
           retention-days: 2
       - name: Remove source images and plaintext build

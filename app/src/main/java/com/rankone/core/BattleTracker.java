@@ -22,7 +22,7 @@ public final class BattleTracker {
   public static Layout standard(){return new Layout(.5,.5,.22,true,true);}
  }
  public static final class SideState {
-  public final Set<String> party=new LinkedHashSet<>(),fainted=new LinkedHashSet<>(),eligibleBench=new LinkedHashSet<>();
+  public final Set<String> party=new LinkedHashSet<>(),fainted=new LinkedHashSet<>(),eligibleBench=new LinkedHashSet<>(),entered=new LinkedHashSet<>();
   public String active;public int hpPercent=-1,hpCurrent=-1,hpMax=-1;public double hpX=-1,hpY=-1;
   public boolean megaUsed;public String megaSpecies;
   public final Map<String,Integer> lastHp=new LinkedHashMap<>();
@@ -103,8 +103,9 @@ public final class BattleTracker {
     if(phase==Observation.Phase.PREVIEW){if(side.party.size()<6)side.party.add(dex.baseSpecies.getOrDefault(sp,sp));continue;}
     if(side.party.size()<6||side.party.contains(base(sp)))side.party.add(base(sp));
     if(n.contains("사용했다")&&cueSide(n)!=null){Dex.Move seen=null;int longest=0;for(Dex.Move m:dex.moves.values()){String k=Dex.normalize(m.name);if(k.length()>longest&&n.contains(k)){seen=m;longest=k.length();}}if(seen!=null)side.confirmedMoves.computeIfAbsent(base(sp),k->new LinkedHashSet<>()).add(seen.id);}
-    if(n.contains("기절")){if(side.fainted.add(base(sp)))events.add((opponent?"상대 ":"내 ")+name(sp)+" 기절");if(sp.equals(side.active))side.hpPercent=0;continue;}
+    if(n.contains("기절")){side.entered.add(base(sp));if(side.fainted.add(base(sp)))events.add((opponent?"상대 ":"내 ")+name(sp)+" 기절");if(sp.equals(side.active))side.hpPercent=0;continue;}
     if(n.contains("돌아와")||n.contains("돌아왔다"))continue;
+    side.entered.add(base(sp));
     if(side.megaSpecies!=null&&base(side.megaSpecies).equals(base(sp)))sp=side.megaSpecies;
     if(side.active==null||!base(side.active).equals(base(sp))){side.active=sp;side.hpPercent=side.lastHp.getOrDefault(base(sp),-1);side.hpCurrent=side.hpMax=-1;events.add((opponent?"상대 ":"내 ")+name(sp)+" 등장");}
     else side.active=sp;
@@ -124,7 +125,7 @@ public final class BattleTracker {
   if(phase!=Observation.Phase.MOVE_MENU&&phase!=Observation.Phase.SWITCH_MENU&&phase!=Observation.Phase.RESOLVING)return false;
   if(side.active!=null&&!base(side.active).equals(b))return false;
   if(side.fainted.contains(b)||side.party.size()>=6&&!side.party.contains(b))return false;
-  if(side.active==null){side.active=id;side.hpPercent=side.lastHp.getOrDefault(b,-1);side.hpCurrent=side.hpMax=-1;side.party.add(b);events.add((opponent?"상대 ":"내 ")+name(id)+" · 시각 추정");}
+  if(side.active==null){side.entered.add(b);side.active=id;side.hpPercent=side.lastHp.getOrDefault(b,-1);side.hpCurrent=side.hpMax=-1;side.party.add(b);events.add((opponent?"상대 ":"내 ")+name(id)+" · 시각 추정");}
   return true;
  }
  /** Preview columns: split at the largest horizontal gap between species boxes. */

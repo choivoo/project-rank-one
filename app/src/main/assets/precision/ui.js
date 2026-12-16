@@ -8,6 +8,8 @@
  for(const [key,list] of [['species',C.species],['moves',C.moves],['abilities',C.abilities],['items',C.items]])$(key+'-list').innerHTML=list.map(x=>'<option value="'+esc(x.ko)+'">'+esc(x.en||x.id)+'</option>').join('');
  const natureMap={'노력':'Hardy','외로움':'Lonely','용감':'Brave','고집':'Adamant','개구쟁이':'Naughty','대담':'Bold','온순':'Docile','무사태평':'Relaxed','장난꾸러기':'Impish','촐랑':'Lax','겁쟁이':'Timid','성급':'Hasty','성실':'Serious','명랑':'Jolly','천진난만':'Naive','조심':'Modest','의젓':'Mild','냉정':'Quiet','수줍음':'Bashful','덜렁':'Rash','차분':'Calm','얌전':'Gentle','건방':'Sassy','신중':'Careful','변덕':'Quirky'};
  const koNature=x=>Object.keys(natureMap).find(k=>natureMap[k]===x)||x;
+ const typeIds={Normal:1,Fighting:2,Flying:3,Poison:4,Ground:5,Rock:6,Bug:7,Ghost:8,Steel:9,Fire:10,Water:11,Grass:12,Electric:13,Psychic:14,Ice:15,Dragon:16,Dark:17,Fairy:18};
+ function typeIcon(t){const id=typeIds[t];return id?`<img src="../generated/vision/types/${id}.png" width="17" height="17" alt="" style="vertical-align:middle;margin-right:4px">`:'';}
  const typeKo={Normal:'노말',Fire:'불꽃',Water:'물',Electric:'전기',Grass:'풀',Ice:'얼음',Fighting:'격투',Poison:'독',Ground:'땅',Flying:'비행',Psychic:'에스퍼',Bug:'벌레',Rock:'바위',Ghost:'고스트',Dragon:'드래곤',Dark:'악',Steel:'강철',Fairy:'페어리'};
  const statusKo={brn:'화상',par:'마비',slp:'잠듦',psn:'독',tox:'맹독',frz:'얼음'};
  const phaseKo={move:'기술 선택',switch:'교체 선택',teampreview:'선출',wait:'대기'};
@@ -32,7 +34,7 @@
  $('status').textContent='정밀 엔진 준비 완료';
  $('search').oninput=renderSearch;
  function renderSearch(){const q=norm($('search').value);const found=C.moves.filter(m=>!q||norm(m.ko).includes(q)||norm(m.id).includes(q)).slice(0,24);
-  $('results').innerHTML=found.map(x=>{const m=E.resolveMove(x.id);return '<div class="unit"><b>'+esc(x.ko)+'</b> <small>'+esc(x.id)+'</small><p>'+esc(typeKo[m.type]||m.type)+' / '+esc(({Physical:'물리',Special:'특수',Status:'변화'})[m.category]||m.category)+' · 위력 '+m.basePower+' · 명중 '+esc(m.accuracy)+' · PP '+m.pp+' · 우선도 '+m.priority+' · 대상 '+esc(m.target)+'</p></div>';}).join('')||'<p>검색 결과 없음</p>';}
+  $('results').innerHTML=found.map(x=>{const m=E.resolveMove(x.id);return '<div class="unit"><b>'+esc(x.ko)+'</b> <small>'+esc(x.id)+'</small><p>'+typeIcon(m.type)+esc(typeKo[m.type]||m.type)+' / '+esc(({Physical:'물리',Special:'특수',Status:'변화'})[m.category]||m.category)+' · 위력 '+m.basePower+' · 명중 '+esc(m.accuracy)+' · PP '+m.pp+' · 우선도 '+m.priority+' · 대상 '+esc(m.target)+'</p></div>';}).join('')||'<p>검색 결과 없음</p>';}
  renderSearch();
  let instance=null,mode='human',running=false,stopped=false,timer=null,revision=0,steps=0,recorded=false;
  function record(){if(recorded||!instance)return;recorded=true;try{const history=JSON.parse(localStorage.getItem('rankone-precision-history')||'[]');history.unshift({date:new Date().toISOString(),turn:instance.turn,outcome:instance.ended?(instance.winner||'무승부'):'중지',log:instance.log.slice(-300)});localStorage.setItem('rankone-precision-history',JSON.stringify(history.slice(0,20)));showHistory();}catch{}}

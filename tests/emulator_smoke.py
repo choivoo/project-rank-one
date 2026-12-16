@@ -24,7 +24,7 @@ def tap(needle):
  b=list(map(int,re.findall(r'\d+',n.get('bounds',''))))
  assert len(b)==4 and b[2]>b[0] and b[3]>b[1],needle
  adb('shell','input','tap',str((b[0]+b[2])//2),str((b[1]+b[3])//2))
-apk=pathlib.Path('dist/PROJECT_RANK_ONE_1.0.apk')
+apk=pathlib.Path('dist/PROJECT_RANK_ONE_1.0_FINAL.apk')
 adb('install','-r',str(apk))
 adb('shell','am','start','-W','-n','com.rankone.mobile/.MainActivity')
 wait_text('RANK ONE')
@@ -32,6 +32,8 @@ wait_text('도감 레코드')
 print('PASS Android install + startup + full catalog load')
 wait_text('전국 외형 참조: 1025 / 1025',30)
 print('PASS full visual reference catalog load')
+wait_text('공식 타입 심볼 18 / 18',30)
+print('PASS all 18 official type icons decoded')
 try:
  adb('shell','wm','density','240')
  for width,label in [(540,'Flip'),(720,'일반 스마트폰'),(1050,'Fold'),(1600,'Fold Wide')]:
@@ -57,6 +59,17 @@ try:
  wait_text('추천 행동 · 직접 클릭',40)
  shot('dashboard-fold-wide.png')
  print('PASS wide dashboard responsive layout')
+ tap('오프라인 예시')
+ wait_text('오프라인 예시 · 실제 게임 아님',30)
+ wait_text('선출 추정',45)
+ wait_text('미해결 ',45)
+ def desc_visible(part):
+  return any(part in n.get('content-desc','') for n in ui().iter('node'))
+ assert desc_visible('스프라이트'),'sprite content descriptions absent'
+ assert desc_visible('타입 아이콘'),'type icon content descriptions absent'
+ print('PASS offline forecast dashboard: rollout result, conditional selection, sprites and types')
+ shot('dashboard-fold-wide-forecast.png')
+ tap('오프라인 예시')
 finally:
  adb('shell','wm','size','reset');adb('shell','wm','density','reset')
 adb('shell','input','keyevent','4')

@@ -7,7 +7,7 @@ final class VisualStore {
   try(var in=assets.open("generated/vision/index.bin")){catalog=SpeciesVision.read(in,dex.baseSpecies,dex.species.keySet());return catalog;}
   catch(Exception e){return new SpeciesVision(Collections.emptyList(),dex.baseSpecies);}
  }
- static Bitmap sprite(AssetManager assets,String id){if(!id.matches("[0-9]+"))return null;for(String view:new String[]{"front","art","home","back"})try(var in=assets.open("generated/vision/sprites/"+view+"/"+id+".png")){return android.graphics.BitmapFactory.decodeStream(in);}catch(Exception ignored){}return null;}
+ static Bitmap sprite(AssetManager assets,String id){if(!id.matches("[0-9]+"))return null;for(String view:new String[]{"champions-icon","sv-icon","front","art","home","back"})try(var in=assets.open("generated/vision/sprites/"+view+"/"+id+".png")){return android.graphics.BitmapFactory.decodeStream(in);}catch(Exception ignored){}return null;}
  static byte[] descriptor(Bitmap bmp){
   int max=Math.max(bmp.getWidth(),bmp.getHeight());Bitmap b=bmp;
   if(max>384)b=Bitmap.createScaledBitmap(bmp,Math.max(4,Math.round(bmp.getWidth()*384f/max)),Math.max(4,Math.round(bmp.getHeight()*384f/max)),true);

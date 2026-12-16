@@ -1,0 +1,51 @@
+package com.rankone.mobile;
+import android.content.Context;import android.graphics.Color;import android.graphics.Typeface;import android.graphics.drawable.GradientDrawable;import android.view.Gravity;import android.widget.*;import com.rankone.core.*;import java.util.*;
+
+final class TacticalPanels {
+ static final int BG=0xff101d2e,EDGE=0xff314963,TEXT=0xffedf4fc,MUTED=0xffa3b6ca,BLUE=0xff92c6ff,GREEN=0xff79e2b7,AMBER=0xffffca81;
+ static int dp(Context c,int n){return AtlasIcons.dp(c,n);}
+ static LinearLayout row(Context c){LinearLayout a=new LinearLayout(c);a.setGravity(Gravity.CENTER_VERTICAL);return a;}
+ static LinearLayout col(Context c){LinearLayout a=new LinearLayout(c);a.setOrientation(LinearLayout.VERTICAL);return a;}
+ static TextView txt(Context c,String s,int size,int color,boolean bold){TextView t=new TextView(c);t.setText(s);t.setTextSize(size);t.setTextColor(color);if(bold)t.setTypeface(null,Typeface.BOLD);t.setPadding(dp(c,1),dp(c,1),dp(c,1),dp(c,1));return t;}
+ static GradientDrawable shape(Context c,int fill,int radius){GradientDrawable g=new GradientDrawable();g.setCornerRadius(dp(c,radius));g.setColor(fill);g.setStroke(dp(c,1),EDGE);return g;}
+ static void weighted(LinearLayout r,android.view.View v){r.addView(v,new LinearLayout.LayoutParams(0,-2,1));}
+ static String names(HudSnapshot s,List<String> ids){List<String> out=new ArrayList<>();for(String id:ids){String name=id;for(var m:s.own)if(m.id.equals(id)){name=m.name;break;}for(var m:s.opponent)if(m.id.equals(id)){name=m.name;break;}out.add(name);}return String.join(" · ",out);}
+ static String percent(Double n){return n==null?"—":String.format(Locale.ROOT,"%.0f%%",100*Math.max(0,Math.min(1,n)));}
+ static void roster(LinearLayout target,HudSnapshot snap,boolean dense){
+  Context c=target.getContext();target.removeAllViews();side(target,snap.opponent,snap.forecast,true,dense);side(target,snap.own,snap.forecast,false,dense);
+ }
+ static void side(LinearLayout target,List<HudSnapshot.Member> members,BattleForecast.Result f,boolean opponent,boolean dense){
+  Context c=target.getContext();LinearLayout heading=row(c);weighted(heading,txt(c,opponent?"상대 파티":"내 파티",13,BLUE,true));heading.addView(txt(c,members.size()+"/6",11,MUTED,false));target.addView(heading);
+  for(int i=0;i<6;i++){
+   HudSnapshot.Member m=i<members.size()?members.get(i):null;LinearLayout tile=col(c);tile.setPadding(dp(c,6),dp(c,3),dp(c,6),dp(c,3));tile.setBackground(shape(c,m!=null&&m.active?0xff224763:BG,8));LinearLayout top=row(c);
+   if(m!=null){var sprite=AtlasIcons.pokemon(c.getAssets(),m.formId);if(sprite==null)sprite=AtlasIcons.pokemon(c.getAssets(),m.id);AtlasIcons.addImage(top,sprite,m.name+" 스프라이트",dense?27:34);}
+   else top.addView(txt(c,String.format(Locale.ROOT,"%02d",i+1),10,MUTED,false));
+   LinearLayout identity=col(c);LinearLayout name=row(c);weighted(name,txt(c,m==null?"미확인":m.name,dense?11:13,m!=null&&m.fainted?MUTED:TEXT,true));if(m!=null&&(m.active||m.fainted))name.addView(txt(c,m.fainted?"기절":"출전",10,m.fainted?AMBER:GREEN,true));identity.addView(name);
+   if(m!=null){LinearLayout kinds=row(c);for(String type:m.types){AtlasIcons.addType(kinds,type,14);kinds.addView(txt(c,type,10,MUTED,false));}
+    weighted(top,identity);identity.addView(kinds);
+    if(opponent&&f.selection.containsKey(m.id)){LinearLayout pr=col(c);pr.addView(txt(c,percent(f.selection.get(m.id)),13,AMBER,true));pr.addView(txt(c,"선출 추정",9,MUTED,false));top.addView(pr);}
+   }else weighted(top,identity);
+   tile.addView(top);
+   if(m!=null){LinearLayout health=row(c);FrameLayout bar=new FrameLayout(c);bar.setBackgroundColor(0xff334354);LinearLayout.LayoutParams bp=new LinearLayout.LayoutParams(0,dp(c,4),1);bp.rightMargin=dp(c,5);health.addView(bar,bp);health.addView(txt(c,m.hp<0?"HP —":m.hp+"%",10,MUTED,false));tile.addView(health);
+    if(m.hp>=0){android.view.View fill=new android.view.View(c);fill.setBackgroundColor(m.hp<25?0xffef7d86:m.hp<50?AMBER:GREEN);bar.addView(fill,new FrameLayout.LayoutParams(0,-1));bar.post(()->{FrameLayout.LayoutParams p=(FrameLayout.LayoutParams)fill.getLayoutParams();p.width=bar.getWidth()*m.hp/100;fill.setLayoutParams(p);});}
+    if(!dense||m.active){if(!m.moves.isEmpty()){for(int j=0;j<m.moves.size();j++){LinearLayout move=row(c);if(j<m.moveTypes.size())AtlasIcons.addType(move,m.moveTypes.get(j),13);move.addView(txt(c,m.moves.get(j)+" · 확인",10,TEXT,false));tile.addView(move);}}else if(m.active)tile.addView(txt(c,"확인 기술 없음",10,MUTED,false));if(m.active&&!m.abilities.isEmpty())tile.addView(txt(c,"특성 후보 "+String.join(" / ",m.abilities),10,MUTED,false));}
+   }
+   LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,-2);p.bottomMargin=dp(c,3);target.addView(tile,p);
+  }
+ }
+ static void forecast(LinearLayout target,HudSnapshot snap){
+  Context c=target.getContext();target.removeAllViews();BattleForecast.Result f=snap.forecast;
+  target.addView(txt(c,"예상 승률 · 모의 배틀",13,BLUE,true));
+  LinearLayout outcome=row(c);weighted(outcome,txt(c,f.winText(),30,f.hasWinEstimate()&&f.win()>=50?GREEN:AMBER,true));
+  if(f.samples()>0)outcome.addView(txt(c,f.wins+"승 "+f.losses+"패 "+f.draws+"무\n미해결 "+f.unresolved+" / "+f.samples()+"회",11,MUTED,false));target.addView(outcome);
+  if(f.samples()>0)target.addView(txt(c,String.format(Locale.ROOT,"미해결 포함 범위 %.0f~%.0f%% · 완료 결과 기준",f.minWin(),f.maxWin()),10,MUTED,false));
+  else target.addView(txt(c,"양쪽 파티 및 전투 정보 인식 대기",11,MUTED,false));
+  if(!f.recommendation.isEmpty()){target.addView(txt(c,"내 추천 선출",12,BLUE,true));LinearLayout pick=row(c);for(String id:f.recommendation)AtlasIcons.addImage(pick,AtlasIcons.pokemon(c.getAssets(),id),names(snap,List.of(id))+" 스프라이트",29);weighted(pick,txt(c,names(snap,f.recommendation),11,TEXT,true));target.addView(pick);}
+  target.addView(txt(c,"상대 선출 조합 · 모델 추정",12,BLUE,true));
+  if(f.opposition.isEmpty())target.addView(txt(c,"조합 추정 대기",11,MUTED,false));else {
+   for(int i=0;i<Math.min(5,f.opposition.size());i++){BattleForecast.Combo combo=f.opposition.get(i);LinearLayout line=row(c);for(String id:combo.order)AtlasIcons.addImage(line,AtlasIcons.pokemon(c.getAssets(),id),names(snap,List.of(id))+" 스프라이트",24);weighted(line,txt(c,names(snap,combo.order),10,TEXT,false));line.addView(txt(c,percent(combo.probability),12,AMBER,true));target.addView(line);}
+   if(!f.lead.isEmpty()){List<Map.Entry<String,Double>> ranked=new ArrayList<>(f.lead.entrySet());ranked.sort(Map.Entry.<String,Double>comparingByValue().reversed());if(!ranked.isEmpty())target.addView(txt(c,"상대 예상 선봉 "+names(snap,List.of(ranked.get(0).getKey()))+" "+percent(ranked.get(0).getValue()),11,MUTED,false));}
+  }
+  target.addView(txt(c,f.notice,10,MUTED,false));
+ }
+}
