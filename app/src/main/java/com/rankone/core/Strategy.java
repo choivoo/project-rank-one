@@ -39,10 +39,12 @@ public final class Strategy {
  }
  public static final class Selection {public final List<Dex.Species> team;public final double score;Selection(List<Dex.Species> t,double s){team=t;score=s;}}
  public static List<Dex.Species> select(Dex dex,List<Dex.Species> mine,List<Dex.Species> enemy,int n){return bestSelection(dex,mine,enemy,n).team;}
- public static Selection bestSelection(Dex dex,List<Dex.Species> mine,List<Dex.Species> enemy,int n){
+ public static List<Dex.Species> selectConfigured(Dex dex,List<Dex.Species> mine,List<Dex.Species> enemy,int n,Map<String,LiveAdvisor.OwnSet> sets){return bestSelection(dex,mine,enemy,n,sets).team;}
+ public static Selection bestSelection(Dex dex,List<Dex.Species> mine,List<Dex.Species> enemy,int n){return bestSelection(dex,mine,enemy,n,Map.of());}
+ private static Selection bestSelection(Dex dex,List<Dex.Species> mine,List<Dex.Species> enemy,int n,Map<String,LiveAdvisor.OwnSet> sets){
   if(enemy.isEmpty()||mine.isEmpty()||n<1)throw new IllegalArgumentException("파티 필요");
   n=Math.min(n,mine.size());double[][] matrix=new double[mine.size()][enemy.size()];
-  for(int i=0;i<mine.size();i++)for(int j=0;j<enemy.size();j++)matrix[i][j]=match(dex,mine.get(i),enemy.get(j));
+  for(int i=0;i<mine.size();i++)for(int j=0;j<enemy.size();j++)matrix[i][j]=match(dex,mine.get(i),enemy.get(j),sets);
   List<int[]> combos=new ArrayList<>();combinations(combos,new int[n],0,0,mine.size());Selection best=null;
   for(int[] ids:combos){double cover=0,worst=1;for(int e=0;e<enemy.size();e++){double v=-2;for(int i:ids)v=Math.max(v,matrix[i][e]);cover+=v;worst=Math.min(worst,v);}
    for(int lead:ids){double avg=0,low=1;for(double v:matrix[lead]){avg+=v;low=Math.min(low,v);}double score=cover/enemy.size()*.65+worst*.25+avg/enemy.size()*.08+low*.02;
@@ -50,5 +52,5 @@ public final class Strategy {
   }return best;
  }
  private static void combinations(List<int[]> out,int[] chosen,int at,int start,int size){if(at==chosen.length){out.add(chosen.clone());return;}for(int i=start;i<=size-(chosen.length-at);i++){chosen[at]=i;combinations(out,chosen,at+1,i+1,size);}}
- private static double match(Dex d,Dex.Species s,Dex.Species e){double offense=0,defense=0;Battle.Mon from=Battle.Mon.sample(d,s),target=Battle.Mon.sample(d,e);for(Dex.Move m:from.moves)if(Battle.supported(m))offense=Math.max(offense,Battle.damage(from,target,m).max/(double)target.hp*(m.accuracy==0?1:m.accuracy/100.0));for(Dex.Move m:target.moves)if(Battle.supported(m))defense=Math.max(defense,Battle.damage(target,from,m).max/(double)from.hp*(m.accuracy==0?1:m.accuracy/100.0));return Math.min(2,offense)-Math.min(2,defense)+(s.stats[5]>e.stats[5]?0.05:0);}
+ private static double match(Dex d,Dex.Species s,Dex.Species e,Map<String,LiveAdvisor.OwnSet> sets){double offense=0,defense=0;Battle.Mon from=OpponentModel.configured(d,s,sets.get(d.baseId(s)),100),target=Battle.Mon.sample(d,e);for(Dex.Move m:from.moves)if(Battle.supported(m))offense=Math.max(offense,Battle.damage(from,target,m).max/(double)target.hp*(m.accuracy==0?1:m.accuracy/100.0));for(Dex.Move m:target.moves)if(Battle.supported(m))defense=Math.max(defense,Battle.damage(target,from,m).max/(double)from.hp*(m.accuracy==0?1:m.accuracy/100.0));return Math.min(2,offense)-Math.min(2,defense)+(s.stats[5]>e.stats[5]?0.05:0);}
 }
