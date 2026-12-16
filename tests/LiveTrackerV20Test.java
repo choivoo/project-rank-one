@@ -23,6 +23,7 @@ class LiveTrackerV20Test {
   t.update(List.of(l("갸라도스",.72,.10),l("100%",.84,.10),l("한카리아스",.10,.6),l("211/211",.23,.60),l("지진",.6,.75),l("스케일샷",.8,.75)),true);
   ok(t.phase==Observation.Phase.MOVE_MENU&&t.turn==1,"first action menu enters turn 1");
   String firstKey=new BattleForecast.Input(t,Map.of()).key;
+  t.update(List.of());ok(firstKey.equals(new BattleForecast.Input(t,Map.of()).key),"animation OCR blanks do not invalidate board forecast");
   t.update(List.of(l("상대의 갸라도스는 폭포오르기를 썼다!",.15,.7)),true);
   ok(t.opp.confirmedMoves.get("130").contains("waterfall"),"Korean alternate move wording");
   t.update(List.of(l("상대의 갸라도스는 폭포오르기를 썼다!",.15,.7)));
