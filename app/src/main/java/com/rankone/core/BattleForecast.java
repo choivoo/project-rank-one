@@ -81,7 +81,7 @@ public final class BattleForecast {
    int pct=side.fainted.contains(base.id)?0:side.hp.getOrDefault(base.id,100);
    if(!own){var profile=OpponentModel.profile(d,sp,pct,side.evidence.getOrDefault(base.id,OpponentModel.Evidence.empty()),ownSets);List<Battle.Mon> hidden=new ArrayList<>();for(var scenario:OpponentModel.top(profile,8)){Battle.Mon m=scenario.mon.copy();if(!side.megaUsed){var options=d.megaOptions(sp);if(options.size()==1)m.mega=options.get(0);}hidden.add(m);}if(hidden.isEmpty())hidden.add(Battle.Mon.sample(d,sp));result.put(base.id,hidden);continue;}
    LiveAdvisor.OwnSet registered=ownSets.get(base.id);
-   if(registered!=null){Battle.Mon m=OpponentModel.configured(d,sp,registered,pct);if(!side.currentMoves.isEmpty()&&sp.id.equals(side.active)&&!known.isEmpty()){Battle.Mon current=new Battle.Mon(sp,known,m.stats);current.hp=m.hp;current.configure(m.ability,m.item);current.mega=m.mega;m=current;}if(side.megaUsed)m.mega=null;result.put(base.id,List.of(m));continue;}
+   if(registered!=null){Battle.Mon m=OpponentModel.configured(d,sp,registered,pct);if(!side.currentMoves.isEmpty()&&sp.id.equals(side.active)&&!known.isEmpty()){Battle.Mon current=new Battle.Mon(sp,known,m.stats);current.hp=m.hp;current.configure(m.ability,m.item);current.mega=m.mega;m=current;}if(side.megaUsed)m.mega=null;side.evidence.getOrDefault(base.id,OpponentModel.Evidence.empty()).apply(m);result.put(base.id,List.of(m));continue;}
    List<Battle.Mon> hypotheses=OpponentInference.hypotheses(d,sp,pct,known);
    if(hypotheses.isEmpty())hypotheses=List.of(Battle.Mon.sample(d,sp));List<Battle.Mon> copy=new ArrayList<>();int variant=0;
    for(Battle.Mon h:hypotheses){Battle.Mon m=h.copy();LiveAdvisor.OwnSet saved=own?ownSets.get(base.id):null;
@@ -90,7 +90,7 @@ public final class BattleForecast {
     m.configure(ability,saved!=null?saved.item:"");m.hp=Math.max(0,Math.min(m.stats[0],(int)Math.ceil(m.stats[0]*pct/100.0)));
     if(own&&sp.id.equals(side.active)&&!side.currentMoves.isEmpty()&&!known.isEmpty()){Battle.Mon a=new Battle.Mon(sp,known,m.stats);a.hp=m.hp;a.configure(ability,m.item);m=a;}
     if(!side.megaUsed){List<Dex.Species> options=d.megaOptions(sp);if(options.size()==1)m.mega=options.get(0);}
-    copy.add(m);variant++;
+    side.evidence.getOrDefault(base.id,OpponentModel.Evidence.empty()).apply(m);copy.add(m);variant++;
    }result.put(base.id,copy);
   }return result;
  }
