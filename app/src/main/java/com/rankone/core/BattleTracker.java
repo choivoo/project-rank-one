@@ -24,6 +24,8 @@ public final class BattleTracker {
  public static final class SideState {
   public final Set<String> party=new LinkedHashSet<>(),fainted=new LinkedHashSet<>(),eligibleBench=new LinkedHashSet<>(),entered=new LinkedHashSet<>();
   public final Map<String,String> forms=new LinkedHashMap<>();
+  public final Set<String> trustedEntered=new LinkedHashSet<>();
+  private long hudFrame=-100;private long hudTime;
   public String active;public int hpPercent=-1,hpCurrent=-1,hpMax=-1;public double hpX=-1,hpY=-1;
   public boolean megaUsed;public String megaSpecies;
   public final Map<String,Integer> lastHp=new LinkedHashMap<>();
@@ -112,7 +114,73 @@ public final class BattleTracker {
  public final SideState own=new SideState(),opp=new SideState();
  public int turn;public Observation.Phase phase=Observation.Phase.UNKNOWN;public String result="";public boolean turnFromScreen;
  public final List<String> events=new ArrayList<>();
- private boolean awaitingNextTurn,battleStarted;
+ private boolean awaitingNextTurn,battleStarted,strictLive;
+ private long frameSerial;
+ /** Capture mode requires an independently paired name/HP on each side. Offline fixtures may use the flexible parser. */
+ public void requireLiveHud(){strictLive=true;}
+ public boolean strictLive(){return strictLive;}
+ public boolean currentHud(SideState side){return !strictLive||side.active!=null&&side.hpPercent>=0&&frameSerial-side.hudFrame<=3&&System.nanoTime()-side.hudTime<3_000_000_000L;}
+ public boolean livePairReady(){return currentHud(own)&&currentHud(opp);}
+ public String liveHudStatus(){return "실제 대면 · 내 "+(currentHud(own)&&own.active!=null?name(own.active)+" "+(own.hpPercent<0?"HP 미확인":own.hpPercent+"%"):"확인 대기")+" / 상대 "+(currentHud(opp)&&opp.active!=null?name(opp.active)+" "+(opp.hpPercent<0?"HP 미확인":opp.hpPercent+"%"):"확인 대기");}
+ public void invalidateLiveHud(){if(strictLive){own.hudFrame=opp.hudFrame=-100;}}
+ private record HudPair(String id,Line name,Line hp,double cost){}
+ private static boolean edge(Line l){return l.cy()<.31||l.cy()>.57;}
+ private static boolean sameEdge(Line a,Line b){return a.cy()<.34&&b.cy()<.34||a.cy()>.55&&b.cy()>.55;}
+ /** One HP observation can belong to only one name. A name must be an exact species/alias in the HUD, not a roster or dialogue mention. */
+ private HudPair findPair(List<Line> lines,boolean opponent){
+  List<HudPair> possible=new ArrayList<>();
+  for(Line h:lines){
+   String raw=h.text.trim();String c=raw.replaceAll("\\s+","").toLowerCase(Locale.ROOT);
+   if(!edge(h)||c.contains("pp")||c.contains("기술")||c.length()>28)continue;
+   Matcher f=FRACTION.matcher(raw),pct=PCT.matcher(raw);
+   if(opponent){if(!pct.find()||Integer.parseInt(pct.group(1))>100||f.find())continue;}
+   else {if(!f.find())continue;int cur=Integer.parseInt(f.group(1)),max=Integer.parseInt(f.group(2));if(cur>max||max==0)continue;}
+   for(Line n:lines){
+    if(!edge(n)||!sameEdge(n,h)||Math.abs(n.cx()-h.cx())>.23||Math.abs(n.cy()-h.cy())>.13)continue;
+    String txt=n.text.replaceAll("(?i)lv[. ]*[0-9]+","").replaceAll("[0-9]+\\s*/\\s*[0-9]+","").replaceAll("[0-9]+\\s*%","").replace("♂","").replace("♀","").replace("상대의","").replaceFirst("^상대\\s+","").trim();
+    Set<String> ids=identity.candidates(txt);if(ids.size()!=1)continue;
+    String id=ids.iterator().next();if(!opponent&&!registeredOwn.isEmpty()&&!registeredOwn.contains(base(id)))continue;
+    // The Korean Champions HUD uses a narrow name strip and an adjacent health figure.
+    if(n.cx()>.43&&n.cx()<.57||h.cx()>.43&&h.cx()<.57)continue;
+    if((n.cx()<.5)!=(h.cx()<.5))continue;
+    double cost=Math.hypot((n.cx()-h.cx())*.80,(n.cy()-h.cy())*1.5);
+    if(n==h)cost=0;else if(Math.hypot(n.cx()-h.cx(),(n.cy()-h.cy())*1.5)>=layout.hpRadius)continue;
+    possible.add(new HudPair(id,n,h,cost));
+   }
+  }
+  possible.sort(Comparator.comparingDouble(HudPair::cost));
+  if(possible.isEmpty())return null;
+  HudPair first=possible.get(0);
+  for(int j=1;j<possible.size();j++){HudPair other=possible.get(j);if(!base(first.id).equals(base(other.id))&&other.cost-first.cost<.025)return null;}
+  return first;
+ }
+ private void acceptHud(SideState side,HudPair pair){
+  if(pair==null)return;
+  String id=form(side,pair.id),b=base(id);
+  String former=side.active==null?null:base(side.active);
+  // A false appearance or earlier weak selection cannot block a verified HUD.
+  if(former!=null&&!former.equals(b)&&!side.trustedEntered.contains(former)){side.entered.remove(former);side.lastHp.remove(former);side.visualOnly.remove(former);if(Objects.equals(side.firstLead,former))side.firstLead=null;}
+  if(side.entered.size()>=3&&!side.entered.contains(b)){String weak=side.entered.stream().filter(x->!side.trustedEntered.contains(x)).findFirst().orElse(null);if(weak!=null){side.entered.remove(weak);side.lastHp.remove(weak);}else{side.hudFrame=-100;events.add("출전 기록 충돌 · 보정 필요");return;}}
+  if(side.party.size()>=6&&!side.party.contains(b)){
+   String weak=side.party.stream().filter(x->!side.trustedEntered.contains(x)&&!side.entered.contains(x)&&side.visualIdentities.contains(x)).findFirst().orElse(null);
+   if(weak==null)weak=side.party.stream().filter(x->!side.trustedEntered.contains(x)&&!side.entered.contains(x)).findFirst().orElse(null);
+   if(weak==null){side.hudFrame=-100;return;}side.party.remove(weak);side.visualIdentities.remove(weak);side.forms.remove(weak);if(side==opp)manualOpp.remove(weak);
+  }
+  if(side.fainted.contains(b)){Matcher f=FRACTION.matcher(pair.hp.text),p=PCT.matcher(pair.hp.text);boolean alive=f.find()?Integer.parseInt(f.group(1))>0:p.find()&&Integer.parseInt(p.group(1))>0;if(!alive)return;side.fainted.remove(b);}
+  side.party.add(b);rememberForm(side,id);side.visualOnly.remove(b);side.visualIdentities.remove(b);side.registeredOnly.remove(b);
+  noteEnter(side,id);side.trustedEntered.add(b);
+  if(side.megaSpecies!=null&&base(side.megaSpecies).equals(b))id=side.megaSpecies;
+  if(former==null||!former.equals(b)){cancelImpact();side.hpPercent=-1;side.hpCurrent=side.hpMax=-1;events.add((side==opp?"상대 ":"내 ")+name(id)+" · HUD 직접 확인");}
+  side.active=id;attachHp(side,pair.name,List.of(pair.hp));side.hudFrame=frameSerial;side.hudTime=System.nanoTime();
+  if(side==own)ownHudY=pair.name.cy();else oppHudY=pair.name.cy();
+ }
+ /** Re-read only the enlarged HUD strips without erasing the current menu. */
+ public boolean refreshHudOnly(List<Line> lines){
+  if(!strictLive||!battleStarted||!result.isEmpty())return false;
+  HudPair a=findPair(lines,false),b=findPair(lines,true);
+  if(a!=null&&b!=null&&a.name==b.name)return false;
+  acceptHud(own,a);acceptHud(opp,b);return a!=null||b!=null;
+ }
  public boolean previewAllowed(){return !battleStarted&&result.isEmpty();}
  public boolean battleStarted(){return battleStarted;}
  public String form(SideState side,String id){return side.forms.getOrDefault(base(id),id);}
@@ -144,7 +212,7 @@ public final class BattleTracker {
  private final Set<String> registeredOwn=new LinkedHashSet<>(),manualOpp=new LinkedHashSet<>();
  public Set<String> manualOpponentIds(){return Collections.unmodifiableSet(manualOpp);}
  public void seedOwn(Collection<String> ids){for(String id:ids)if(dex.species.containsKey(id)&&own.party.size()<6){registeredOwn.add(base(id));rememberForm(own,id);if(own.party.add(base(id)))own.registeredOnly.add(base(id));}}
- public void manualOpponent(Collection<String> ids){Set<String> next=new LinkedHashSet<>();for(String id:ids)if(dex.species.containsKey(id)&&next.size()<6)next.add(base(id));if(!next.containsAll(opp.entered)&&!opp.entered.isEmpty())return;opp.party.clear();opp.party.addAll(next);opp.forms.keySet().retainAll(next);for(String id:ids)rememberForm(opp,id);manualOpp.clear();manualOpp.addAll(next);opp.visualIdentities.clear();if(previewAllowed()&&own.active==null&&opp.active==null)phase=Observation.Phase.PREVIEW;events.add("상대 파티 사용자 확인 "+next.size());}
+ public boolean manualOpponent(Collection<String> ids){Set<String> next=new LinkedHashSet<>();for(String id:ids)if(dex.species.containsKey(id)&&next.size()<6)next.add(base(id));Set<String> verified=strictLive?opp.trustedEntered:opp.entered;next.addAll(verified);if(next.size()>6){events.add("상대 보정 충돌 · 실제 출전 포켓몬을 포함하세요");return false;}opp.party.clear();opp.party.addAll(next);opp.entered.retainAll(next);opp.lastHp.keySet().retainAll(next);opp.forms.keySet().retainAll(next);for(String id:ids)rememberForm(opp,id);manualOpp.clear();manualOpp.addAll(next);opp.visualIdentities.clear();if(previewAllowed()&&own.active==null&&opp.active==null)phase=Observation.Phase.PREVIEW;events.add("상대 파티 사용자 확인 "+next.size());return true;}
  public boolean beforeActive(){return !battleStarted&&turn==0&&own.active==null&&opp.active==null&&result.isEmpty();}
  public Set<String> ownRegistered(){return Collections.unmodifiableSet(registeredOwn);}
 
@@ -161,12 +229,16 @@ public final class BattleTracker {
  /** Feed one recognized frame. Returns the frame-level observation. */
  public Observation update(List<Line> lines){return update(lines,false);}
  public Observation update(List<Line> lines,boolean visualPreview){
-  String raw=joined(lines);String normalized=Dex.normalize(raw);
+  String raw=joined(lines);String normalized=Dex.normalize(raw);frameSerial++;
   if(turn>0||own.active!=null||opp.active!=null)battleStarted=true;
   if(normalized.contains("급소")||normalized.contains("반동")||normalized.contains("날씨")||normalized.contains("독데미지")||normalized.contains("화상데미지")||normalized.contains("회복")||normalized.contains("열매")||normalized.contains("스텔스록")||normalized.contains("압정"))cancelImpact();
   Observation obs=Observation.parse(dex,identity,raw);
   speciesCache.clear();Observation.Phase previous=phase;Observation.Phase detected=obs.phase;
   int moveLabels=0;boolean explicitAction=false;for(Line l:lines){if(fuzzyMove(l.text)!=null)moveLabels++;String n=Dex.normalize(l.text);List<String> named=speciesIn(l.text);if(named.size()==1&&actionLine(l.text,n,named.get(0)))explicitAction=true;if(!battleStarted&&n.equals("선출"))detected=Observation.Phase.PREVIEW;}
+  boolean command=lines.stream().anyMatch(l->Dex.normalize(l.text).equals("싸운다")||Dex.normalize(l.text).equals("싸우기")||Dex.normalize(l.text).equals("fight")||Dex.normalize(l.text).equals("command"));
+  HudPair ownPair=strictLive?findPair(lines,false):null,oppPair=strictLive?findPair(lines,true):null;
+  if(strictLive&&ownPair!=null&&oppPair!=null&&ownPair.name==oppPair.name){ownPair=null;oppPair=null;}
+  if(strictLive&&(ownPair!=null&&oppPair!=null||command&&!visualPreview&&detected!=Observation.Phase.PREVIEW)){battleStarted=true;if(command&&detected!=Observation.Phase.SWITCH_MENU&&detected!=Observation.Phase.BATTLE_RESULT)detected=Observation.Phase.MOVE_MENU;}
   if(explicitAction&&detected!=Observation.Phase.BATTLE_RESULT)detected=Observation.Phase.RESOLVING;
   if(moveLabels>=2&&!(visualPreview&&!battleStarted)&&detected!=Observation.Phase.BATTLE_RESULT&&detected!=Observation.Phase.SWITCH_MENU&&detected!=Observation.Phase.RESOLVING)detected=Observation.Phase.MOVE_MENU;
   if(detected==Observation.Phase.BATTLE_RESULT){if(result.isEmpty()){result=obs.result;events.add("결과 "+result);}battleStarted=true;}
@@ -190,6 +262,7 @@ public final class BattleTracker {
   // 3) species lines with side + position
   double split=layout.previewSplitX;
   List<Line> hpLines=new ArrayList<>();for(Line l:lines){String n=Dex.normalize(l.text);if(!n.contains("pp")&&!n.contains("기술")&&fuzzyMove(l.text)==null&&(PCT.matcher(l.text).find()||FRACTION.matcher(l.text).find()))hpLines.add(l);}
+  if(strictLive&&battleStarted&&phase!=Observation.Phase.BATTLE_RESULT){acceptHud(own,ownPair);acceptHud(opp,oppPair);}
   // Only preview-column evidence can populate the unselected roster.
   for(Line l:lines){
    String text=l.text,n=Dex.normalize(text);List<String> species=speciesIn(text);if(species.isEmpty())continue;
@@ -210,6 +283,7 @@ public final class BattleTracker {
    boolean enter=entryMessage(n)&&!n.contains("선택");
    boolean actor=actionLine(text,n,id)||n.contains("먹었다")||n.contains("열매")||n.contains("잠들")||n.contains("화상")||n.contains("마비")||n.contains("독에")||n.contains("녹았다")||n.contains("기절")||n.contains("메가진화")||n.contains("특성")||n.contains("발동")||n.contains("올랐다")||n.contains("떨어졌다")||n.contains("걸렸다")||n.contains("회복")||n.contains("버텼");
    boolean hud=species.size()==1&&isHud(l,species)&&!actor&&!enter&&phase!=Observation.Phase.SWITCH_MENU&&(nearest(l,hpLines)!=null||n.contains("lv")||n.contains("레벨")||phase==Observation.Phase.MOVE_MENU&&(ownHudY>=0&&Math.abs(l.cy()-ownHudY)<.045||oppHudY>=0&&Math.abs(l.cy()-oppHudY)<.045));
+   if(strictLive)hud=false;
    if(opponent==null&&hud)opponent=inferHudSide(l,id,hpLines);
    if(opponent==null&&(enter||actor)){
     // Unprefixed text is own only when it names the known own active or an explicit own entrance.
@@ -226,13 +300,18 @@ public final class BattleTracker {
    if(side==opp&&!manualOpp.isEmpty()&&!side.party.contains(b)&&!enter)continue;
    if(actor&&species.size()==1){
     evidence(side,sp,n,true);Dex.Move seen=revealedMove(n,sp);if(seen!=null&&actionLine(text,n,id)){
-     if(side.active==null&&side.party.contains(b)&&!side.fainted.contains(b)&&side.entered.size()<3){noteEnter(side,sp);side.active=sp;side.hpPercent=side.lastHp.getOrDefault(b,-1);events.add((opponent?"상대 ":"내 ")+name(sp)+" 출전 확인");}
+     if(!strictLive&&side.active==null&&side.party.contains(b)&&!side.fainted.contains(b)&&side.entered.size()<3){noteEnter(side,sp);side.active=sp;side.hpPercent=side.lastHp.getOrDefault(b,-1);events.add((opponent?"상대 ":"내 ")+name(sp)+" 출전 확인");}
      observeMove(side,sp,seen);
     }
     if(n.contains("기절")){side.entered.add(b);if(side.fainted.add(b))events.add((opponent?"상대 ":"내 ")+name(sp)+" 기절");if(side.active!=null&&base(side.active).equals(b)){side.hpPercent=0;side.lastHp.put(b,0);}continue;}
    }
    // Damage, move, ability and status messages do not change the active Pokémon.
    if(!enter&&!hud&&!(n.contains("메가진화")&&side.active!=null&&base(side.active).equals(b)))continue;
+   if(strictLive&&enter){
+    HudPair anchor=side==own?ownPair:oppPair;
+    if(anchor!=null&&!base(anchor.id).equals(b))continue;
+    if(anchor==null&&side.active!=null&&!base(side.active).equals(b))side.hudFrame=-100;
+   }
    if(side.fainted.contains(b)||side.entered.size()>=3&&!side.entered.contains(b))continue;
    if(side.party.size()>=6&&!side.party.contains(b)){String weak=side.visualIdentities.stream().filter(x->!side.entered.contains(x)).findFirst().orElse(null);if(weak==null)continue;side.party.remove(weak);side.visualIdentities.remove(weak);side.forms.remove(weak);}
    side.party.add(b);rememberForm(side,sp);
@@ -240,6 +319,7 @@ public final class BattleTracker {
    if(side.megaSpecies!=null&&base(side.megaSpecies).equals(b))sp=side.megaSpecies;
    if(side.active==null||!base(side.active).equals(b)){cancelImpact();side.active=sp;side.hpPercent=side.lastHp.getOrDefault(b,-1);side.hpCurrent=side.hpMax=-1;events.add((opponent?"상대 ":"내 ")+name(sp)+" 등장");}else side.active=sp;
    if(hud)attachHp(side,l,hpLines);
+   if(strictLive&&enter)side.trustedEntered.add(b);
   }
   return obs;
  }
@@ -250,6 +330,7 @@ public final class BattleTracker {
   if(ocrConflict||!dex.species.containsKey(id))return false;
   SideState side=opponent?opp:own;String b=base(id);
   if(preview){if(!previewAllowed()||phase!=Observation.Phase.PREVIEW||side.party.size()>=6&&!side.party.contains(b)||side==own&&!registeredOwn.isEmpty()&&!registeredOwn.contains(b)||side==opp&&!manualOpp.isEmpty()&&!manualOpp.contains(b))return false;if(side.party.add(b))side.visualIdentities.add(b);rememberForm(side,id);side.registeredOnly.remove(b);return true;}
+  if(strictLive)return false; // Visual candidates cannot replace a current battle HUD identity.
   if(phase!=Observation.Phase.MOVE_MENU&&phase!=Observation.Phase.SWITCH_MENU&&phase!=Observation.Phase.RESOLVING)return false;
   if(side.fainted.contains(b)||side.entered.size()>=3&&!side.entered.contains(b)||side.party.size()>=6&&!side.party.contains(b)||side==own&&!registeredOwn.isEmpty()&&!registeredOwn.contains(b))return false;
   if(side.active!=null&&!base(side.active).equals(b)){
