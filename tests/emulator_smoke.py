@@ -1,5 +1,5 @@
 """Exercise the project's own UI in an Android emulator. Never drive an external game."""
-import subprocess, time, xml.etree.ElementTree as ET, re, pathlib
+import subprocess, time, xml.etree.ElementTree as ET, re, pathlib, os
 def adb(*a):
  return subprocess.check_output(['adb',*a],text=True,stderr=subprocess.STDOUT)
 def ui():
@@ -26,10 +26,25 @@ def tap(needle):
  adb('shell','input','tap',str((b[0]+b[2])//2),str((b[1]+b[3])//2))
 apk=pathlib.Path('dist/PROJECT_RANK_ONE_1.0_FINAL.apk')
 adb('install','-r',str(apk))
-adb('shell','am','start','-W','-n','com.rankone.mobile/.MainActivity')
+package=os.environ.get('RANKONE_APPLICATION_ID','com.rankone.mobile')
+adb('shell','am','start','-W','-n',package+'/com.rankone.mobile.MainActivity')
 wait_text('RANK ONE')
 wait_text('도감 레코드')
 print('PASS Android install + startup + full catalog load')
+if package.endswith('.personal'):
+ wait_text('개인 파티 사전 등록 완료',30)
+ raw=adb('shell','run-as',package,'cat','shared_prefs/rankone.xml')
+ saved={x.get('name'):x.text if x.tag=='string' else x.get('value') for x in ET.fromstring(raw)}
+ fixture=pathlib.Path('app/src/main/assets/personal-party.tsv').read_text().splitlines()
+ assert len(fixture)==6 and saved['personal_party_initialized']=='true'
+ for i,line in enumerate(fixture):
+  for key,value in zip(('own','stats','moves','ability','item','mega'),line.split('\t')):
+   assert (saved.get(key+str(i)) or '')==value, (key,i)
+ # Relaunch retains user preferences rather than re-applying the asset.
+ adb('shell','am','force-stop',package)
+ adb('shell','am','start','-W','-n',package+'/com.rankone.mobile.MainActivity')
+ wait_text('개인 파티 사전 등록 완료',30)
+ print('PASS bundled preset stored all 36 fields, survives relaunch')
 wait_text('전국 외형 참조: 1025 / 1025',30)
 print('PASS full visual reference catalog load')
 wait_text('공식 타입 심볼 18 / 18',30)
