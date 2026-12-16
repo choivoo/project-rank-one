@@ -1,18 +1,22 @@
 package com.rankone.mobile;
 import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.content.res.AssetManager;
 import com.rankone.core.*;
 import java.util.*;
 /** Finds symmetric preview icon layouts using registered own-team anchors.
  * It never treats a weak match or the fallback geometry as a real opponent. */
 final class AutoPreviewScanner {
  private static final class Grid {final List<VisualIdentity.Region> own,opp;final boolean leftCrop;Grid(List<VisualIdentity.Region>a,List<VisualIdentity.Region>b,boolean c){own=a;opp=b;leftCrop=c;}}
- private final SpeciesVision icons;private final SpeciesVision broadIcons;
+ private final SpeciesVision icons;private final SpeciesVision broadIcons;private final Dex dex;private final PreviewTypeHints typeHints;
  private final Set<String> eligible=new HashSet<>();
  private final List<Grid> candidates=new ArrayList<>();
  private final Map<Integer,String> last=new HashMap<>();private final Map<Integer,Integer> streak=new HashMap<>();
  private int cursor,slotCursor;private final int[] misses=new int[6];private final String[] confirmed=new String[6];private final String[] hints=new String[6];private final Map<Integer,List<String>> alternatives=new HashMap<>();
  record SlotChoices(int index,String confirmed,List<String> ids){}private Grid locked;private int anchorCount;private PreviewGeometry.Rows actual;
- AutoPreviewScanner(SpeciesVision source,Dex d){
+ AutoPreviewScanner(SpeciesVision source,Dex d,AssetManager assets){
+  dex=d;Map<String,int[]> refsByType=new HashMap<>();for(int i=0;i<PreviewTypeHints.API_TYPES.length;i++)try(var in=assets.open("generated/vision/types/"+(i+1)+".png")){Bitmap img=BitmapFactory.decodeStream(in);if(img==null)continue;Bitmap small=Bitmap.createScaledBitmap(img,PreviewTypeHints.SIZE,PreviewTypeHints.SIZE,true);int[] a=new int[PreviewTypeHints.SIZE*PreviewTypeHints.SIZE];small.getPixels(a,0,PreviewTypeHints.SIZE,0,0,PreviewTypeHints.SIZE,PreviewTypeHints.SIZE);refsByType.put(PreviewTypeHints.API_TYPES[i],a);if(small!=img)small.recycle();img.recycle();}catch(Exception ignored){}
+  typeHints=new PreviewTypeHints(refsByType);
   for(Dex.Species p:d.battleList())eligible.add(d.baseId(p));
   List<SpeciesVision.Ref> refs=new ArrayList<>();
   for(var r:source.refs)if(r.view.startsWith("champions-icon")){refs.add(r);eligible.add(source.base(r.id));}
@@ -42,31 +46,55 @@ final class AutoPreviewScanner {
   double left=Math.max(0,x-w/2),top=Math.max(0,y-h/2);w=Math.min(w,1-left);h=Math.min(h,1-top);
   return VisualIdentity.Region.parse(100*left+","+100*top+","+100*w+","+100*h);
  }
+ private Set<String> badgeTypes(Bitmap bmp,PreviewGeometry.Rows rows,int slot,long deadline){
+  double pitch=rows.pitch(true),aspect=bmp.getHeight()/(double)bmp.getWidth(),cy=rows.center(slot,true),cx=rows.rightIcon();
+  List<PreviewTypeHints.Tile> hits=new ArrayList<>();int size=PreviewTypeHints.SIZE;int[] px=new int[size*size];
+  // Search only to the right of the creature, near the upper half of the red card.
+  for(double scale:new double[]{.34,.42,.27})for(double dy:new double[]{-.30,-.12,.08})for(double dx=.53;dx<=1.95;dx+=.13){
+   if(System.nanoTime()>deadline)return PreviewTypeHints.twoBadges(hits);
+   double side=pitch*scale,x=cx+dx*pitch*aspect,y=cy+dy*pitch;double left=x-side*aspect*.5,top=y-side*.5;
+   if(left<0||left+side*aspect>1||top<0||top+side>1)continue;
+   for(int i=0;i<size;i++)for(int j=0;j<size;j++){int xx=Math.min(bmp.getWidth()-1,(int)((left+(j+.5)*side*aspect/size)*bmp.getWidth()));int yy=Math.min(bmp.getHeight()-1,(int)((top+(i+.5)*side/size)*bmp.getHeight()));px[i*size+j]=bmp.getPixel(xx,yy);}
+   var m=typeHints.match(px);if(m!=null)hits.add(new PreviewTypeHints.Tile(m.type(),x/aspect,y,side,m.score()));
+  }
+  return PreviewTypeHints.twoBadges(hits);
+ }
+ private SpeciesVision.Result search(SpeciesVision v,byte[] image,Set<String> allowed,boolean exact){return exact?v.searchExact(image,allowed):v.search(image,allowed);}
  private String actualId(Bitmap bmp,PreviewGeometry.Rows rows,int slot,boolean opponent,Set<String> allowed,long deadline){
   try{
    List<SpeciesVision.Result> variants=new ArrayList<>();
+   Set<String> badges=opponent?badgeTypes(bmp,rows,slot,Math.min(deadline,System.nanoTime()+10_000_000L)):Set.of();
+   Set<String> pool=allowed;boolean exact=false;
+   if(badges.size()==2){Set<String> filtered=new HashSet<>();for(String id:icons.ids){Dex.Species sp=dex.species.get(id);if(sp!=null&&(allowed.contains(id)||allowed.contains(icons.base(id)))&&PreviewTypeHints.compatible(sp,badges))filtered.add(id);}if(!filtered.isEmpty()){pool=filtered;exact=true;}}
    // Distinct tight/shifted crops exclude adjacent type and sex badges.
    double[][] crops={{1,0},{.84,0},{.86,-.13},{.86,.13}};
    int phase=variantCursor[slot]++%3;
-   variants.add(icons.search(VisualStore.previewIcon(bmp,iconRegion(bmp,rows,slot,opponent,1,0),opponent),allowed));
-   for(int j=0;j<2&&System.nanoTime()<deadline;j++){double[] v=crops[1+(phase+j)%3];variants.add(icons.search(VisualStore.previewIcon(bmp,iconRegion(bmp,rows,slot,opponent,v[0],v[1]),opponent),allowed));}
+   variants.add(search(icons,VisualStore.previewIcon(bmp,iconRegion(bmp,rows,slot,opponent,1,0),opponent),pool,exact));
+   for(int j=0;j<2&&System.nanoTime()<deadline;j++){double[] v=crops[1+(phase+j)%3];variants.add(search(icons,VisualStore.previewIcon(bmp,iconRegion(bmp,rows,slot,opponent,v[0],v[1]),opponent),pool,exact));}
    var decision=PreviewConsensus.decide(icons,variants);
+   List<SpeciesVision.Result> primary=List.copyOf(variants);
    if(opponent&&decision.id()==null&&System.nanoTime()<deadline){
     // Retry unresolved slots against the alternate sprite family, without relaxing confidence.
-    for(double shift:new double[]{-.20,.20}){if(System.nanoTime()>=deadline)break;variants.add(broadIcons.search(VisualStore.previewIcon(bmp,iconRegion(bmp,rows,slot,true,.98,shift),true),allowed));}
+    for(double shift:new double[]{-.20,.20}){if(System.nanoTime()>=deadline)break;variants.add(search(broadIcons,VisualStore.previewIcon(bmp,iconRegion(bmp,rows,slot,true,.98,shift),true),pool,exact));}
     decision=PreviewConsensus.decide(icons,variants);
    }
    if(opponent){alternatives.put(slot,decision.candidates());hints[slot]=decision.candidates().isEmpty()?null:decision.candidates().get(0);}
-   return decision.id();
+   String chosen=decision.id();
+   if(opponent&&chosen!=null){String family=icons.base(chosen);long strong=primary.stream().filter(v->v.confident&&!v.candidates.isEmpty()&&icons.base(v.candidates.get(0).id).equals(family)).count();
+    Dex.Species sp=dex.species.get(chosen);
+    if(strong<2&&!(badges.size()==2&&strong>=1&&PreviewTypeHints.compatible(sp,badges)))return null;
+    if(badges.size()==2&&!PreviewTypeHints.compatible(sp,badges))return null;
+   }
+   return chosen;
   }catch(RuntimeException e){if(opponent){alternatives.remove(slot);hints[slot]=null;}return null;}
  }
  private final int[] variantCursor=new int[6];
  List<SlotChoices> choices(){List<SlotChoices> out=new ArrayList<>();for(int i=0;i<6;i++)out.add(new SlotChoices(i,confirmed[i],alternatives.getOrDefault(i,List.of())));return List.copyOf(out);}
  private void observe(String id,int slot,BattleTracker t){
-  if(id==null){if(++misses[slot]>=4){last.remove(slot);streak.remove(slot);}return;}
+  if(id==null){if(++misses[slot]>=4){last.remove(slot);streak.remove(slot);if(confirmed[slot]!=null&&!t.opp.trustedEntered.contains(icons.base(confirmed[slot]))){t.removeVisualPreview(confirmed[slot]);confirmed[slot]=null;}}return;}
   misses[slot]=0;
   int n=id.equals(last.get(slot))?streak.getOrDefault(slot,0)+1:1;last.put(slot,id);streak.put(slot,n);
-  if(n>=2){
+  if(n>=3){
    for(int i=0;i<6;i++)if(i!=slot&&confirmed[i]!=null&&icons.base(id).equals(icons.base(confirmed[i])))return;
    String old=confirmed[slot];if(old!=null&&!icons.base(old).equals(icons.base(id)))t.removeVisualPreview(old);
    if(t.applyVisual(id,true,true,false))confirmed[slot]=id;
@@ -88,7 +116,7 @@ final class AutoPreviewScanner {
   int checked=0;while(checked<6&&(checked==0||System.nanoTime()<deadline)){
    int slot=slotCursor++%6;checked++;
    String id=actualId(bmp,actual,slot,true,eligible,deadline);observe(id,slot,t);
-   if(System.nanoTime()<deadline){String own=actualId(bmp,actual,slot,false,t.ownRegistered(),deadline);if(own!=null)t.applyVisual(own,false,true,false);}
+   
   }
   return "선출 카드 6슬롯 발견 · 상대 "+t.opp.party.size()+"/6 · 미확정 슬롯 재검증";
  }
@@ -105,7 +133,7 @@ final class AutoPreviewScanner {
   }
   if(locked==null)return "외형 위치 자동 탐색 · 내 기준 "+anchorCount+"/6 · 상대 수동 보정 가능";
   for(int j=0;j<6&&(j==0||System.nanoTime()<deadline);j++){int i=slotCursor++%6;
-   try{var r=icons.search(VisualStore.catalogCrop(bmp,crop(bmp,locked.opp.get(i),locked.leftCrop)),eligible);var d=PreviewConsensus.decide(icons,List.of(r));alternatives.put(i,d.candidates());hints[i]=d.candidates().isEmpty()?null:d.candidates().get(0);observe(d.id(),i,t);}catch(RuntimeException ignored){}
+   try{var r=icons.search(VisualStore.catalogCrop(bmp,crop(bmp,locked.opp.get(i),locked.leftCrop)),eligible);var d=PreviewConsensus.decide(icons,List.of(r));alternatives.put(i,d.candidates());hints[i]=d.candidates().isEmpty()?null:d.candidates().get(0);/* Fallback grid is a candidate only; do not promote unverified coordinates. */}catch(RuntimeException ignored){}
   }
   return "자동 외형 위치 후보 · 상대 "+t.opp.party.size()+"/6 (시각 추정)";
  }
