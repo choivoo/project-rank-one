@@ -7,16 +7,16 @@ import java.util.*;
  * representative legal moves/sets; hidden effects are not invented as observed facts. */
 public final class BattleForecast {
  public static final class SideInput {
-  public final List<String> party;public final Set<String> entered,fainted;public final String active;
+  public final Map<String,String> forms;public final List<String> party;public final Set<String> entered,fainted;public final String active;
   public final Map<String,Integer> hp;public final Map<String,Set<String>> observed;public final List<String> currentMoves;public final boolean megaUsed;public final Map<String,OpponentModel.Evidence> evidence;
   SideInput(BattleTracker.SideState side,Dex dex,List<String> currentMoves){
-   party=List.copyOf(side.party);Set<String> e=new LinkedHashSet<>(side.entered);e.addAll(side.fainted);e.addAll(side.eligibleBench);
+   party=List.copyOf(side.party);forms=Map.copyOf(side.forms);Set<String> e=new LinkedHashSet<>(side.entered);e.addAll(side.fainted);e.addAll(side.eligibleBench);
    active=side.active;if(active!=null)e.add(dex.baseSpecies.getOrDefault(active,active));entered=Set.copyOf(e);fainted=Set.copyOf(side.fainted);
    Map<String,Integer> h=new HashMap<>(side.lastHp);if(active!=null&&side.hpPercent>=0)h.put(dex.baseSpecies.getOrDefault(active,active),side.hpPercent);hp=Map.copyOf(h);
    Map<String,Set<String>> m=new HashMap<>();side.confirmedMoves.forEach((k,v)->m.put(k,Set.copyOf(v)));observed=Map.copyOf(m);
    this.currentMoves=List.copyOf(currentMoves);megaUsed=side.megaUsed;Map<String,OpponentModel.Evidence> ev=new LinkedHashMap<>();for(String id:party)ev.put(id,OpponentModel.Evidence.from(side,id));evidence=Map.copyOf(ev);
   }
-  String key(){return party+"|"+new TreeSet<>(entered)+"|"+new TreeSet<>(fainted)+"|"+active+"|"+new TreeMap<>(hp)+"|"+new TreeMap<>(observed)+"|"+currentMoves+"|"+megaUsed+"|"+new TreeMap<>(evidence);}
+  String key(){return party+"|"+new TreeMap<>(forms)+"|"+new TreeSet<>(entered)+"|"+new TreeSet<>(fainted)+"|"+active+"|"+new TreeMap<>(hp)+"|"+new TreeMap<>(observed)+"|"+currentMoves+"|"+megaUsed+"|"+new TreeMap<>(evidence);}
  }
  public static final class Input {
   public final SideInput own,opp;public final Observation.Phase phase;public final Map<String,LiveAdvisor.OwnSet> saved;public final String key;
@@ -25,8 +25,8 @@ public final class BattleForecast {
    own=new SideInput(tracker.own,tracker.dex,moves);opp=new SideInput(tracker.opp,tracker.dex,List.of());phase=tracker.phase;saved=Map.copyOf(sets);
    key=phase+"|"+own.key()+"|"+opp.key()+"|"+tracker.turn;
   }
-  public boolean ready(){if(phase==Observation.Phase.PREVIEW)return own.party.size()==6&&opp.party.size()==6;
-   return (phase==Observation.Phase.MOVE_MENU||phase==Observation.Phase.SWITCH_MENU)&&own.active!=null&&opp.active!=null&&(own.party.size()==6||own.entered.size()==3)&&(opp.party.size()==6||opp.entered.size()==3);}
+  public boolean ready(){if(phase==Observation.Phase.PREVIEW)return own.party.size()>=3&&opp.party.size()>=3;
+   return (phase==Observation.Phase.MOVE_MENU||phase==Observation.Phase.SWITCH_MENU||phase==Observation.Phase.RESOLVING)&&own.active!=null&&opp.active!=null&&own.party.size()>=3&&opp.party.size()>=3&&own.hp.getOrDefault(own.active,100)>0&&opp.hp.getOrDefault(opp.active,100)>0;}
  }
  public static final class Combo {
   public final List<String> order;public final double probability;
@@ -52,9 +52,9 @@ public final class BattleForecast {
  private static double coverage(Battle.Mon x,Battle.Mon y){double score=0;for(Dex.Move m:x.moves)if(Battle.supported(m)&&!m.category.equals("X")){Battle.Range r=Battle.damage(x,y,m);score=Math.max(score,Math.min(2,(r.min+r.max)*.5/Math.max(1,y.hp))*(m.accuracy==0?1:m.accuracy/100.0));}return score;}
  /** Distribution over 3-member combinations, with a lead within each combination.
   * Marginals sum to three selected Pokémon; lead marginals sum to one. */
- static List<Combo> distribution(Dex d,List<Dex.Species> mine,List<Dex.Species> foe,SideInput observed,boolean preview){
+ static List<Combo> distribution(Dex d,List<Dex.Species> mine,List<Dex.Species> foe,SideInput observed,SideInput opposite,boolean preview){
   if(mine.size()<3||foe.size()<3||observed.entered.size()>3)return List.of();
-  double[][] a=new double[mine.size()][foe.size()];for(int i=0;i<mine.size();i++)for(int j=0;j<foe.size();j++)a[i][j]=match(d,mine.get(i),foe.get(j));
+  double[][] a=new double[mine.size()][foe.size()];for(int i=0;i<mine.size();i++)for(int j=0;j<foe.size();j++)a[i][j]=match(d,d.species.getOrDefault(observed.forms.get(mine.get(i).id),mine.get(i)),d.species.getOrDefault(opposite.forms.get(foe.get(j).id),foe.get(j)));
   List<List<String>> orders=new ArrayList<>();List<Double> scores=new ArrayList<>();String active=observed.active==null?null:d.baseSpecies.getOrDefault(observed.active,observed.active);
   for(int i=0;i<mine.size()-2;i++)for(int j=i+1;j<mine.size()-1;j++)for(int k=j+1;k<mine.size();k++){
    int[] trio={i,j,k};Set<String> ids=new HashSet<>();for(int q:trio)ids.add(mine.get(q).id);if(!ids.containsAll(observed.entered))continue;
@@ -75,7 +75,7 @@ public final class BattleForecast {
  private static Combo draw(List<Combo> c,Random rng){double x=rng.nextDouble();for(Combo v:c){x-=v.probability;if(x<=0)return v;}return c.get(c.size()-1);}
  private static Map<String,List<Battle.Mon>> models(Dex d,List<Dex.Species> team,SideInput side,Map<String,LiveAdvisor.OwnSet> ownSets,boolean own){
   Map<String,List<Battle.Mon>> result=new HashMap<>();for(Dex.Species base:team){
-   Dex.Species sp=side.active!=null&&d.baseSpecies.getOrDefault(side.active,side.active).equals(base.id)?d.species.getOrDefault(side.active,base):base;
+   Dex.Species sp=side.active!=null&&d.baseSpecies.getOrDefault(side.active,side.active).equals(base.id)?d.species.getOrDefault(side.active,base):d.species.getOrDefault(side.forms.get(base.id),base);
    List<Dex.Move> known=new ArrayList<>();for(String id:side.observed.getOrDefault(base.id,Set.of())){Dex.Move m=d.moves.get(id);if(m!=null&&Battle.supported(m))known.add(m);}
    if(own&&sp.id.equals(side.active)&&!side.currentMoves.isEmpty()){known.clear();for(String id:side.currentMoves){Dex.Move m=d.moves.get(id);if(m!=null&&Battle.supported(m))known.add(m);}}
    int pct=side.fainted.contains(base.id)?0:side.hp.getOrDefault(base.id,100);
@@ -109,16 +109,22 @@ public final class BattleForecast {
  }
  public static Result estimate(Dex d,Input input,int maxSamples,long budgetMs){
   long start=System.nanoTime(),deadline=start+Math.max(100,budgetMs)*1000000L;
-  if(!input.ready())return Result.waiting("양쪽 파티 전체 또는 실제 3마리 확인 필요");
+  if(!input.ready())return Result.waiting("양쪽 3마리 이상 및 현재 대면 확인 필요");
   boolean preview=input.phase==Observation.Phase.PREVIEW;List<Dex.Species> own=species(d,input.own),opp=species(d,input.opp);
-  List<Combo> ours=distribution(d,own,opp,input.own,preview),theirs=distribution(d,opp,own,input.opp,preview);
+  int knownOpp=opp.size();boolean partial=knownOpp<6&&input.opp.entered.size()<3;
+  // Unknown slots use a small, diverse legal reference pool, never committed as observed identities.
+  if(partial){Set<String> excluded=new HashSet<>(input.opp.party);excluded.addAll(input.opp.entered);Set<String> types=new HashSet<>();for(Dex.Species v:opp)types.add(v.types[0]);
+   List<Dex.Species> pool=new ArrayList<>(d.battleList());Collections.shuffle(pool,new Random(7289L+input.opp.party.hashCode()));
+   for(int pass=0;pass<2&&opp.size()<6;pass++)for(Dex.Species sp:pool){if(opp.size()>=6)break;if(!sp.id.equals(d.baseId(sp))||excluded.contains(sp.id)||sp.moveIds.isEmpty()||pass==0&&types.contains(sp.types[0]))continue;opp.add(sp);excluded.add(sp.id);types.add(sp.types[0]);}
+  }
+  List<Combo> ours=distribution(d,own,opp,input.own,input.opp,preview),theirs=distribution(d,opp,own,input.opp,input.own,preview);
   if(ours.isEmpty()||theirs.isEmpty())return Result.waiting("선출 후보 충돌 · 추가 인식 필요");
-  List<String> recommended=preview?Strategy.selectConfigured(d,own,opp,3,input.saved).stream().map(s->s.id).collect(java.util.stream.Collectors.toList()):ours.get(0).order;
+  List<String> recommended=preview?Strategy.selectConfigured(d,own.stream().map(v->d.species.getOrDefault(input.own.forms.get(v.id),v)).toList(),opp.stream().map(v->d.species.getOrDefault(input.opp.forms.get(v.id),v)).toList(),3,input.saved).stream().map(d::baseId).collect(java.util.stream.Collectors.toList()):ours.get(0).order;
   Map<String,Double> selection=new LinkedHashMap<>(),lead=new LinkedHashMap<>();for(Dex.Species sp:opp){selection.put(sp.id,0.0);lead.put(sp.id,0.0);}for(Combo c:theirs){for(String id:c.order)selection.merge(id,c.probability,Double::sum);lead.merge(c.order.get(0),c.probability,Double::sum);}
   List<Combo> grouped=grouped(theirs);
   Map<String,List<Battle.Mon>> ownModels=models(d,own,input.own,input.saved,true),oppModels=models(d,opp,input.opp,input.saved,false);
   Random rng=new Random(input.key.hashCode()*991L+17331);int wins=0,losses=0,draws=0,unknown=0;
-  for(int round=0;round<Math.max(1,Math.min(160,maxSamples));round++){
+  for(int round=0;round<Math.max(1,Math.min(320,maxSamples));round++){
    if(round>0&&(System.nanoTime()>=deadline||Thread.currentThread().isInterrupted()))break;
    Combo oc=preview?new Combo(recommended,1):draw(ours,rng),ec=draw(theirs,rng);
    Battle.Side left=makeSide(oc.order,ownModels,input.own,rng),right=makeSide(ec.order,oppModels,input.opp,rng);if(left==null||right==null){unknown++;continue;}
@@ -127,6 +133,8 @@ public final class BattleForecast {
     if(!state.finished())unknown++;else switch(state.result()){case "승리":wins++;break;case "패배":losses++;break;default:draws++;}
    }catch(RuntimeException e){unknown++;}
   }
-  return new Result(recommended,grouped,selection,preview?lead:Map.of(),wins,losses,draws,unknown,"가정 기반 모의 배틀 · 관측 도구·기술 반영 / 미확인 육성·도구는 모델 가정 / 공식 승률 아님",(System.nanoTime()-start)/1000000);
+  if(partial){selection.keySet().retainAll(input.opp.party);lead.keySet().retainAll(input.opp.party);grouped=grouped.stream().filter(c->input.opp.party.containsAll(c.order)).toList();}
+  return new Result(recommended,grouped,selection,preview?lead:Map.of(),wins,losses,draws,unknown,(partial?"상대 "+knownOpp+"/6 · 미확인 슬롯은 대표 가정 / 해당 조합 확률만 표시 · ":"")+"가정 기반 모의 배틀 · 확인 기술·HP·도구 반영 / 공식 승률 아님",(System.nanoTime()-start)/1000000);
  }
 }
+
