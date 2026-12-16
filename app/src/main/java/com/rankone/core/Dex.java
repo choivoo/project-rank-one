@@ -12,10 +12,10 @@ public final class Dex {
   public final String id,name,type,category,effect;public final int power,accuracy,priority,pp;public MoveRule rule;
   public Move(String id,String name,String type,String category,int power,int accuracy,int priority,int pp,String effect){this.id=id;this.name=name;this.type=type;this.category=category;this.power=power;this.accuracy=accuracy;this.priority=priority;this.pp=pp;this.effect=effect;}
  }
- public final Map<String,Species> species=new LinkedHashMap<>();public final Map<String,Move> moves=new LinkedHashMap<>();
+ public final Map<String,Species> species=new LinkedHashMap<>();public final Map<String,Move> moves=new LinkedHashMap<>();private final Map<String,Species> exactSpecies=new HashMap<>();private final Map<String,Move> exactMoves=new HashMap<>();
  public Dex(InputStream speciesStream,InputStream moveStream)throws IOException{
-  for(String[] p:rows(moveStream)){if(p.length!=9)throw new IOException("기술 행 형식 오류");Move m=new Move(p[0],p[1],p[2],p[3],Integer.parseInt(p[4]),Integer.parseInt(p[5]),Integer.parseInt(p[6]),Integer.parseInt(p[7]),p[8]);TypeChart.index(m.type);if(moves.put(m.id,m)!=null)throw new IOException("중복 기술 "+m.id);}
-  for(String[] p:rows(speciesStream)){if(p.length!=8)throw new IOException("포켓몬 행 형식 오류");int[] stats=Arrays.stream(p[4].split(",")).mapToInt(Integer::parseInt).toArray();if(stats.length!=6)throw new IOException("종족값 오류 "+p[0]);for(String t:p[3].split(","))TypeChart.index(t);List<String> ids=p[6].isEmpty()?Collections.emptyList():Arrays.asList(p[6].split(","));for(String id:ids)if(!moves.containsKey(id))throw new IOException("기술 연결 누락 "+id);Species s=new Species(p[0],p[1],p[2],p[3].split(","),stats,p[5].split(","),ids,p[7]);if(species.put(s.id,s)!=null)throw new IOException("중복 종 "+s.id);}
+  for(String[] p:rows(moveStream)){if(p.length!=9)throw new IOException("기술 행 형식 오류");Move m=new Move(p[0],p[1],p[2],p[3],Integer.parseInt(p[4]),Integer.parseInt(p[5]),Integer.parseInt(p[6]),Integer.parseInt(p[7]),p[8]);TypeChart.index(m.type);if(moves.put(m.id,m)!=null)throw new IOException("중복 기술 "+m.id);exactMoves.putIfAbsent(normalize(m.id),m);exactMoves.putIfAbsent(normalize(m.name),m);}
+  for(String[] p:rows(speciesStream)){if(p.length!=8)throw new IOException("포켓몬 행 형식 오류");int[] stats=Arrays.stream(p[4].split(",")).mapToInt(Integer::parseInt).toArray();if(stats.length!=6)throw new IOException("종족값 오류 "+p[0]);for(String t:p[3].split(","))TypeChart.index(t);List<String> ids=p[6].isEmpty()?Collections.emptyList():Arrays.asList(p[6].split(","));for(String id:ids)if(!moves.containsKey(id))throw new IOException("기술 연결 누락 "+id);Species s=new Species(p[0],p[1],p[2],p[3].split(","),stats,p[5].split(","),ids,p[7]);if(species.put(s.id,s)!=null)throw new IOException("중복 종 "+s.id);exactSpecies.putIfAbsent(normalize(s.name),s);exactSpecies.putIfAbsent(normalize(s.en),s);}
  }
  static List<String[]> rows(InputStream in)throws IOException{List<String[]> out=new ArrayList<>();try(BufferedReader r=new BufferedReader(new InputStreamReader(in,StandardCharsets.UTF_8))){String line;while((line=r.readLine())!=null)if(!line.trim().isEmpty()&&!line.startsWith("#"))out.add(line.split("\t",-1));}return out;}
  public final Map<String,Set<String>> learnsets=new HashMap<>();
@@ -36,7 +36,7 @@ public final class Dex {
  public boolean moveKnownFor(Species s,Move m){return !championsData()||learnsets.getOrDefault(s.id,Collections.emptySet()).contains(m.id);}
  public List<Species> list(){return new ArrayList<>(species.values());}
  public List<Move> knownMoves(Species s){List<Move> out=new ArrayList<>();for(String id:s.moveIds){Move m=moves.get(id);if(m!=null)out.add(m);}return out;}
- public Species exact(String text){String n=normalize(text);for(Species s:species.values())if(normalize(s.name).equals(n)||normalize(s.en).equals(n))return s;return null;}
- public Move move(String text){String n=normalize(text);for(Move m:moves.values())if(normalize(m.name).equals(n)||normalize(m.id).equals(n))return m;return null;}
+ public Species exact(String text){return exactSpecies.get(normalize(text));}
+ public Move move(String text){return exactMoves.get(normalize(text));}
  public static String normalize(String s){return s.toLowerCase(Locale.ROOT).replaceAll("[\\s\\p{Punct}]","");}
 }
