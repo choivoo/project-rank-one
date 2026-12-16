@@ -46,18 +46,21 @@ public final class DashboardActivity extends Activity {
  private void renderTeams(HudSnapshot snap){if(team!=null)TacticalPanels.roster(team,snap,getResources().getConfiguration().screenWidthDp<420||isInMultiWindowMode());}
  private void renderCandidates(List<AutoPreviewScanner.SlotChoices> choices){
   if(candidatePanel==null)return;candidatePanel.removeAllViews();
-  if(choices.stream().noneMatch(v->v.confirmed()!=null||!v.ids().isEmpty())){candidatePanel.setVisibility(View.GONE);return;}
+  if(!CaptureService.analysing&&choices.isEmpty()){candidatePanel.setVisibility(View.GONE);return;}
   candidatePanel.setVisibility(View.VISIBLE);
-  LinearLayout header=row();header.addView(text("슬롯 외형 후보",12,BLUE,true),new LinearLayout.LayoutParams(0,-2,1));header.addView(action("보정",this::correctOpponent));candidatePanel.addView(header);
+  LinearLayout header=row();header.addView(text("상대 외형 후보 · 6슬롯",12,BLUE,true),new LinearLayout.LayoutParams(0,-2,1));header.addView(action("보정",this::correctOpponent));candidatePanel.addView(header);
   try{if(candidateDex==null)candidateDex=CatalogLoader.load(getAssets());}catch(Exception ignored){return;}
-  HorizontalScrollView sc=new HorizontalScrollView(this);sc.setHorizontalScrollBarEnabled(false);LinearLayout slots=row();
-  for(var v:choices){LinearLayout tile=col();tile.setPadding(dp(5),dp(4),dp(5),dp(4));tile.setBackground(shape(CARD,7));
-   tile.addView(text((v.index()+1)+"번 · "+(v.confirmed()!=null?"외형 추정":"후보"),10,v.confirmed()!=null?GREEN:AMBER,true));
-   String id=v.confirmed()!=null?v.confirmed():v.ids().isEmpty()?null:v.ids().get(0);Dex.Species sp=id==null?null:candidateDex.species.get(id);
-   if(sp!=null){LinearLayout info=row();AtlasIcons.addImage(info,AtlasIcons.pokemon(getAssets(),id),sp.name,26);info.addView(text(sp.name+(v.confirmed()==null?"?":""),11,TEXT,true));tile.addView(info);}else tile.addView(text("미확인",11,MUTED,false));
-   tile.setOnClickListener(x->correctOpponent());LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-2,-2);lp.rightMargin=dp(4);slots.addView(tile,lp);
+  // Fixed 2×3 grid instead of a horizontally rebuilding scroll container.
+  for(int r=0;r<3;r++){LinearLayout slots=row();slots.setGravity(Gravity.TOP);
+   for(int c=0;c<2;c++){int index=r*2+c;AutoPreviewScanner.SlotChoices v=index<choices.size()?choices.get(index):new AutoPreviewScanner.SlotChoices(index,null,List.of());
+    LinearLayout tile=col();tile.setPadding(dp(5),dp(4),dp(5),dp(4));tile.setBackground(shape(CARD,7));
+    tile.addView(text((index+1)+"번 · "+(v.confirmed()!=null?"외형 추정":v.ids().isEmpty()?"미확인":"후보"),10,v.confirmed()!=null?GREEN:AMBER,true));
+    String id=v.confirmed()!=null?v.confirmed():v.ids().isEmpty()?null:v.ids().get(0);Dex.Species sp=id==null?null:candidateDex.species.get(id);
+    if(sp!=null){LinearLayout info=row();AtlasIcons.addImage(info,AtlasIcons.pokemon(getAssets(),id),sp.name,24);TextView label=text(sp.name+(v.confirmed()==null?"?":""),10,TEXT,true);label.setMaxLines(2);info.addView(label,new LinearLayout.LayoutParams(0,-2,1));tile.addView(info);}else tile.addView(text("미확인",11,MUTED,false));
+    tile.setOnClickListener(x->correctOpponent());LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,-2,1);lp.rightMargin=dp(c==0?4:0);lp.bottomMargin=dp(3);slots.addView(tile,lp);
+   }candidatePanel.addView(slots,new LinearLayout.LayoutParams(-1,-2));
   }
-  sc.addView(slots);candidatePanel.addView(sc);candidatePanel.addView(text("후보는 확정 정보가 아닙니다. 실제 파티를 보고 보정하세요.",10,MUTED,false));
+  candidatePanel.addView(text("외형은 추정입니다 · 실제 파티를 확인하여 보정",10,MUTED,false));
  }
  private void example(){
   if(demoMode){demoMode=false;demoSnapshot=null;rendered=null;return;}
@@ -123,19 +126,19 @@ public final class DashboardActivity extends Activity {
   if(!CaptureService.analysing){Toast.makeText(this,"화면 공유와 분석을 먼저 시작하세요.",Toast.LENGTH_SHORT).show();return;}
   try{
    Dex d=CatalogLoader.load(getAssets());LinearLayout fields=col();fields.setPadding(dp(10),dp(6),dp(10),dp(6));
-   List<String> names=d.battleList().stream().filter(sp->d.baseId(sp).equals(sp.id)).map(sp->sp.name).distinct().sorted().toList();
+   List<String> names=d.battleList().stream().map(sp->sp.name).distinct().sorted().toList();
    List<AutoPreviewScanner.SlotChoices> suggestions=CaptureService.slotChoices;Set<String> placed=new HashSet<>();List<AutoCompleteTextView> inputs=new ArrayList<>();
    for(int slot=0;slot<6;slot++){
     fields.addView(text("상대 슬롯 "+(slot+1),12,BLUE,true));AutoCompleteTextView entry=new AutoCompleteTextView(this);entry.setThreshold(1);entry.setSingleLine(true);entry.setHint("이름 검색 또는 아래 후보 선택");
     entry.setAdapter(new ArrayAdapter<>(this,android.R.layout.simple_dropdown_item_1line,names));inputs.add(entry);fields.addView(entry);
-    String known=slot< suggestions.size()?suggestions.get(slot).confirmed():null;if(known!=null&&d.species.containsKey(known)){entry.setText(d.species.get(known).name);placed.add(known);}
+    String known=slot< suggestions.size()?suggestions.get(slot).confirmed():null;if(known!=null&&d.species.containsKey(known)&&CaptureService.snapshot.opponent.stream().anyMatch(m->m.formId.equals(known)&&!m.visual)){entry.setText(d.species.get(known).name);placed.add(d.baseId(d.species.get(known)));}
     if(slot<suggestions.size()){
      LinearLayout candidates=row();for(String id:suggestions.get(slot).ids()){Dex.Species sp=d.species.get(id);if(sp==null)continue;LinearLayout cp=col();AtlasIcons.addImage(cp,AtlasIcons.pokemon(getAssets(),id),sp.name,29);cp.addView(text(sp.name+"?",10,AMBER,false));cp.setPadding(dp(5),dp(3),dp(5),dp(3));cp.setBackground(shape(CARD,7));cp.setOnClickListener(v->entry.setText(sp.name));candidates.addView(cp);}fields.addView(candidates);
     }
    }
-   for(var known:CaptureService.snapshot.opponent)if(!placed.contains(known.id)){for(var e:inputs)if(e.getText().toString().isBlank()){e.setText(known.name);placed.add(known.id);break;}}
+   for(var known:CaptureService.snapshot.opponent)if(!known.visual&&!placed.contains(known.id)){for(var e:inputs)if(e.getText().toString().isBlank()){e.setText(known.name);placed.add(known.id);break;}}
    ScrollView sc=new ScrollView(this);sc.addView(fields);AlertDialog dlg=new AlertDialog.Builder(this).setTitle("상대 파티 슬롯 보정").setMessage("이미지 후보는 미확정입니다. 실제 화면을 보고 확인한 슬롯만 입력하거나 선택하세요.").setView(sc).setNegativeButton("취소",null).setPositiveButton("적용",null).create();
-   dlg.setOnShowListener(q->dlg.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v->{ArrayList<String> ids=new ArrayList<>();for(var e:inputs){String name=e.getText().toString().trim();if(name.isEmpty())continue;Dex.Species sp=d.exact(name);if(sp==null||ids.contains(d.baseId(sp))){Toast.makeText(this,"이름 또는 중복 슬롯을 확인하세요.",Toast.LENGTH_LONG).show();return;}ids.add(d.baseId(sp));}if(ids.isEmpty())return;startService(new Intent(this,CaptureService.class).setAction("manual-opponent").putStringArrayListExtra("ids",ids));dlg.dismiss();}));dlg.show();
+   dlg.setOnShowListener(q->dlg.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v->{ArrayList<String> ids=new ArrayList<>();Set<String> families=new HashSet<>();for(var e:inputs){String name=e.getText().toString().trim();if(name.isEmpty())continue;Dex.Species sp=d.exact(name);if(sp==null||!families.add(d.baseId(sp))){Toast.makeText(this,"이름 또는 중복 슬롯을 확인하세요.",Toast.LENGTH_LONG).show();return;}ids.add(sp.id);}if(ids.isEmpty())return;startService(new Intent(this,CaptureService.class).setAction("manual-opponent").putStringArrayListExtra("ids",ids));dlg.dismiss();}));dlg.show();
   }catch(Exception ex){Toast.makeText(this,"데이터를 불러올 수 없습니다.",Toast.LENGTH_SHORT).show();}
  }
  private void render(){
