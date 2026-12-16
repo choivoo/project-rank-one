@@ -2,7 +2,7 @@ name: Android 1.0 Fold live tactics v20 personal build
 on:
   workflow_dispatch:
   push:
-    branches: [fold-live-tactics-v20-final]
+    branches: [fold-live-tactics-v20-stable]
 permissions:
   contents: read
 jobs:
@@ -77,7 +77,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always() && steps.apk_build.outcome == 'success'
         with:
-          name: rankone-fold-live-tactics-v20-final-encrypted
+          name: rankone-fold-live-tactics-v20-stable-encrypted
           path: encrypted/rankone-private.cms
           retention-days: 2
       - name: Remove source images and plaintext build
