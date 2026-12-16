@@ -92,7 +92,7 @@ public class CaptureService extends Service {
     try{List<BattleTracker.Line> lines=new ArrayList<>();float bw=ocrBitmap.getWidth(),bh=ocrBitmap.getHeight();
      for(Text.TextBlock block:result.getTextBlocks())for(Text.Line line:block.getLines()){Rect r=line.getBoundingBox();if(r!=null)lines.add(new BattleTracker.Line(line.getText(),r.left/bw,r.top/bh,r.width()/bw,r.height()/bh));}
      var dm=getResources().getDisplayMetrics();tracker.screenW=dm.widthPixels;tracker.screenH=dm.heightPixels;tracker.update(lines);
-     String visual=visualCandidates(ocrBitmap);snapshot=HudSnapshot.from(tracker);teamInfo=partyInfo();setStatus(advice()+visual);scheduleForecast();
+     String visual=visualCandidates(ocrBitmap);snapshot=HudSnapshot.from(tracker,savedForecastSets);teamInfo=partyInfo();setStatus(advice()+visual);scheduleForecast();
     }catch(Exception e){setStatus("판단 보류\n화면 정보가 불완전합니다. 다음 화면을 기다리세요.");}
    }).addOnFailureListener(handler::post,e->{if(!stopped&&frameGeneration==generation)setStatus("OCR 오류 · 다음 화면 대기");})
    .addOnCompleteListener(handler::post,task->{ocrBitmap.recycle();busy=false;});submitted=true;
@@ -138,7 +138,7 @@ public class CaptureService extends Service {
   Map<String,LiveAdvisor.OwnSet> result=new HashMap<>();var prefs=getSharedPreferences("rankone",0);
   for(int i=0;i<6;i++){String id=prefs.getString("own"+i,"");if(!dex.species.containsKey(id))continue;int[] stats=null;
    try{String raw=prefs.getString("stats"+i,"");if(!raw.isEmpty()){int[] n=Arrays.stream(raw.split(",")).map(String::trim).mapToInt(Integer::parseInt).toArray();if(n.length==6&&Arrays.stream(n).allMatch(x->x>0&&x<=999))stats=n;}}catch(Exception ignored){}
-   result.put(dex.baseId(dex.species.get(id)),new LiveAdvisor.OwnSet(stats,prefs.getString("ability"+i,""),prefs.getString("item"+i,"")));
+   result.put(dex.baseId(dex.species.get(id)),new LiveAdvisor.OwnSet(stats,prefs.getString("ability"+i,""),prefs.getString("item"+i,""),Arrays.asList(prefs.getString("moves"+i,"").split(",")),prefs.getString("mega"+i,"")));
   }return result;
  }
  private void scheduleForecast(){
