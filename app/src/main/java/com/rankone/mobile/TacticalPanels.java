@@ -20,7 +20,7 @@ final class TacticalPanels {
    HudSnapshot.Member m=i<members.size()?members.get(i):null;LinearLayout tile=col(c);tile.setPadding(dp(c,6),dp(c,3),dp(c,6),dp(c,3));tile.setBackground(shape(c,m!=null&&m.active?0xff224763:BG,8));LinearLayout top=row(c);
    if(m!=null){var sprite=AtlasIcons.pokemon(c.getAssets(),m.formId);if(sprite==null)sprite=AtlasIcons.pokemon(c.getAssets(),m.id);AtlasIcons.addImage(top,sprite,m.name+" 스프라이트",dense?27:34);}
    else top.addView(txt(c,String.format(Locale.ROOT,"%02d",i+1),10,MUTED,false));
-   LinearLayout identity=col(c);LinearLayout name=row(c);weighted(name,txt(c,m==null?"미확인":m.name,dense?11:13,m!=null&&m.fainted?MUTED:TEXT,true));if(m!=null&&(m.active||m.fainted||m.selected))name.addView(txt(c,m.fainted?"기절":m.visual?"외형 추정":m.active?"출전":m.first?"첫 관측":"선출 확인",10,m.fainted?AMBER:GREEN,true));identity.addView(name);
+   LinearLayout identity=col(c);LinearLayout name=row(c);weighted(name,txt(c,m==null?"미확인":m.name,dense?11:13,m!=null&&m.fainted?MUTED:TEXT,true));if(m!=null&&(m.active||m.fainted||m.selected||m.visual||m.registered))name.addView(txt(c,m.fainted?"기절":m.visual?"외형 추정":m.active?"출전":m.first?"첫 관측":m.registered?"등록 파티":"선출 확인",10,m.fainted?AMBER:GREEN,true));identity.addView(name);
    if(m!=null){LinearLayout kinds=row(c);for(String type:m.types){AtlasIcons.addType(kinds,type,14);kinds.addView(txt(c,type,10,MUTED,false));}
     weighted(top,identity);identity.addView(kinds);
     if(opponent&&(m.selected||f.selection.containsKey(m.id))){LinearLayout pr=col(c);pr.addView(txt(c,m.selected&&!m.visual?"확인":percent(f.selection.get(m.id)),13,m.selected&&!m.visual?GREEN:AMBER,true));pr.addView(txt(c,m.selected&&!m.visual?"실제 출전":"선출 추정",9,MUTED,false));top.addView(pr);}
