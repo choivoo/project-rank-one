@@ -29,6 +29,8 @@ public final class BattleTracker {
   public final Map<String,Set<String>> confirmedMoves=new LinkedHashMap<>();
   public final Map<String,String> confirmedItems=new LinkedHashMap<>(),confirmedAbilities=new LinkedHashMap<>(),lastMove=new LinkedHashMap<>();
   public final Set<String> itemSpent=new LinkedHashSet<>(),visualOnly=new LinkedHashSet<>(),visualIdentities=new LinkedHashSet<>(),registeredOnly=new LinkedHashSet<>();
+  public final Map<String,Battle.Status> conditions=new LinkedHashMap<>();
+  public final Map<String,int[]> ranks=new LinkedHashMap<>();
   public final Map<String,Integer> moveCounts=new LinkedHashMap<>();
   public final List<DamageEvidence> damageEvidence=new ArrayList<>();
   public String firstLead;public int attackCount,statusCount,switchCount;
@@ -47,6 +49,7 @@ public final class BattleTracker {
  private void evidence(SideState side,String id,String n,boolean explicit){
   if(!explicit||phase==Observation.Phase.PREVIEW)return;
   String b=base(id);Dex.Species sp=dex.species.get(id);
+  recordCondition(side,b,n);
   boolean itemEvent=n.contains("열매")||n.contains("도구")||n.contains("발동")||n.contains("회복")||n.contains("버텼")||n.contains("떨어뜨")||n.contains("풍선")||n.contains("반동")||n.contains("소모")||n.contains("먹었")||n.contains("장착")||n.contains("지니");
   // Do not attribute an item mentioned in a move name or a second subject's sentence.
   if(itemEvent&&!n.contains("사용했다")&&!n.contains("사용할")&&!n.contains("기술선택")){
@@ -59,6 +62,32 @@ public final class BattleTracker {
    }
   }
   if(sp!=null&&!n.contains("사용했다"))for(String ability:sp.abilities){String k=Dex.normalize(ability);if(k.length()>=1&&n.contains(k)&&(n.contains("특성")||n.contains("발동")||n.equals("상대의"+Dex.normalize(name(id))+"의"+k)||n.equals(Dex.normalize(name(id))+"의"+k))&&once("ability",b,ability)){side.confirmedAbilities.put(b,ability);events.add((side==opp?"상대 ":"내 ")+name(id)+" 특성 관측 "+ability);break;}}
+ }
+ /** Only explicit battle messages create persistent status/rank evidence. */
+ private void recordCondition(SideState side,String id,String n){
+  if(n.contains("사용했다")||n.contains("썼다")||n.contains("기술선택"))return;
+  Battle.Status status=null;
+  if(n.contains("화상을입")||n.contains("화상에걸"))status=Battle.Status.BURN;
+  else if(n.contains("마비되")||n.contains("마비에걸"))status=Battle.Status.PARALYSIS;
+  else if(n.contains("맹독에걸")||n.contains("맹독에중독"))status=Battle.Status.TOXIC;
+  else if(n.contains("독에걸")||n.contains("중독되"))status=Battle.Status.POISON;
+  else if(n.contains("잠들었")||n.contains("잠들어버"))status=Battle.Status.SLEEP;
+  else if(n.contains("얼어붙었"))status=Battle.Status.FREEZE;
+  else if(n.contains("잠에서깼")||n.contains("얼음이녹")||n.contains("화상이치료")||n.contains("마비가풀")||n.contains("독이치료")||n.contains("상태이상이회복"))status=Battle.Status.NONE;
+  String actor=(side==opp?"opp:":"own:")+id;
+  if(status!=null&&once("status",actor,status+"|"+n)){side.conditions.put(id,status);events.add(name(id)+" 상태 관측 "+status);}
+  if(n.contains("랭크변화가원래")||n.contains("능력변화가원래")){if(once("rank-reset",actor,n))side.ranks.remove(id);return;}
+  int delta=n.contains("올랐다")||n.contains("상승했다")?1:n.contains("떨어졌다")||n.contains("하락했다")?-1:0;
+  if(delta==0||n.contains("오르지않")||n.contains("떨어지지않"))return;
+  if(n.contains("매우크게")||n.contains("대폭"))delta*=3;else if(n.contains("크게")||n.contains("급격히"))delta*=2;
+  String[] stat={"특수공격","특수방어","스피드","공격","방어","명중률","회피율"};int[] indexes={3,4,5,1,2,6,7};
+  for(int j=0;j<stat.length;j++)if(n.contains(stat[j]+"이")||n.contains(stat[j]+"가")||n.contains(stat[j]+"률이")){
+   if(once("rank",actor,n)){int[] a=side.ranks.computeIfAbsent(id,k->new int[8]);a[indexes[j]]=Math.min(6,Math.max(-6,a[indexes[j]]+delta));events.add(name(id)+" "+stat[j]+" 랭크 "+a[indexes[j]]);}break;
+  }
+ }
+ public static void applyCondition(Battle.Mon m,SideState side,String id){
+  if(side.conditions.containsKey(id))m.status=side.conditions.get(id);
+  int[] a=side.ranks.get(id);if(a!=null)m.stages=a.clone();
  }
  private Dex.Move revealedMove(String n,String species){
   if(!(n.contains("사용했다")||n.contains("썼다")||n.startsWith("상대의"+Dex.normalize(name(species))+"의")||n.startsWith(Dex.normalize(name(species))+"의")))return null;
@@ -73,7 +102,7 @@ public final class BattleTracker {
  private void cancelImpact(){pendingHp=-1;pendingAttacker=pendingDefender=pendingMove=null;}
  private void noteEnter(SideState side,String id){
   String b=base(id);if(side.firstLead==null)side.firstLead=b;
-  if(side.active!=null&&!base(side.active).equals(b))side.switchCount++;
+  if(side.active!=null&&!base(side.active).equals(b)){side.switchCount++;side.ranks.remove(base(side.active));}
   side.entered.add(b);
  
  }
