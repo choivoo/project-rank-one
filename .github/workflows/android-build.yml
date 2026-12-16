@@ -1,8 +1,8 @@
-name: Android 1.0 Fold live tactics v20 personal build
+name: Android 1.0 Fold verified HUD v21 personal build
 on:
   workflow_dispatch:
   push:
-    branches: [fold-live-tactics-v20-stable]
+    branches: [fold-verified-hud-v21]
 permissions:
   contents: read
 jobs:
@@ -13,7 +13,7 @@ jobs:
       RANKONE_PRIVATE_IMAGES: '1'
       RANKONE_APPLICATION_ID: 'com.rankone.mobile.foldplus.personal'
       RANKONE_APP_LABEL: 'RANK ONE FOLD PLUS'
-      RANKONE_VERSION_CODE: '20'
+      RANKONE_VERSION_CODE: '21'
       RANKONE_VERSION_NAME: '1.0'
     steps:
       - uses: actions/checkout@v4
@@ -44,7 +44,7 @@ jobs:
       - name: Verify core and bundled full catalog
         run: |
           sh build_core.sh
-          for test in FullCatalogTest AdvancedTest MoveEffectsTest LiveAdvisorTest HudSnapshotTest TrackerTest AutoPilotTest SpeciesVisionTest BattleForecastTest TacticalReadTest FastPreviewTest HudPlacementTest PreviewRepairTest CombatLabTest FoldVisionNextTest LiveTrackerV20Test; do
+          for test in FullCatalogTest AdvancedTest MoveEffectsTest LiveAdvisorTest HudSnapshotTest TrackerTest AutoPilotTest SpeciesVisionTest BattleForecastTest TacticalReadTest FastPreviewTest HudPlacementTest PreviewRepairTest CombatLabTest FoldVisionNextTest LiveTrackerV20Test LiveHudV21Test; do
             java -cp build/core tests/$test.java
           done
           python3 tests/test_import.py
@@ -77,7 +77,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always() && steps.apk_build.outcome == 'success'
         with:
-          name: rankone-fold-live-tactics-v20-stable-encrypted
+          name: rankone-fold-verified-hud-v21-encrypted
           path: encrypted/rankone-private.cms
           retention-days: 2
       - name: Remove source images and plaintext build
