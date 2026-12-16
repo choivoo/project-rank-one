@@ -34,7 +34,7 @@ public final class TacticalRead {
   String foeBase=d.baseId(scenarios.get(0).mon.species);List<String> reserve=reserves(t,scenarios.get(0).mon.species);
   // Make models once per candidate; retain confirmed bench and vary only unconfirmed reserves.
   Map<String,Battle.Mon> bench=new LinkedHashMap<>();
-  for(String id:reserve){Dex.Species sp=d.species.get(id);var p=OpponentModel.profile(d,sp,t.opp.lastHp.getOrDefault(id,100),OpponentModel.Evidence.from(t.opp,id),saved);if(!p.scenarios.isEmpty())bench.put(id,OpponentModel.top(p,1).get(0).mon);}
+  for(String id:reserve){Dex.Species sp=d.species.get(t.form(t.opp,id));var p=OpponentModel.profile(d,sp,t.opp.lastHp.getOrDefault(id,100),OpponentModel.Evidence.from(t.opp,id),saved);if(!p.scenarios.isEmpty())bench.put(id,OpponentModel.top(p,1).get(0).mon);}
   Set<String> observed=new LinkedHashSet<>(t.opp.entered);observed.addAll(t.opp.fainted);observed.add(foeBase);
   for(var model:scenarios){
    if(num>0&&(Thread.currentThread().isInterrupted()||System.nanoTime()>deadline))break;
@@ -65,3 +65,4 @@ public final class TacticalRead {
   return new Result(ranked,guesses,num,lo==Integer.MAX_VALUE?0:lo,hi);
  }
 }
+
