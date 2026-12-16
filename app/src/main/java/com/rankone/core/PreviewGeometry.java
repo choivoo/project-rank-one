@@ -39,11 +39,11 @@ public final class PreviewGeometry {
    for(int x=w/2;x<w;x++)if(rightColor(pixels[y*w+x]))red[y]++;
   }
   Rows result=null;double best=Double.POSITIVE_INFINITY;
-  for(double threshold:new double[]{.055,.045,.035,.075}){
+  for(double threshold:new double[]{.055,.045,.035,.075})for(boolean bridge:new boolean[]{false,true}){
    boolean[] band=new boolean[h];
    for(int y=1;y<h-1;y++)band[y]=blue[y]>=w*threshold&&red[y]>=w*threshold*.75;
    // Bridge a single poorly coloured row, never the usual inter-card gap.
-   for(int y=1;y<h-1;y++)if(!band[y]&&band[y-1]&&band[y+1])band[y]=true;
+   if(bridge)for(int y=1;y<h-1;y++)if(!band[y]&&band[y-1]&&band[y+1])band[y]=true;
    List<int[]> runs=new ArrayList<>();int start=-1;
    for(int y=0;y<=h;y++){if(y<h&&band[y]){if(start<0)start=y;}else if(start>=0){if(y-start>=Math.max(2,h*.012))runs.add(new int[]{start,y});start=-1;}}
    for(int i=0;i+5<runs.size();i++){
@@ -55,7 +55,7 @@ public final class PreviewGeometry {
     int[] lc=columnSpan(pixels,w,h,runs,i,false),rc=columnSpan(pixels,w,h,runs,i,true);
     if(lc==null||rc==null)continue;
     double lx=(lc[0]+.895*(lc[1]-lc[0]))/w,rx=(rc[0]+.41*(rc[1]-rc[0]))/w;
-    double score=err/6+threshold*.16;
+    double score=err/6+threshold*.16+(bridge?.005:0);
     if(score<best){best=score;result=new Rows(c[0]/h,pitch/h,lx,rx);}
    }
   }
