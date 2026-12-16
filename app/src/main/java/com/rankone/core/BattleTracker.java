@@ -22,10 +22,11 @@ public final class BattleTracker {
   public static Layout standard(){return new Layout(.5,.5,.22,true,true);}
  }
  public static final class SideState {
-  public final Set<String> party=new LinkedHashSet<>(),fainted=new LinkedHashSet<>();
+  public final Set<String> party=new LinkedHashSet<>(),fainted=new LinkedHashSet<>(),eligibleBench=new LinkedHashSet<>();
   public String active;public int hpPercent=-1,hpCurrent=-1,hpMax=-1;public double hpX=-1,hpY=-1;
   public boolean megaUsed;public String megaSpecies;
   public final Map<String,Integer> lastHp=new LinkedHashMap<>();
+  public final Map<String,Set<String>> confirmedMoves=new LinkedHashMap<>();
  }
  public final Dex dex;private final Identity identity;public Layout layout;
  public final SideState own=new SideState(),opp=new SideState();
@@ -79,7 +80,8 @@ public final class BattleTracker {
   for(Line l:lines){String c=control(Dex.normalize(l.text));if(c!=null&&!controls.containsKey(c))controls.put(c,l);}
   for(Line l:lines){String n=Dex.normalize(l.text);if(n.isEmpty())continue;
    if(phase==Observation.Phase.MOVE_MENU){Dex.Move m=fuzzyMove(l.text);if(m!=null)buttons.put(m.name,l);}
-   if(phase==Observation.Phase.SWITCH_MENU||phase==Observation.Phase.PREVIEW)for(String id:speciesIn(l.text))if(Dex.normalize(name(id)).equals(n))buttons.put(name(id),l);}
+   if(phase==Observation.Phase.SWITCH_MENU||phase==Observation.Phase.PREVIEW)for(String id:speciesIn(l.text))if(Dex.normalize(name(id)).equals(n)||identity.candidates(l.text).equals(Set.of(id)))buttons.put(name(id),l);}
+  if(phase==Observation.Phase.SWITCH_MENU){own.eligibleBench.clear();for(String label:buttons.keySet()){Dex.Species sp=dex.exact(label);if(sp!=null&&own.party.contains(base(sp.id))&&!own.fainted.contains(base(sp.id)))own.eligibleBench.add(base(sp.id));}}
   // 3) species lines with side + position
   List<Line> hpLines=new ArrayList<>();for(Line l:lines)if(PCT.matcher(l.text).find()||FRACTION.matcher(l.text).find())hpLines.add(l);
   for(Line l:lines){
@@ -89,6 +91,7 @@ public final class BattleTracker {
    if(species.isEmpty()&&!megaMsg)continue;
    Boolean opponent=cueSide(n);
    if(opponent!=null&&!species.isEmpty())learnFromCue(species.get(0),opponent);
+   if(opponent==null&&phase==Observation.Phase.SWITCH_MENU&&species.size()==1&&buttons.containsKey(name(species.get(0))))continue;
    if(opponent==null&&phase==Observation.Phase.PREVIEW){boolean left=l.cx()<previewSplit(lines);opponent=left!=previewOwnLeft;}
    if(opponent==null&&isHud(l,species))opponent=inferHudSide(l,species.get(0),hpLines);
    // battle messages name the opponent's Pokémon with a "상대" prefix; unprefixed messages are the player's
@@ -99,6 +102,7 @@ public final class BattleTracker {
     String sp=resolveMega(text,id,side,megaMsg);
     if(phase==Observation.Phase.PREVIEW){if(side.party.size()<6)side.party.add(dex.baseSpecies.getOrDefault(sp,sp));continue;}
     if(side.party.size()<6||side.party.contains(base(sp)))side.party.add(base(sp));
+    if(n.contains("사용했다")&&cueSide(n)!=null){Dex.Move seen=null;int longest=0;for(Dex.Move m:dex.moves.values()){String k=Dex.normalize(m.name);if(k.length()>longest&&n.contains(k)){seen=m;longest=k.length();}}if(seen!=null)side.confirmedMoves.computeIfAbsent(base(sp),k->new LinkedHashSet<>()).add(seen.id);}
     if(n.contains("기절")){if(side.fainted.add(base(sp)))events.add((opponent?"상대 ":"내 ")+name(sp)+" 기절");if(sp.equals(side.active))side.hpPercent=0;continue;}
     if(n.contains("돌아와")||n.contains("돌아왔다"))continue;
     if(side.megaSpecies!=null&&base(side.megaSpecies).equals(base(sp)))sp=side.megaSpecies;
@@ -164,6 +168,7 @@ public final class BattleTracker {
 
  private List<String> speciesIn(String text){
   String n=Dex.normalize(text);List<String> out=new ArrayList<>();int bestLen=0;
+  Set<String> direct=identity.candidates(text);if(direct.size()==1)return new ArrayList<>(direct);if(direct.size()>1)return out;
   // longest-name match first so "메가니움" beats "메가", "리자몽" form names don't collide
   List<Dex.Species> hits=new ArrayList<>();
   for(Dex.Species s:dex.list()){String k=Dex.normalize(s.name);if(k.length()>=2&&n.contains(k)&&!s.name.contains("("))hits.add(s);}
@@ -176,6 +181,7 @@ public final class BattleTracker {
  private String base(String id){return dex.baseSpecies.getOrDefault(id,id);}
  private String name(String id){Dex.Species s=dex.species.get(id);return s==null?id:s.name;}
 
+ public String compactStatus(){String stage=switch(phase){case PREVIEW->"선출";case MOVE_MENU->"기술 선택";case SWITCH_MENU->"교체 선택";case BATTLE_RESULT->"배틀 결과";case RESOLVING->"배틀 진행";default->"화면 확인";};return "턴 "+(turn==0?"–":turn)+(turnFromScreen?"":" (추정)")+" · "+stage;}
  public String summary(){
   StringBuilder b=new StringBuilder();
   b.append("턴 ").append(turn==0?"-":String.valueOf(turn)).append(turnFromScreen?" (화면)":" (추정)").append(" · 단계 ").append(phase);if(!result.isEmpty())b.append(" · ").append(result);b.append('\n');

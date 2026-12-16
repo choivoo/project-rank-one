@@ -24,7 +24,7 @@ def tap(needle):
  b=list(map(int,re.findall(r'\d+',n.get('bounds',''))))
  assert len(b)==4 and b[2]>b[0] and b[3]>b[1],needle
  adb('shell','input','tap',str((b[0]+b[2])//2),str((b[1]+b[3])//2))
-apk=pathlib.Path('dist/PROJECT_RANK_ONE_1.0_RC4_TEST.apk')
+apk=pathlib.Path('dist/PROJECT_RANK_ONE_1.0_RC5_TEST.apk')
 adb('install','-r',str(apk))
 adb('shell','am','start','-W','-n','com.rankone.mobile/.MainActivity')
 wait_text('RANK ONE')
@@ -38,6 +38,12 @@ try:
   print('PASS emulated screen width profile',width,label)
 finally:
  adb('shell','wm','size','reset');adb('shell','wm','density','reset')
+tap('한국어 전술 대시보드')
+wait_text('추천 행동 · 직접 클릭',30)
+wait_text('게임 화면 · 미리보기',30)
+print('PASS Korean dashboard UI')
+adb('shell','input','keyevent','4')
+wait_text('RANK ONE')
 # Verify the bundled WebView engine can load before the native smoke.
 tap('정밀 배틀 · 520개 기술')
 wait_text('정밀 엔진 준비 완료',60)
