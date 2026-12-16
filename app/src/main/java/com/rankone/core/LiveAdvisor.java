@@ -24,16 +24,18 @@ public final class LiveAdvisor {
    case MOVE_MENU:return move(t,start);
    case SWITCH_MENU:return replacement(t,start);
    case RESOLVING:return waitFor("배틀 처리 중 · 다음 기술/교체 화면 대기",start);
-   default:return waitFor("선출 또는 행동 선택 화면을 기다리는 중",start);
+   default:return t.beforeActive()&&t.own.party.size()>=3?preview(t,start):waitFor("현재 포켓몬/행동 화면 확인 대기 · 추천 보류",start);
   }
  }
  private List<Dex.Species> species(Collection<String> ids){return ids.stream().map(dex.species::get).filter(Objects::nonNull).collect(Collectors.toList());}
  private String names(Collection<Dex.Species> ss){return ss.stream().map(x->x.name).collect(Collectors.joining(" · "));}
  private Advice preview(BattleTracker t,long start){
   List<Dex.Species> a=species(t.own.party),b=species(t.opp.party);
-  if(a.size()<3||b.size()<3)return waitFor("파티 식별 내 "+a.size()+"/6 · 상대 "+b.size()+"/6\n양쪽 포켓몬을 추가로 확인할 필요가 있습니다.",start);
-  List<Dex.Species> pick=Strategy.selectConfigured(dex,a,b,3,ownSets);
-  return new Advice("추천 선봉 · "+pick.get(0).name,"후속 "+names(pick.subList(1,3))+"\n내 "+a.size()+"/6 · 상대 "+b.size()+"/6 식별\n상대: "+names(b)+"\n"+(a.size()==6&&b.size()==6?"대면·커버리지 기준 조합 평가":"일부 파티만 확인 · 잠정 추천")+"\n선출 순서대로 직접 선택",true,start);
+  if(a.size()<3)return waitFor("등록한 내 파티 3마리 이상 필요 · 홈에서 선출 등록",start);
+  List<Dex.Species> targets=new ArrayList<>(b);
+  if(b.size()<3){Set<String> types=new HashSet<>();for(Dex.Species sp:b)types.add(sp.types[0]);for(Dex.Species sp:dex.battleList()){if(targets.size()>=12)break;if(types.add(sp.types[0]))targets.add(sp);}}
+  List<Dex.Species> pick=Strategy.selectConfigured(dex,a,targets,3,ownSets);
+  return new Advice((b.size()<3?"임시 추천 선봉 · ":"추천 선봉 · ")+pick.get(0).name,"후속 "+names(pick.subList(1,3))+"\n내 "+a.size()+"/6 · 상대 "+b.size()+"/6 식별\n상대: "+(b.isEmpty()?"아직 미인식":names(b))+"\n"+(a.size()==6&&b.size()==6?"대면·커버리지 기준 조합 평가":"등록 파티 기반 임시 추천 · 상대 추가 인식/보정 시 갱신")+"\n선출 순서대로 직접 선택",true,start);
  }
  private boolean available(BattleTracker.Line l){String s=l.text.replaceAll("\\s+","");return !s.matches(".*(?<![0-9])0/[0-9]+.*")&&!s.contains("사용불가")&&!s.contains("사용할수없");}
  private Advice move(BattleTracker t,long start){
