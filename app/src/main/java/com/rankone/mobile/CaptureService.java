@@ -26,7 +26,7 @@ public class CaptureService extends Service {
  public static volatile boolean dashboardVisible;
  private HandlerThread worker;private Handler handler;private MediaProjection projection;private VirtualDisplay display;private ImageReader reader;private TextRecognizer recognizer;private Dex dex;private Identity identity;private volatile boolean busy;private volatile boolean stopped;private long lastAt;private long lastHash=Long.MIN_VALUE;
  private WindowManager wm;private View overlay,teamOverlay;private TextView overlayTitle,overlayText,teamText;
- private int density,width,height;private Map<String,List<VisualIdentity.Fingerprint>> visualRefs=Collections.emptyMap();private VisualIdentity.Region ownRegion,enemyRegion;private BattleTracker tracker;private LiveAdvisor advisor;private volatile boolean auto;private Button autoButton;private long lastOcrAt;private int generation;private long lastPreviewAt;
+ private int density,width,height;private Map<String,List<VisualIdentity.Fingerprint>> visualRefs=Collections.emptyMap();private VisualIdentity.Region ownRegion,enemyRegion;private BattleTracker tracker;private LiveAdvisor advisor;private volatile boolean auto;private Button autoButton;private long lastOcrAt;private int generation;private long lastPreviewAt;private SpeciesVision visualCatalog;private List<VisualIdentity.Region> ownPreview=Collections.emptyList(),enemyPreview=Collections.emptyList();private final Map<String,String> visualLast=new HashMap<>();private final Map<String,Integer> visualStreak=new HashMap<>();
  @Override public IBinder onBind(Intent i){return null;}
  @Override public int onStartCommand(Intent intent,int flags,int id){
   if(intent==null||"stop".equals(intent.getAction())){stopSelf();return START_NOT_STICKY;}
@@ -41,7 +41,9 @@ public class CaptureService extends Service {
   try{
    dex=CatalogLoader.load(getAssets());identity=new Identity(dex);MainActivity.loadAliases(getSharedPreferences("rankone",0),identity);tracker=new BattleTracker(dex,identity,BattleTracker.Layout.standard());
    recognizer=TextRecognition.getClient(new KoreanTextRecognizerOptions.Builder().build());
-   var prefs=getSharedPreferences("rankone",0);visualRefs=VisualStore.load(prefs);
+   var prefs=getSharedPreferences("rankone",0);visualRefs=VisualStore.load(prefs);visualCatalog=VisualStore.catalog(getAssets(),dex);
+   try{ownPreview=VisualStore.grid(prefs.getString("roi-preview-own",""),prefs.getString("roi-preview-own-cols","1"));enemyPreview=VisualStore.grid(prefs.getString("roi-preview-enemy",""),prefs.getString("roi-preview-enemy-cols","1"));}catch(Exception ignored){}
+
    try{ownRegion=VisualIdentity.Region.parse(prefs.getString("roi-own",""));}catch(Exception ignored){}
    try{enemyRegion=VisualIdentity.Region.parse(prefs.getString("roi-enemy",""));}catch(Exception ignored){}
    worker=new HandlerThread("capture-worker");worker.start();handler=new Handler(worker.getLooper());
@@ -66,7 +68,7 @@ public class CaptureService extends Service {
  private int hudWidth(){var dm=getResources().getDisplayMetrics();return Math.max(Math.round(180*dm.density),Math.min(Math.round(dm.widthPixels*(wideHud()?.68f:.92f)),Math.round(520*dm.density)));}
  private void refreshOverlayVisibility(){new Handler(Looper.getMainLooper()).post(()->{if(overlay!=null)overlay.setVisibility(dashboardVisible?View.GONE:View.VISIBLE);if(teamOverlay!=null)teamOverlay.setVisibility(!dashboardVisible&&wideHud()?View.VISIBLE:View.GONE);if(toggle!=null)toggle.setVisibility(dashboardVisible?View.GONE:View.VISIBLE);});}
  private void reflowHud(){new Handler(Looper.getMainLooper()).post(()->{if(overlay!=null&&wm!=null){try{WindowManager.LayoutParams p=(WindowManager.LayoutParams)overlay.getLayoutParams();p.width=hudWidth();wm.updateViewLayout(overlay,p);if(teamOverlay!=null){teamOverlay.setVisibility(!dashboardVisible&&wideHud()?View.VISIBLE:View.GONE);WindowManager.LayoutParams r=(WindowManager.LayoutParams)teamOverlay.getLayoutParams();r.width=teamWidth();wm.updateViewLayout(teamOverlay,r);}}catch(Exception ignored){}}});}
- private void resize(int w,int h){try{reflowHud();ImageReader old=reader;setReader(w,h);display.resize(width,height,density);display.setSurface(reader.getSurface());if(old!=null)old.close();lastHash=Long.MIN_VALUE;}catch(Exception e){setStatus("크기 변경 실패 · 다시 시작 필요");stopSelf();}}
+ private void resize(int w,int h){try{reflowHud();ImageReader old=reader;setReader(w,h);display.resize(width,height,density);display.setSurface(reader.getSurface());if(old!=null)old.close();lastHash=Long.MIN_VALUE;visualLast.clear();visualStreak.clear();}catch(Exception e){setStatus("크기 변경 실패 · 다시 시작 필요");stopSelf();}}
  @Override public void onConfigurationChanged(Configuration c){super.onConfigurationChanged(c);reflowHud();if(Build.VERSION.SDK_INT<34&&handler!=null){var dm=getResources().getDisplayMetrics();handler.post(()->{if(!stopped&&display!=null)resize(dm.widthPixels,dm.heightPixels);});}}
  private void frame(ImageReader source){
   Bitmap bmp=null;boolean submitted=false,startedOcr=false;
@@ -90,14 +92,36 @@ public class CaptureService extends Service {
     try{List<BattleTracker.Line> lines=new ArrayList<>();float bw=ocrBitmap.getWidth(),bh=ocrBitmap.getHeight();
      for(Text.TextBlock block:result.getTextBlocks())for(Text.Line line:block.getLines()){Rect r=line.getBoundingBox();if(r!=null)lines.add(new BattleTracker.Line(line.getText(),r.left/bw,r.top/bh,r.width()/bw,r.height()/bh));}
      var dm=getResources().getDisplayMetrics();tracker.screenW=dm.widthPixels;tracker.screenH=dm.heightPixels;tracker.update(lines);
-     snapshot=HudSnapshot.from(tracker);teamInfo=partyInfo();String visual=visualCandidates(ocrBitmap);setStatus(advice()+visual);
+     String visual=visualCandidates(ocrBitmap);snapshot=HudSnapshot.from(tracker);teamInfo=partyInfo();setStatus(advice()+visual);
     }catch(Exception e){setStatus("판단 보류\n화면 정보가 불완전합니다. 다음 화면을 기다리세요.");}
    }).addOnFailureListener(handler::post,e->{if(!stopped&&frameGeneration==generation)setStatus("OCR 오류 · 다음 화면 대기");})
    .addOnCompleteListener(handler::post,task->{ocrBitmap.recycle();busy=false;});submitted=true;
   }catch(Exception e){if(!stopped)setStatus("프레임 처리 오류 · 재시도");if(startedOcr&&!submitted)busy=false;}
   finally{if(!submitted&&bmp!=null&&!bmp.isRecycled())bmp.recycle();}
  }
- private String visualCandidates(Bitmap bmp){if(visualRefs.isEmpty())return "";StringBuilder b=new StringBuilder();VisualIdentity.Region[] regions={ownRegion,enemyRegion};String[] labels={"내 설정 영역","상대 설정 영역"};for(int i=0;i<2;i++)if(regions[i]!=null){try{VisualIdentity.Match m=VisualIdentity.match(VisualStore.crop(bmp,regions[i]),visualRefs,Collections.emptySet());b.append("\n").append(labels[i]).append(": ").append(m==null?"판별 보류":dex.species.get(m.species).name+" 후보");}catch(Exception ignored){}}return b.toString();}
+ private String visualCandidates(Bitmap bmp){
+  if(visualCatalog==null)return "";StringBuilder b=new StringBuilder();
+  boolean preview=tracker.phase==Observation.Phase.PREVIEW;
+  if(preview){for(int i=0;i<ownPreview.size();i++)visualRegion(bmp,ownPreview.get(i),false,true,"내 "+(i+1),b);for(int i=0;i<enemyPreview.size();i++)visualRegion(bmp,enemyPreview.get(i),true,true,"상대 "+(i+1),b);}
+  else if(tracker.phase==Observation.Phase.MOVE_MENU||tracker.phase==Observation.Phase.SWITCH_MENU){if(ownRegion!=null)visualRegion(bmp,ownRegion,false,false,"내 외형",b);if(enemyRegion!=null)visualRegion(bmp,enemyRegion,true,false,"상대 외형",b);}
+  return b.toString();
+ }
+ private void visualRegion(Bitmap bmp,VisualIdentity.Region r,boolean opponent,boolean preview,String key,StringBuilder b){
+  try{
+   BattleTracker.SideState side=opponent?tracker.opp:tracker.own;
+   Set<String> allowed=!preview&&side.party.size()==6?side.party:Collections.emptySet();
+   SpeciesVision.Result result=visualCatalog.search(VisualStore.catalogCrop(bmp,r),allowed);
+   String id=result.id();VisualIdentity.Match local=VisualIdentity.match(VisualStore.crop(bmp,r),visualRefs,allowed);
+   // Existing user-tagged comparable views can rescue a catalog miss, but never override a conflicting match.
+   if(local!=null){if(id!=null&&!visualCatalog.base(id).equals(visualCatalog.base(local.species)))id=null;else if(id==null)id=local.species;}
+   if(id==null||result.formAmbiguous&&local==null){visualLast.remove(key);visualStreak.remove(key);if(!result.candidates.isEmpty()){var c=result.candidates.get(0);b.append("\n").append(key).append(": ").append(dex.species.get(c.id).name).append(" 후보 · 판별 보류");}return;}
+   boolean conflict=false;
+   for(BattleTracker.Line l:tracker.lastLines){double x=l.x+l.w/2,y=l.y+l.h/2;if(x<r.x||x>r.x+r.w||y<r.y||y>r.y+r.h)continue;Set<String> known=identity.candidates(l.text);if(known.size()==1&&!visualCatalog.base(known.iterator().next()).equals(visualCatalog.base(id)))conflict=true;}
+   int streak=id.equals(visualLast.get(key))?visualStreak.getOrDefault(key,0)+1:1;visualLast.put(key,id);visualStreak.put(key,streak);
+   boolean used=streak>=2&&tracker.applyVisual(id,opponent,preview,conflict);
+   b.append("\n").append(key).append(": ").append(dex.species.get(id).name).append(used?" · 시각 추정":" · 후보/확인 대기");
+  }catch(Exception ignored){}
+ }
  private String partyInfo(){
   StringBuilder b=new StringBuilder();for(BattleTracker.SideState side:List.of(tracker.opp,tracker.own)){
    b.append(side==tracker.opp?"상대 파티 ":"내 파티 ").append(side.party.size()).append("/6\n");

@@ -1,4 +1,4 @@
-name: Android RC build and catalog
+name: Android 1.0 private functional APK
 on:
   workflow_dispatch:
   push:
@@ -8,7 +8,9 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 60
+    env:
+      RANKONE_PRIVATE_IMAGES: '1'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -27,6 +29,8 @@ jobs:
           npm ci --no-audit --no-fund
           npm test
           npm run bundle
+      - name: Generate and validate complete national visual index
+        run: bash tools/build_vision.sh
       - name: Set up Android command-line tools
         uses: android-actions/setup-android@v4
         with:
@@ -36,56 +40,24 @@ jobs:
       - name: Verify core and bundled full catalog
         run: |
           sh build_core.sh
-          java -cp build/core tests/FullCatalogTest.java
-          java -cp build/core tests/AdvancedTest.java
-          java -cp build/core tests/MoveEffectsTest.java
-          java -cp build/core tests/LiveAdvisorTest.java
-          java -cp build/core tests/HudSnapshotTest.java
-          java -cp build/core tests/TrackerTest.java
-          java -cp build/core tests/AutoPilotTest.java
+          for test in FullCatalogTest AdvancedTest MoveEffectsTest LiveAdvisorTest HudSnapshotTest TrackerTest AutoPilotTest SpeciesVisionTest; do
+            java -cp build/core tests/$test.java
+          done
           python3 tests/test_import.py
-      - name: Build smoke APK
+      - name: Build privately distributed APK
         run: |
           gradle :app:assembleDebug --no-daemon
           mkdir -p dist
-          cp app/build/outputs/apk/debug/app-debug.apk dist/PROJECT_RANK_ONE_1.0_RC6_TEST.apk
+          cp app/build/outputs/apk/debug/app-debug.apk dist/PROJECT_RANK_ONE_1.0.apk
           cp app/src/main/assets/generated/manifest.json dist/catalog-manifest.json
           cp app/src/main/assets/precision/coverage.json dist/precision-coverage.json
-          cp app/src/main/assets/generated/THIRD_PARTY_POKEAPI_LICENSE.txt dist/
-          cp app/src/main/assets/generated/THIRD_PARTY_SHOWDOWN_LICENSE.txt dist/
-          "${ANDROID_HOME}/build-tools/35.0.0/apksigner" verify --verbose --print-certs dist/PROJECT_RANK_ONE_1.0_RC6_TEST.apk > dist/signing-certificate.txt
-          sha256sum dist/PROJECT_RANK_ONE_1.0_RC6_TEST.apk > dist/SHA256SUMS.txt
-      - uses: actions/upload-artifact@v4
-        with:
-          name: rankone-1.0-rc6-test-not-updatable
-          path: dist/
-          retention-days: 14
-  emulator-smoke:
-    needs: build
-    runs-on: ubuntu-latest
-    timeout-minutes: 18
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-      - uses: actions/download-artifact@v4
-        with:
-          name: rankone-1.0-rc6-test-not-updatable
-          path: dist
-      - name: Set up Android command-line tools
-        uses: android-actions/setup-android@v4
-        with:
-          packages: platform-tools
+          cp app/src/main/assets/generated/vision/coverage.json dist/vision-coverage.json
+          cp app/src/main/assets/generated/vision/source-commit.txt dist/vision-source-commit.txt
+          "${ANDROID_HOME}/build-tools/35.0.0/apksigner" verify --verbose --print-certs dist/PROJECT_RANK_ONE_1.0.apk > dist/signing-certificate.txt
+          (cd dist && sha256sum PROJECT_RANK_ONE_1.0.apk > SHA256SUMS.txt)
       - name: Enable KVM if available
         run: |
-          if [ -e /dev/kvm ]; then
-            sudo chmod a+rw /dev/kvm
-          else
-            echo "::error::KVM unavailable; device test cannot be certified."
-            exit 1
-          fi
+          if [ -e /dev/kvm ]; then sudo chmod a+rw /dev/kvm; else exit 1; fi
       - name: Install and exercise the app in the emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -96,11 +68,17 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           script: python3 tests/emulator_smoke.py
-
+      - name: Encrypt APK and report for intended recipient
+        run: |
+          tar -C dist -czf "$RUNNER_TEMP/private-payload.tgz" .
+          mkdir -p encrypted
+          openssl cms -encrypt -binary -aes-256-cbc -in "$RUNNER_TEMP/private-payload.tgz" -outform DER -out encrypted/rankone-private.cms tools/artifact-recipient.pem
+          rm -f "$RUNNER_TEMP/private-payload.tgz"
       - uses: actions/upload-artifact@v4
-        if: always()
         with:
-          name: rankone-rc6-dashboard-screenshots
-          path: artifacts/*.png
-          if-no-files-found: warn
-          retention-days: 14
+          name: rankone-1.0-encrypted-private-payload
+          path: encrypted/rankone-private.cms
+          retention-days: 2
+      - name: Remove source images and plaintext build
+        if: always()
+        run: rm -rf app/src/main/assets/generated/vision app/build dist

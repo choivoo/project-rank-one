@@ -24,12 +24,14 @@ def tap(needle):
  b=list(map(int,re.findall(r'\d+',n.get('bounds',''))))
  assert len(b)==4 and b[2]>b[0] and b[3]>b[1],needle
  adb('shell','input','tap',str((b[0]+b[2])//2),str((b[1]+b[3])//2))
-apk=pathlib.Path('dist/PROJECT_RANK_ONE_1.0_RC6_TEST.apk')
+apk=pathlib.Path('dist/PROJECT_RANK_ONE_1.0.apk')
 adb('install','-r',str(apk))
 adb('shell','am','start','-W','-n','com.rankone.mobile/.MainActivity')
 wait_text('RANK ONE')
 wait_text('도감 레코드')
 print('PASS Android install + startup + full catalog load')
+wait_text('전국 외형 참조: 1025 / 1025',30)
+print('PASS full visual reference catalog load')
 try:
  adb('shell','wm','density','240')
  for width,label in [(540,'Flip'),(720,'일반 스마트폰'),(1050,'Fold'),(1600,'Fold Wide')]:

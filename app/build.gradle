@@ -8,8 +8,8 @@ android {
         applicationId 'com.rankone.mobile'
         minSdk 26
         targetSdk 35
-        versionCode Integer.parseInt(System.getenv('RANKONE_VERSION_CODE') ?: '9')
-        versionName System.getenv('RANKONE_VERSION_NAME') ?: '1.0-rc6'
+        versionCode Integer.parseInt(System.getenv('RANKONE_VERSION_CODE') ?: '10')
+        versionName System.getenv('RANKONE_VERSION_NAME') ?: '1.0'
     }
     signingConfigs {
         if (keyPath && signingPassword) {
@@ -36,3 +36,12 @@ tasks.register("verifyPrecisionAssets") {
     }
 }
 tasks.named("preBuild").configure { dependsOn("verifyPrecisionAssets") }
+tasks.register("verifyVisionAssets") {
+    doLast {
+        ["index.bin", "coverage.json", "source-commit.txt"].each { name ->
+            if (!file("src/main/assets/generated/vision/" + name).isFile())
+                throw new GradleException("Missing visual index: " + name + ". Run bash tools/build_vision.sh")
+        }
+    }
+}
+tasks.named("preBuild").configure { dependsOn("verifyVisionAssets") }

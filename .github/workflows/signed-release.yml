@@ -9,9 +9,10 @@ permissions:
 jobs:
   signed:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     env:
-      RANKONE_VERSION_NAME: 1.0-rc6
+      RANKONE_VERSION_NAME: 1.0
+      RANKONE_PRIVATE_IMAGES: '0'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -30,6 +31,8 @@ jobs:
           npm ci --no-audit --no-fund
           npm test
           npm run bundle
+      - name: Generate and verify full offline visual index
+        run: bash tools/build_vision.sh
       - name: Set up Android command-line tools
         uses: android-actions/setup-android@v4
         with:
@@ -59,6 +62,7 @@ jobs:
           java -cp build/core tests/MoveEffectsTest.java
           java -cp build/core tests/LiveAdvisorTest.java
           java -cp build/core tests/HudSnapshotTest.java
+          java -cp build/core tests/SpeciesVisionTest.java
       - name: Build and verify signed APK
         env:
           RANKONE_KEY_PASSWORD: ${{ secrets.RANKONE_KEY_PASSWORD }}
@@ -69,6 +73,8 @@ jobs:
           "${ANDROID_HOME}/build-tools/35.0.0/apksigner" verify --verbose --print-certs dist/PROJECT_RANK_ONE_UPDATE_RC.apk | tee dist/signing-certificate.txt
           cp app/src/main/assets/generated/manifest.json dist/catalog-manifest.json
           cp app/src/main/assets/precision/coverage.json dist/precision-coverage.json
+          cp app/src/main/assets/generated/vision/coverage.json dist/vision-coverage.json
+          cp app/src/main/assets/generated/vision/source-commit.txt dist/vision-source-commit.txt
           cp app/src/main/assets/generated/*LICENSE.txt dist/
           sha256sum dist/PROJECT_RANK_ONE_UPDATE_RC.apk > dist/SHA256SUMS.txt
       - uses: actions/upload-artifact@v4

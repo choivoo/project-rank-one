@@ -115,6 +115,18 @@ public final class BattleTracker {
   return obs;
  }
 
+ /** Conservative visual evidence from a configured own/opponent slot. The caller must
+  * reject ambiguous forms and require repeated matches. OCR facts take priority. */
+ public boolean applyVisual(String id,boolean opponent,boolean preview,boolean ocrConflict){
+  if(ocrConflict||!dex.species.containsKey(id))return false;
+  SideState side=opponent?opp:own;String b=base(id);
+  if(preview){if(phase!=Observation.Phase.PREVIEW||side.party.size()>=6&&!side.party.contains(b))return false;side.party.add(b);return true;}
+  if(phase!=Observation.Phase.MOVE_MENU&&phase!=Observation.Phase.SWITCH_MENU&&phase!=Observation.Phase.RESOLVING)return false;
+  if(side.active!=null&&!base(side.active).equals(b))return false;
+  if(side.fainted.contains(b)||side.party.size()>=6&&!side.party.contains(b))return false;
+  if(side.active==null){side.active=id;side.hpPercent=side.lastHp.getOrDefault(b,-1);side.hpCurrent=side.hpMax=-1;side.party.add(b);events.add((opponent?"상대 ":"내 ")+name(id)+" · 시각 추정");}
+  return true;
+ }
  /** Preview columns: split at the largest horizontal gap between species boxes. */
  private double previewSplit(List<Line> lines){List<Double> xs=new ArrayList<>();for(Line l:lines)if(!speciesIn(l.text).isEmpty())xs.add(l.cx());Collections.sort(xs);double best=.5,gap=0;for(int i=1;i<xs.size();i++){double g=xs.get(i)-xs.get(i-1);if(g>gap){gap=g;best=(xs.get(i)+xs.get(i-1))/2;}}return gap>.15?best:layout.previewSplitX;}
  /** HUD side from screen content, in order: known party, HP format (own shows a/b, opponent shows %), learned HUD position, default. */

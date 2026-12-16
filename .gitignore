@@ -18,3 +18,5 @@ tools/showdown/md-src/
 /app/src/main/assets/precision/coverage.json
 /app/src/main/assets/precision/LICENSE-*.txt
 *.premerge
+
+/app/src/main/assets/generated/vision/
