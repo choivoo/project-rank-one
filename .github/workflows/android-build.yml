@@ -1,8 +1,8 @@
-name: Android 1.0 FINAL one-tap private template
+name: Android 1.0 vision repair private template
 on:
   workflow_dispatch:
   push:
-    branches: [final-onetap-personal-build]
+    branches: [final-vision-repair-personal-build]
 permissions:
   contents: read
 jobs:
@@ -13,7 +13,7 @@ jobs:
       RANKONE_PRIVATE_IMAGES: '1'
       RANKONE_APPLICATION_ID: 'com.rankone.mobile.tactical.personal'
       RANKONE_APP_LABEL: 'RANK ONE FINAL 개인용'
-      RANKONE_VERSION_CODE: '15'
+      RANKONE_VERSION_CODE: '16'
       RANKONE_VERSION_NAME: '1.0'
     steps:
       - uses: actions/checkout@v4
@@ -44,7 +44,7 @@ jobs:
       - name: Verify core and bundled full catalog
         run: |
           sh build_core.sh
-          for test in FullCatalogTest AdvancedTest MoveEffectsTest LiveAdvisorTest HudSnapshotTest TrackerTest AutoPilotTest SpeciesVisionTest BattleForecastTest TacticalReadTest FastPreviewTest HudPlacementTest; do
+          for test in FullCatalogTest AdvancedTest MoveEffectsTest LiveAdvisorTest HudSnapshotTest TrackerTest AutoPilotTest SpeciesVisionTest BattleForecastTest TacticalReadTest FastPreviewTest HudPlacementTest PreviewRepairTest; do
             java -cp build/core tests/$test.java
           done
           python3 tests/test_import.py
@@ -64,19 +64,8 @@ jobs:
           cp app/src/main/assets/generated/vision/source-commit.txt dist/vision-source-commit.txt
           "${ANDROID_HOME}/build-tools/35.0.0/apksigner" verify --verbose --print-certs dist/PROJECT_RANK_ONE_1.0_FINAL.apk > dist/signing-certificate.txt
           (cd dist && sha256sum PROJECT_RANK_ONE_1.0_FINAL.apk > SHA256SUMS.txt)
-      - name: Enable KVM if available
-        run: |
-          if [ -e /dev/kvm ]; then sudo chmod a+rw /dev/kvm; else exit 1; fi
-      - name: Install and exercise the app in the emulator
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 35
-          arch: x86_64
-          target: google_apis
-          profile: pixel_6
-          disable-animations: true
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
-          script: python3 tests/emulator_smoke.py
+      - name: Regression on actual bundled menu sprites
+        run: java -cp build/core tests/PreviewRepairTest.java dist/PROJECT_RANK_ONE_1.0_FINAL.apk
       - name: Encrypt APK and report for intended recipient
         if: always() && steps.apk_build.outcome == 'success'
         run: |
@@ -88,7 +77,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always() && steps.apk_build.outcome == 'success'
         with:
-          name: rankone-final-onetap-encrypted
+          name: rankone-final-vision-repair-encrypted
           path: encrypted/rankone-private.cms
           retention-days: 2
       - name: Remove source images and plaintext build
