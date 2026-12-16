@@ -3,9 +3,11 @@ import java.util.*;
 /** Six horizontal party cards. Geometry inferred from game-coloured card bands or
  * registered name positions; supports rescaling and letterboxing. */
 public final class PreviewGeometry {
- public record Rows(double first,double pitch,double leftIcon,double rightIcon) {
-  
+ public record Rows(double first,double pitch,double leftIcon,double rightIcon,double rightFirst,double rightPitch) {
+  public Rows(double first,double pitch,double leftIcon,double rightIcon){this(first,pitch,leftIcon,rightIcon,first,pitch);}
   public double center(int slot){return first+pitch*slot;}
+  public double center(int slot,boolean opponent){return opponent?rightFirst+rightPitch*slot:center(slot);}
+  public double pitch(boolean opponent){return opponent?rightPitch:pitch;}
  }
  private PreviewGeometry(){}
  public static Rows fromNames(List<BattleTracker.Line> lines,Dex dex,Collection<String> registered){
@@ -59,7 +61,42 @@ public final class PreviewGeometry {
     if(score<best){best=score;result=new Rows(c[0]/h,pitch/h,lx,rx);}
    }
   }
+  // Some narrow/letterboxed layouts offset the two card columns vertically.
+  // Recover each column independently, but only accept matching six-card cadence.
+  if(result==null)result=independentBands(pixels,w,h,blue,red);
   return result;
+ }
+ private record Sequence(List<int[]> runs,int offset,double center,double pitch,double error){}
+ private static List<Sequence> sequences(int[] counts,int w,int h,double threshold){
+  List<int[]> runs=new ArrayList<>();int start=-1;
+  for(int y=0;y<=h;y++){boolean on=y<h&&counts[y]>=w*threshold;
+   if(on){if(start<0)start=y;}else if(start>=0){if(y-start>=Math.max(2,h*.009))runs.add(new int[]{start,y});start=-1;}
+  }
+  List<Sequence> out=new ArrayList<>();
+  for(int i=0;i+5<runs.size();i++){double a=(runs.get(i)[0]+runs.get(i)[1])*.5,b=(runs.get(i+5)[0]+runs.get(i+5)[1])*.5,p=(b-a)/5;
+   if(p<h*.025||p>h*.18)continue;double error=0;boolean ok=true;
+   for(int j=0;j<6;j++){int[] r=runs.get(i+j);double d=(r[1]-r[0])/p,mid=(r[0]+r[1])*.5;
+    if(d<.26||d>1.04){ok=false;break;}error+=Math.abs(mid-a-j*p)/p;
+   }
+   if(ok&&error/6<.12)out.add(new Sequence(runs,i,a,p,error/6));
+  }
+  return out;
+ }
+ private static Rows independentBands(int[] pixels,int w,int h,int[] blue,int[] red){
+  Rows best=null;double score=Double.POSITIVE_INFINITY;
+  for(double threshold:new double[]{.055,.045,.035,.065}){
+   List<Sequence> left=sequences(blue,w,h,threshold),right=sequences(red,w,h,threshold*.75);
+   for(Sequence l:left)for(Sequence r:right){
+    double rate=Math.abs(l.pitch-r.pitch)/Math.max(l.pitch,r.pitch),offset=Math.abs(l.center-r.center)/Math.max(l.pitch,r.pitch);
+    if(rate>.09||offset>.60)continue;
+    double k=l.error+r.error+rate+offset*.12+threshold*.15;if(k>=score)continue;
+    int[] lc=columnSpan(pixels,w,h,l.runs,l.offset,false),rc=columnSpan(pixels,w,h,r.runs,r.offset,true);
+    if(lc==null||rc==null)continue;
+    double lx=(lc[0]+.895*(lc[1]-lc[0]))/w,rx=(rc[0]+.41*(rc[1]-rc[0]))/w;
+    score=k;best=new Rows(l.center/h,l.pitch/h,lx,rx,r.center/h,r.pitch/h);
+   }
+  }
+  return best;
  }
  private static int[] columnSpan(int[] px,int w,int h,List<int[]> rows,int offset,boolean right){
   int lo=right?w/2:0,hi=right?w:w/2;int[] votes=new int[w];
@@ -73,3 +110,4 @@ public final class PreviewGeometry {
   return new int[]{a,b};
  }
 }
+
