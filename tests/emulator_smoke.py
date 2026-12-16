@@ -57,6 +57,15 @@ try:
   print('PASS emulated screen width profile',width,label)
 finally:
  adb('shell','wm','size','reset');adb('shell','wm','density','reset')
+# The emulator intentionally does not install or impersonate the real game.
+# One-tap start must handle the missing game without requesting screen capture.
+tap('AI 화면 인식 시작 · 게임 자동 실행')
+wait_text('포켓몬 챔피언스 앱을 찾을 수 없음',30)
+tap('확인')
+wait_text('게임 + 분석 시작',30)
+print('PASS one-tap entry and missing-game safe fallback')
+adb('shell','input','keyevent','4')
+wait_text('RANK ONE')
 tap('한국어 전술 대시보드')
 wait_text('추천 행동 · 직접 클릭',30)
 wait_text('게임 화면 · 미리보기',30)
