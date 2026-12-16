@@ -33,47 +33,27 @@ final class AutoPreviewScanner {
  private String detect(Bitmap bmp,VisualIdentity.Region cell,boolean left,Set<String> allowed){
   try{var r=icons.search(VisualStore.catalogCrop(bmp,crop(bmp,cell,left)),allowed);String id=r.id();return id==null?null:icons.base(id);}catch(RuntimeException e){return null;}
  }
- private VisualIdentity.Region iconRegion(Bitmap bmp,PreviewGeometry.Rows rows,int slot,boolean opponent){
-  double h=rows.pitch()*.96,w=Math.min(.15,h*bmp.getHeight()/bmp.getWidth()*1.12);
-  double y=rows.center(slot)+(opponent?.05:.08)*rows.pitch();double x=opponent?rows.rightIcon():rows.leftIcon();
-  return VisualIdentity.Region.parse(100*(x-w/2)+","+100*(y-h/2)+","+100*w+","+100*h);
+ private VisualIdentity.Region iconRegion(Bitmap bmp,PreviewGeometry.Rows rows,int slot,boolean opponent,double scale,double xShift){
+  double p=rows.pitch(opponent),h=p*.96*scale,w=Math.min(.15,h*bmp.getHeight()/bmp.getWidth()*1.12);
+  double y=rows.center(slot,opponent)+(opponent?.05:.08)*p;double x=(opponent?rows.rightIcon():rows.leftIcon())+xShift*w;
+  double left=Math.max(0,x-w/2),top=Math.max(0,y-h/2);w=Math.min(w,1-left);h=Math.min(h,1-top);
+  return VisualIdentity.Region.parse(100*left+","+100*top+","+100*w+","+100*h);
  }
- private String actualId(Bitmap bmp,PreviewGeometry.Rows rows,int slot,boolean opponent,Set<String> allowed){
+ private String actualId(Bitmap bmp,PreviewGeometry.Rows rows,int slot,boolean opponent,Set<String> allowed,long deadline){
   try{
-   var r=iconRegion(bmp,rows,slot,opponent);
-   var result=icons.search(VisualStore.previewIcon(bmp,r,opponent),allowed);
-   if(opponent)rememberChoices(slot,result);
-   if(result.id()==null){
-    // Recheck a smaller central crop without the adjacent gender/type badges.
-    float w=r.w*.84f,h=r.h*.91f;
-    var inner=VisualIdentity.Region.parse((100*(r.x+(r.w-w)/2))+","+(100*(r.y+(r.h-h)/2))+","+(100*w)+","+(100*h));
-    var alt=icons.search(VisualStore.previewIcon(bmp,inner,opponent),allowed);
-    if(opponent)rememberChoices(slot,alt);
-    if(alt.id()!=null)result=alt;
-    else if(!result.candidates.isEmpty()&&!alt.candidates.isEmpty()){
-     var top=result.candidates.get(0);var also=alt.candidates.get(0);
-     // Only promote a moderately distorted sprite with independent crop agreement
-     // and a clear species separation. Otherwise leave it as a candidate.
-     if(icons.base(top.id).equals(icons.base(also.id))&&top.distance<.125&&also.distance<.125&&gap(result)>.021&&gap(alt)>.021){
-      if(opponent)hints[slot]=icons.base(top.id);return icons.base(top.id);
-     }
-    }
-   }
-   if(opponent)hints[slot]=result.candidates.isEmpty()?null:icons.base(result.candidates.get(0).id);
-   return result.id()==null?null:icons.base(result.id());
-  }catch(RuntimeException e){return null;}
+   List<SpeciesVision.Result> variants=new ArrayList<>();
+   // Distinct tight/shifted crops exclude adjacent type and sex badges.
+   double[][] crops={{1,0},{.84,0},{.86,-.13},{.86,.13}};
+   int phase=variantCursor[slot]++%3;
+   variants.add(icons.search(VisualStore.previewIcon(bmp,iconRegion(bmp,rows,slot,opponent,1,0),opponent),allowed));
+   for(int j=0;j<2&&System.nanoTime()<deadline;j++){double[] v=crops[1+(phase+j)%3];variants.add(icons.search(VisualStore.previewIcon(bmp,iconRegion(bmp,rows,slot,opponent,v[0],v[1]),opponent),allowed));}
+   var decision=PreviewConsensus.decide(icons,variants);
+   if(opponent){alternatives.put(slot,decision.candidates());hints[slot]=decision.candidates().isEmpty()?null:decision.candidates().get(0);}
+   return decision.id();
+  }catch(RuntimeException e){if(opponent){alternatives.remove(slot);hints[slot]=null;}return null;}
  }
- private void rememberChoices(int slot,SpeciesVision.Result result){
-  if(result.candidates.isEmpty())return;
-  LinkedHashSet<String> ids=new LinkedHashSet<>();for(var c:result.candidates)if(c.distance<.23&&ids.size()<3)ids.add(icons.base(c.id));for(String id:alternatives.getOrDefault(slot,List.of()))if(ids.size()<3)ids.add(id);
-  alternatives.put(slot,List.copyOf(ids));
- }
+ private final int[] variantCursor=new int[6];
  List<SlotChoices> choices(){List<SlotChoices> out=new ArrayList<>();for(int i=0;i<6;i++)out.add(new SlotChoices(i,confirmed[i],alternatives.getOrDefault(i,List.of())));return List.copyOf(out);}
- private double gap(SpeciesVision.Result r){
-  if(r.candidates.isEmpty())return 0;var best=r.candidates.get(0);
-  for(var c:r.candidates)if(!icons.base(c.id).equals(icons.base(best.id)))return c.distance-best.distance;
-  return 0; // no meaningful runner-up
- }
  private void observe(String id,int slot,BattleTracker t){
   if(id==null){if(++misses[slot]>=4){last.remove(slot);streak.remove(slot);}return;}
   misses[slot]=0;
@@ -93,7 +73,7 @@ final class AutoPreviewScanner {
   try{int w=small.getWidth(),h=small.getHeight();int[] px=new int[w*h];small.getPixels(px,0,w,0,0,w,h);return PreviewGeometry.fromBands(px,w,h);}finally{if(small!=bmp)small.recycle();}
  }
  String scanEarly(Bitmap bmp,BattleTracker t,PreviewGeometry.Rows rows,long budgetMs){
-  if(!t.manualOpponentIds().isEmpty()||icons.refs.isEmpty()||t.opp.party.size()==6)return "";
+  if(t.manualOpponentIds().size()>=6||icons.refs.isEmpty()||t.opp.party.size()==6)return "";
   if(rows==null)return "선출 카드 탐색 · 상대 "+t.opp.party.size()+"/6";
   actual=rows;t.phase=Observation.Phase.PREVIEW;
   return scanActual(bmp,t,System.nanoTime()+Math.max(10,budgetMs)*1000000L);
@@ -101,13 +81,13 @@ final class AutoPreviewScanner {
  private String scanActual(Bitmap bmp,BattleTracker t,long deadline){
   int checked=0;while(checked<6&&(checked==0||System.nanoTime()<deadline)){
    int slot=slotCursor++%6;checked++;
-   String id=actualId(bmp,actual,slot,true,eligible);observe(id,slot,t);
-   if(System.nanoTime()<deadline){String own=actualId(bmp,actual,slot,false,t.ownRegistered());if(own!=null)t.applyVisual(own,false,true,false);}
+   String id=actualId(bmp,actual,slot,true,eligible,deadline);observe(id,slot,t);
+   if(System.nanoTime()<deadline){String own=actualId(bmp,actual,slot,false,t.ownRegistered(),deadline);if(own!=null)t.applyVisual(own,false,true,false);}
   }
   return "선출 카드 6슬롯 발견 · 상대 "+t.opp.party.size()+"/6 · 미확정 슬롯 재검증";
  }
  String scan(Bitmap bmp,BattleTracker t,long budgetMs){
-  if(icons.refs.isEmpty()||t.ownRegistered().size()<3||!t.manualOpponentIds().isEmpty())return "자동 외형 위치 탐색: 등록 파티/참조 필요";
+  if(icons.refs.isEmpty()||t.ownRegistered().size()<3||t.manualOpponentIds().size()>=6)return "자동 외형 위치 탐색: 등록 파티/참조 필요";
   long deadline=System.nanoTime()+Math.max(10,budgetMs)*1000000L;
   actual=coloredRows(bmp);
   if(actual!=null)return scanActual(bmp,t,deadline);
@@ -118,9 +98,12 @@ final class AutoPreviewScanner {
    }
   }
   if(locked==null)return "외형 위치 자동 탐색 · 내 기준 "+anchorCount+"/6 · 상대 수동 보정 가능";
-  for(int j=0;j<6&&(j==0||System.nanoTime()<deadline);j++){int i=slotCursor++%6;observe(detect(bmp,locked.opp.get(i),locked.leftCrop,eligible),i,t);}
+  for(int j=0;j<6&&(j==0||System.nanoTime()<deadline);j++){int i=slotCursor++%6;
+   try{var r=icons.search(VisualStore.catalogCrop(bmp,crop(bmp,locked.opp.get(i),locked.leftCrop)),eligible);var d=PreviewConsensus.decide(icons,List.of(r));alternatives.put(i,d.candidates());hints[i]=d.candidates().isEmpty()?null:d.candidates().get(0);observe(d.id(),i,t);}catch(RuntimeException ignored){}
+  }
   return "자동 외형 위치 후보 · 상대 "+t.opp.party.size()+"/6 (시각 추정)";
  }
  String candidatesText(Dex dex){StringJoiner j=new StringJoiner(" / ");for(int i=0;i<6;i++)if(confirmed[i]==null&&hints[i]!=null&&dex.species.containsKey(hints[i]))j.add((i+1)+"번 "+dex.species.get(hints[i]).name+"?");return j.toString();}
- void reset(){cursor=0;slotCursor=0;actual=null;locked=null;anchorCount=0;last.clear();streak.clear();Arrays.fill(misses,0);Arrays.fill(confirmed,null);Arrays.fill(hints,null);alternatives.clear();}
+ void reset(){cursor=0;slotCursor=0;actual=null;locked=null;anchorCount=0;last.clear();streak.clear();Arrays.fill(misses,0);Arrays.fill(variantCursor,0);Arrays.fill(confirmed,null);Arrays.fill(hints,null);alternatives.clear();}
 }
+
