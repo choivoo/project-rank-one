@@ -8,15 +8,15 @@ import java.util.*;
 public final class BattleForecast {
  public static final class SideInput {
   public final List<String> party;public final Set<String> entered,fainted;public final String active;
-  public final Map<String,Integer> hp;public final Map<String,Set<String>> observed;public final List<String> currentMoves;public final boolean megaUsed;
+  public final Map<String,Integer> hp;public final Map<String,Set<String>> observed;public final List<String> currentMoves;public final boolean megaUsed;public final Map<String,OpponentModel.Evidence> evidence;
   SideInput(BattleTracker.SideState side,Dex dex,List<String> currentMoves){
    party=List.copyOf(side.party);Set<String> e=new LinkedHashSet<>(side.entered);e.addAll(side.fainted);e.addAll(side.eligibleBench);
    active=side.active;if(active!=null)e.add(dex.baseSpecies.getOrDefault(active,active));entered=Set.copyOf(e);fainted=Set.copyOf(side.fainted);
    Map<String,Integer> h=new HashMap<>(side.lastHp);if(active!=null&&side.hpPercent>=0)h.put(dex.baseSpecies.getOrDefault(active,active),side.hpPercent);hp=Map.copyOf(h);
    Map<String,Set<String>> m=new HashMap<>();side.confirmedMoves.forEach((k,v)->m.put(k,Set.copyOf(v)));observed=Map.copyOf(m);
-   this.currentMoves=List.copyOf(currentMoves);megaUsed=side.megaUsed;
+   this.currentMoves=List.copyOf(currentMoves);megaUsed=side.megaUsed;Map<String,OpponentModel.Evidence> ev=new LinkedHashMap<>();for(String id:party)ev.put(id,OpponentModel.Evidence.from(side,id));evidence=Map.copyOf(ev);
   }
-  String key(){return party+"|"+new TreeSet<>(entered)+"|"+new TreeSet<>(fainted)+"|"+active+"|"+new TreeMap<>(hp)+"|"+new TreeMap<>(observed)+"|"+currentMoves+"|"+megaUsed;}
+  String key(){return party+"|"+new TreeSet<>(entered)+"|"+new TreeSet<>(fainted)+"|"+active+"|"+new TreeMap<>(hp)+"|"+new TreeMap<>(observed)+"|"+currentMoves+"|"+megaUsed+"|"+new TreeMap<>(evidence);}
  }
  public static final class Input {
   public final SideInput own,opp;public final Observation.Phase phase;public final Map<String,LiveAdvisor.OwnSet> saved;public final String key;
@@ -78,7 +78,11 @@ public final class BattleForecast {
    Dex.Species sp=side.active!=null&&d.baseSpecies.getOrDefault(side.active,side.active).equals(base.id)?d.species.getOrDefault(side.active,base):base;
    List<Dex.Move> known=new ArrayList<>();for(String id:side.observed.getOrDefault(base.id,Set.of())){Dex.Move m=d.moves.get(id);if(m!=null&&Battle.supported(m))known.add(m);}
    if(own&&sp.id.equals(side.active)&&!side.currentMoves.isEmpty()){known.clear();for(String id:side.currentMoves){Dex.Move m=d.moves.get(id);if(m!=null&&Battle.supported(m))known.add(m);}}
-   int pct=side.fainted.contains(base.id)?0:side.hp.getOrDefault(base.id,100);List<Battle.Mon> hypotheses=OpponentInference.hypotheses(d,sp,pct,known);
+   int pct=side.fainted.contains(base.id)?0:side.hp.getOrDefault(base.id,100);
+   if(!own){var profile=OpponentModel.profile(d,sp,pct,side.evidence.getOrDefault(base.id,OpponentModel.Evidence.empty()),ownSets);List<Battle.Mon> hidden=new ArrayList<>();for(var scenario:OpponentModel.top(profile,8)){Battle.Mon m=scenario.mon.copy();if(!side.megaUsed){var options=d.megaOptions(sp);if(options.size()==1)m.mega=options.get(0);}hidden.add(m);}if(hidden.isEmpty())hidden.add(Battle.Mon.sample(d,sp));result.put(base.id,hidden);continue;}
+   LiveAdvisor.OwnSet registered=ownSets.get(base.id);
+   if(registered!=null){Battle.Mon m=OpponentModel.configured(d,sp,registered,pct);if(!side.currentMoves.isEmpty()&&sp.id.equals(side.active)&&!known.isEmpty()){Battle.Mon current=new Battle.Mon(sp,known,m.stats);current.hp=m.hp;current.configure(m.ability,m.item);current.mega=m.mega;m=current;}if(side.megaUsed)m.mega=null;result.put(base.id,List.of(m));continue;}
+   List<Battle.Mon> hypotheses=OpponentInference.hypotheses(d,sp,pct,known);
    if(hypotheses.isEmpty())hypotheses=List.of(Battle.Mon.sample(d,sp));List<Battle.Mon> copy=new ArrayList<>();int variant=0;
    for(Battle.Mon h:hypotheses){Battle.Mon m=h.copy();LiveAdvisor.OwnSet saved=own?ownSets.get(base.id):null;
     if(saved!=null&&saved.stats!=null&&saved.stats.length==6&&sp.id.equals(base.id)&&Arrays.stream(saved.stats).allMatch(x->x>0))m=new Battle.Mon(sp,m.moves,saved.stats);
@@ -109,10 +113,10 @@ public final class BattleForecast {
   boolean preview=input.phase==Observation.Phase.PREVIEW;List<Dex.Species> own=species(d,input.own),opp=species(d,input.opp);
   List<Combo> ours=distribution(d,own,opp,input.own,preview),theirs=distribution(d,opp,own,input.opp,preview);
   if(ours.isEmpty()||theirs.isEmpty())return Result.waiting("선출 후보 충돌 · 추가 인식 필요");
-  List<String> recommended=preview?Strategy.select(d,own,opp,3).stream().map(s->s.id).collect(java.util.stream.Collectors.toList()):ours.get(0).order;
+  List<String> recommended=preview?Strategy.selectConfigured(d,own,opp,3,input.saved).stream().map(s->s.id).collect(java.util.stream.Collectors.toList()):ours.get(0).order;
   Map<String,Double> selection=new LinkedHashMap<>(),lead=new LinkedHashMap<>();for(Dex.Species sp:opp){selection.put(sp.id,0.0);lead.put(sp.id,0.0);}for(Combo c:theirs){for(String id:c.order)selection.merge(id,c.probability,Double::sum);lead.merge(c.order.get(0),c.probability,Double::sum);}
   List<Combo> grouped=grouped(theirs);
-  Map<String,List<Battle.Mon>> ownModels=models(d,own,input.own,input.saved,true),oppModels=models(d,opp,input.opp,Map.of(),false);
+  Map<String,List<Battle.Mon>> ownModels=models(d,own,input.own,input.saved,true),oppModels=models(d,opp,input.opp,input.saved,false);
   Random rng=new Random(input.key.hashCode()*991L+17331);int wins=0,losses=0,draws=0,unknown=0;
   for(int round=0;round<Math.max(1,Math.min(160,maxSamples));round++){
    if(round>0&&(System.nanoTime()>=deadline||Thread.currentThread().isInterrupted()))break;
@@ -123,6 +127,6 @@ public final class BattleForecast {
     if(!state.finished())unknown++;else switch(state.result()){case "승리":wins++;break;case "패배":losses++;break;default:draws++;}
    }catch(RuntimeException e){unknown++;}
   }
-  return new Result(recommended,grouped,selection,preview?lead:Map.of(),wins,losses,draws,unknown,"가정 기반 모의 배틀 · 상대 도구·상태·육성 일부 미확인 / 공식 승률 아님",(System.nanoTime()-start)/1000000);
+  return new Result(recommended,grouped,selection,preview?lead:Map.of(),wins,losses,draws,unknown,"가정 기반 모의 배틀 · 관측 도구·기술 반영 / 미확인 육성·도구는 모델 가정 / 공식 승률 아님",(System.nanoTime()-start)/1000000);
  }
 }
