@@ -20,3 +20,4 @@ tools/showdown/md-src/
 *.premerge
 
 /app/src/main/assets/generated/vision/
+/release/
