@@ -1,0 +1,74 @@
+name: Android APK test build (no private images, no public release)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      RANKONE_PRIVATE_IMAGES: '0'
+      RANKONE_APPLICATION_ID: 'com.rankone.mobile.foldplus.personal'
+      RANKONE_APP_LABEL: 'RANK ONE FOLD PLUS'
+      RANKONE_VERSION_CODE: '22'
+      RANKONE_VERSION_NAME: '1.0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify and bundle 520-move precision engine
+        run: |
+          cd precision
+          npm ci --no-audit --no-fund
+          npm test
+          npm run bundle
+      - name: Verify observation-conditioned opponent model
+        run: node --test tools/rankone-v1-final/opponent-model.test.mjs
+      - name: Generate and validate complete national visual index
+        run: bash tools/build_vision.sh
+      - name: Set up Android command-line tools
+        uses: android-actions/setup-android@v4
+        with:
+          packages: platform-tools
+      - name: Install Android SDK
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Verify core and bundled full catalog
+        run: |
+          sh build_core.sh
+          for test in FullCatalogTest AdvancedTest MoveEffectsTest LiveAdvisorTest HudSnapshotTest TrackerTest AutoPilotTest SpeciesVisionTest BattleForecastTest TacticalReadTest FastPreviewTest HudPlacementTest PreviewRepairTest CombatLabTest FoldVisionNextTest LiveTrackerV20Test LiveHudV21Test PartyRefreshTest; do
+            java -cp build/core tests/$test.java
+          done
+          python3 tests/test_import.py
+          java -cp build/core tests/PartyPresetTest.java app/src/main/assets/personal-party.tsv
+      - name: Build APK (no private images)
+        id: apk_build
+        run: |
+          gradle :app:assembleDebug --no-daemon
+          mkdir -p dist/sdk-tools
+          cp "${ANDROID_HOME}/build-tools/35.0.0/lib/apksigner.jar" dist/sdk-tools/
+          cp "${ANDROID_HOME}/build-tools/35.0.0/zipalign" dist/sdk-tools/
+          if [ -d "${ANDROID_HOME}/build-tools/35.0.0/lib64" ]; then cp -a "${ANDROID_HOME}/build-tools/35.0.0/lib64" dist/sdk-tools/; fi
+          cp app/build/outputs/apk/debug/app-debug.apk dist/PROJECT_RANK_ONE_1.0_FINAL.apk
+          cp app/src/main/assets/generated/manifest.json dist/catalog-manifest.json
+          cp app/src/main/assets/precision/coverage.json dist/precision-coverage.json
+          cp app/src/main/assets/generated/vision/coverage.json dist/vision-coverage.json
+          cp app/src/main/assets/generated/vision/source-commit.txt dist/vision-source-commit.txt
+          "${ANDROID_HOME}/build-tools/35.0.0/apksigner" verify --verbose --print-certs dist/PROJECT_RANK_ONE_1.0_FINAL.apk > dist/signing-certificate.txt
+          (cd dist && sha256sum PROJECT_RANK_ONE_1.0_FINAL.apk > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rankone-apk-test
+          path: |
+            dist/PROJECT_RANK_ONE_1.0_FINAL.apk
+            dist/SHA256SUMS.txt
+            dist/signing-certificate.txt
+          retention-days: 3
