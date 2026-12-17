@@ -46,7 +46,7 @@ jobs:
       - name: Verify core and bundled full catalog
         run: |
           sh build_core.sh
-          for test in FullCatalogTest AdvancedTest MoveEffectsTest LiveAdvisorTest HudSnapshotTest TrackerTest AutoPilotTest SpeciesVisionTest BattleForecastTest TacticalReadTest FastPreviewTest HudPlacementTest PreviewRepairTest CombatLabTest FoldVisionNextTest LiveTrackerV20Test LiveHudV21Test; do
+          for test in FullCatalogTest AdvancedTest MoveEffectsTest LiveAdvisorTest HudSnapshotTest TrackerTest AutoPilotTest SpeciesVisionTest BattleForecastTest TacticalReadTest FastPreviewTest HudPlacementTest PreviewRepairTest CombatLabTest FoldVisionNextTest LiveTrackerV20Test LiveHudV21Test PartyRefreshTest; do
             java -cp build/core tests/$test.java
           done
           python3 tests/test_import.py

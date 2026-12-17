@@ -214,6 +214,23 @@ public final class BattleTracker {
  public void seedOwn(Collection<String> ids){for(String id:ids)if(dex.species.containsKey(id)&&own.party.size()<6){registeredOwn.add(base(id));rememberForm(own,id);if(own.party.add(base(id)))own.registeredOnly.add(base(id));}}
  public boolean manualOpponent(Collection<String> ids){Set<String> next=new LinkedHashSet<>();for(String id:ids)if(dex.species.containsKey(id)&&next.size()<6)next.add(base(id));Set<String> verified=strictLive?opp.trustedEntered:opp.entered;next.addAll(verified);if(next.size()>6){events.add("상대 보정 충돌 · 실제 출전 포켓몬을 포함하세요");return false;}opp.party.clear();opp.party.addAll(next);opp.entered.retainAll(next);opp.lastHp.keySet().retainAll(next);opp.forms.keySet().retainAll(next);for(String id:ids)rememberForm(opp,id);manualOpp.clear();manualOpp.addAll(next);opp.visualIdentities.clear();if(previewAllowed()&&own.active==null&&opp.active==null)phase=Observation.Phase.PREVIEW;events.add("상대 파티 사용자 확인 "+next.size());return true;}
  public boolean beforeActive(){return !battleStarted&&turn==0&&own.active==null&&opp.active==null&&result.isEmpty();}
+ private boolean ownFromScreen;
+ /** Own deck came from the screen alone (no preset): its columns may still be corrected by a later "상대" message. */
+ private boolean screenOnlyOwn;
+ /** The deck shown on this battle's preview screen replaces the registered preset (the preset is only a starting example).
+  *  The first own-column species read from the screen drops preset-only slots; the screen deck then becomes the
+  *  registered own party, so later battle frames keep rejecting names that are not in the real deck. */
+ private boolean adoptScreenOwn(String b){
+  if(!ownFromScreen){ownFromScreen=true;screenOnlyOwn=registeredOwn.isEmpty();own.party.removeAll(own.registeredOnly);own.registeredOnly.clear();registeredOwn.clear();events.add("내 파티: 선출 화면 기준으로 갱신");}
+  if(registeredOwn.size()>=6&&!registeredOwn.contains(b))return false;
+  registeredOwn.add(b);return true;
+ }
+ /** True when the previous battle has ended and this frame is a new team-preview screen: start a fresh session. */
+ public boolean nextBattlePreview(List<Line> lines){
+  if(result.isEmpty())return false;
+  return Observation.parse(dex,identity,joined(lines)).phase==Observation.Phase.PREVIEW;
+ }
+ public boolean ownFromScreen(){return ownFromScreen;}
  public Set<String> ownRegistered(){return Collections.unmodifiableSet(registeredOwn);}
 
 
@@ -271,7 +288,7 @@ public final class BattleTracker {
     String id=species.get(0);boolean opponent=l.cx()>Math.max(.64,split+.12);
     if(!opponent&&l.cx()>=Math.min(.36,split-.12))continue;
     SideState side=opponent?opp:own;
-    if(side==own&&!registeredOwn.isEmpty()&&!registeredOwn.contains(base(id)))continue;
+    if(side==own){adoptScreenOwn(base(id));}
     if(side==opp&&!manualOpp.isEmpty()&&!manualOpp.contains(base(id)))continue;
     if(side==opp&&registeredOwn.contains(base(id))&&!visualPreview&&!opp.visualIdentities.contains(base(id))&&!manualOpp.contains(base(id)))continue;
     // Opponent name OCR is only accepted in the right column of the game.
@@ -291,7 +308,7 @@ public final class BattleTracker {
     else if(opp.active!=null&&base(opp.active).equals(base(id))&&!own.party.contains(base(id)))opponent=true;
    }
    if(opponent==null)continue;
-   if(opponent&&actor&&own.active==null&&opp.active==null&&registeredOwn.isEmpty()&&manualOpp.isEmpty()&&opp.visualIdentities.isEmpty())learnFromCue(id,true);
+   if(opponent&&actor&&own.active==null&&opp.active==null&&(registeredOwn.isEmpty()||screenOnlyOwn)&&manualOpp.isEmpty()&&opp.visualIdentities.isEmpty())learnFromCue(id,true);
    SideState side=opponent?opp:own;
    if(!enter&&!hud&&(!actor||species.size()!=1))continue;
    if(side==own&&!registeredOwn.isEmpty()&&!registeredOwn.contains(base(id)))continue;
@@ -329,7 +346,7 @@ public final class BattleTracker {
  public boolean applyVisual(String id,boolean opponent,boolean preview,boolean ocrConflict){
   if(ocrConflict||!dex.species.containsKey(id))return false;
   SideState side=opponent?opp:own;String b=base(id);
-  if(preview){if(!previewAllowed()||phase!=Observation.Phase.PREVIEW||side.party.size()>=6&&!side.party.contains(b)||side==own&&!registeredOwn.isEmpty()&&!registeredOwn.contains(b)||side==opp&&!manualOpp.isEmpty()&&!manualOpp.contains(b))return false;if(side.party.add(b))side.visualIdentities.add(b);rememberForm(side,id);side.registeredOnly.remove(b);return true;}
+  if(preview){if(!previewAllowed()||phase!=Observation.Phase.PREVIEW||side==own&&!adoptScreenOwn(b)||side.party.size()>=6&&!side.party.contains(b)||side==opp&&!manualOpp.isEmpty()&&!manualOpp.contains(b))return false;if(side.party.add(b))side.visualIdentities.add(b);rememberForm(side,id);side.registeredOnly.remove(b);return true;}
   if(strictLive)return false; // Visual candidates cannot replace a current battle HUD identity.
   if(phase!=Observation.Phase.MOVE_MENU&&phase!=Observation.Phase.SWITCH_MENU&&phase!=Observation.Phase.RESOLVING)return false;
   if(side.fainted.contains(b)||side.entered.size()>=3&&!side.entered.contains(b)||side.party.size()>=6&&!side.party.contains(b)||side==own&&!registeredOwn.isEmpty()&&!registeredOwn.contains(b))return false;
@@ -356,9 +373,9 @@ public final class BattleTracker {
  }
  /** A "상대" message about a Pokémon that preview placed on our side means the preview columns were swapped. */
  private void learnFromCue(String id,boolean opponent){String b=base(id);
-  if(!registeredOwn.isEmpty())return;
+  if(!registeredOwn.isEmpty()&&!screenOnlyOwn)return;
   if(opponent&&own.party.contains(b)&&!opp.party.contains(b)||!opponent&&opp.party.contains(b)&&!own.party.contains(b)){
-   Set<String> t=new LinkedHashSet<>(own.party);own.party.clear();own.party.addAll(opp.party);opp.party.clear();opp.party.addAll(t);previewOwnLeft=!previewOwnLeft;events.add("선출 화면 좌우 자동 보정");}}
+   Set<String> t=new LinkedHashSet<>(own.party);own.party.clear();own.party.addAll(opp.party);opp.party.clear();opp.party.addAll(t);previewOwnLeft=!previewOwnLeft;if(screenOnlyOwn){registeredOwn.clear();registeredOwn.addAll(own.party);}events.add("선출 화면 좌우 자동 보정");}}
  private Line nearest(Line name,List<Line> hpLines){Line best=null;double bd=layout.hpRadius;for(Line h:hpLines){double d=Math.hypot(h.cx()-name.cx(),(h.cy()-name.cy())*1.5);if(d<bd){bd=d;best=h;}}return best;}
  public String buttonSummary(){if(buttons.isEmpty())return "";List<String> out=new ArrayList<>();for(var e:buttons.entrySet()){Line l=e.getValue();out.add(screenW>0?e.getKey()+"("+Math.round(l.cx()*screenW)+","+Math.round(l.cy()*screenH)+")":String.format(Locale.ROOT,"%s(%.0f%%,%.0f%%)",e.getKey(),l.cx()*100,l.cy()*100));}return "버튼 좌표: "+String.join(" ",out)+"\n";}
  private boolean isHud(Line l,List<String> species){String n=Dex.normalize(l.text);if(n.length()>24)return false;for(String s:species)if(n.length()<=Dex.normalize(name(s)).length()+8)return true;return false;}
