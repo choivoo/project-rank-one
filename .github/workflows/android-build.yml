@@ -4,7 +4,7 @@ on:
   push:
     branches: [fold-verified-hud-v21]
 permissions:
-  contents: read
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -33,6 +33,8 @@ jobs:
           npm ci --no-audit --no-fund
           npm test
           npm run bundle
+      - name: Verify observation-conditioned opponent model
+        run: node --test tools/rankone-v1-final/opponent-model.test.mjs
       - name: Generate and validate complete national visual index
         run: bash tools/build_vision.sh
       - name: Set up Android command-line tools
@@ -80,6 +82,19 @@ jobs:
           name: rankone-fold-verified-hud-v21-encrypted
           path: encrypted/rankone-private.cms
           retention-days: 2
+      - name: Publish publicly downloadable APK release
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v1.0-final-public-${GITHUB_RUN_NUMBER}"
+          gh release create "$TAG" \
+            dist/PROJECT_RANK_ONE_1.0_FINAL.apk \
+            dist/SHA256SUMS.txt \
+            dist/signing-certificate.txt \
+            --title "PROJECT RANK ONE V1.0 FINAL (build ${GITHUB_RUN_NUMBER})" \
+            --notes "Android APK verified in emulator. Debug-signed build; installation updates may require uninstalling versions signed with another key. Public release as authorized by repository owner." \
+            --latest
       - name: Remove source images and plaintext build
         if: always()
         run: rm -rf app/src/main/assets/generated/vision app/build dist
